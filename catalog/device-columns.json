@@ -2,7 +2,7 @@
   "en": [
     [
       0,
-      "Start → installed Apps are ready"
+      "Start → installed firmware is ready"
     ],
     [
       1,
@@ -14,7 +14,7 @@
     ],
     [
       1,
-      "Offline → open installed Apps; online features wait"
+      "Offline → open installed firmware; online features wait"
     ],
     [
       0,
@@ -22,11 +22,11 @@
     ],
     [
       1,
-      "XiaoKe — installed Apps; available offline"
+      "XiaoKe — installed firmware; available offline"
     ],
     [
       1,
-      "Mine — saved and private Apps, without duplicates"
+      "Mine — saved and private firmware, without duplicates"
     ],
     [
       1,
@@ -46,7 +46,7 @@
     ],
     [
       0,
-      "Browse — previous/next App, batches load automatically; top right shows position/total"
+      "Browse firmware. More entries load automatically. The top right shows your position."
     ],
     [
       1,
@@ -54,7 +54,7 @@
     ],
     [
       1,
-      "Install/update → confirm the exact App; only one active installation"
+      "Install or update → confirm the firmware. One installation can run at a time."
     ],
     [
       2,
@@ -62,11 +62,11 @@
     ],
     [
       2,
-      "Not enough space → choose an installed App, confirm removal, retry"
+      "Not enough space → choose firmware to remove, confirm, then retry"
     ],
     [
       0,
-      "Conversation works from every Core view"
+      "Voice is available on every launcher screen"
     ],
     [
       1,
@@ -74,7 +74,7 @@
     ],
     [
       1,
-      "From any page, search installed apps and the accessible market together by name. Narrow the search when asked."
+      "From any page, search installed firmware and the accessible market together by name. Narrow the search when asked."
     ],
     [
       1,
@@ -86,17 +86,17 @@
     ],
     [
       0,
-      "Base updates automatically while idle; recover by USB on the website"
+      "Launcher updates automatically while idle; recover by USB on the website"
     ],
     [
       0,
-      "App → return to XiaoKe"
+      "Firmware → return to XiaoKe"
     ]
   ],
   "zh-CN": [
     [
       0,
-      "启动：已安装应用立即可用"
+      "启动：已安装固件立即可用"
     ],
     [
       1,
@@ -108,7 +108,7 @@
     ],
     [
       1,
-      "离线：打开已安装应用；在线栏目等待联网"
+      "离线：打开已安装固件；在线栏目等待联网"
     ],
     [
       0,
@@ -116,11 +116,11 @@
     ],
     [
       1,
-      "小壳：已安装应用，离线可用"
+      "小壳：已安装固件，离线可用"
     ],
     [
       1,
-      "我的：收藏与私有应用，合并去重"
+      "我的：收藏与私有固件，合并去重"
     ],
     [
       1,
@@ -128,7 +128,7 @@
     ],
     [
       1,
-      "社区精选：社区运营团队选出的应用"
+      "社区精选：社区运营团队选出的固件"
     ],
     [
       1,
@@ -140,15 +140,15 @@
     ],
     [
       0,
-      "浏览：上一个／下一个应用，自动分批加载；右上角显示当前序号／总数"
+      "浏览：上一个／下一个固件，自动分批加载；右上角显示当前序号／总数"
     ],
     [
       1,
-      "选择应用：已安装则打开；未安装则安装；可读完整介绍"
+      "选择固件：已安装则打开；未安装则安装；可读完整介绍"
     ],
     [
       1,
-      "安装或更新：确认具体应用；同时只进行一个安装"
+      "安装或更新：确认具体固件；同时只进行一个安装"
     ],
     [
       2,
@@ -156,11 +156,11 @@
     ],
     [
       2,
-      "空间不足：选择已安装应用，确认移除，再重试"
+      "空间不足：选择已安装固件，确认移除，再重试"
     ],
     [
       0,
-      "基座的所有页面都可对话"
+      "启动器的所有页面都可对话"
     ],
     [
       1,
@@ -180,17 +180,17 @@
     ],
     [
       0,
-      "空闲时自动更新基座；无法启动时在网站用USB恢复"
+      "空闲时自动更新启动器；无法启动时在网站用USB恢复"
     ],
     [
       0,
-      "应用：返回小壳"
+      "固件：返回小壳"
     ]
   ],
   "zh-TW": [
     [
       0,
-      "啟動：已安裝應用立即可用"
+      "啟動：已安裝韌體立即可用"
     ],
     [
       1,
@@ -202,7 +202,7 @@
     ],
     [
       1,
-      "離線：開啟已安裝應用；線上欄目等待連線"
+      "離線：開啟已安裝韌體；線上欄目等待連線"
     ],
     [
       0,
@@ -210,11 +210,11 @@
     ],
     [
       1,
-      "小殼：已安裝應用，離線可用"
+      "小殼：已安裝韌體，離線可用"
     ],
     [
       1,
-      "我的：收藏與私人應用，合併去重"
+      "我的：收藏與私人韌體，合併去重"
     ],
     [
       1,
@@ -222,7 +222,7 @@
     ],
     [
       1,
-      "社群精選：社群營運團隊選出的應用"
+      "社群精選：社群營運團隊選出的韌體"
     ],
     [
       1,
@@ -234,15 +234,15 @@
     ],
     [
       0,
-      "瀏覽：上一個／下一個應用，自動分批載入；右上角顯示目前序號／總數"
+      "瀏覽：上一個／下一個韌體，自動分批載入；右上角顯示目前序號／總數"
     ],
     [
       1,
-      "選擇應用：已安裝則開啟；未安裝則安裝；可讀完整介紹"
+      "選擇韌體：已安裝則開啟；未安裝則安裝；可讀完整介紹"
     ],
     [
       1,
-      "安裝或更新：確認具體應用；同時只進行一個安裝"
+      "安裝或更新：確認具體韌體；同時只進行一個安裝"
     ],
     [
       2,
@@ -250,11 +250,11 @@
     ],
     [
       2,
-      "空間不足：選擇已安裝應用，確認移除，再重試"
+      "空間不足：選擇已安裝韌體，確認移除，再重試"
     ],
     [
       0,
-      "基座所有頁面都可對話"
+      "啟動器所有頁面都可對話"
     ],
     [
       1,
@@ -274,17 +274,17 @@
     ],
     [
       0,
-      "閒置時自動更新基座；無法啟動時在網站用USB還原"
+      "閒置時自動更新啟動器；無法啟動時在網站用USB還原"
     ],
     [
       0,
-      "應用：返回小殼"
+      "韌體：返回小殼"
     ]
   ],
   "ja": [
     [
       0,
-      "起動：インストール済みアプリはすぐ使用可能"
+      "起動：インストール済みファームウェアはすぐ使用可能"
     ],
     [
       1,
@@ -296,7 +296,7 @@
     ],
     [
       1,
-      "オフライン：既存アプリを開く。オンライン機能は接続待ち"
+      "オフライン：既存ファームウェアを開く。オンライン機能は接続待ち"
     ],
     [
       0,
@@ -308,7 +308,7 @@
     ],
     [
       1,
-      "マイ：保存済みと非公開アプリ。重複なし"
+      "マイ：保存済みと非公開ファームウェア。重複なし"
     ],
     [
       1,
@@ -316,7 +316,7 @@
     ],
     [
       1,
-      "コミュニティのおすすめ：運営チームが選んだアプリ"
+      "コミュニティのおすすめ：運営チームが選んだファームウェア"
     ],
     [
       1,
@@ -328,7 +328,7 @@
     ],
     [
       0,
-      "一覧：前後のアプリへ、自動で続きを読み込み。右上は現在位置／総数"
+      "一覧：前後のファームウェアへ、自動で続きを読み込み。右上は現在位置／総数"
     ],
     [
       1,
@@ -344,11 +344,11 @@
     ],
     [
       2,
-      "容量不足：既存アプリの削除を確認し、再試行"
+      "容量不足：既存ファームウェアの削除を確認し、再試行"
     ],
     [
       0,
-      "基座のどの画面でも会話可能"
+      "ランチャーのどの画面でも会話可能"
     ],
     [
       1,
@@ -372,13 +372,13 @@
     ],
     [
       0,
-      "アプリからXiaoKeに戻る"
+      "ファームウェアからXiaoKeに戻る"
     ]
   ],
   "ko": [
     [
       0,
-      "시작: 설치된 앱을 바로 사용"
+      "시작: 설치된 펌웨어를 바로 사용"
     ],
     [
       1,
@@ -390,7 +390,7 @@
     ],
     [
       1,
-      "오프라인: 설치된 앱 사용, 온라인 기능은 연결 대기"
+      "오프라인: 설치된 펌웨어 사용, 온라인 기능은 연결 대기"
     ],
     [
       0,
@@ -398,11 +398,11 @@
     ],
     [
       1,
-      "XiaoKe: 설치된 앱, 오프라인 사용 가능"
+      "XiaoKe: 설치된 펌웨어, 오프라인 사용 가능"
     ],
     [
       1,
-      "내 앱: 즐겨찾기와 비공개 앱, 중복 제외"
+      "내 펌웨어: 즐겨찾기와 비공개 펌웨어, 중복 제외"
     ],
     [
       1,
@@ -410,7 +410,7 @@
     ],
     [
       1,
-      "커뮤니티 추천: 운영진이 선정한 앱"
+      "커뮤니티 추천: 운영진이 선정한 펌웨어"
     ],
     [
       1,
@@ -422,15 +422,15 @@
     ],
     [
       0,
-      "탐색: 이전/다음 앱, 다음 묶음 자동 로드. 오른쪽 위는 현재 순서/전체 수"
+      "탐색: 이전/다음 펌웨어, 다음 묶음 자동 로드. 오른쪽 위는 현재 순서/전체 수"
     ],
     [
       1,
-      "설치된 앱은 열기, 없으면 설치. 전체 설명 보기"
+      "설치된 펌웨어는 열기, 없으면 설치. 전체 설명 보기"
     ],
     [
       1,
-      "앱을 확인한 뒤 설치/업데이트, 한 번에 하나"
+      "펌웨어를 확인한 뒤 설치/업데이트, 한 번에 하나"
     ],
     [
       2,
@@ -438,7 +438,7 @@
     ],
     [
       2,
-      "공간 부족: 기존 앱 제거 확인 후 재시도"
+      "공간 부족: 기존 펌웨어 제거 확인 후 재시도"
     ],
     [
       0,
@@ -466,13 +466,13 @@
     ],
     [
       0,
-      "앱에서 XiaoKe로 돌아가기"
+      "펌웨어에서 XiaoKe로 돌아가기"
     ]
   ],
   "de": [
     [
       0,
-      "Start: installierte Apps sofort nutzbar"
+      "Start: installierte Firmware sofort nutzbar"
     ],
     [
       1,
@@ -484,7 +484,7 @@
     ],
     [
       1,
-      "Offline: installierte Apps öffnen; Onlinefunktionen warten"
+      "Offline: installierte Firmware öffnen; Onlinefunktionen warten"
     ],
     [
       0,
@@ -492,11 +492,11 @@
     ],
     [
       1,
-      "XiaoKe: installierte Apps, auch offline"
+      "XiaoKe: installierte Firmware, auch offline"
     ],
     [
       1,
-      "Meine: Favoriten und private Apps, ohne Duplikate"
+      "Meine: Favoriten und private Firmware, ohne Duplikate"
     ],
     [
       1,
@@ -516,7 +516,7 @@
     ],
     [
       0,
-      "Blättern: vorige/nächste App, automatisch nachladen; rechts oben Position/Gesamtzahl"
+      "Blättern: vorige/nächste Firmware, automatisch nachladen; rechts oben Position/Gesamtzahl"
     ],
     [
       1,
@@ -524,7 +524,7 @@
     ],
     [
       1,
-      "Installation/Update: konkrete App bestätigen; ein Auftrag gleichzeitig"
+      "Installation/Update: konkrete Firmware bestätigen; ein Auftrag gleichzeitig"
     ],
     [
       2,
@@ -532,7 +532,7 @@
     ],
     [
       2,
-      "Speicher voll: installierte App auswählen, Entfernen bestätigen, erneut versuchen"
+      "Speicher voll: installierte Firmware auswählen, Entfernen bestätigen, erneut versuchen"
     ],
     [
       0,
@@ -560,13 +560,13 @@
     ],
     [
       0,
-      "Aus der App zu XiaoKe zurück"
+      "Aus der Firmware zu XiaoKe zurück"
     ]
   ],
   "fr": [
     [
       0,
-      "Démarrer : applications installées disponibles"
+      "Démarrer : micrologiciels installés disponibles"
     ],
     [
       1,
@@ -578,7 +578,7 @@
     ],
     [
       1,
-      "Hors ligne : ouvrir les applications installées ; fonctions en ligne en attente"
+      "Hors ligne : ouvrir les micrologiciels installés ; fonctions en ligne en attente"
     ],
     [
       0,
@@ -586,11 +586,11 @@
     ],
     [
       1,
-      "XiaoKe : applications installées, même hors ligne"
+      "XiaoKe : micrologiciels installés, même hors ligne"
     ],
     [
       1,
-      "Mes applications : favoris et privées, sans doublon"
+      "Mes micrologiciels : favoris et privées, sans doublon"
     ],
     [
       1,
@@ -610,7 +610,7 @@
     ],
     [
       0,
-      "Parcourir : application précédente/suivante, chargement automatique ; en haut à droite position/total"
+      "Parcourir : micrologiciel précédente/suivante, chargement automatique ; en haut à droite position/total"
     ],
     [
       1,
@@ -618,7 +618,7 @@
     ],
     [
       1,
-      "Installation/mise à jour : confirmer l’application ; une installation à la fois"
+      "Installation/mise à jour : confirmer l’micrologiciel ; une installation à la fois"
     ],
     [
       2,
@@ -626,7 +626,7 @@
     ],
     [
       2,
-      "Espace insuffisant : confirmer la suppression d’une application puis réessayer"
+      "Espace insuffisant : confirmer la suppression d’un micrologiciel puis réessayer"
     ],
     [
       0,
@@ -654,13 +654,13 @@
     ],
     [
       0,
-      "Revenir de l’application à XiaoKe"
+      "Revenir du micrologiciel à XiaoKe"
     ]
   ],
   "es": [
     [
       0,
-      "Inicio: aplicaciones instaladas disponibles"
+      "Inicio: firmwares instalados disponibles"
     ],
     [
       1,
@@ -672,7 +672,7 @@
     ],
     [
       1,
-      "Sin conexión: abrir aplicaciones instaladas; funciones en línea en espera"
+      "Sin conexión: abrir firmwares instalados; funciones en línea en espera"
     ],
     [
       0,
@@ -680,11 +680,11 @@
     ],
     [
       1,
-      "XiaoKe: aplicaciones instaladas, también sin conexión"
+      "XiaoKe: firmwares instalados, también sin conexión"
     ],
     [
       1,
-      "Mis aplicaciones: favoritas y privadas, sin duplicados"
+      "Mis firmwares: favoritas y privadas, sin duplicados"
     ],
     [
       1,
@@ -704,7 +704,7 @@
     ],
     [
       0,
-      "Explorar: aplicación anterior/siguiente, carga automática; arriba a la derecha posición/total"
+      "Explorar: firmware anterior/siguiente, carga automática; arriba a la derecha posición/total"
     ],
     [
       1,
@@ -712,7 +712,7 @@
     ],
     [
       1,
-      "Instalar/actualizar: confirmar la aplicación; una instalación a la vez"
+      "Instalar/actualizar: confirmar el firmware; una instalación a la vez"
     ],
     [
       2,
@@ -720,7 +720,7 @@
     ],
     [
       2,
-      "Sin espacio: confirmar eliminación de una aplicación y reintentar"
+      "Sin espacio: confirmar eliminación de un firmware y reintentar"
     ],
     [
       0,
@@ -748,13 +748,13 @@
     ],
     [
       0,
-      "Volver de la aplicación a XiaoKe"
+      "Volver del firmware a XiaoKe"
     ]
   ],
   "pt-BR": [
     [
       0,
-      "Início: aplicativos instalados disponíveis"
+      "Início: firmwares instalados disponíveis"
     ],
     [
       1,
@@ -766,7 +766,7 @@
     ],
     [
       1,
-      "Offline: abrir aplicativos instalados; funções online aguardam"
+      "Offline: abrir firmwares instalados; funções online aguardam"
     ],
     [
       0,
@@ -774,7 +774,7 @@
     ],
     [
       1,
-      "XiaoKe: aplicativos instalados, também offline"
+      "XiaoKe: firmwares instalados, também offline"
     ],
     [
       1,
@@ -798,7 +798,7 @@
     ],
     [
       0,
-      "Explorar: aplicativo anterior/próximo, carregamento automático; no alto à direita posição/total"
+      "Explorar: firmware anterior/próximo, carregamento automático; no alto à direita posição/total"
     ],
     [
       1,
@@ -806,7 +806,7 @@
     ],
     [
       1,
-      "Instalar/atualizar: confirmar aplicativo; uma instalação por vez"
+      "Instalar/atualizar: confirmar firmware; uma instalação por vez"
     ],
     [
       2,
@@ -814,7 +814,7 @@
     ],
     [
       2,
-      "Sem espaço: confirmar remoção de aplicativo e tentar novamente"
+      "Sem espaço: confirmar remoção de firmware e tentar novamente"
     ],
     [
       0,
@@ -842,13 +842,13 @@
     ],
     [
       0,
-      "Voltar do aplicativo para XiaoKe"
+      "Voltar do firmware para XiaoKe"
     ]
   ],
   "ru": [
     [
       0,
-      "Запуск: установленные приложения доступны сразу"
+      "Запуск: установленные прошивки доступны сразу"
     ],
     [
       1,
@@ -860,7 +860,7 @@
     ],
     [
       1,
-      "Без сети: открывать установленные приложения; сетевые функции ждут"
+      "Без сети: открывать установленные прошивки; сетевые функции ждут"
     ],
     [
       0,
@@ -868,11 +868,11 @@
     ],
     [
       1,
-      "XiaoKe: установленные приложения, доступны без сети"
+      "XiaoKe: установленные прошивки, доступны без сети"
     ],
     [
       1,
-      "Мои: избранные и личные приложения, без повторов"
+      "Мои: избранные и личные прошивки, без повторов"
     ],
     [
       1,
@@ -880,7 +880,7 @@
     ],
     [
       1,
-      "Подборка сообщества: приложения, выбранные командой"
+      "Подборка сообщества: прошивки, выбранные командой"
     ],
     [
       1,
@@ -892,7 +892,7 @@
     ],
     [
       0,
-      "Просмотр: предыдущее/следующее приложение, автозагрузка; справа вверху позиция/всего"
+      "Просмотр: предыдущее/следующее прошивка, автозагрузка; справа вверху позиция/всего"
     ],
     [
       1,
@@ -900,7 +900,7 @@
     ],
     [
       1,
-      "Установка/обновление: подтвердить приложение; одна установка одновременно"
+      "Установка/обновление: подтвердить прошивка; одна установка одновременно"
     ],
     [
       2,
@@ -908,11 +908,11 @@
     ],
     [
       2,
-      "Мало места: подтвердить удаление приложения и повторить"
+      "Мало места: подтвердить удаление прошивки и повторить"
     ],
     [
       0,
-      "Разговор на любом экране базы"
+      "Разговор на любом экране лаунчера"
     ],
     [
       1,
@@ -936,7 +936,7 @@
     ],
     [
       0,
-      "Вернуться из приложения в XiaoKe"
+      "Вернуться из прошивки в XiaoKe"
     ]
   ]
 }

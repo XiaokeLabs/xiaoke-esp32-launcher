@@ -31,101 +31,101 @@ TEXT = {'en': {0: 'Connect power. Wait for the device to start.',
         1: 'On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open '
            '192.168.4.1, choose your Wi-Fi and enter its password.',
         2: 'Insert a working SIM card. Wait for the mobile network to connect.',
-        12: 'In an App, hold {exit} for three seconds to return to the base.',
-        13: 'In an App, touch and hold the screen for three seconds to return to the base.',
-        14: 'In an App, touch and hold the head sensor for three seconds to return to the base.',
-        22: '{reset}: press once to restart the current program. To return to the base from an App, hold '
+        12: 'While running firmware, hold {exit} for three seconds to return to the launcher.',
+        13: 'While running firmware, touch and hold the screen for three seconds to return to the launcher.',
+        14: 'While running firmware, touch and hold the head sensor for three seconds to return to the launcher.',
+        22: '{reset}: press once to restart the current program. To return to the launcher from firmware, hold '
             '{exit} for three seconds instead.'},
  'zh-CN': {0: '接通电源，等待启动。',
            1: '用手机连接屏幕显示的热点，无需热点密码。打开192.168.4.1，选择家中Wi-Fi并输入它的密码。',
            2: '插入可用SIM卡，等待移动网络连接。',
-           12: '使用App时，按住{exit}3秒返回基座。',
-           13: '使用App时，持续按住屏幕3秒返回基座。',
-           14: '使用App时，持续触摸头部传感器3秒返回基座。',
-           22: '{reset}：按一下重启当前程序。从应用返回基座，请按住{exit}3秒。'},
+           12: '使用固件时，按住{exit}3秒返回启动器。',
+           13: '使用固件时，持续按住屏幕3秒返回启动器。',
+           14: '使用固件时，持续触摸头部传感器3秒返回启动器。',
+           22: '{reset}：按一下重启当前程序。从固件返回启动器，请按住{exit}3秒。'},
  'zh-TW': {0: '接通電源，等待啟動。',
            1: '用手機連接螢幕顯示的熱點，無需熱點密碼。開啟192.168.4.1，選擇家中Wi-Fi並輸入它的密碼。',
            2: '插入可用SIM卡，等待行動網路連線。',
-           12: '使用App時，按住{exit}3秒返回基座。',
-           13: '使用App時，持續按住螢幕3秒返回基座。',
-           14: '使用App時，持續觸摸頭部感測器3秒返回基座。',
-           22: '{reset}：按一下重新啟動目前程式。從應用返回基座，請按住{exit}3秒。'},
+           12: '使用韌體時，按住{exit}3秒返回啟動器。',
+           13: '使用韌體時，持續按住螢幕3秒返回啟動器。',
+           14: '使用韌體時，持續觸摸頭部感測器3秒返回啟動器。',
+           22: '{reset}：按一下重新啟動目前程式。從韌體返回啟動器，請按住{exit}3秒。'},
  'ja': {0: '電源を接続し、起動を待ちます。',
         1: 'スマートフォンを画面のアクセスポイントに接続します。接続パスワードは不要です。192.168.4.1を開き、自宅のWi-Fiとそのパスワードを設定します。',
         2: '有効なSIMカードを挿入し、モバイル回線の接続を待ちます。',
-        12: 'アプリ内で{exit}を3秒押すと基座に戻ります。',
-        13: 'アプリ内で画面を3秒押し続けると基座に戻ります。',
-        14: 'アプリ内で頭部センサーに3秒触れると基座に戻ります。',
-        22: '{reset}は現在のプログラムを再起動します。アプリから基座に戻るには{exit}を3秒押します。'},
+        12: 'ファームウェア内で{exit}を3秒押すとランチャーに戻ります。',
+        13: 'ファームウェア内で画面を3秒押し続けるとランチャーに戻ります。',
+        14: 'ファームウェア内で頭部センサーに3秒触れるとランチャーに戻ります。',
+        22: '{reset}は現在のプログラムを再起動します。ファームウェアからランチャーに戻るには{exit}を3秒押します。'},
  'ko': {0: '전원을 연결하고 시작을 기다리세요.',
         1: '휴대폰을 화면에 표시된 핫스팟에 연결하세요. 핫스팟 비밀번호는 없습니다. 192.168.4.1에서 집의 Wi-Fi를 선택하고 해당 비밀번호를 입력하세요.',
         2: '사용 가능한 SIM을 넣고 이동통신 연결을 기다리세요.',
-        12: '앱에서 {exit}을 3초 누르면 베이스로 돌아갑니다.',
-        13: '앱에서 화면을 3초 누르면 베이스로 돌아갑니다.',
-        14: '앱에서 머리 센서를 3초 만지면 베이스로 돌아갑니다.',
-        22: '{reset}: 한 번 누르면 현재 프로그램 재시작. 앱에서 베이스로 돌아가려면 {exit}을 3초 누르세요.'},
+        12: '펌웨어에서 {exit}을 3초 누르면 런처로 돌아갑니다.',
+        13: '펌웨어에서 화면을 3초 누르면 런처로 돌아갑니다.',
+        14: '펌웨어에서 머리 센서를 3초 만지면 런처로 돌아갑니다.',
+        22: '{reset}: 한 번 누르면 현재 프로그램 재시작. 펌웨어에서 런처로 돌아가려면 {exit}을 3초 누르세요.'},
  'de': {0: 'Strom anschließen und den Start abwarten.',
         1: 'Das Handy mit dem angezeigten Hotspot verbinden. Dafür ist kein Passwort nötig. Unter '
            '192.168.4.1 das eigene WLAN wählen und dessen Passwort eingeben.',
         2: 'Eine aktive SIM einsetzen und die Mobilfunkverbindung abwarten.',
-        12: 'In einer App {exit} drei Sekunden halten, um zur Basis zurückzukehren.',
-        13: 'In einer App den Bildschirm drei Sekunden halten, um zur Basis zurückzukehren.',
-        14: 'In einer App den Kopfsensor drei Sekunden berühren, um zur Basis zurückzukehren.',
-        22: '{reset}: aktuelles Programm neu starten. Für die Rückkehr von einer App zur Basis {exit} drei '
+        12: 'In einer Firmware {exit} drei Sekunden halten, um zum Launcher zurückzukehren.',
+        13: 'In einer Firmware den Bildschirm drei Sekunden halten, um zum Launcher zurückzukehren.',
+        14: 'In einer Firmware den Kopfsensor drei Sekunden berühren, um zum Launcher zurückzukehren.',
+        22: '{reset}: aktuelles Programm neu starten. Für die Rückkehr von einer Firmware zum Launcher {exit} drei '
             'Sekunden halten.'},
  'fr': {0: 'Branchez l’alimentation et attendez le démarrage.',
         1: 'Connectez le téléphone au point d’accès affiché, sans mot de passe. Ouvrez 192.168.4.1, '
            'choisissez votre Wi-Fi et saisissez son mot de passe.',
         2: 'Insérez une carte SIM active et attendez la connexion mobile.',
-        12: 'Dans une app, maintenez {exit} trois secondes pour revenir à la base.',
-        13: 'Dans une app, maintenez l’écran trois secondes pour revenir à la base.',
-        14: 'Dans une app, touchez le capteur de tête trois secondes pour revenir à la base.',
-        22: '{reset} : redémarrer le programme actuel. Pour revenir d’une app à la base, maintenez plutôt '
+        12: 'Dans un micrologiciel, maintenez {exit} trois secondes pour revenir au lanceur.',
+        13: 'Dans un micrologiciel, maintenez l’écran trois secondes pour revenir au lanceur.',
+        14: 'Dans un micrologiciel, touchez le capteur de tête trois secondes pour revenir au lanceur.',
+        22: '{reset} : redémarrer le programme actuel. Pour revenir d’un micrologiciel au lanceur, maintenez plutôt '
             '{exit} trois secondes.'},
  'es': {0: 'Conecta la alimentación y espera al inicio.',
         1: 'Conecta el móvil al punto de acceso indicado, sin contraseña. Abre 192.168.4.1, elige tu Wi-Fi e '
            'introduce su contraseña.',
         2: 'Inserta una SIM activa y espera la conexión móvil.',
-        12: 'En una app, mantén {exit} tres segundos para volver a la base.',
-        13: 'En una app, mantén la pantalla tres segundos para volver a la base.',
-        14: 'En una app, toca el sensor de la cabeza tres segundos para volver a la base.',
-        22: '{reset}: reinicia el programa actual. Para volver de una app a la base, mantén {exit} tres '
+        12: 'En un firmware, mantén {exit} tres segundos para volver al lanzador.',
+        13: 'En un firmware, mantén la pantalla tres segundos para volver al lanzador.',
+        14: 'En un firmware, toca el sensor de la cabeza tres segundos para volver al lanzador.',
+        22: '{reset}: reinicia el programa actual. Para volver de un firmware al lanzador, mantén {exit} tres '
             'segundos.'},
  'pt-BR': {0: 'Ligue a alimentação e aguarde a inicialização.',
            1: 'Conecte o celular ao ponto de acesso mostrado, sem senha. Abra 192.168.4.1, escolha seu Wi-Fi '
               'e informe a senha dele.',
            2: 'Insira um SIM ativo e aguarde a conexão móvel.',
-           12: 'No app, segure {exit} por três segundos para voltar à base.',
-           13: 'No app, segure a tela por três segundos para voltar à base.',
-           14: 'No app, toque o sensor da cabeça por três segundos para voltar à base.',
-           22: '{reset}: reinicia o programa atual. Para voltar de um app à base, segure {exit} três '
+           12: 'No firmware, segure {exit} por três segundos para voltar ao launcher.',
+           13: 'No firmware, segure a tela por três segundos para voltar ao launcher.',
+           14: 'No firmware, toque o sensor da cabeça por três segundos para voltar ao launcher.',
+           22: '{reset}: reinicia o programa atual. Para voltar de um firmware ao launcher, segure {exit} três '
                'segundos.'},
  'ru': {0: 'Подключите питание и дождитесь запуска.',
         1: 'Подключите телефон к точке доступа с экрана. Пароль точки не нужен. Откройте 192.168.4.1, '
            'выберите домашнюю сеть Wi-Fi и введите её пароль.',
         2: 'Вставьте активную SIM-карту и дождитесь мобильного подключения.',
-        12: 'В приложении удерживайте {exit} три секунды для возврата к базе.',
-        13: 'В приложении удерживайте экран три секунды для возврата к базе.',
-        14: 'В приложении касайтесь датчика головы три секунды для возврата к базе.',
-        22: '{reset}: перезапуск текущей программы. Для возврата из приложения к базе удерживайте {exit} три '
+        12: 'В прошивке удерживайте {exit} три секунды для возврата в лаунчер.',
+        13: 'В прошивке удерживайте экран три секунды для возврата в лаунчер.',
+        14: 'В прошивке касайтесь датчика головы три секунды для возврата в лаунчер.',
+        22: '{reset}: перезапуск текущей программы. Для возврата из прошивки в лаунчер удерживайте {exit} три '
             'секунды.'}}
 
 REGISTER_STEP = {'en': 'After connecting, enter the server-issued registration code in Community → My devices → Add device. '
-       'Installed Apps remain usable offline.',
- 'zh-CN': '联网后，在社区“我的设备 → 添加设备”输入服务器下发的登记码。离线仍可使用已安装应用。',
- 'zh-TW': '連線後，在社群「我的裝置 → 新增裝置」輸入伺服器下發的登記碼。離線仍可用已安裝應用。',
- 'ja': '接続後、コミュニティのマイデバイス→追加でサーバー発行の登録コードを入力。既存アプリはオフラインでも使用可能。',
- 'ko': '연결 후 커뮤니티 → 내 기기 → 기기 추가에서 서버의 등록 코드를 입력합니다. 설치된 앱은 오프라인에서도 사용 가능합니다.',
+       'Installed firmware remains usable offline.',
+ 'zh-CN': '联网后，在社区“我的设备 → 添加设备”输入服务器下发的登记码。离线仍可使用已安装固件。',
+ 'zh-TW': '連線後，在社群「我的裝置 → 新增裝置」輸入伺服器下發的登記碼。離線仍可用已安裝韌體。',
+ 'ja': '接続後、コミュニティのマイデバイス→追加でサーバー発行の登録コードを入力。既存ファームウェアはオフラインでも使用可能。',
+ 'ko': '연결 후 커뮤니티 → 내 기기 → 기기 추가에서 서버의 등록 코드를 입력합니다. 설치된 펌웨어는 오프라인에서도 사용 가능합니다.',
  'de': 'Nach dem Verbinden den Servercode unter Community → Meine Geräte → Hinzufügen eingeben. Installierte '
-       'Apps bleiben offline verfügbar.',
- 'fr': 'Une fois connecté, saisir le code du serveur dans Communauté → Mes appareils → Ajouter. Applications '
+       'Die Firmware bleibt offline verfügbar.',
+ 'fr': 'Une fois connecté, saisir le code du serveur dans Communauté → Mes appareils → Ajouter. micrologiciels '
        'installées utilisables hors ligne.',
  'es': 'Tras conectar, introducir el código del servidor en Comunidad → Mis dispositivos → Añadir. Las '
-       'aplicaciones instaladas funcionan sin conexión según sus requisitos.',
+       'firmwares instalados funcionan sin conexión según sus requisitos.',
  'pt-BR': 'Após conectar, informe o código do servidor em Comunidade → Meus dispositivos → Adicionar. '
-          'Aplicativos instalados continuam disponíveis offline.',
+          'firmwares instalados continuam disponíveis offline.',
  'ru': 'После подключения введите код сервера: Сообщество → Мои устройства → Добавить. Установленные '
-       'приложения доступны без сети.'}
+       'прошивки доступны без сети.'}
 
 VOICE_STEPS = {'en': 'Hold {key} to start a conversation. Release and speak after Listening. '
        'Keep talking after each reply. Hold again to end; 30 seconds of '
@@ -154,8 +154,8 @@ VOICE_STEPS = {'en': 'Hold {key} to start a conversation. Release and speak afte
 READ_STEPS = {'en': 'Open About to read all text. Long descriptions scroll up slowly; '
        'direction keys adjust the position. E-paper stays static and uses the '
        'keys.',
- 'zh-CN': '打开应用介绍阅读全文；长文缓慢向上滚动，方向键可调整位置。电子纸静态显示，用按键阅读。',
- 'zh-TW': '開啟應用介紹閱讀全文；長文緩慢向上捲動，方向鍵可調整位置。電子紙靜態顯示，用按鍵閱讀。',
+ 'zh-CN': '打开固件介绍阅读全文；长文缓慢向上滚动，方向键可调整位置。电子纸静态显示，用按键阅读。',
+ 'zh-TW': '開啟韌體介紹閱讀全文；長文緩慢向上捲動，方向鍵可調整位置。電子紙靜態顯示，用按鍵閱讀。',
  'ja': '説明を開いて全文を読みます。長文はゆっくり上へスクロールし、方向キーで位置を調整できます。電子ペーパーは静止表示でキー操作。',
  'ko': '설명에서 전체 내용을 읽습니다. 긴 글은 천천히 위로 흐르며 방향 버튼으로 조절합니다. 전자종이는 정적으로 표시하고 버튼으로 '
        '읽습니다.',
@@ -176,16 +176,16 @@ READ_STEPS = {'en': 'Open About to read all text. Long descriptions scroll up sl
        'чтение кнопками.'}
 
 TOUCH_STEPS = {
-    'en': 'Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.',
-    'zh-CN': '点击应用打开，滑动浏览或返回。在常驻页左滑到下一页，右滑到上一页。列表显示语音按钮时，点按开始，再点按结束。',
-    'zh-TW': '點選應用開啟，滑動瀏覽或返回。在常駐頁左滑到下一頁，右滑到上一頁。清單顯示語音按鈕時，點按開始，再點按結束。',
-    'ja': 'アプリをタップして開き、スワイプで閲覧・戻る。カテゴリ画面では左スワイプで次へ、右スワイプで前へ。一覧に音声ボタンが表示されたら、タップで開始し、もう一度タップで終了。',
-    'ko': '앱을 눌러 열고 밀어서 탐색하거나 돌아갑니다. 섹션 화면에서 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 페이지로 이동합니다. 목록의 음성 버튼을 눌러 대화를 시작하고 다시 눌러 끝냅니다.',
-    'de': 'App antippen, zum Blättern oder Zurückgehen wischen. Auf einer Rubrikseite nach links zur nächsten oder nach rechts zur vorherigen Seite wischen. In der Liste die Sprachtaste zum Starten antippen und zum Beenden erneut antippen.',
-    'fr': 'Touchez une app pour l’ouvrir, balayez pour naviguer ou revenir. Sur une page de rubrique, balayez à gauche pour avancer ou à droite pour revenir à la rubrique précédente. Dans la liste, touchez le bouton vocal pour commencer, puis touchez-le de nouveau pour terminer.',
-    'es': 'Toca una app para abrirla y desliza para explorar o volver. En una sección, desliza a la izquierda para ir a la siguiente página o a la derecha para ir a la anterior. En la lista, toca el botón de voz para iniciar la conversación y vuelve a tocarlo para terminarla.',
-    'pt-BR': 'Toque em um app para abrir e deslize para navegar ou voltar. Em uma seção, deslize para a esquerda para avançar ou para a direita para voltar à seção anterior. Na lista, toque no botão de voz para iniciar a conversa e toque de novo para encerrar.',
-    'ru': 'Коснитесь приложения, чтобы открыть его. Листайте или возвращайтесь свайпом. На странице раздела смахните влево для перехода вперёд или вправо для перехода к предыдущему разделу. В списке нажмите кнопку голоса для начала и нажмите ещё раз для завершения разговора.',
+    'en': 'Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.',
+    'zh-CN': '点击固件打开，滑动浏览或返回。在常驻页左滑到下一页，右滑到上一页。列表显示语音按钮时，点按开始，再点按结束。',
+    'zh-TW': '點選韌體開啟，滑動瀏覽或返回。在常駐頁左滑到下一頁，右滑到上一頁。清單顯示語音按鈕時，點按開始，再點按結束。',
+    'ja': 'ファームウェアをタップして開き、スワイプで閲覧・戻る。カテゴリ画面では左スワイプで次へ、右スワイプで前へ。一覧に音声ボタンが表示されたら、タップで開始し、もう一度タップで終了。',
+    'ko': '펌웨어를 눌러 열고 밀어서 탐색하거나 돌아갑니다. 섹션 화면에서 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전 페이지로 이동합니다. 목록의 음성 버튼을 눌러 대화를 시작하고 다시 눌러 끝냅니다.',
+    'de': 'Firmware antippen, zum Blättern oder Zurückgehen wischen. Auf einer Rubrikseite nach links zur nächsten oder nach rechts zur vorherigen Seite wischen. In der Liste die Sprachtaste zum Starten antippen und zum Beenden erneut antippen.',
+    'fr': 'Touchez un micrologiciel pour l’ouvrir, balayez pour naviguer ou revenir. Sur une page de rubrique, balayez à gauche pour avancer ou à droite pour revenir à la rubrique précédente. Dans la liste, touchez le bouton vocal pour commencer, puis touchez-le de nouveau pour terminer.',
+    'es': 'Toca un firmware para abrirla y desliza para explorar o volver. En una sección, desliza a la izquierda para ir a la siguiente página o a la derecha para ir a la anterior. En la lista, toca el botón de voz para iniciar la conversación y vuelve a tocarlo para terminarla.',
+    'pt-BR': 'Toque em um firmware para abrir e deslize para navegar ou voltar. Em uma seção, deslize para a esquerda para avançar ou para a direita para voltar à seção anterior. Na lista, toque no botão de voz para iniciar a conversa e toque de novo para encerrar.',
+    'ru': 'Коснитесь прошивки, чтобы открыть его. Листайте или возвращайтесь свайпом. На странице раздела смахните влево для перехода вперёд или вправо для перехода к предыдущему разделу. В списке нажмите кнопку голоса для начала и нажмите ещё раз для завершения разговора.',
 }
 BOOT_ALIAS = dict(zip(LANGS, ('auxiliary button', '副键', '副鍵', '補助キー', '보조 버튼',
                             'Zusatztaste', 'bouton auxiliaire', 'botón auxiliar',

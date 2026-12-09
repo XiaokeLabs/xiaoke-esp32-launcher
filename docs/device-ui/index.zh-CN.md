@@ -1,4 +1,4 @@
-# 基座屏幕交互树与逐板索引
+# 启动器屏幕交互树与逐板索引
 
 按屏幕类型排序。业务树共用，显示方式和输入方式按每块板生成。下列是实际菜单，不是拟议的新首页。
 
@@ -8,54 +8,54 @@
 | 单色屏：标题和摘要 | 11 |
 | 点阵屏：聚焦当前项 | 1 |
 | 小彩屏：逐项显示标题和摘要 | 3 |
-| 彩屏：列表浏览 | 72 |
-| 触屏：点击打开，滑动浏览 | 65 |
-| 圆屏：内容避开不可见边缘 | 28 |
+| 彩屏：列表浏览 | 68 |
+| 触屏：点击打开，滑动浏览 | 68 |
+| 圆屏：内容避开不可见边缘 | 29 |
 | 电子纸：静态文字，完整换行说明 | 7 |
 | 反射屏：支持文字滚动 | 1 |
 
 ## 一页模式
 
-- 启动：已安装应用立即可用
+- 启动：已安装固件立即可用
   - 用手机连接屏幕显示的热点，无需热点密码。打开192.168.4.1，选择家中Wi-Fi并输入它的密码。
   - 联网后自动登记。在社区“我的设备 → 添加设备”输入设备显示的登记码
-  - 离线：打开已安装应用；在线栏目等待联网
-  - 小壳：已安装应用，离线可用
-  - 安装或更新：确认具体应用；同时只进行一个安装
+  - 离线：打开已安装固件；在线栏目等待联网
+  - 小壳：已安装固件，离线可用
+  - 安装或更新：确认具体固件；同时只进行一个安装
     - 安装进度：取消、重试、完成后打开；返回不取消安装
-    - 空间不足：选择已安装应用，确认移除，再重试
-- 基座的所有页面都可对话
+    - 空间不足：选择已安装固件，确认移除，再重试
+- 启动器的所有页面都可对话
   - 长按开始或结束；松开后继续多轮对话；静默30秒自动结束
   - 在任意页面按名称同时查本机和可访问市场，按用户指定条件筛选
   - 收藏／取消收藏：仅语音或触屏；服务器确认后才显示成功
-- 空闲时自动更新基座；无法启动时在网站用USB恢复
-- 使用App时，按住BOOT / 副键3秒返回基座。
+- 空闲时自动更新启动器；无法启动时在网站用USB恢复
+- 使用固件时，按住BOOT / 副键3秒返回启动器。
 
 ## 六页模式
 
-- 启动：已安装应用立即可用
+- 启动：已安装固件立即可用
   - 用手机连接屏幕显示的热点，无需热点密码。打开192.168.4.1，选择家中Wi-Fi并输入它的密码。
   - 联网后自动登记。在社区“我的设备 → 添加设备”输入设备显示的登记码
-  - 离线：打开已安装应用；在线栏目等待联网
+  - 离线：打开已安装固件；在线栏目等待联网
 - 栏目顺序
-  - 小壳：已安装应用，离线可用
-  - 我的：收藏与私有应用，合并去重
+  - 小壳：已安装固件，离线可用
+  - 我的：收藏与私有固件，合并去重
   - 最新：按发布时间排序
-  - 社区精选：社区运营团队选出的应用
+  - 社区精选：社区运营团队选出的固件
   - 下载榜：累计下载量
   - 系统信息：版本、网络、空间、登记状态
-- 浏览：上一个／下一个应用，自动分批加载；右上角显示当前序号／总数
-  - 选择应用：已安装则打开；未安装则安装；可读完整介绍
-  - 安装或更新：确认具体应用；同时只进行一个安装
+- 浏览：上一个／下一个固件，自动分批加载；右上角显示当前序号／总数
+  - 选择固件：已安装则打开；未安装则安装；可读完整介绍
+  - 安装或更新：确认具体固件；同时只进行一个安装
     - 安装进度：取消、重试、完成后打开；返回不取消安装
-    - 空间不足：选择已安装应用，确认移除，再重试
-- 基座的所有页面都可对话
+    - 空间不足：选择已安装固件，确认移除，再重试
+- 启动器的所有页面都可对话
   - 长按开始或结束；松开后继续多轮对话；静默30秒自动结束
   - 在任意页面按名称同时查本机和可访问市场，按用户指定条件筛选
   - 结果临时显示；查看详情后保留；切栏或退出结果后清除搜索
   - 收藏／取消收藏：仅语音或触屏；服务器确认后才显示成功
-- 空闲时自动更新基座；无法启动时在网站用USB恢复
-- 使用App时，按住BOOT3秒返回基座。
+- 空闲时自动更新启动器；无法启动时在网站用USB恢复
+- 使用固件时，按住BOOT3秒返回启动器。
 
 ## 逐板对应
 
@@ -85,7 +85,6 @@
 | bread-compact-esp32-lcd | 240×240 · 彩屏：列表浏览 | 上键／下键选择；BOOT执行，双击返回 | [bread-compact-esp32-lcd](boards.zh-CN.md#board-bread-compact-esp32-lcd) |
 | bread-compact-wifi-s3cam | 240×320 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [bread-compact-wifi-s3cam](boards.zh-CN.md#board-bread-compact-wifi-s3cam) |
 | chd-esp32s3-eye | 240×240 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [chd-esp32s3-eye](boards.zh-CN.md#board-chd-esp32s3-eye) |
-| chd-esp32s3-box | 320×240 · 彩屏：列表浏览 | 选择键选择；BOOT执行，双击返回 | [chd-esp32s3-box](boards.zh-CN.md#board-chd-esp32s3-box) |
 | du-chatx | 128×160 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [du-chatx](boards.zh-CN.md#board-du-chatx) |
 | esp-sparkbot | 240×240 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp-sparkbot](boards.zh-CN.md#board-esp-sparkbot) |
 | esp-box | 320×240 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp-box](boards.zh-CN.md#board-esp-box) |
@@ -138,21 +137,19 @@
 | atk-dnesp32s3-box | 320×240 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [atk-dnesp32s3-box](boards.zh-CN.md#board-atk-dnesp32s3-box) |
 | atk-dnesp32s3-box2-wifi | 240×320 · 彩屏：列表浏览 | 上键／下键选择；确认键执行，双击返回 | [atk-dnesp32s3-box2-wifi](boards.zh-CN.md#board-atk-dnesp32s3-box2-wifi) |
 | atk-dnesp32s3-box2-4g | 240×320 · 彩屏：列表浏览 | 上键／下键选择；确认键执行，双击返回 | [atk-dnesp32s3-box2-4g](boards.zh-CN.md#board-atk-dnesp32s3-box2-4g) |
-| chd-esp32s3-box-lcd35 | 480×320 · 彩屏：列表浏览 | 选择键选择；BOOT执行，双击返回 | [chd-esp32s3-box-lcd35](boards.zh-CN.md#board-chd-esp32s3-box-lcd35) |
 | otto-robot | 240×240 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [otto-robot](boards.zh-CN.md#board-otto-robot) |
 | magiclick-2p5 | 128×128 · 彩屏：列表浏览 | 上键／下键选择；确认键执行，双击返回 | [magiclick-2p5](boards.zh-CN.md#board-magiclick-2p5) |
 | ai-passport | 240×320 · 彩屏：列表浏览 | 上键／下键选择；确认键执行，双击返回 | [ai-passport](boards.zh-CN.md#board-ai-passport) |
 | esp-s3-lcd-ev-board-1p4 | 480×480 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp-s3-lcd-ev-board-1p4](boards.zh-CN.md#board-esp-s3-lcd-ev-board-1p4) |
 | esp-s3-lcd-ev-board-1p5 | 480×480 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp-s3-lcd-ev-board-1p5](boards.zh-CN.md#board-esp-s3-lcd-ev-board-1p5) |
-| esp-s3-lcd-ev-board-2 | 800×480 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp-s3-lcd-ev-board-2](boards.zh-CN.md#board-esp-s3-lcd-ev-board-2) |
 | df-k10 | 240×320 · 彩屏：列表浏览 | A选择；B执行，双击返回 | [df-k10](boards.zh-CN.md#board-df-k10) |
 | kevin-yuying-313lcd | 960×376 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [kevin-yuying-313lcd](boards.zh-CN.md#board-kevin-yuying-313lcd) |
 | esp32-s3-audio-board | 320×172 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [esp32-s3-audio-board](boards.zh-CN.md#board-esp32-s3-audio-board) |
 | esp32s3-korvo2-v3 | 280×240 · 彩屏：列表浏览 | 上键/下键选择；确认键打开；确认键返回 · 确认键 ×2 ↩ | [esp32s3-korvo2-v3](boards.zh-CN.md#board-esp32s3-korvo2-v3) |
 | atk-dnesp32s3-box3 | 320×240 · 彩屏：列表浏览 | 上键／下键选择；BOOT执行，双击返回 | [atk-dnesp32s3-box3](boards.zh-CN.md#board-atk-dnesp32s3-box3) |
-| m5stack-corep4x | 480×480 · 彩屏：列表浏览 | 单击BOOT选择，双击执行 | [m5stack-corep4x](boards.zh-CN.md#board-m5stack-corep4x) |
 | esp32s3-korvo2-v3-rndis | 280×240 · 彩屏：列表浏览 | 上键/下键选择；确认键打开；确认键返回 · 确认键 ×2 ↩ | [esp32s3-korvo2-v3-rndis](boards.zh-CN.md#board-esp32s3-korvo2-v3-rndis) |
 | bread-compact-wifi-s3cam-st7789-240x240-4key | 240×240 · 彩屏：列表浏览 | 上键／下键选择；BOOT / 副键执行，双击返回 | [bread-compact-wifi-s3cam-st7789-240x240-4key](boards.zh-CN.md#board-bread-compact-wifi-s3cam-st7789-240x240-4key) |
+| chd-esp32s3-box | 320×240 · 触屏：点击打开，滑动浏览 | 上键/下键选择；BOOT打开；确认键返回 · BOOT ×2 ↩ | [chd-esp32s3-box](boards.zh-CN.md#board-chd-esp32s3-box) |
 | freenove-esp32s3-display-2.8-lcd | 320×240 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [freenove-esp32s3-display-2.8-lcd](boards.zh-CN.md#board-freenove-esp32s3-display-2.8-lcd) |
 | lichuang-dev | 320×240 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [lichuang-dev](boards.zh-CN.md#board-lichuang-dev) |
 | xingzhi-metal-1.54-wifi | 240×240 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [xingzhi-metal-1.54-wifi](boards.zh-CN.md#board-xingzhi-metal-1.54-wifi) |
@@ -173,6 +170,7 @@
 | esp32-s3-touch-amoled-1.8 | 368×448 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-1.8](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.8) |
 | esp32-s3-touch-amoled-2.06 | 410×502 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-2.06](boards.zh-CN.md#board-esp32-s3-touch-amoled-2.06) |
 | esp32-c6-touch-amoled-2.06 | 410×502 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-c6-touch-amoled-2.06](boards.zh-CN.md#board-esp32-c6-touch-amoled-2.06) |
+| esp32-c6-touch-amoled-2.16 | 480×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-c6-touch-amoled-2.16](boards.zh-CN.md#board-esp32-c6-touch-amoled-2.16) |
 | esp32-c6-touch-amoled-1.8-v2 | 368×448 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-c6-touch-amoled-1.8-v2](boards.zh-CN.md#board-esp32-c6-touch-amoled-1.8-v2) |
 | esp32-s3-touch-amoled-1.8-v2 | 368×448 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-1.8-v2](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.8-v2) |
 | esp32-s3-touch-amoled-2.16 | 480×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-2.16](boards.zh-CN.md#board-esp32-s3-touch-amoled-2.16) |
@@ -184,10 +182,12 @@
 | esp32-c6-touch-lcd-2.8 | 240×320 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-c6-touch-lcd-2.8](boards.zh-CN.md#board-esp32-c6-touch-lcd-2.8) |
 | esp32-s3-touch-lcd-3.49 | 172×640 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-3.49](boards.zh-CN.md#board-esp32-s3-touch-lcd-3.49) |
 | esp32-s3-touch-lcd-3.49-v2 | 172×640 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-3.49-v2](boards.zh-CN.md#board-esp32-s3-touch-lcd-3.49-v2) |
+| chd-esp32s3-box-lcd35 | 480×320 · 触屏：点击打开，滑动浏览 | 上键/下键选择；BOOT打开；确认键返回 · BOOT ×2 ↩ | [chd-esp32s3-box-lcd35](boards.zh-CN.md#board-chd-esp32s3-box-lcd35) |
 | m5stack-core-s3 | 320×240 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [m5stack-core-s3](boards.zh-CN.md#board-m5stack-core-s3) |
 | stackchan | 320×240 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [stackchan](boards.zh-CN.md#board-stackchan) |
-| esp32-s3-touch-lcd-4.3c | 800×480 · 触屏：点击打开，滑动浏览 | 点击应用打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [esp32-s3-touch-lcd-4.3c](boards.zh-CN.md#board-esp32-s3-touch-lcd-4.3c) |
-| esp32-s3-touch-lcd-7c | 800×480 · 触屏：点击打开，滑动浏览 | 点击应用打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [esp32-s3-touch-lcd-7c](boards.zh-CN.md#board-esp32-s3-touch-lcd-7c) |
+| esp32-s3-touch-lcd-4.3c | 800×480 · 触屏：点击打开，滑动浏览 | 点击固件打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [esp32-s3-touch-lcd-4.3c](boards.zh-CN.md#board-esp32-s3-touch-lcd-4.3c) |
+| esp32-s3-touch-lcd-7c | 800×480 · 触屏：点击打开，滑动浏览 | 点击固件打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [esp32-s3-touch-lcd-7c](boards.zh-CN.md#board-esp32-s3-touch-lcd-7c) |
+| esp-s3-lcd-ev-board-2 | 800×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp-s3-lcd-ev-board-2](boards.zh-CN.md#board-esp-s3-lcd-ev-board-2) |
 | esp32-s3-touch-lcd-4b | 480×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-4b](boards.zh-CN.md#board-esp32-s3-touch-lcd-4b) |
 | esp32-c5-touch-lcd-3.5 | 320×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-c5-touch-lcd-3.5](boards.zh-CN.md#board-esp32-c5-touch-lcd-3.5) |
 | esp32-s3-touch-lcd-3.5b | 480×320 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-3.5b](boards.zh-CN.md#board-esp32-s3-touch-lcd-3.5b) |
@@ -200,8 +200,6 @@
 | esp32-p4x-nano-10.1-a | 800×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-nano-10.1-a](boards.zh-CN.md#board-esp32-p4x-nano-10.1-a) |
 | esp32-p4-wifi6-touch-lcd-7b | 1024×600 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-7b](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-7b) |
 | esp32-p4x-wifi6-touch-lcd-7b | 1024×600 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-7b](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-7b) |
-| esp32-p4-wifi6-touch-lcd-4c | 720×720 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-4c](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-4c) |
-| esp32-p4x-wifi6-touch-lcd-4c | 720×720 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-4c](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-4c) |
 | esp32-p4-wifi6-touch-lcd-8 | 800×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-8](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-8) |
 | esp32-p4x-wifi6-touch-lcd-8 | 800×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-8](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-8) |
 | esp32-p4-wifi6-touch-lcd-10.1 | 800×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-10.1](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-10.1) |
@@ -214,6 +212,7 @@
 | esp32-p4x-wifi6-touch-lcd-5 | 720×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-5](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-5) |
 | esp32-p4-wifi6-touch-lcd-7 | 720×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-7](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-7) |
 | esp32-p4x-wifi6-touch-lcd-7 | 720×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-7](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-7) |
+| m5stack-corep4x | 480×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [m5stack-corep4x](boards.zh-CN.md#board-m5stack-corep4x) |
 | m5stack-tab5 | 720×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [m5stack-tab5](boards.zh-CN.md#board-m5stack-tab5) |
 | m5stack-tab5-p4x | 720×1280 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [m5stack-tab5-p4x](boards.zh-CN.md#board-m5stack-tab5-p4x) |
 | esp32-s31-korvo-1 | 800×480 · 触屏：点击打开，滑动浏览 | 单击BOOT选择，双击执行 | [esp32-s31-korvo-1](boards.zh-CN.md#board-esp32-s31-korvo-1) |
@@ -226,7 +225,6 @@
 | esp32-c6-touch-amoled-1.32 | 466×466 · 圆屏：内容避开不可见边缘 | PWR选择；BOOT执行，双击返回 | [esp32-c6-touch-amoled-1.32](boards.zh-CN.md#board-esp32-c6-touch-amoled-1.32) |
 | esp32-s3-touch-amoled-1.32 | 466×466 · 圆屏：内容避开不可见边缘 | PWR选择；BOOT执行，双击返回 | [esp32-s3-touch-amoled-1.32](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.32) |
 | esp32-s3-touch-amoled-1.43c | 466×466 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-1.43c](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.43c) |
-| esp32-c6-touch-amoled-2.16 | 480×480 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-c6-touch-amoled-2.16](boards.zh-CN.md#board-esp32-c6-touch-amoled-2.16) |
 | movecall-moji2-esp32c5 | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [movecall-moji2-esp32c5](boards.zh-CN.md#board-movecall-moji2-esp32c5) |
 | esp32-s3-touch-amoled-1.75 | 466×466 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-1.75](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.75) |
 | esp32-s3-touch-amoled-1.75c | 466×466 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-s3-touch-amoled-1.75c](boards.zh-CN.md#board-esp32-s3-touch-amoled-1.75c) |
@@ -237,13 +235,15 @@
 | esp32-s3-touch-lcd-1.85b | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-1.85b](boards.zh-CN.md#board-esp32-s3-touch-lcd-1.85b) |
 | esp32-s3-touch-lcd-1.85c | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-s3-touch-lcd-1.85c](boards.zh-CN.md#board-esp32-s3-touch-lcd-1.85c) |
 | cyber-vocat-v2.0 | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [cyber-vocat-v2.0](boards.zh-CN.md#board-cyber-vocat-v2.0) |
-| taiji-pi-s3 | 360×360 · 圆屏：内容避开不可见边缘 | 点击应用打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [taiji-pi-s3](boards.zh-CN.md#board-taiji-pi-s3) |
-| taiji-pi-s3-pdm | 360×360 · 圆屏：内容避开不可见边缘 | 点击应用打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [taiji-pi-s3-pdm](boards.zh-CN.md#board-taiji-pi-s3-pdm) |
-| cyber-vocat-v2.1 | 360×360 · 圆屏：内容避开不可见边缘 | 点击应用打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [cyber-vocat-v2.1](boards.zh-CN.md#board-cyber-vocat-v2.1) |
+| taiji-pi-s3 | 360×360 · 圆屏：内容避开不可见边缘 | 点击固件打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [taiji-pi-s3](boards.zh-CN.md#board-taiji-pi-s3) |
+| taiji-pi-s3-pdm | 360×360 · 圆屏：内容避开不可见边缘 | 点击固件打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [taiji-pi-s3-pdm](boards.zh-CN.md#board-taiji-pi-s3-pdm) |
+| cyber-vocat-v2.1 | 360×360 · 圆屏：内容避开不可见边缘 | 点击固件打开，滑动浏览或返回。 在常驻页左滑到下一页，右滑到上一页。 列表显示语音按钮时，点按开始，再点按结束。 | [cyber-vocat-v2.1](boards.zh-CN.md#board-cyber-vocat-v2.1) |
 | m5stack-stopwatch | 466×466 · 圆屏：内容避开不可见边缘 | 下键选择；确认键执行，双击返回 | [m5stack-stopwatch](boards.zh-CN.md#board-m5stack-stopwatch) |
 | sensecap-watcher | 412×412 · 圆屏：内容避开不可见边缘 | 转动选择；旋钮：执行，双击返回 | [sensecap-watcher](boards.zh-CN.md#board-sensecap-watcher) |
 | esp32-p4-wifi6-touch-lcd-3.4c | 800×800 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-3.4c](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-3.4c) |
 | esp32-p4x-wifi6-touch-lcd-3.4c | 800×800 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-3.4c](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-3.4c) |
+| esp32-p4-wifi6-touch-lcd-4c | 720×720 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-p4-wifi6-touch-lcd-4c](boards.zh-CN.md#board-esp32-p4-wifi6-touch-lcd-4c) |
+| esp32-p4x-wifi6-touch-lcd-4c | 720×720 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp32-p4x-wifi6-touch-lcd-4c](boards.zh-CN.md#board-esp32-p4x-wifi6-touch-lcd-4c) |
 | esp-vocat | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp-vocat](boards.zh-CN.md#board-esp-vocat) |
 | esp-vocat-v1.0 | 360×360 · 圆屏：内容避开不可见边缘 | 单击BOOT选择，双击执行 | [esp-vocat-v1.0](boards.zh-CN.md#board-esp-vocat-v1.0) |
 | esp32-s3-epaper-1.54-v1 | 200×200 · 电子纸：静态文字，完整换行说明 | 单击BOOT选择，双击执行 | [esp32-s3-epaper-1.54-v1](boards.zh-CN.md#board-esp32-s3-epaper-1.54-v1) |

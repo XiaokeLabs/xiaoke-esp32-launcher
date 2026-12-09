@@ -60,7 +60,7 @@ def main():
         manifests=changed), indent=2)+'\n')
     for locale in ('en', 'zh-CN'):
         zh = locale == 'zh-CN'
-        index = ['# '+('基座屏幕交互树与逐板索引' if zh else 'Base screen interactions and exact-board index'), '',
+        index = ['# '+('启动器屏幕交互树与逐板索引' if zh else 'Launcher screen interactions and exact-board index'), '',
                  '按屏幕类型排序。业务树共用，显示方式和输入方式按每块板生成。下列是实际菜单，不是拟议的新首页。' if zh else
                  'Ordered by screen type. Business menus are shared; presentation and inputs belong to each board. These are current menus, not a proposed new home screen.', '',
                  '| '+('屏幕类型 | 板型数' if zh else 'Screen family | Board count')+' |', '|---|---:|']
