@@ -266,7 +266,8 @@ int psa_hash_finish(psa_hash_operation_t *, uint8_t *out, size_t capacity, size_
 bool hash_only_write(const uint8_t *, size_t, void *);
 bool stream(const char *, uint32_t offset, size_t size, bool (*writer)(const uint8_t *, size_t, void *),
             void *context, InstallProgress, void *, const char *stage, bool report_complete = true,
-            const InstallPackageCache *cache = nullptr) {
+            const InstallPackageCache *cache = nullptr, bool whole_file = false) {
+    assert(whole_file == (writer == hash_only_write && !cache));
     assert(size > 0);
     const char *cached_stage = state.is_base ? "Verify package" : "Install app";
     if (writer == hash_only_write) {

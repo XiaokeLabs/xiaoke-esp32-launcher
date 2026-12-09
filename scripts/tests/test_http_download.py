@@ -50,7 +50,7 @@ struct esp_http_client_config_t {
  void(*crt_bundle_attach)()=nullptr;bool disable_auto_redirect=false;void*user_data=nullptr;
  int(*event_handler)(esp_http_client_event_t*)=nullptr;
 };
-struct Response{int status;int64_t length;std::vector<std::pair<std::string,std::string>>headers;std::string body="";};
+struct Response{int status;int64_t length;std::vector<std::pair<std::string,std::string>>headers;std::string body="";bool chunked=false;};
 struct Client{esp_http_client_config_t config;std::string url,range;size_t step=0;std::string cached="",posted="";};
 using esp_http_client_handle_t=Client*;
 std::vector<Response> responses;Client* current=nullptr;
@@ -104,6 +104,7 @@ int esp_http_client_get_status_code(Client*c){return responses[c->step].status;}
 int esp_http_client_close(Client*){return 0;}
 int esp_http_client_set_url(Client*c,const char*u){c->url=u;++c->step;return 0;}
 int esp_http_client_clear_response_buffer(Client*c){c->cached.clear();return 0;}
+bool esp_http_client_is_chunked_response(Client*c){return responses[c->step].chunked;}
 int esp_http_client_read(Client*c,char*out,int size){size_t n=std::min<size_t>(size,c->cached.size());std::memcpy(out,c->cached.data(),n);c->cached.erase(0,n);return n;}
 bool esp_http_client_is_complete_data_received(Client*c){return c->cached.empty();}
 '''
@@ -213,6 +214,26 @@ int main(){
  {HttpGet h(url.c_str(),32768,4096);assert(!h.open(true));}
  responses.assign(4,{307,32,{{"Location","https://objects.example/file"}}});
  {HttpGet h(url.c_str(),32768,4096);assert(!h.open(true));}
+ responses={{302,0,{{"Location","https://release.example/files/firmware"}}},{200,8,{},"abcdefgh"}};
+ {uint8_t bytes[3]{}; assert(fetch_exact(url.c_str(),2,3,bytes)); assert(!std::memcmp(bytes,"cde",3));}
+ responses={{302,0,{{"Location","https://release.example/files/firmware"}}},valid()};
+ {HttpGet h(url.c_str(),0,3,credential.c_str());assert(!h.open(true));assert(current->step==0);}
+ responses={{200,8,{},"abcdefgh"}};
+ {HttpGet h(url.c_str(),0,3);assert(!h.open(true,true));}
+ const auto discard=[](const uint8_t*,size_t,void*){return true;};
+ int context=0;
+ for(int status:{200,206}){
+   responses={{status,0,{},"abc",true}};
+   if(status==206)responses[0].headers={{"Content-Range","bytes 0-2/3"}};
+   auto complete=[&]{return stream(url.c_str(),0,3,discard,&context,nullptr,nullptr,"Download",true,nullptr,true);};
+   assert(complete());
+   responses[0].body="ab"; assert(!complete());
+   responses[0].body="abcd"; assert(!complete());
+ }
+ responses={{206,3,{{"Content-Range","bytes 0-2/8"}},"abc"}};
+ {HttpGet h(url.c_str(),0,3);assert(!h.open(true,true));}
+ responses={{200,0,{},"abcdefgh",true}};
+ {uint8_t bytes[3]{};assert(fetch_exact(url.c_str(),2,3,bytes));assert(!std::memcmp(bytes,"cde",3));}
  responses={valid()};responses[0].status=200;
  {HttpGet h(url.c_str(),32768,4096);assert(!h.open(true));}
  responses={valid()};responses[0].headers[0].second="bytes 0-4095/9080781";
