@@ -53,7 +53,12 @@
       "expander-keys"
     ],
     "long_press_ms": 3000,
-    "input_verified": false
+    "input_verified": false,
+    "control_labels": {
+      "confirm": "B",
+      "back": "B",
+      "next": "A"
+    }
   },
   "network": {
     "transport": "wifi",

@@ -68,7 +68,12 @@
       "buttons"
     ],
     "long_press_ms": 3000,
-    "input_verified": false
+    "input_verified": false,
+    "control_labels": {
+      "confirm": "BOOT",
+      "back": "BOOT",
+      "exit": "BOOT"
+    }
   },
   "network": {
     "transport": "wifi",

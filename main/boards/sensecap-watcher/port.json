@@ -75,7 +75,8 @@
       "mask": 8,
       "active_low": true
     },
-    "physical_column_gesture": false
+    "physical_column_gesture": false,
+    "input_fallback": "no-pointer"
   },
   "network": {
     "transport": "wifi",

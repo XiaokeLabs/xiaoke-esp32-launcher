@@ -191,8 +191,6 @@ class PreviewBoard final : public Board {
 public:
     void Initialize() override {}
     const char *name() const override {
-        if (const auto *name = std::getenv("XIAOKE_PREVIEW_BOARD"))
-            return name;
         return "preview";
     }
     const char *type() const override { return "preview"; }
