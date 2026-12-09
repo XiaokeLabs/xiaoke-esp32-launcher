@@ -234,8 +234,8 @@ static void test_complete_ui(TestStats *s) {
             EXPECT(s, !std::strchr(translated, '|'));
         }
     }
-    i18n_set_lang("zh-CN"); EXPECT_STREQ(s,i18n_text("My apps"),"我的应用");
-    i18n_set_lang("ja"); EXPECT_STREQ(s,i18n_text("My apps"),"マイアプリ");
+    i18n_set_lang("zh-CN"); EXPECT_STREQ(s,i18n_text("My apps"),"我的固件");
+    i18n_set_lang("ja"); EXPECT_STREQ(s,i18n_text("My apps"),"マイファームウェア");
     EXPECT_STREQ(s,i18n_text(nullptr),"");
     EXPECT_STREQ(s,i18n_text("an unknown user app name"),"an unknown user app name");
     i18n_set_lang("en");

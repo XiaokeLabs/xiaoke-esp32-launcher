@@ -46,13 +46,13 @@ SCENES = {
 
 # Auth success clears the pairing code and resumes the existing route.
 # The design's standalone "registered" list has no device state of its own.
-REFERENCE_ONLY = {'11-registered': '登记成功后恢复原业务页面，固件无独立的「已登记」应用列表。'}
+REFERENCE_ONLY = {'11-registered': '登记成功后恢复原业务页面，固件无独立的「已登记」固件列表。'}
 
 ACTION_NAMES = {
     'BOOT': {'确认'}, '上项': {'上一项'}, '下项': {'下一项'},
     '话筒': {'按住说话'}, '退出配网': {'返回'},
     '重新获取': {'获取登记码'}, '更换网络': {'更换Wi-Fi'},
-    '打开应用': {'打开'}, '安装应用': {'安装'}, '重试下载': {'重试'},
+    '打开固件': {'打开'}, '安装固件': {'安装'}, '重试下载': {'重试'},
 }
 LIST_CAPTURES = {
     'Startup apps', 'My apps offline', 'XIAOKE',
@@ -64,7 +64,7 @@ LIST_CAPTURES = {
 REPLACED_SCENES = {
     '05-wifi-setup': ('WIFI SETUP', '显示小智原版热点名称和浏览器地址，设备返回只收起提示。'),
     '06-connecting': ('CONNECTING', '手机提交后显示正在连接，失败或成功都由手机流程继续。'),
-    '07-network-failed': ('Network recovery', '小壳保留离线应用，Wi-Fi 的失败重试留在手机配网页。'),
+    '07-network-failed': ('Network recovery', '小壳保留离线固件，Wi-Fi 的失败重试留在手机配网页。'),
     '09-registration-check': ('Registration checking', '设备自动检查登记，等待中可以返回。'),
     '10-registration': ('Register device', '设备自动获取和核验登记码，手机输入，设备仅保留返回。'),
     '50-system': ('System information', '系统信息显示只读网络和登记值。常驻页之间直接切换。'),
@@ -308,7 +308,7 @@ def adjusted_scene_findings(code, elements, viewports, page_mode, *, touch=False
     if code == '41-remove-confirm':
         focused = [text for kind, _, _, _, focus, text in elements if kind == 'control' and focus == 1]
         if focused != [strings['Keep app']]:
-            errors.append('移除确认的初始焦点没有保护应用')
+            errors.append('移除确认的初始焦点没有保护固件')
     if code == '43-current-job':
         entry = strings['View installation']
         if (page_mode == 'one' and (entry not in rows or entry in labels) or
@@ -340,7 +340,7 @@ def spec_adjustments(frame, elements, touch, mode, locale='zh-CN', network=None)
     notes = []
     allowed_actions = {}
     if reference_item_counter(frame, elements):
-        notes.append('第 1 节允许按屏幕显示实际应用位置和总数。当前计数与同一输入的参考库存一致。')
+        notes.append('第 1 节允许按屏幕显示实际固件位置和总数。当前计数与同一输入的参考库存一致。')
     direct_touch = (touch and frame['scene'] in TOUCH_LIST_SCENES and
                     len(labels) <= 1 and
                     set(labels) <= {strings[key] for key in TOUCH_LIST_VOICE}
@@ -359,14 +359,14 @@ def spec_adjustments(frame, elements, touch, mode, locale='zh-CN', network=None)
             and any(ref['action'] == '返回小壳' for ref in frame['action_labels'])):
         notes.append('第 2、3 节要求返回安装来源页，并保留当前安装任务。')
         allowed_actions['返回小壳'] = '返回'
-    if (frame['scene'] == '39-no-space' and '选择清理应用' in labels
+    if (frame['scene'] == '39-no-space' and '选择清理固件' in labels
             and not any('清理' in ref['action'] for ref in frame['action_labels'])):
-        notes.append('第 3 节要求空间不足时提供本机应用清理，清理结束后回到同一安装任务。')
+        notes.append('第 3 节要求空间不足时提供本机固件清理，清理结束后回到同一安装任务。')
         # The reference has two return actions. The cleanup action can take
         # the redundant one's slot only when cancel and return are both kept.
         if ('取消安装' in labels and ('返回' in labels or touch_header_return(frame, elements, touch, locale))
                 and {ref['action'] for ref in frame['action_labels']} >= {'返回小壳', '返回'}):
-            allowed_actions['返回小壳'] = '选择清理应用'
+            allowed_actions['返回小壳'] = '选择清理固件'
     return notes, wifi_back, allowed_actions, direct_touch
 
 
@@ -1058,7 +1058,7 @@ def compare(frame, elements, localized=False, wifi_back=None, allowed_actions=No
     if set(fonts) != wanted_fonts and not (verified_tiny_wifi and fonts == [12] and wanted_fonts <= {10, 11, 12}):
         if checked_compact_list_captions(frame, elements, fonts, flash4, round_inset, locale):
             if notes is not None:
-                notes.append('采用同一字源的 12 像素说明字号，标题、应用名和操作保持各自层级。')
+                notes.append('采用同一字源的 12 像素说明字号，标题、固件名和操作保持各自层级。')
         else:
             diff.append(f'字号 {frame["font_sizes"]}→{fonts}')
     rings = [e for e in elements if e[0] == 'ring' and not any(
@@ -1192,7 +1192,11 @@ def main():
             if link.resolve() != target:
                 raise ValueError(f'{link} must point to {target}')
     profile_data = []
-    display_configs = {profile_name(config): config for config in profiles()}
+    catalog = profiles()
+    display_configs = {profile_name(config): config for config in catalog}
+    inputs = {board['id']: board for group in catalog.values() for board in group}
+    fallback_notes = {'single-key': '按键降级时使用单键和一页模式',
+                      'no-pointer': '触控不可用时使用实体输入和一页模式'}
     manifests = {theme: json.loads((root / theme_dirs[theme] / 'boards.json').read_text())
                  for theme in ('light', 'dark')}
     for entry in manifests['light']['profiles']:
@@ -1208,11 +1212,10 @@ def main():
                                  touch=touch, rounded=rounded, inset=inset, mono=mono, animated=animated,
                                  page_mode='one' if fallback else boards[0]['page_mode'], flash4=flash4,
                                  fallback_for=fallback,
-                                 runtime_fallbacks={b['id']: label for b in boards if (label := {
-                                     'esp-box-lite': 'ADC 键不可用时使用单 BOOT 和一页模式',
-                                     'sensecap-watcher': '触控不可用时保留旋钮和一页模式',
-                                 }.get(b['id']))},
-                                 boards={fallback: 'rotary' if fallback == 'sensecap-watcher' else 'single-key'} if fallback else
+                                 runtime_fallbacks={b['id']: fallback_notes[mode] for b in boards
+                                                    if (mode := inputs[b['id']].get('input_fallback'))},
+                                 boards={fallback: ('single-key' if inputs[fallback]['input_fallback'] == 'single-key'
+                                                    else inputs[fallback]['input'])} if fallback else
                                  {b['id']: b['input'] for b in boards}))
     refs = {theme: {p['profile']: p for p in json.loads(
         (args.reference / 'apple-system' / theme / 'screenshots.json').read_text())} for theme in ('light', 'dark')}
@@ -1292,7 +1295,7 @@ def main():
                                     frame, source['frames'], elements, trace(path / f'{startup_name}.tsv'), 'zh-CN')
                                 if root_reference:
                                     comparison = root_reference
-                                    notes.append('第 3 节的应用退出回小壳。此帧与同输入、同焦点的普通小壳一致，按小壳参考逐元素比较。')
+                                    notes.append('第 3 节的固件退出回小壳。此帧与同输入、同焦点的普通小壳一致，按小壳参考逐元素比较。')
                         if not inapplicable and checked_static_progress(frame, elements, display, 'zh-CN'):
                             notes.append('单色显示保留完整阶段文字及可确定进度。')
                         if not inapplicable and checked_fitting_progress_ring(frame, elements, display, 'zh-CN'):
@@ -1306,11 +1309,11 @@ def main():
                         if not inapplicable and checked_narrow_list_header(frame, elements, 'zh-CN'):
                             notes.append('第 4、5 节要求保留完整字形。较高的原生标题行增加 2 像素，卡片宽高、间距和焦点逐项一致。')
                         if not inapplicable and checked_micro_app_row(frame, elements, 'zh-CN'):
-                            notes.append('64 像素高的屏幕沿用已确认的两行 18 像素布局，应用和系统项各占一行。')
+                            notes.append('64 像素高的屏幕沿用已确认的两行 18 像素布局，固件和系统项各占一行。')
                         if not inapplicable and checked_static_app_cards(frame, elements, display, 'zh-CN'):
-                            notes.append('静态屏保留同高卡片和完整应用名称，按每行可读宽度布置。')
+                            notes.append('静态屏保留同高卡片和完整固件名称，按每行可读宽度布置。')
                         if not inapplicable and documented_inventory_actions(frame, elements, 'zh-CN'):
-                            notes.append('第 1、3 节要求保留可用的联网、登记、任务或返回动作。这些行不计入应用或栏目数。')
+                            notes.append('第 1、3 节要求保留可用的联网、登记、任务或返回动作。这些行不计入固件或栏目数。')
                         if not inapplicable and checked_compact_recovery(frame, elements, 'zh-CN'):
                             notes.append('64×64 安装恢复动作改为两行，保留完整可辨的标签和相同焦点。')
                         header_return = touch_header_return(frame, elements, profile['touch'], 'zh-CN')
@@ -1318,7 +1321,7 @@ def main():
                             comparison, path, implemented, round_inset, profile['touch'], 'zh-CN')
                         tiny_wifi = checked_tiny_wifi_reflow(comparison, path, implemented, mode, 'zh-CN')
                         if paginated_apps:
-                            notes.append('小圆屏应用按安全可视面积分屏，全部正式视窗保留相同应用及顺序。')
+                            notes.append('小圆屏固件按安全可视面积分屏，全部正式视窗保留相同固件及顺序。')
                         if tiny_wifi:
                             notes.append('64×64 配网保留 12 像素字形。已在全部视窗内核对完整热点名、地址和返回入口。')
                         if header_return:

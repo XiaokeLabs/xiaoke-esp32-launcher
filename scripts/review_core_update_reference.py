@@ -35,7 +35,7 @@ def compact_body_difference(frame, names, elements):
     copy = ''.join(e[5] for e in elements if e[0] in ('title', 'text', 'clip-text'))
     if labels != ['取消安装', '返回'] or '正在下载并校验' not in copy:
         return None
-    if all(text in copy for text in ('请保持供电', '应用和登记信息将保留')):
+    if all(text in copy for text in ('请保持供电', '固件和登记信息将保留')):
         return None
     return '参考续页的供电和资料保留提醒没有完整对应文案'
 
@@ -62,7 +62,7 @@ def active_frame_differences(frame, elements, animated, mono=False):
         if (len(app) == len(stage) == 1 and app[0][1][3] <= stage[0][1][1] < stage[0][1][3] <= controls[0][1][1] and
                 stage[0][2] <= app[0][2] and sorted({e[2] for e in body_copy if e != stage[0]}) == sorted(expected_sizes)):
             sizes = expected_sizes
-            notes.append('独立阶段说明采用同页的辅助文案字号，标题和应用名字号与参考一致。')
+            notes.append('独立阶段说明采用同页的辅助文案字号，标题和固件名字号与参考一致。')
         if sizes == expected_sizes:
             differences = [d for d in differences if not d.startswith('字号 ')]
     if not animated and '进度环数量 1→0' in differences:
@@ -184,7 +184,7 @@ def review(reference, checks, capture_dirs, compact=None):
                         if notices not in notice_coverage:
                             notice_coverage[notices] = checked_compact_notices(compact_captures, exact)
                         outcome, differences = '规格内调整', []
-                        notes = ['供电、应用和登记提醒按设备文案同页轮播，取消和返回始终可用。']
+                        notes = ['供电、固件和登记提醒按设备文案同页轮播，取消和返回始终可用。']
                     else:
                         differences.append(copy_gap)
                 totals[previous_part['state']] -= 1
