@@ -21,6 +21,8 @@ class BuildFingerprintTests(unittest.TestCase):
         embeds = [ROOT / 'main' / name for name in re.findall(r'"([^"]+)"', block[1])]
         self.assertTrue(embeds)
         inputs = set(module.source_files())
+        for include in re.findall(r'^rsource "([^"]+)"', (ROOT / 'main/Kconfig.projbuild').read_text(), re.M):
+            self.assertIn(ROOT / 'main' / include, inputs)
         for path in embeds:
             with self.subTest(file=path.name):
                 self.assertTrue(path.is_file())

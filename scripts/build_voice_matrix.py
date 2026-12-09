@@ -6,7 +6,7 @@ from verify_voice_packages import verify
 ROOT=Path(__file__).resolve().parents[1]
 def source_files():
  from package_ui_licenses import inputs as license_inputs
- files=sorted(p for base in ['main','contracts','optional_components/esp_codec_dev'] for p in (ROOT/base).rglob('*') if p.is_file() and (p.suffix in {'.cpp','.cc','.c','.h','.hpp','.cmake','.json','.defaults','.yml','.yaml','.html','.css','.js','.gz'} or p.name in {'CMakeLists.txt','Kconfig.projbuild','Kconfig'}))
+ files=sorted(p for base in ['main','contracts','optional_components/esp_codec_dev'] for p in (ROOT/base).rglob('*') if p.is_file() and (p.suffix in {'.cpp','.cc','.c','.h','.hpp','.cmake','.json','.defaults','.yml','.yaml','.html','.css','.js','.gz'} or p.name in {'CMakeLists.txt','Kconfig'} or p.name.startswith('Kconfig.')))
  files += [ROOT/'CMakeLists.txt',ROOT/'sdkconfig.defaults',ROOT/'scripts/build_board.py',ROOT/'scripts/package_base.py',ROOT/'scripts/board_usage.py',ROOT/'scripts/board_ui_tree.py',ROOT/'scripts/ui_screen_class.py',ROOT/'catalog/button-names.json',ROOT/'catalog/device-columns.json']
  files += list((ROOT/'contracts').glob('*.py'))
  files += [ROOT/'scripts/public_board_matrix.py']
@@ -65,9 +65,11 @@ def main():
   pending.append(n)
  if args.shared_workers:
   # Check every architecture early, then keep targets grouped for cache reuse.
-  representatives=['esp32-touch-lcd-3.5','esp-hi','esp-sensairshuttle','esp32-c6-touch-amoled-1.8-v2',
-                   'esp32-p4x-function-ev-board','esp-mosaico','freenove-esp32s3-display-2.8-lcd']
-  pending.sort(key=lambda n:(0,representatives.index(n)) if n in representatives else (1,catalog[n]['target'],n))
+  first_by_target = {}
+  for name in sorted(pending):
+   first_by_target.setdefault(catalog[name]['target'], name)
+  first = set(first_by_target.values())
+  pending.sort(key=lambda name: (name not in first, catalog[name]['target'], name))
  def save():
   data={'source_hash_scheme':'source-manifests-v8 (single-language locale inputs and generator, physical button labels, screen tree and board usage metadata, embedded HTML/gzip, complete checked-in license inputs, pinned ASCII source, build scripts and per-board frozen factory budget included; generated target lock excluded)','sdk_commit':json.loads((ROOT/'contracts/sdk-lock.json').read_text())['commit'],'source_sha256':source,'requested':names,'builds':sorted(results,key=lambda r:names.index(r['variant'])),'passed':sum(r['status']=='passed' for r in results),'pending':len(names)-len(results),'hardware_verified':False,'live_cloud_verified':False}
   args.report.parent.mkdir(parents=True,exist_ok=True);temp=args.report.with_suffix('.tmp');temp.write_text(json.dumps(data,indent=2)+'\n');temp.replace(args.report)

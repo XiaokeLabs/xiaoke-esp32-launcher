@@ -1,0 +1,19 @@
+choice BOARD_TYPE
+    prompt "Base hardware adapter"
+config BOARD_TYPE_BREAD_COMPACT_WIFI
+    bool "xiaozhi bread-compact-wifi (SSD1306)"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_BREAD_COMPACT_WIFI_LCD
+    bool "xiaozhi bread-compact-wifi-lcd (ST7789 240x320)"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY
+    bool "Xiaoke S3 ST7735 80x160 three-key GPIO38/39"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY
+    bool "Xiaoke S3 ST7789 240x240 GPIO4/5/14 and BOOT"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7735
+    bool "Xiaoke S3 N16R8 ST7735 80x160 / ICS43434 / MAX98357A"
+    depends on IDF_TARGET_ESP32S3
+rsource "Kconfig.adapters"
+endchoice

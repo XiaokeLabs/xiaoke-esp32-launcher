@@ -611,6 +611,7 @@
       "growth_reserve": 131072
     },
     "esp32-s3-epaper-1.54-v1": {
+      "error_log_languages": ["zh-CN", "zh-TW", "ja"],
       "flash_mb": 4,
       "factory_size": 1441792,
       "measured_baseline_bytes": 1431824,
