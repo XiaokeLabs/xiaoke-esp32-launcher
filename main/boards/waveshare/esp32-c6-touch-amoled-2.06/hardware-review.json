@@ -1,0 +1,23 @@
+{
+  "touch_schematic": {
+    "file": "waveshare-c6-amoled-2.06-schematic.pdf",
+    "sha256": "481511b71da88f57e097de727e7db5f46e5e10e5b25108cb43129fdb127b0b72",
+    "source": "https://files.waveshare.com/wiki/ESP32-C6-Touch-AMOLED-2.06/ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf",
+    "drawing_sections": [
+      "ESP32-C6",
+      "AMOLED connector",
+      "GPIO assignment"
+    ],
+    "pins": {
+      "sda": 8,
+      "scl": 7,
+      "interrupt": 15,
+      "reset": 10
+    }
+  },
+  "touch_bus_helper": {
+    "header": "main/boards/waveshare/amoled_2_06_touch.h",
+    "include": "boards/waveshare/amoled_2_06_touch.h",
+    "function": "AddAmoled206Touch"
+  }
+}

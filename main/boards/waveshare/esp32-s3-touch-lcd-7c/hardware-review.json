@@ -1,0 +1,17 @@
+{
+  "codec_headers": {
+    "WaveshareAudioCodec": "main/boards/waveshare/esp32-s3-touch-lcd-7c/waveshare_audio_codec.h"
+  },
+  "boot": {
+    "role": "touch-without-instantiated-boot",
+    "headers": [
+      "main/boards/waveshare/rgb-ch32v003/hardware.hpp",
+      "main/boards/common/rgb_board.hpp"
+    ],
+    "action_disabled_patterns": [
+      "HardwareBoard\\(\\)\\s*:\\s*WaveshareCh32RgbBoard\\(",
+      ":\\s*RgbBoard\\(type,\\s*screen,\\s*touch,\\s*esp_lcd_touch_new_i2c_gt911\\)",
+      "\\bTouchInput::Factory factory,\\s*int action\\s*=\\s*-1\\s*,"
+    ]
+  }
+}

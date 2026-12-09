@@ -10,6 +10,6 @@
   "local_changes": [
     "Base-only native DPI and MIT panel data; no third-party runtime HAL",
     "Masked M5IOE1 startup, display backlight PWM, audio kept off; retain PMIC charging policy",
-    "Independent GPIO0 navigation; no unused touch driver"
+    "GPIO0 provides button navigation. The CST3530 touch adapter follows the upstream revision recorded in port.json (touch_source)."
   ]
 }

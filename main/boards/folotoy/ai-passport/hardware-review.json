@@ -1,0 +1,14 @@
+{
+  "boot": {
+    "role": "adc-ladder",
+    "upstream_gpio": -1,
+    "upstream_steps": [
+      "adc_cfg.adc_channel = ADC_CHANNEL_0;",
+      "new PassportAdcButton(adc_cfg)"
+    ],
+    "core_steps": [
+      "AdcInput adc_{0};",
+      "adc_.ReadMillivolts(mv)"
+    ]
+  }
+}

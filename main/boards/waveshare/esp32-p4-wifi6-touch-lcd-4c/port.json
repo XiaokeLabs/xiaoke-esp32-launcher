@@ -66,7 +66,7 @@
   "display_config": {
     "width": 720,
     "height": 720,
-    "dpi_mhz": 80,
+    "dpi_mhz": 46,
     "lane_mbps": 1500,
     "lanes": 2,
     "ldo_channel": 3,

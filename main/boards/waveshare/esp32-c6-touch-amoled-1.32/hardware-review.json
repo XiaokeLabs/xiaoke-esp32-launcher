@@ -1,0 +1,18 @@
+{
+  "touch_schematic": {
+    "file": "waveshare-c6-amoled-1.32-schematic.pdf",
+    "sha256": "47d8228722e17e00e87175eb210603be9793d8b7392cdb90330f86e5d8894d9b",
+    "source": "https://files.waveshare.com/wiki/ESP32-C6-Touch-AMOLED-1.32/ESP32-C6-Touch-AMOLED-1.32-Schematic.pdf",
+    "drawing_sections": [
+      "P6 LCD connector",
+      "R36/R37 not populated",
+      "GPIO assignment"
+    ],
+    "pins": {
+      "sda": 8,
+      "scl": 7,
+      "interrupt": -1,
+      "reset": -1
+    }
+  }
+}

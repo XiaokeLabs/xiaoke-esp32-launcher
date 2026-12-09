@@ -9,7 +9,7 @@ namespace {
 const DsiBoardConfig kScreen=[] {
  DsiBoardConfig config{};config.type="esp32-p4-wifi6-touch-lcd";
  config.dpi.dpi_clk_src=MIPI_DSI_DPI_CLK_SRC_DEFAULT;
- config.dpi.dpi_clock_freq_mhz=80;config.dpi.in_color_format=LCD_COLOR_FMT_RGB565;
+ config.dpi.dpi_clock_freq_mhz=46;config.dpi.in_color_format=LCD_COLOR_FMT_RGB565;
  config.dpi.out_color_format=LCD_COLOR_FMT_RGB565;config.dpi.num_fbs=2;
  config.dpi.video_timing.h_size=720;config.dpi.video_timing.v_size=720;
  config.dpi.video_timing.hsync_pulse_width=20;config.dpi.video_timing.hsync_back_porch=20;config.dpi.video_timing.hsync_front_porch=40;

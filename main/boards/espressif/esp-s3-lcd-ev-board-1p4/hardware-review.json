@@ -1,0 +1,10 @@
+{
+  "rgb_constructor": {
+    "include": "../lcd-ev-common/hardware.hpp",
+    "constructor": "LcdEvBoard",
+    "header": "main/boards/espressif/lcd-ev-common/hardware.hpp"
+  },
+  "display_choices": [
+    "ESP32_S3_LCD_EV_BOARD_VERSION"
+  ]
+}

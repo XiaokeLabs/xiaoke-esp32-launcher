@@ -1,0 +1,17 @@
+{
+  "touch_schematic": {
+    "file": "waveshare-s3-amoled-1.43c-schematic.pdf",
+    "sha256": "0fb3b7c99b432e603402b1a624b8a694b1ac002b17311fe258f3591e9eac9a74",
+    "source": "https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.43C/ESP32-S3-Touch-AMOLED-1.43C-Schematic.pdf",
+    "drawing_sections": [
+      "J4 AMOLED_1.43_Port",
+      "ESP32-S3-PICO-N8R8"
+    ],
+    "pins": {
+      "sda": 47,
+      "scl": 48,
+      "interrupt": 17,
+      "reset": 16
+    }
+  }
+}

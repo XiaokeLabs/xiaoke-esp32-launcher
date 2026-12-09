@@ -1,0 +1,18 @@
+{
+  "touch_schematic": {
+    "file": "waveshare-amoled-1.32-schematic.pdf",
+    "sha256": "71c377428a09f31e6f956ccfa4d2344d3267c09d8190d92875a58bddd67b9b23",
+    "source": "https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.32/ESP32-S3-Touch-AMOLED-1.32-schematic.pdf",
+    "drawing_sections": [
+      "AMOLED_1.32_Port",
+      "ESP32-S3-PICO-1-N8R8",
+      "GPIO assignment"
+    ],
+    "pins": {
+      "sda": 47,
+      "scl": 48,
+      "interrupt": 6,
+      "reset": 7
+    }
+  }
+}

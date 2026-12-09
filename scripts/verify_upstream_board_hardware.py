@@ -3,7 +3,10 @@
 import argparse
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from functools import lru_cache
 import hashlib
+import importlib.util
+from types import SimpleNamespace
 from itertools import product
 import json
 import math
@@ -29,12 +32,22 @@ COMMON_EPD = 'main/display/epd_display/epd_display.cc'
 EPD_29_HEADER = 'main/display/epd_display/epd_display_2_9.h'
 CODEC_HEADERS = {f'{codec}AudioCodec': f'main/audio/codecs/{codec.lower()}_audio_codec.h'
                  for codec in ('Box', 'Es8311', 'Es8388', 'Es8389')}
-CODEC_HEADERS.update(
-    Tcamerapluss3AudioCodec='main/boards/lilygo/t-cameraplus-s3/tcamerapluss3_audio_codec.h',
-    Tcircles3AudioCodec='main/boards/lilygo/t-circle-s3/tcircles3_audio_codec.h',
-    WaveshareAudioCodec='main/boards/waveshare/esp32-s3-touch-lcd-7c/waveshare_audio_codec.h',
-    NoAudioCodecSimplex='main/audio/codecs/no_audio_codec.h',
-)
+CODEC_HEADERS['NoAudioCodecSimplex'] = 'main/audio/codecs/no_audio_codec.h'
+
+
+@lru_cache(maxsize=None)
+def board_review_module(directory):
+    # Only load installed, local adapter checks. The upstream source under audit is data.
+    boards = ROOT / 'main/boards'
+    module_path = (boards / directory / 'hardware_review.py').resolve()
+    if not module_path.is_relative_to(boards):
+        raise ValueError(f'Invalid adapter review path: {directory}')
+    if not module_path.is_file():
+        return None
+    spec = importlib.util.spec_from_file_location('board_hardware_review', module_path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def hardware_path(name):
@@ -338,46 +351,15 @@ def active_variant_source(payload, settings, local_selectors=None):
     return '\n'.join(result).encode()
 
 
-# These selectors are private to the pinned board headers. The hashes bind
-# the assumption about compiler inputs to the reviewed source structure.
-PRIVATE_PANEL_SELECTORS = {
-    'main/boards/chd/chd-esp32s3-box/config.h': (
-        '1500c7c6dae73a4ac62806c6d102ff15aaf2b1fab673938862a67931ad92a310',
-        ('USE_LCD_2_8', 'USE_LCD_3_5', 'USE_LCD_3_5_TFT', 'USE_LCD_ST7789_320X240_2_8',
-         'USE_LCD_ST7796_480X320_3_5', 'USE_LCD_ST7796_480X320_3_5_TFT'),
-    ),
-    'main/boards/lilygo/t-cameraplus-s3/pin_config.h': (
-        'd2f4899eeaef8ad7cf68f1db0da03b2189ecdbe8fb5d8a4c1b35af49428fbfdc',
-        ('T_CameraPlus_S3_V1_0_V1_1', 'T_CameraPlus_S3_V1_2'),
-    ),
-    'main/boards/espressif/esp32-s3-korvo-2-v3.0/config.h': (
-        '350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2',
-        ('LCD_TYPE_ILI9341_SERIAL',),
-    ),
-    'main/boards/espressif/esp32-s3-korvo-2-v3.0-rndis/config.h': (
-        '350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2',
-        ('LCD_TYPE_ILI9341_SERIAL',),
-    ),
-    'main/boards/waveshare/esp32-s3-audio-board/config.h': (
-        'ca48ec52964ee3611d414af14e9889a5b179a13c94a093e163c2f7dd0487fdb7',
-        ('LCD_TYPE_JD9853_SERIAL', 'LCD_TYPE_ST7789_SERIAL'),
-    ),
-}
-SELECTED_DISPLAY_METHODS = {
-    'LCD_TYPE_ILI9341_SERIAL': ('InitializeIli9341Display', 'InitializeSt7789Display'),
-    'LCD_TYPE_JD9853_SERIAL': ('InitializeJd9853Display', 'InitializeSt7789Display'),
-}
-
-
-def active_board_headers(source, prefix, settings):
+def active_board_headers(source, prefix, settings, header_selectors):
     headers = local_headers(source, prefix + 'config.h', settings)
     if not settings:
         return headers, {}
     selectors = {}
     for path in headers:
-        if path not in PRIVATE_PANEL_SELECTORS:
+        if path not in header_selectors:
             continue
-        digest, names = PRIVATE_PANEL_SELECTORS[path]
+        digest, names = header_selectors[path]
         if hashlib.sha256(source[path]).hexdigest() != digest:
             continue
         compiler_inputs = (source.get(UPSTREAM_CMAKE, b''), source.get(prefix + 'config.json', b''))
@@ -390,11 +372,11 @@ def active_board_headers(source, prefix, settings):
     return headers, selectors
 
 
-def active_board_code(payload, settings, selectors):
+def active_board_code(payload, settings, selectors, display_methods):
     if not re.search(rb'^\s*#\s*include\s+"config\.h"', payload, re.MULTILINE):
         selectors = {}
     active = active_variant_source(payload, {**settings, **selectors}) if settings else payload
-    for selector, methods in SELECTED_DISPLAY_METHODS.items():
+    for selector, methods in display_methods.items():
         if selector not in selectors:
             continue
         selected, discarded = methods if selectors[selector] else methods[::-1]
@@ -1045,9 +1027,9 @@ def audio_i2c_bus_values(sources, macros):
     return found
 
 
-def audio_gpio_arguments(source):
+def audio_gpio_arguments(source, board_codecs=None):
     signatures = {}
-    for codec, path in CODEC_HEADERS.items():
+    for codec, path in (CODEC_HEADERS | (board_codecs or {})).items():
         text = CPP_COMMENT.sub('', source.get(path, b'').decode('utf-8', errors='replace'))
         declarations = re.findall(rf'\b{codec}\s*\(([^();]+)\)\s*;', text)
         roles = {'mclk': 'mclk', 'bclk': 'bclk', 'ws': 'ws', 'din': 'din', 'dout': 'dout', 'pa_pin': 'pa',
@@ -1101,7 +1083,7 @@ def audio_constructor_pins(sources, macros, signatures):
     return found
 
 
-def touch_i2c_bus_values(sources, macros, amoled_helper=b''):
+def touch_i2c_bus_values(sources, macros, helper=None, helper_source=b''):
     found = defaultdict(lambda: {'values': set(), 'files': set(), 'unknown': set()})
     board_sources = {path: CPP_COMMENT.sub('', content.decode('utf-8', errors='replace'))
                      for path, content in sources}
@@ -1136,16 +1118,16 @@ def touch_i2c_bus_values(sources, macros, amoled_helper=b''):
         for cls, method in direct:
             for instance in re.findall(rf'\b{cls}\s+(\w+)\s*;', code):
                 touch_bus.update(re.findall(rf'\b{instance}\.{method}\(\s*(\w+)\s*,', code))
-        if ('#include "boards/waveshare/amoled_2_06_touch.h"' in code and
-                re.search(rb'esp_lcd_new_panel_io_i2c\(bus,', amoled_helper) and
-                re.search(rb'gpio_set_level\(reset,\s*0\)', amoled_helper) and
-                re.search(rb'\.int_gpio_num\s*=\s*interrupt\b', amoled_helper)):
+        if (helper and f'#include "{helper["include"]}"' in code and
+                re.search(rb'esp_lcd_new_panel_io_i2c\(bus,', helper_source) and
+                re.search(rb'gpio_set_level\(reset,\s*0\)', helper_source) and
+                re.search(rb'\.int_gpio_num\s*=\s*interrupt\b', helper_source)):
             for bus, reset, interrupt in re.findall(
-                    r'\bAddAmoled206Touch\(\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*\)', code):
+                    rf'\b{re.escape(helper["function"])}\(\s*(\w+)\s*,\s*(\w+)\s*,\s*(\w+)\s*\)', code):
                 touch_bus.add(bus)
                 for field, gpio in (('touch.reset', reset), ('touch.interrupt', interrupt)):
                     record_initializer(found, field, path, gpio, macros)
-                    found[field]['files'].add('main/boards/waveshare/amoled_2_06_touch.h')
+                    found[field]['files'].add(helper['header'])
         record_i2c_bus_pins(found, 'touch', path, code, touch_bus, macros)
     return found
 
@@ -1343,49 +1325,6 @@ def attach_active_panel_reset(checks, driver, sources):
                          runtime_candidates=[-1], runtime_sources=sorted(paths), active_driver=driver)
 
 
-def compare_magiclick_display(checks, upstream, core):
-    # The adapter port describes the default ST7735. Compare both branches
-    # using the values passed to the display by each project's factory.
-    fields = {'offset_x': 'offset_x', 'offset_y': 'offset_y', 'mirror_x': 'mirror_x',
-              'mirror_y': 'mirror_y', 'swap_xy': 'swap_xy', 'invert': 'invert_color', 'spi_mode': 'spi_mode'}
-    profiles = defaultdict(lambda: defaultdict(set))
-    files = defaultdict(set)
-    for path, payload in upstream:
-        code = CPP_COMMENT.sub('', payload.decode('utf-8', errors='replace'))
-        used = set()
-        if re.search(r'new\s+SpiLcdDisplay\([^;]+config\.offset_x,\s*config\.offset_y,', code):
-            used.update(('offset_x', 'offset_y'))
-        if re.search(r'\besp_lcd_panel_mirror\(\s*\w+,\s*config\.mirror_x,\s*config\.mirror_y\)', code):
-            used.update(('mirror_x', 'mirror_y'))
-        for field, fn in (('invert', 'invert_color'), ('swap_xy', 'swap_xy')):
-            if re.search(rf'\besp_lcd_panel_{fn}\(\s*\w+,\s*config\.{fn}\)', code):
-                used.add(field)
-        if re.search(r'\bio_config\.spi_mode\s*=\s*config\.spi_mode\s*;', code):
-            used.add('spi_mode')
-        for body in re.findall(r'\breturn\s+DisplayConfig\s*\{([^}]+)\}', code):
-            profile = re.search(r'\.use_gc9107\s*=\s*(true|false)\s*,', body)
-            if not profile:
-                return
-            for field in used:
-                value = re.search(rf'\.{fields[field]}\s*=\s*(-?\d+|true|false)\s*,', body)
-                profiles[field][profile[1]].add(config_value(value[1]) if value else None)
-                files[field].add(path)
-    code = CPP_COMMENT.sub('', core)
-    if not re.search(r'gc9107\s*\?\s*esp_lcd_new_panel_gc9a01\s*:\s*esp_lcd_new_panel_st7789', code):
-        return
-    for check in checks:
-        field = check['field'].removeprefix('panel.')
-        variants = profiles.get(field)
-        if not variants or set(variants) != {'true', 'false'} or any(None in values for values in variants.values()):
-            continue
-        options = re.findall(rf'\.{field}\s*=\s*([^,]+)\s*,', code)
-        if len(options) != 1 or (actual := config_branches(options[0], 'gc9107')) is None:
-            continue
-        by_panel = {'gc9107': sorted(variants['true']), 'st7735': sorted(variants['false'])}
-        match = by_panel == {'gc9107': [actual[0]], 'st7735': [actual[1]]} and check['core'] == actual[1]
-        check.update(status='runtime-match' if match else 'runtime-different', runtime_candidates=by_panel,
-                     core_runtime_values=dict(zip(by_panel, actual)), runtime_sources=sorted(files[field]))
-
 
 def config_value(value):
     if value in ('true', 'false'):
@@ -1405,167 +1344,6 @@ def config_branches(expr, selector):
         return value, value
     return None
 
-
-def compare_vocat_audio(checks, macros, upstream, core):
-    core = CPP_COMMENT.sub('', core)
-    if not re.search(r'\brevision_\s*=\s*revision\s*;', core):
-        return
-    for path, payload in upstream:
-        code = CPP_COMMENT.sub('', payload.decode())
-        alternate = re.search(r'\bvoid ApplyV12Pins\(\)\s*\{([^{}]+)\}', code)
-        codec = re.search(r'\bstatic BoxAudioCodec\s+\w+\(([^;]+)\);', code)
-        if not alternate or not codec or len(re.findall(r'\bApplyV12Pins\(\);', code)) != 2 or not re.search(
-                r'\bpcb_version\s*=\s*DetectPcbVersion\(\);', code):
-            continue
-        for check in checks:
-            symbol = {'audio.din': 'AUDIO_I2S_GPIO_DIN', 'audio.pa': 'AUDIO_CODEC_PA_PIN'}.get(check['field'])
-            if check['status'] != 'unresolved' or symbol not in {arg.strip() for arg in codec[1].split(',')}:
-                continue
-            initial = re.findall(rf'\bgpio_num_t\s+{symbol}\s*=\s*(\w+)\s*;', code)
-            revised = re.findall(rf'\b{symbol}\s*=\s*(\w+)\s*;', alternate[1])
-            if len(initial) != 1 or len(revised) != 1 or any(len(macros.get(pin, ())) != 1 for pin in initial + revised):
-                continue
-            expected = [next(iter(macros[pin])) for pin in initial + revised]
-            field = check['field'].split('.')[1]
-            pin = re.search(rf'\bc\.{field}\s*=\s*revision_\s*==\s*1\s*\?\s*(\d+)\s*:\s*(\d+)\s*;', core)
-            if pin:
-                actual = [int(pin[2]), int(pin[1])]
-                revisions = ('1.0', '1.2')
-                match = expected == actual and check['core'] == actual[0]
-                check.update(status='runtime-match' if match else 'runtime-different',
-                             runtime_candidates=dict(zip(revisions, expected)),
-                             core_runtime_values=dict(zip(revisions, actual)), runtime_sources=[path])
-
-
-def compare_expander_audio(checks, upstream, codec, core):
-    codec_path = 'main/boards/m5stack/core-s3/cores3_audio_codec.cc'
-    driver = CPP_COMMENT.sub('', codec.decode())
-    if not all(term in driver for term in ('aw88298_cfg.reset_pin = GPIO_NUM_NC;', 'aw88298_codec_new(&aw88298_cfg)')):
-        return
-    if not re.search(r'\bc\.pa\s*=\s*-1\s*;', CPP_COMMENT.sub('', core)):
-        return
-    for path, payload in upstream:
-        code = CPP_COMMENT.sub('', payload.decode())
-        if all(re.search(step, code) for step in (
-                r'\bnew Aw9523\(i2c_bus_,\s*0x58\)', r'\bInitializeAw9523\(\);',
-                r'\bstatic CoreS3AudioCodec\s+\w+\([^;]+\bAUDIO_CODEC_AW88298_ADDR\b',
-                r'\bvoid ResetAw88298\(\)\s*\{[^{}]+\bWriteReg\(0x02,\s*0b00000111\);')):
-            for check in checks:
-                if check['field'] == 'audio.pa' and check['status'] == 'unresolved':
-                    check.update(status='runtime-match' if check['core'] == -1 else 'runtime-different',
-                                 upstream_role='aw9523-amplifier-reset', runtime_candidates=[-1],
-                                 runtime_sources=[path, codec_path])
-
-
-def compare_otto_wiring(checks, headers, upstream, core):
-    """Compare the two PCB wiring tables with the corresponding Core branches."""
-    header = next(((path, raw.decode()) for path, raw in headers.items() if path.endswith('/config.h')), None)
-    if header is None:
-        return
-    header_path, declarations = header
-    tables = {name: body for name, body in re.findall(
-        r'\bconstexpr\s+HardwareConfig\s+(CAMERA_VERSION_CONFIG|NON_CAMERA_VERSION_CONFIG)\s*=\s*\{([^}]+)\}',
-        CPP_COMMENT.sub('', declarations))}
-    names = ('CAMERA_VERSION_CONFIG', 'NON_CAMERA_VERSION_CONFIG')
-    if set(tables) != set(names) or numeric_macros(declarations.encode()).get('OTTO_HARDWARE_VERSION') != {0}:
-        return
-    source = [(path, CPP_COMMENT.sub('', raw.decode())) for path, raw in upstream]
-    route = (r'\bis_camera_board_\s*=\s*DetectHardwareVersion\(\);.*?'
-             r'if\s*\(is_camera_board_\)\s*hw_config_\s*=\s*CAMERA_VERSION_CONFIG\s*;\s*'
-             r'else\s*hw_config_\s*=\s*NON_CAMERA_VERSION_CONFIG\s*;')
-    board = [(path, code) for path, code in source if re.search(route, code, re.S)]
-    core = CPP_COMMENT.sub('', core)
-    config = re.search(r'\bcamera_board\s*=\s*camera;\s*return\s+SpiBoardConfig\s*\{([^}]+)\}', core)
-    if len(board) != 1 or config is None:
-        return
-    path, board_code = board[0]
-    scalars = r'((?:GPIO_NUM_)?(?:-?\d+|NC))'
-    panel = {'sclk': 'clk', 'mosi': 'mosi', 'dc': 'dc', 'cs': 'cs', 'reset': 'rst', 'backlight': 'backlight'}
-    simplex = {'bclk': 'spk_gpio_bclk', 'ws': 'spk_gpio_lrck', 'dout': 'spk_gpio_dout',
-               'mic_bclk': 'mic_gpio_sck', 'mic_ws': 'mic_gpio_ws', 'din': 'mic_gpio_din'}
-    for check in checks:
-        domain, field = check['field'].split('.', 1)
-        if domain == 'panel' and field in panel:
-            member = f'display_{panel[field]}_pin'
-            if not re.search(rf'\bhw_config_\.{member}\b', board_code):
-                continue
-            wanted = [re.search(rf'\.{member}\s*=\s*{scalars}\s*,', tables[name]) for name in names]
-            assigned = re.search(rf'\.{field}\s*=\s*([^,]+),', config[1])
-            actual = config_branches(assigned[1], 'camera') if assigned else None
-        elif domain == 'audio' and field in simplex:
-            member = 'audio_i2s_' + simplex[field]
-            if not re.search(rf'new\s+NoAudioCodecSimplex\([^;]*\bhw_config_\.{member}\b', board_code):
-                continue
-            voice = re.search(r'Codec::I2sSimplex;([^{}]+)if\s*\(camera_board\)\s*\{\s*'
-                              r'c\.codec\s*=\s*VoiceAudioConfig::Codec::I2sDuplex;([^{}]+)\}', core)
-            if not voice or not re.search(r'\.audio_use_simplex\s*=\s*true\s*,', tables[names[1]]):
-                continue
-            wanted = [re.search(rf'\.{member}\s*=\s*{scalars}\s*,', tables[names[1]])]
-            assigned = re.search(rf'\bc\.{field}\s*=\s*{scalars}\s*;', voice[1])
-            actual = (config_value(assigned[1]),) if assigned else None
-            if field in {'bclk', 'ws', 'dout', 'din'}:
-                member = 'audio_i2s_gpio_' + field
-                if not re.search(rf'new\s+NoAudioCodecDuplex\([^;]*\bhw_config_\.{member}\b', board_code):
-                    continue
-                wanted.insert(0, re.search(rf'\.{member}\s*=\s*{scalars}\s*,', tables[names[0]]))
-                assigned = re.search(rf'\bc\.{field}\s*=\s*{scalars}\s*;', voice[2])
-                actual = (config_value(assigned[1]), *actual) if assigned and actual else None
-        else:
-            continue
-        if actual is not None and all(wanted):
-            upstream_values = tuple(config_value(match[1]) for match in wanted)
-            match = actual == upstream_values and actual[-1] == check['core']
-            branches = ('camera', 'non_camera') if len(actual) == 2 else ('non_camera',)
-            check.update(status='runtime-match' if match else 'runtime-different',
-                         runtime_candidates=dict(zip(branches, upstream_values)),
-                         core_runtime_values=dict(zip(branches, actual)), runtime_sources=[header_path, path])
-
-
-def compare_spotpear_touch(checks, touch, upstream, sources, core):
-    pin = 'TP_PIN_NUM_TP_INT'
-    probe = [path for path, payload in upstream if re.search(
-        rf'gpio_set_direction\(\s*{pin},\s*GPIO_MODE_INPUT\s*\)\s*;\s*'
-        rf'int\s+(\w+)\s*=\s*gpio_get_level\(\s*{pin}\s*\)\s*;\s*'
-        r'if\s*\(\s*\1\s*==\s*1\s*\)\s*\{\s*InitializeCodecI2c_Touch\(\);\s*'
-        r'InitializeCst816DTouchPad\(\);', CPP_COMMENT.sub('', payload.decode('utf-8', errors='replace')))]
-    codes = [DEFINE.sub('', CPP_COMMENT.sub('', payload.decode('utf-8', errors='replace')))
-             for payload in sources]
-    core = CPP_COMMENT.sub('', core)
-    config = re.search(r'constexpr\s+gpio_num_t\s+kTouchPresence\s*=\s*GPIO_NUM_(\d+)\s*;', core)
-    core_probe = re.search(r'gpio_set_direction\(kTouchPresence,\s*GPIO_MODE_INPUT\)\s*==\s*ESP_OK\s*&&\s*'
-                           r'gpio_get_level\(kTouchPresence\)\s*==\s*1\)\s*'
-                           r'TouchSpiBoard::InitializeInputs\(\);', core)
-    for check in checks:
-        if check['field'] == 'touch.interrupt' and probe and check['symbols'] == [pin]:
-            if check['core'] == -1 and config and core_probe and (
-                    check['upstream_candidates'] == [int(config[1])] and touch.get('presence_gpio') == int(config[1])):
-                check.update(status='runtime-match', upstream_role='touch_presence', runtime_sources=probe)
-        if check['field'] == 'touch.reset' and check['core'] == -1 and check['symbols'] == ['TP_PIN_NUM_TP_RST']:
-            if not any(re.search(r'\bTP_PIN_NUM_TP_RST\b', code) for code in codes):
-                check.update(status='unused-gpio-option', upstream_role='unreferenced_touch_reset')
-
-
-def compare_lilygo_shared_touch_irq(checks, power, macros, upstream, core):
-    gpio = power.get('touch_shared_interrupt_gpio')
-    if (type(gpio) is not int or gpio < 0 or
-            power.get('touch_interrupt_policy') != 'poll; do not reconfigure shared IRQ'):
-        return
-    shared = ('TOUCH_INT', 'SY6970_INT', 'PCF85063_INT', 'ICM20948_INT')
-    if any(macros.get(name) != {gpio} for name in shared):
-        return
-    sources = [(path, CPP_COMMENT.sub('', data.decode('utf-8', errors='replace'))) for path, data in upstream]
-    if any(re.search(r'\bTOUCH_INT\b', code) for _, code in sources):
-        return
-    polling = [path for path, code in sources if re.search(r'\bnew\s+Cst2xxse\s*\(\s*i2c_bus_\s*,\s*0x5[Aa]\s*\)', code)]
-    core = CPP_COMMENT.sub('', core)
-    if (not polling or not re.search(r'\bTouchConfig\s+kTouch\s*\{[^;]*\.interrupt\s*=\s*-1\s*,', core) or
-            not re.search(r'\bTouchSpiBoard\s*\([^;]*\bkTouch\s*,\s*esp_lcd_touch_new_i2c_cst226se\s*\)', core)):
-        return
-    for check in checks:
-        if (check['field'] == 'touch.interrupt' and check['status'] == 'different' and check['core'] == -1 and
-                check['upstream_candidates'] == [gpio]):
-            check.update(status='runtime-match', upstream_role='shared_irq_polled', shared_gpio=gpio,
-                         shared_signals=list(shared), runtime_sources=polling)
 
 
 def compare_transposed_panel(checks, screen):
@@ -1635,77 +1413,6 @@ LVGL_RELEASE = {
     'sha256': '2b4fc2eff25bb565ffb936f2fea0e11e08279f6dd95983738c426f2ccd2e59af',
     'source': 'https://components.espressif.com/components/espressif/esp_lvgl_port/versions/2.9.0/readme',
 }
-CORES3_TOUCH = {
-    'file': 'm5stack-core-s3-schematic.pdf',
-    'sha256': '58a15454eccb11d2668e1a9a3ad85943b9a58b104c5f1ed137b790192ec27c04',
-    'source': 'https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf',
-    'drawing_sections': ['CTP1 M5_TOUCH_8P', 'I2C_SYS_SDA/SCL', 'AW9523B'],
-    'indirect_nets': {'interrupt': 'AW9523B P1.2', 'reset': 'AW9523B P0.0'},
-    'pins': {'sda': 12, 'scl': 11, 'interrupt': -1, 'reset': -1},
-}
-WATCHER_BSP = {
-    'file': 'seeed-sensecap-watcher-bsp.c',
-    'sha256': '863ddc65720174d08090d2fd93ffab6f9b830e1281cf908c01862f3335f3e0fe',
-    'source': ('https://raw.githubusercontent.com/Seeed-Studio/SenseCAP-Watcher-Firmware/'
-               'main/components/sensecap-watcher/sensecap-watcher.c'),
-}
-SENSAIR_SCHEMATIC = {
-    'file': 'espressif-esp-sensairshuttle-schematic.pdf',
-    'sha256': 'c47bb9a4838cf43e7f97041b078a74d2287382d0d50579c8f48531f35eab8edd',
-    'source': 'https://dl.espressif.com/AE/esp-dev-kits/SCH_SCH-ESP-SensairShuttle-MainBoard-V1_0_2025-12-16.pdf',
-    'drawing_sections': ['X1 LCD interface and R30 LEDK', 'Q2 LCD_3V3 power gate'],
-}
-ESP_HI_BOARD_MANAGER = {
-    'commit': '1d1550d6f70cf97d9c7817b6bfd5994bf2ef9f0d',
-    'source': ('https://github.com/espressif/esp-board-manager/tree/'
-               '1d1550d6f70cf97d9c7817b6bfd5994bf2ef9f0d/esp_friends_boards/esp_hi'),
-    'files': (
-        {'file': 'espressif-esp-hi-board-devices.yaml',
-         'sha256': 'd63c79256cad8584aa974b04b353e9bc1487e6d961d945f27590f1549efc35f5'},
-        {'file': 'espressif-esp-hi-board-peripherals.yaml',
-         'sha256': '269723d03bb6f547c377d035ddbf343533046601184767601f632d3c24045c7e'},
-        {'file': 'espressif-esp-hi-setup-device.c',
-         'sha256': 'c77a89b0359a12013c2a039bcecbc62e9cb773abc354fa1a2cf5966a3b7ad312'},
-    ),
-}
-TOUCH_SCHEMATICS = {
-    'm5stack/core-s3': CORES3_TOUCH,
-    'm5stack/stackchan': CORES3_TOUCH,
-    'waveshare/esp32-c6-touch-amoled-1.32': {
-        'file': 'waveshare-c6-amoled-1.32-schematic.pdf',
-        'sha256': '47d8228722e17e00e87175eb210603be9793d8b7392cdb90330f86e5d8894d9b',
-        'source': ('https://files.waveshare.com/wiki/ESP32-C6-Touch-AMOLED-1.32/'
-                   'ESP32-C6-Touch-AMOLED-1.32-Schematic.pdf'),
-        'drawing_sections': ['P6 LCD connector', 'R36/R37 not populated', 'GPIO assignment'],
-        'pins': {'sda': 8, 'scl': 7, 'interrupt': -1, 'reset': -1},
-    },
-    'waveshare/esp32-s3-touch-amoled-1.43c': {
-        'file': 'waveshare-s3-amoled-1.43c-schematic.pdf',
-        'sha256': '0fb3b7c99b432e603402b1a624b8a694b1ac002b17311fe258f3591e9eac9a74',
-        'source': ('https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.43C/'
-                   'ESP32-S3-Touch-AMOLED-1.43C-Schematic.pdf'),
-        'drawing_sections': ['J4 AMOLED_1.43_Port', 'ESP32-S3-PICO-N8R8'],
-        'pins': {'sda': 47, 'scl': 48, 'interrupt': 17, 'reset': 16},
-    },
-    'waveshare/esp32-s3-touch-amoled-1.32': {
-        'file': 'waveshare-amoled-1.32-schematic.pdf',
-        'sha256': '71c377428a09f31e6f956ccfa4d2344d3267c09d8190d92875a58bddd67b9b23',
-        'source': ('https://files.waveshare.com/wiki/ESP32-S3-Touch-AMOLED-1.32/'
-                   'ESP32-S3-Touch-AMOLED-1.32-schematic.pdf'),
-        'drawing_sections': ['AMOLED_1.32_Port', 'ESP32-S3-PICO-1-N8R8', 'GPIO assignment'],
-        'pins': {'sda': 47, 'scl': 48, 'interrupt': 6, 'reset': 7},
-    },
-    'waveshare/esp32-c6-touch-amoled-2.06': {
-        'file': 'waveshare-c6-amoled-2.06-schematic.pdf',
-        'sha256': '481511b71da88f57e097de727e7db5f46e5e10e5b25108cb43129fdb127b0b72',
-        'source': ('https://files.waveshare.com/wiki/ESP32-C6-Touch-AMOLED-2.06/'
-                   'ESP32-C6-Touch-AMOLED-2.06-Schematic-V1.0.pdf'),
-        'drawing_sections': ['ESP32-C6', 'AMOLED connector', 'GPIO assignment'],
-        'pins': {'sda': 8, 'scl': 7, 'interrupt': 15, 'reset': 10},
-    },
-}
-
-
 def verified_vendor_file(folder, record):
     path = folder / record['file']
     if not path.is_file():
@@ -1717,8 +1424,7 @@ def verified_vendor_file(folder, record):
 
 def optional_vendor_evidence(folder):
     if folder is None:
-        return {}, None
-    touch = {board: record for board, record in TOUCH_SCHEMATICS.items() if verified_vendor_file(folder, record)}
+        return None
     package = verified_vendor_file(folder, LVGL_RELEASE)
     if package:
         with ZipFile(package) as artifact:
@@ -1731,8 +1437,8 @@ def optional_vendor_evidence(folder):
                          r'\s*disp_ctx->rotation\.mirror_x,\s*disp_ctx->rotation\.mirror_y\);', code, re.S)
         if (active and 'lvgl_port_disp_rotation_update(disp_ctx);' in active[1] and zero and
                 'disp_cfg->rotation' in code and 'disp_ctx->panel_handle' in code):
-            return touch, LVGL_RELEASE
-    return touch, None
+            return LVGL_RELEASE
+    return None
 
 
 def attach_lvgl_orientation(checks, source, upstream, macros, lvgl):
@@ -1786,41 +1492,6 @@ def attach_schematic_touch(checks, record):
                          documented_gpio=pin, vendor_evidence={key: value for key, value in record.items() if key != 'pins'})
 
 
-def attach_vendor_board_settings(checks, board, folder):
-    if folder is None:
-        return
-    if board == 'espressif/esp-hi':
-        attach_esp_hi_backlight(checks, folder)
-    if board == 'espressif/esp-sensairshuttle' and verified_vendor_file(folder, SENSAIR_SCHEMATIC):
-        for check in checks:
-            if check['field'] == 'panel.backlight' and check['status'] == 'unresolved':
-                check.update(status='documented-wiring-match' if check['core'] == -1 else 'runtime-different',
-                             documented_gpio=-1, upstream_role='ledk-grounded-through-r30',
-                             vendor_evidence=SENSAIR_SCHEMATIC)
-    if board == 'sensecap-watcher' and (path := verified_vendor_file(folder, WATCHER_BSP)):
-        initializers = panel_initializer_values([(path.name, path.read_bytes())], {})
-        pending = [check for check in checks if check['field'] in ('touch.interrupt', 'touch.reset') and
-                   check['status'] == 'unresolved']
-        attach_panel_initializers(pending, initializers)
-        for check in pending:
-            if check['status'] != 'unresolved':
-                check['vendor_evidence'] = WATCHER_BSP
-
-
-def attach_esp_hi_backlight(checks, folder):
-    if not all(verified_vendor_file(folder, record) for record in ESP_HI_BOARD_MANAGER['files']):
-        return
-    identity = {'panel.width': 160, 'panel.height': 80, 'panel.dc': 10, 'panel.mosi': 4, 'panel.sclk': 5}
-    matches = {check['field']: check['core'] for check in checks if check['status'] in ('equal', 'runtime-match')}
-    if any(matches.get(field) != value for field, value in identity.items()):
-        return
-    for check in checks:
-        if check['field'] == 'panel.backlight' and check['status'] == 'unresolved':
-            check.update(status='runtime-match' if check['core'] == -1 else 'runtime-different',
-                         upstream_role='vendor-display-profile-no-dedicated-mcu-pwm',
-                         runtime_candidates=[-1], vendor_evidence=ESP_HI_BOARD_MANAGER)
-
-
 def attach_factory_orientation(checks, sources, macros, core_source, settings_source):
     """Select the source's NVS default for a new, empty installation."""
     implementation = re.search(r'\bSettings::GetInt\([^;]+?\{(.*?)^\}', settings_source, re.S | re.M)
@@ -1872,13 +1543,10 @@ def packed_boot_gpio(core_source, shared):
     return config_branches(settings[fields.index('action')], 'unused')
 
 
-def rgb_boot_gpio(core_source, rgb_route, ev_route):
+def rgb_boot_gpio(core_source, rgb_route, constructor_source):
     if not re.search(r'\bint\s+(\w+)\s*=\s*-1,[^)]*\)[^{]+\binput_\(\1\)', rgb_route):
         return None
-    actual = core_source
-    if '#include "../lcd-ev-common/hardware.hpp"' in core_source and re.search(
-            r'\bLcdEvBoard\(\s*"[^"]+"\s*,', core_source):
-        actual = ev_route
+    actual = constructor_source or core_source
     values = re.findall(r'\bRgbBoard\(\s*(?:"[^"]+"|name)\s*,\s*(?:Screen\(\)|screen)\s*,\s*'
                         r'TouchConfig\{[^{}]*\}\s*,\s*\w+\s*,\s*(-?\d+)\s*(?:,|\))', actual)
     return int(values[0]) if len(values) == 1 else None
@@ -1946,43 +1614,29 @@ def compare_boot_route(port, source, macros, core_macros=None, upstream_code=(),
     return [report]
 
 
-def compare_indirect_boot(checks, board, upstream, core, core_paths):
+def compare_indirect_boot(checks, proof, upstream, core, core_paths):
     report = next((row for row in checks if row['field'] == 'input.boot' and row['status'] == 'unresolved'), None)
-    if not report or not upstream:
+    if not report or not proof or not upstream:
         return
     code = '\n'.join(CPP_COMMENT.sub('', raw.decode()) for _, raw in upstream)
     core = CPP_COMMENT.sub('', core)
-    candidates = report['upstream_candidates']
-    digital_disabled = re.findall(r'\.action\s*=\s*(-?\d+)\s*,', core) == ['-1']
-    sources = [path for path, _ in upstream]
-    if board in ('espressif/esp32-s3-korvo-2-v3.0', 'espressif/esp32-s3-korvo-2-v3.0-rndis'):
-        if digital_disabled and candidates == [5] and all(step in code for step in (
-                'boot_button_(BOOT_BUTTON_GPIO)', 'adc_cfg.adc_channel = ADC_CHANNEL_4;',
-                '.unit_id = ADC_UNIT_1,', 'new AdcButton(adc_cfg)')) and all(step in core for step in (
-                    'AdcInput adc_{5};', 'adc_.ReadMillivolts(mv)', 'KorvoDisplayBoard("')):
-            report.update(status='shared-adc-match', core=5, upstream_role='adc-ladder-and-digital-boot-on-gpio5',
-                          core_input_role='adc-ladder-only', runtime_sources=sources, core_sources=core_paths)
+    if 'upstream_gpio' in proof and report['upstream_candidates'] != [proof['upstream_gpio']]:
         return
-    if any(re.search(rf'\b{re.escape(name)}\b', code) for name in report['symbols']):
+    if (not all(step in code for step in proof.get('upstream_steps', ()))
+            or not all(step in core for step in proof.get('core_steps', ()))):
         return
-    if board == 'folotoy/ai-passport':
-        if candidates != [-1] or not all(step in code for step in (
-                'adc_cfg.adc_channel = ADC_CHANNEL_0;', 'new PassportAdcButton(adc_cfg)')) or not all(
-                    step in core for step in ('AdcInput adc_{0};', 'adc_.ReadMillivolts(mv)')):
-            return
-        role = 'adc-ladder'
-    elif board in ('waveshare/esp32-s3-touch-lcd-4.3c', 'waveshare/esp32-s3-touch-lcd-7c'):
-        digital_disabled = all(re.search(pattern, core) for pattern in (
-            r'HardwareBoard\(\)\s*:\s*WaveshareCh32RgbBoard\(',
-            r':\s*RgbBoard\(type,\s*screen,\s*touch,\s*esp_lcd_touch_new_i2c_gt911\)',
-            r'\bTouchInput::Factory factory,\s*int action\s*=\s*-1\s*,'))
-        role = 'touch-without-instantiated-boot'
-    elif board in ('dfrobot/df-k10', 'sensecap-watcher'):
-        role = 'board-control-without-instantiated-boot'
+    if patterns := proof.get('action_disabled_patterns'):
+        disabled = all(re.search(pattern, core) for pattern in patterns)
     else:
+        disabled = re.findall(r'\.action\s*=\s*(-?\d+)\s*,', core) == ['-1']
+    if not disabled:
         return
-    if digital_disabled:
-        report.update(status='unused-gpio-option', core=-1, upstream_role=role,
+    sources = [path for path, _ in upstream]
+    if 'shared_adc_gpio' in proof:
+        report.update(status='shared-adc-match', core=proof['shared_adc_gpio'], core_input_role='adc-ladder-only',
+                      upstream_role=proof['role'], runtime_sources=sources, core_sources=core_paths)
+    elif not any(re.search(rf'\b{re.escape(name)}\b', code) for name in report['symbols']):
+        report.update(status='unused-gpio-option', core=-1, upstream_role=proof['role'],
                       runtime_sources=sources, core_sources=core_paths)
 
 
@@ -2000,7 +1654,7 @@ def effective_panel(port, variant, adapter):
 
 
 def audit(root, source, commit, vendors=None, *, comparison_commit=None):
-    schematic_touches, lvgl = optional_vendor_evidence(vendors)
+    lvgl = optional_vendor_evidence(vendors)
     load = lambda path: json.loads((root / path).read_text())
     catalog = load('catalog/base-boards.json')['variants']
     upstream = load('catalog/xiaozhi-boards.json')
@@ -2029,9 +1683,15 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
     board_routes = board_directory_routes(source.get(UPSTREAM_CMAKE, b''))
     display_members = {symbol for choice in choices
                        if (choice.name.startswith('DISPLAY_') and choice.name != 'DISPLAY_STYLE')
-                       or choice.name in ('WK_ESP32S3_DEV_DISPLAY_TYPE', 'ESP32_S3_LCD_EV_BOARD_VERSION')
                        for symbol in choice.members}
-    codec_arguments = audio_gpio_arguments(source)
+    review_rules = {}
+    board_codecs = {}
+    for directory in {adapter['directory'] for adapter in adapters.values()}:
+        path = root / 'main/boards' / directory / 'hardware-review.json'
+        rules = json.loads(path.read_text()) if path.is_file() else {}
+        review_rules[directory] = rules
+        board_codecs.update(rules.get('codec_headers', {}))
+    codec_arguments = audio_gpio_arguments(source, board_codecs)
     st77916_default = pinned_st77916_inversion(root, source.get(UPSTREAM_COMPONENTS, b''))
     code = defaultdict(list)
     for path, text in source.items():
@@ -2039,13 +1699,16 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
             code[path.rsplit('/', 1)[0] + '/'].append((path, text))
     results = []
     packed_route = (root / 'main/boards/common/packed_spi_board.hpp').read_text()
-    rgb_routes = tuple((root / path).read_text() for path in
-                       ('main/boards/common/rgb_board.hpp', 'main/boards/espressif/lcd-ev-common/hardware.hpp'))
+    rgb_driver = (root / 'main/boards/common/rgb_board.hpp').read_text()
     axs_route = (root / 'main/boards/common/axs15231b_board.hpp').read_text()
     for variant in catalog:
         name = variant['name']
         adapter = adapters[name]
         directory = Path('main/boards') / adapter['directory']
+        rules = review_rules[adapter['directory']]
+        board_display_members = display_members.union(symbol for choice in choices
+            if choice.name in rules.get('display_choices', ()) for symbol in choice.members)
+        hooks = board_review_module(adapter['directory'])
         port = load(directory / 'port.json')
         local_variant = overrides.get(name)
         identity = local_variant or natives.get(name)
@@ -2080,10 +1743,10 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
         settings = (variant_settings(builds[0], choices, sdk_defaults=defaults, disabled_defaults=disabled_defaults,
                                      board=selection[0], target=variant['target'])
                     if builds and not local_variant and identity_ok else {})
-        headers, selectors = ({}, {}) if local_variant else active_board_headers(source, prefix, settings)
+        headers, selectors = ({}, {}) if local_variant else active_board_headers(source, prefix, settings, rules.get('header_selectors', {}))
         header = source.get(prefix + 'config.h') if not local_variant else None
         macros = numeric_macros(b'\n'.join(headers.values()))
-        board_code = [(path, active_board_code(text, settings, selectors))
+        board_code = [(path, active_board_code(text, settings, selectors, rules.get('display_methods', {})))
                       for path, text in code[prefix]]
         panel = effective_panel(port, name, adapter)
         checks = compare_fields('panel', panel, macros, PANEL)
@@ -2115,13 +1778,13 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
         attach_runtime_orientation(checks, panel_runtime_flags(board_code, macros))
         compare_panel_owned_inversion(checks, panel, port.get('display', ''), board_code,
                                       source.get(UPSTREAM_SPI_DISPLAY, b''), core_source, axs_route)
-        if identity['board'] in ('electron-bot', 'waveshare/esp32-s3-audio-board'):
+        if rules.get('lvgl_orientation'):
             attach_lvgl_orientation(checks, source, board_code, macros, lvgl)
         compare_indirect_backlight(checks, board_code, macros)
         if port.get('display') == 'st77916':
             attach_panel_initializers([check for check in checks if check['status'] == 'unresolved'],
                                       st77916_inversion(board_code, st77916_default))
-        if identity['board'] in ('zhengchen/cam', 'zhengchen/cam-ml307'):
+        if rules.get('factory_orientation'):
             attach_factory_orientation(checks, board_code, macros, core_source,
                                        source.get(UPSTREAM_SETTINGS, b'').decode())
         gaps = runtime_panel_gaps(board_code)
@@ -2132,53 +1795,54 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
             runtime = {line[axis] for line in gaps}
             if runtime == {check['core']}:
                 check.update(status='runtime-match', runtime_sources=sorted({line[0] for line in gaps}))
-        if identity['board'] == 'magiclick/2p5':
-            compare_magiclick_display(checks, board_code, core_source)
+        evidence = SimpleNamespace(board_code=board_code, core_source=core_source, macros=macros,
+                                   headers=headers, power=port.get('power', {}))
+        if hasattr(hooks, 'review_panel'):
+            hooks.review_panel(checks, evidence)
         touch = port.get('touch') or port.get('touch_config') or {}
         touch_checks = compare_fields('touch', touch, macros, TOUCH)
         attach_panel_initializers(touch_checks, initializers)
-        touch_bus = touch_i2c_bus_values(board_code, macros, source.get('main/boards/waveshare/amoled_2_06_touch.h', b''))
+        helper = rules.get('touch_bus_helper')
+        touch_bus = touch_i2c_bus_values(board_code, macros, helper, source.get(helper['header'], b'') if helper else b'')
         attach_panel_initializers(touch_checks, touch_bus)
         attach_documented_touch_bus(touch_checks, ((path, source[path]) for path in (
             prefix + 'README.md', prefix + 'README.zh-CN.md') if path in source))
-        if (schematic := schematic_touches.get(identity['board'])) and identity_ok:
+        schematic = rules.get('touch_schematic')
+        if identity_ok and schematic and vendors and verified_vendor_file(vendors, schematic):
             attach_schematic_touch(touch_checks, schematic)
         attach_polled_touch_gpio(touch_checks, board_code)
-        if identity['board'] == 'spotpear/sp-esp32-s3-1.54-muma':
-            compare_spotpear_touch(touch_checks, touch, board_code,
-                                   [payload for path, payload in source.items() if path.startswith(prefix)],
-                                   core_source)
-        if identity['board'] == 'lilygo/t-display-s3-pro-mvsrlora':
-            compare_lilygo_shared_touch_irq(touch_checks, port.get('power', {}), macros, board_code, core_source)
+        if hasattr(hooks, 'review_touch'):
+            evidence.touch = touch
+            evidence.upstream_files = [payload for path, payload in source.items() if path.startswith(prefix)]
+            hooks.review_touch(touch_checks, evidence)
         checks += touch_checks
         attach_indirect_control_roles(checks, panel, touch, macros)
-        if identity_ok:
-            attach_vendor_board_settings(checks, identity['board'], vendors)
+        if identity_ok and vendors and hasattr(hooks, 'review_vendor'):
+            hooks.review_vendor(checks, vendors)
         checks += audio_checks(port.get('voice', {}), name, macros, board_code, codec_arguments)
-        if identity['board'] == 'espressif/esp-vocat':
-            compare_vocat_audio(checks, macros, board_code, core_source)
-        if identity['board'] == 'otto-robot':
-            compare_otto_wiring(checks, headers, board_code, core_source)
+        if hasattr(hooks, 'review_audio'):
+            hooks.review_audio(checks, evidence)
         checks += compare_fields('cellular', port.get('network', {}), macros,
                                  {'uart_tx': ('ML307_TX_PIN',), 'uart_rx': ('ML307_RX_PIN',)})
         boot_source = core_source
-        for include, relative in (('hardware.hpp', 'm5stack/core-s3'), ('../core-s3/hardware.hpp', 'm5stack/stackchan')):
-            if adapter['directory'] == relative and f'#include "{include}"' in core_source:
-                boot_source += (root / 'main/boards/m5stack/core-s3/hardware.hpp').read_text()
-                compare_expander_audio(checks, board_code,
-                                       source.get('main/boards/m5stack/core-s3/cores3_audio_codec.cc', b''), boot_source)
+        audio_route = rules.get('expander_audio')
+        if audio_route and f'#include "{audio_route["include"]}"' in core_source:
+            boot_source += (root / audio_route['header']).read_text()
+            path = audio_route['codec']
+            board_review_module(audio_route['adapter']).compare_expander_audio(
+                checks, board_code, source.get(path, b''), boot_source, path)
+        forward = rules.get('rgb_constructor')
+        constructor_source = ''
+        if (forward and f'#include "{forward["include"]}"' in core_source and
+                re.search(rf'\b{re.escape(forward["constructor"])}\(\s*"[^"]+"\s*,', core_source)):
+            constructor_source = (root / forward['header']).read_text()
+        rgb_routes = (rgb_driver, constructor_source)
         boot_checks = compare_boot_route(port, boot_source, macros, core_macros, board_code, packed_route, rgb_routes)
-        shared_boot_sources = {
-            'espressif/esp32-s3-korvo-2-v3.0': ('main/boards/espressif/korvo-common/korvo_board.hpp',),
-            'espressif/esp32-s3-korvo-2-v3.0-rndis': ('main/boards/espressif/korvo-common/korvo_board.hpp',),
-            'waveshare/esp32-s3-touch-lcd-4.3c': ('main/boards/waveshare/rgb-ch32v003/hardware.hpp',
-                                                 'main/boards/common/rgb_board.hpp'),
-            'waveshare/esp32-s3-touch-lcd-7c': ('main/boards/waveshare/rgb-ch32v003/hardware.hpp',
-                                               'main/boards/common/rgb_board.hpp'),
-        }.get(identity['board'], ())
+        boot_proof = rules.get('boot', {})
+        shared_boot_sources = boot_proof.get('headers', ())
         if any(row['status'] == 'unresolved' for row in boot_checks):
             indirect = '\n'.join([boot_source, *((root / file).read_text() for file in shared_boot_sources)])
-            compare_indirect_boot(boot_checks, identity['board'], board_code, indirect,
+            compare_indirect_boot(boot_checks, boot_proof, board_code, indirect,
                                   [*(path.relative_to(root).as_posix() for path in adapter_files), *shared_boot_sources])
         checks += boot_checks
         if builds and not local_variant:
@@ -2190,7 +1854,7 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
                         'upstream_header_sha256': hashlib.sha256(header).hexdigest() if header else None,
                         'upstream_included_headers': sorted(headers.keys() - {prefix + 'config.h'}),
                         'upstream_board_config': selection[0] if not local_variant and identity_ok else identity['config'],
-                        'upstream_display_choices': sorted(symbol for symbol in display_members
+                        'upstream_display_choices': sorted(symbol for symbol in board_display_members
                                                            if settings.get(symbol) is True),
                         'checks': [] if local_variant else checks})
     counts = Counter(check['status'] for row in results for check in row['checks'])

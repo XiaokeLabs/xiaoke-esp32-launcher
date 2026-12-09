@@ -1,0 +1,5 @@
+{
+  "boot": {
+    "role": "board-control-without-instantiated-boot"
+  }
+}
