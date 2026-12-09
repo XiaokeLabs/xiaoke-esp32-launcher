@@ -4,6 +4,12 @@ English · [简体中文](README.zh-CN.md)
 
 XiaoKe Launcher is an open-source ESP32 launcher. Install and update firmware, and switch between builds on one board. Register the device with [XiaoKe Hub](https://xiaoke.click/) to browse and install firmware for its exact board.
 
+## Board support
+
+The source includes ports for **193 board variants** across ESP32, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-S3, ESP32-S31, and ESP32-P4. This includes 189 variants with matching board codes in upstream Xiaozhi ESP32, three XiaoKe variants, and the local `esp-vocat-v1.0` variant. [Xiaozhi ESP32 on GitHub · 78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)
+
+Before flashing, use the exact board code to check the display, hardware revision, and flash capacity. The Hub web flasher lists available firmware. [Full board list and controls](docs/device-ui/boards.en.md) · [Hub web flasher](https://xiaoke.click/tools/web-flasher/)
+
 ## Sources and acknowledgments
 
 - **Xiaozhi ESP32 (`78/xiaozhi-esp32`)**. Thanks to the Xiaozhi contributors for publishing their board implementations. XiaoKe Launcher incorporates board pin configurations, display initialization parameters, selected drivers, and device registration digit recordings from this project. The source revision and license details are in [NOTICE](NOTICE). [Xiaozhi ESP32](https://github.com/78/xiaozhi-esp32)

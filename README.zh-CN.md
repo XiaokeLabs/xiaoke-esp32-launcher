@@ -4,6 +4,12 @@
 
 小壳启动器可在同一块 ESP32 板上安装、切换和更新固件，源码开放。将设备登记到[小壳 Hub](https://xiaoke.click/) 后，可以浏览并安装适配该板型的固件。
 
+## 板型支持
+
+源码已适配 **193 个板型变体**，覆盖 ESP32、ESP32-C3、ESP32-C5、ESP32-C6、ESP32-S3、ESP32-S31 和 ESP32-P4。其中 189 个对应虾哥小智的上游板型，另有 3 个小壳版和本地变体 `esp-vocat-v1.0`。 [虾哥小智 GitHub · 78/xiaozhi-esp32](https://github.com/78/xiaozhi-esp32)
+
+刷机前请按完整板型 code 核对屏幕、硬件版本和 Flash 容量。已发布固件以 Hub 刷机页为准。 [完整板型清单与操作说明](docs/device-ui/boards.zh-CN.md) · [Hub 刷机页](https://xiaoke.click/tools/web-flasher/)
+
 ## 来源与致谢
 
 - **虾哥小智 · `78/xiaozhi-esp32`**。感谢虾哥小智及其贡献者公开板级实现。小壳启动器从该项目移植了部分板型的引脚配置、屏幕初始化参数和驱动，并使用了设备登记数字语音。具体来源、提交和许可证见 [NOTICE](NOTICE)。 [虾哥小智项目](https://github.com/78/xiaozhi-esp32)
