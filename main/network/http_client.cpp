@@ -111,7 +111,7 @@ public:
             if (!strcasecmp(event->header_key, "Content-Range")) {
                 // 拒绝重复 Header；多个中间层对重复值的解释可能不同。
                 self->valid_range_ = !self->seen_range_ &&
-                    http_range::matches(event->header_value, self->range_offset_, self->range_size_);
+                    http_range::matches(event->header_value, self->range_offset_, self->range_size_, self->whole_file_);
                 self->seen_range_ = true;
             }
             if (!strcasecmp(event->header_key, "Content-Encoding") &&
@@ -156,8 +156,10 @@ public:
         }
     }
     ~HttpGet() { if (client_) esp_http_client_cleanup(client_); }
-    bool open(bool ranged) {
+    bool open(bool ranged, bool whole_file = false) {
         if (!client_) { ESP_LOGW(TAG, "HTTP client initialization failed"); return false; }
+        whole_file_ = whole_file;
+        if (whole_file && range_offset_ != 0) return false;
         int64_t length = -1;
         for (unsigned redirects = 0;; ++redirects) {
             seen_range_ = valid_range_ = encoded_ = false;
@@ -168,10 +170,10 @@ public:
             if(body_){size_t size=strlen(body_);for(size_t sent=0;sent<size;){int n=esp_http_client_write(client_,body_+sent,size-sent);if(n<=0)return false;sent+=n;}}
             length = esp_http_client_fetch_headers(client_);
             status_ = esp_http_client_get_status_code(client_);
-            if (status_ != 307 && status_ != 308) break;
+            if (status_ != 301 && status_ != 302 && status_ != 303 && status_ != 307 && status_ != 308) break;
             // Hub 的短期下载票据跳转到对象存储；仅无 Authorization 的
             // 二进制流允许跳转，Range 会保留。最多三跳且每跳验证 HTTPS。
-            if (authenticated_ || redirects >= 3 || invalid_location_ ||
+            if (authenticated_ || body_ || redirects >= 3 || invalid_location_ ||
                 !seen_location_ || location_.empty()) {
                 ESP_LOGW(TAG, "HTTP redirect rejected: authenticated=%d hops=%u invalid=%d present=%d",
                          authenticated_, redirects, invalid_location_, seen_location_);
@@ -184,18 +186,44 @@ public:
             if (esp_http_client_clear_response_buffer(client_) != ESP_OK) return false;
             if (esp_http_client_set_url(client_, location_.c_str()) != ESP_OK) return false;
         }
-        /* Range 是协议的一部分：服务器不支持 206 时不能把整包错当成一个片段。 */
-        // 对 Range 响应必须严格匹配请求长度；否则服务器返回短包或错误
-        // Content-Range 时，后续写 Flash 不能把不完整数据当成成功。
+        // Some anonymous file hosts return the whole file to a Range request.
+        // Slice only an ordinary, unencoded 200 body. A malformed 206 is always an error.
+        const bool chunked = esp_http_client_is_chunked_response(client_);
+        if (length < 0) return false;
+        if (ranged && !authenticated_ && !body_ && status_ == 200 && !seen_range_ && !encoded_) {
+            const int64_t end = static_cast<int64_t>(range_offset_) + range_size_;
+            if (!chunked && (length < end || (whole_file && length != end))) return false;
+            slice_ = true;
+            remaining_ = range_size_;
+            skip_ = range_offset_;
+            body_size_ = range_size_;
+            return true;
+        }
         body_size_ = length;
-        const bool accepted = length >= 0 && !encoded_ && status_ == (ranged ? 206 : 200) &&
-               (!ranged || (valid_range_ && static_cast<uint64_t>(length) == range_size_));
+        const bool accepted = !encoded_ && status_ == (ranged ? 206 : 200) &&
+               (!ranged || (valid_range_ && (chunked || length == range_size_)));
         if (!accepted) ESP_LOGW(TAG, "HTTP response rejected: status=%d length=%lld ranged=%d range_valid=%d encoded=%d",
                                status_, static_cast<long long>(length), ranged, valid_range_, encoded_);
         return accepted;
     }
-    int read(char *data, int length) { return client_ ? esp_http_client_read(client_, data, length) : -1; }
-    bool complete() const { return client_ && esp_http_client_is_complete_data_received(client_); }
+    int read(char *data, int length) {
+        if (!client_) return -1;
+        if (!slice_) return esp_http_client_read(client_, data, length);
+        while (skip_) {
+            if (install_cancelled()) return -1;
+            const int n = esp_http_client_read(client_, data, std::min<uint32_t>(skip_, length));
+            if (n <= 0) return -1;
+            skip_ -= n;
+        }
+        if (!remaining_) return whole_file_ ? esp_http_client_read(client_, data, length) : 0;
+        const int n = esp_http_client_read(client_, data, std::min<uint32_t>(remaining_, length));
+        if (n > 0) remaining_ -= n;
+        return n;
+    }
+    bool complete() const {
+        if (slice_ && !whole_file_) return !remaining_ && !skip_;
+        return client_ && esp_http_client_is_complete_data_received(client_);
+    }
     int64_t body_size() const { return body_size_; }
     int status() const { return status_; }
     void sync_clock_if_unset() const {
@@ -214,6 +242,8 @@ private:
     uint32_t range_size_ = 0;
     uint32_t range_offset_ = 0;
     bool seen_range_ = false, valid_range_ = false, encoded_ = false;
+    uint32_t remaining_ = 0, skip_ = 0;
+    bool slice_ = false, whole_file_ = false;
     bool authenticated_ = false, seen_location_ = false, invalid_location_ = false;
     bool trusted_clock_ = false;
     hub_clock::DateHeader hub_date_;
@@ -239,7 +269,7 @@ bool save_cache_sector(uint32_t address, const uint8_t *data, bool encrypted) {
 bool stream(const char *url, uint32_t source_offset, uint32_t length, Write writer, void *context,
             InstallProgress progress = nullptr, void *progress_context = nullptr,
             const char *stage = "Download", bool report_complete = true,
-            const InstallPackageCache *cache = nullptr)
+            const InstallPackageCache *cache = nullptr, bool whole_file = false)
 {
     if (!url || !writer || !context || !length ||
         source_offset > UINT32_MAX - (length - 1)) return false;
@@ -247,7 +277,7 @@ bool stream(const char *url, uint32_t source_offset, uint32_t length, Write writ
     std::unique_ptr<HttpGet> http;
     if (!local) {
         http.reset(new (std::nothrow) HttpGet(url, source_offset, length));
-        if (!http || !http->open(true)) return false;
+        if (!http || !http->open(true, whole_file)) return false;
     }
     // TLS handshakes share this worker's stack with installer state. Keep the
     // bounded transfer buffer off that stack, and fail cleanly on low memory.
@@ -364,7 +394,7 @@ const char *verify_merged_sha256(const ManifestApp &app, InstallProgress progres
         return kInstallVerificationFailed;
     const char *stage = cache ? "Downloading / verifying" : "Verify package";
     if (!stream(app.bin_url, 0, static_cast<uint32_t>(app.size), hash_only_write,
-                &writer, progress, context, stage, false))
+                &writer, progress, context, stage, false, nullptr, true))
         return writer.update_failed ? kInstallVerificationFailed : kInstallDownloadFailed;
     const char *error = finish_sha256(&writer.hash, app.sha256);
     if (!error && progress) progress(stage, 100, context);
