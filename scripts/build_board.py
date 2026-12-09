@@ -314,11 +314,11 @@ def main():
         # The 1408 KiB factory slot on small ESP32 boards must also fit
         # the registered-device OTA client and the native display fonts.
         tiny_esp32 = variant['target'] == 'esp32' and args.flash_mb == 4 and factory_size <= 0x160000
-        compact_epaper = variant['name'] == 'esp32-s3-epaper-1.54-v1' and args.language in ('zh-CN', 'zh-TW', 'ja')
-        if compact_epaper:
+        compact_language_logs = args.language in budget.get('error_log_languages', ())
+        if compact_language_logs:
             board_options += ('CONFIG_LOG_DYNAMIC_LEVEL_CONTROL=n\n'
                               'CONFIG_LOG_TAG_LEVEL_IMPL_NONE=y\n')
-        level = 'ERROR' if tiny_esp32 or compact_p4 or compact_epaper else 'WARN'
+        level = 'ERROR' if tiny_esp32 or compact_p4 or compact_language_logs else 'WARN'
         board_options += (f'\nCONFIG_LOG_DEFAULT_LEVEL_{level}=y\n'
                           'CONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y\n')
     if compact_diagnostics or (variant['target'] == 'esp32s31' and factory_size < 2 * 1024 * 1024):

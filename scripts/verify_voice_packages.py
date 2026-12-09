@@ -45,7 +45,7 @@ def main():
  # target locks are not source inputs; the SDK Git commit is recorded above.
  for base in ['main','contracts','components','optional_components']:
   for p in (ROOT/base).rglob('*'):
-   if p.is_file() and (p.suffix in {'.c','.cc','.cpp','.h','.hpp','.json','.cmake','.yml','.yaml','.defaults','.py'} or p.name in {'CMakeLists.txt','Kconfig','Kconfig.projbuild'}):
+   if p.is_file() and (p.suffix in {'.c','.cc','.cpp','.h','.hpp','.json','.cmake','.yml','.yaml','.defaults','.py'} or p.name in {'CMakeLists.txt','Kconfig'} or p.name.startswith('Kconfig.')):
     source_files.append(p)
  source_files += [ROOT/'CMakeLists.txt',ROOT/'sdkconfig.defaults']
  result['source_sha256']={str(p.relative_to(ROOT)):sha(p.read_bytes()) for p in sorted(set(source_files))}

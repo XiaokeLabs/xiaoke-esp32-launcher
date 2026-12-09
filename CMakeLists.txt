@@ -1,9 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
 # 外设组件发现也属于板目录；USB/4G 板不得把依赖注入其他型号。
-if(NOT XIAOKE_BOARD_NAME)
-    set(XIAOKE_BOARD_NAME "bread-compact-wifi")
-endif()
 file(READ "${CMAKE_CURRENT_LIST_DIR}/main/boards/adapters.json" XIAOKE_ADAPTERS)
 string(JSON XIAOKE_BOARD_DIR ERROR_VARIABLE XIAOKE_BOARD_ERROR
     GET "${XIAOKE_ADAPTERS}" "${XIAOKE_BOARD_NAME}" directory)
@@ -46,9 +43,6 @@ if(NOT XIAOKE_SDK_RESULT EQUAL 0)
     message(FATAL_ERROR "Activate the SDK commit in contracts/sdk-lock.json")
 endif()
 
-if(NOT XIAOKE_BOARD_NAME)
-    set(XIAOKE_BOARD_NAME "bread-compact-wifi")
-endif()
 idf_build_set_property(XIAOKE_BOARD_NAME "${XIAOKE_BOARD_NAME}")
 if(NOT XIAOKE_PARTITION_CSV)
     set(XIAOKE_PARTITION_CSV "${CMAKE_CURRENT_LIST_DIR}/partitions.csv")
