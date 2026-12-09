@@ -1,4 +1,4 @@
-# Base screen interactions and exact-board index
+# Launcher screen interactions and exact-board index
 
 Ordered by screen type. Business menus are shared; presentation and inputs belong to each board. These are current menus, not a proposed new home screen.
 
@@ -8,54 +8,54 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | Monochrome screen: title and summary | 11 |
 | LED matrix: focused item | 1 |
 | Small color screen: one item with title and summary | 3 |
-| Color screen: scrollable list | 72 |
-| Touchscreen: tap items, swipe to browse | 65 |
-| Round screen: content stays within the visible area | 28 |
+| Color screen: scrollable list | 68 |
+| Touchscreen: tap items, swipe to browse | 68 |
+| Round screen: content stays within the visible area | 29 |
 | E-paper: static text, complete wrapped instructions | 7 |
 | Reflective screen: scrollable text | 1 |
 
 ## One-page mode
 
-- Start → installed Apps are ready
+- Start → installed firmware is ready
   - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
   - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
-  - Offline → open installed Apps; online features wait
-  - XiaoKe — installed Apps; available offline
-  - Install/update → confirm the exact App; only one active installation
+  - Offline → open installed firmware; online features wait
+  - XiaoKe — installed firmware; available offline
+  - Install or update → confirm the firmware. One installation can run at a time.
     - Progress → cancel, retry or open after completion; Back does not cancel
-    - Not enough space → choose an installed App, confirm removal, retry
-- Conversation works from every Core view
+    - Not enough space → choose firmware to remove, confirm, then retry
+- Voice is available on every launcher screen
   - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed apps and the accessible market together by name. Narrow the search when asked.
+  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Base updates automatically while idle; recover by USB on the website
-- In an App, hold BOOT / auxiliary button for three seconds to return to the base.
+- Launcher updates automatically while idle; recover by USB on the website
+- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
 
 ## Six-page mode
 
-- Start → installed Apps are ready
+- Start → installed firmware is ready
   - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
   - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
-  - Offline → open installed Apps; online features wait
+  - Offline → open installed firmware; online features wait
 - Columns, in order
-  - XiaoKe — installed Apps; available offline
-  - Mine — saved and private Apps, without duplicates
+  - XiaoKe — installed firmware; available offline
+  - Mine — saved and private firmware, without duplicates
   - Latest — most recently released
   - Community picks — selected by the community team
   - Downloads — all-time downloads
   - Device information — version, network, space and registration
-- Browse — previous/next App, batches load automatically; top right shows position/total
+- Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
-  - Install/update → confirm the exact App; only one active installation
+  - Install or update → confirm the firmware. One installation can run at a time.
     - Progress → cancel, retry or open after completion; Back does not cancel
-    - Not enough space → choose an installed App, confirm removal, retry
-- Conversation works from every Core view
+    - Not enough space → choose firmware to remove, confirm, then retry
+- Voice is available on every launcher screen
   - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed apps and the accessible market together by name. Narrow the search when asked.
+  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
   - Results are temporary; details preserve them; switching column or leaving results clears the search
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Base updates automatically while idle; recover by USB on the website
-- In an App, hold BOOT for three seconds to return to the base.
+- Launcher updates automatically while idle; recover by USB on the website
+- While running firmware, hold BOOT for three seconds to return to the launcher.
 
 ## Board mapping
 
@@ -85,7 +85,6 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | bread-compact-esp32-lcd | 240×240 · Color screen: scrollable list | up button/down button: choose; BOOT: execute; double: back | [bread-compact-esp32-lcd](boards.en.md#board-bread-compact-esp32-lcd) |
 | bread-compact-wifi-s3cam | 240×320 · Color screen: scrollable list | BOOT: next; double: execute | [bread-compact-wifi-s3cam](boards.en.md#board-bread-compact-wifi-s3cam) |
 | chd-esp32s3-eye | 240×240 · Color screen: scrollable list | BOOT: next; double: execute | [chd-esp32s3-eye](boards.en.md#board-chd-esp32s3-eye) |
-| chd-esp32s3-box | 320×240 · Color screen: scrollable list | selection button: choose; BOOT: execute; double: back | [chd-esp32s3-box](boards.en.md#board-chd-esp32s3-box) |
 | du-chatx | 128×160 · Color screen: scrollable list | BOOT: next; double: execute | [du-chatx](boards.en.md#board-du-chatx) |
 | esp-sparkbot | 240×240 · Color screen: scrollable list | BOOT: next; double: execute | [esp-sparkbot](boards.en.md#board-esp-sparkbot) |
 | esp-box | 320×240 · Color screen: scrollable list | BOOT: next; double: execute | [esp-box](boards.en.md#board-esp-box) |
@@ -138,21 +137,19 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | atk-dnesp32s3-box | 320×240 · Color screen: scrollable list | BOOT: next; double: execute | [atk-dnesp32s3-box](boards.en.md#board-atk-dnesp32s3-box) |
 | atk-dnesp32s3-box2-wifi | 240×320 · Color screen: scrollable list | up button/down button: choose; confirm button: execute; double: back | [atk-dnesp32s3-box2-wifi](boards.en.md#board-atk-dnesp32s3-box2-wifi) |
 | atk-dnesp32s3-box2-4g | 240×320 · Color screen: scrollable list | up button/down button: choose; confirm button: execute; double: back | [atk-dnesp32s3-box2-4g](boards.en.md#board-atk-dnesp32s3-box2-4g) |
-| chd-esp32s3-box-lcd35 | 480×320 · Color screen: scrollable list | selection button: choose; BOOT: execute; double: back | [chd-esp32s3-box-lcd35](boards.en.md#board-chd-esp32s3-box-lcd35) |
 | otto-robot | 240×240 · Color screen: scrollable list | BOOT: next; double: execute | [otto-robot](boards.en.md#board-otto-robot) |
 | magiclick-2p5 | 128×128 · Color screen: scrollable list | up button/down button: choose; confirm button: execute; double: back | [magiclick-2p5](boards.en.md#board-magiclick-2p5) |
 | ai-passport | 240×320 · Color screen: scrollable list | up button/down button: choose; confirm button: execute; double: back | [ai-passport](boards.en.md#board-ai-passport) |
 | esp-s3-lcd-ev-board-1p4 | 480×480 · Color screen: scrollable list | BOOT: next; double: execute | [esp-s3-lcd-ev-board-1p4](boards.en.md#board-esp-s3-lcd-ev-board-1p4) |
 | esp-s3-lcd-ev-board-1p5 | 480×480 · Color screen: scrollable list | BOOT: next; double: execute | [esp-s3-lcd-ev-board-1p5](boards.en.md#board-esp-s3-lcd-ev-board-1p5) |
-| esp-s3-lcd-ev-board-2 | 800×480 · Color screen: scrollable list | BOOT: next; double: execute | [esp-s3-lcd-ev-board-2](boards.en.md#board-esp-s3-lcd-ev-board-2) |
 | df-k10 | 240×320 · Color screen: scrollable list | A: choose; B: execute; double: back | [df-k10](boards.en.md#board-df-k10) |
 | kevin-yuying-313lcd | 960×376 · Color screen: scrollable list | BOOT: next; double: execute | [kevin-yuying-313lcd](boards.en.md#board-kevin-yuying-313lcd) |
 | esp32-s3-audio-board | 320×172 · Color screen: scrollable list | BOOT: next; double: execute | [esp32-s3-audio-board](boards.en.md#board-esp32-s3-audio-board) |
 | esp32s3-korvo2-v3 | 280×240 · Color screen: scrollable list | up button/down button: choose; confirm button: open; confirm button: return · confirm button ×2 ↩ | [esp32s3-korvo2-v3](boards.en.md#board-esp32s3-korvo2-v3) |
 | atk-dnesp32s3-box3 | 320×240 · Color screen: scrollable list | up button/down button: choose; BOOT: execute; double: back | [atk-dnesp32s3-box3](boards.en.md#board-atk-dnesp32s3-box3) |
-| m5stack-corep4x | 480×480 · Color screen: scrollable list | BOOT: next; double: execute | [m5stack-corep4x](boards.en.md#board-m5stack-corep4x) |
 | esp32s3-korvo2-v3-rndis | 280×240 · Color screen: scrollable list | up button/down button: choose; confirm button: open; confirm button: return · confirm button ×2 ↩ | [esp32s3-korvo2-v3-rndis](boards.en.md#board-esp32s3-korvo2-v3-rndis) |
 | bread-compact-wifi-s3cam-st7789-240x240-4key | 240×240 · Color screen: scrollable list | up button/down button: choose; BOOT / auxiliary button: execute; double: back | [bread-compact-wifi-s3cam-st7789-240x240-4key](boards.en.md#board-bread-compact-wifi-s3cam-st7789-240x240-4key) |
+| chd-esp32s3-box | 320×240 · Touchscreen: tap items, swipe to browse | up button/down button: choose; BOOT: open; confirm button: return · BOOT ×2 ↩ | [chd-esp32s3-box](boards.en.md#board-chd-esp32s3-box) |
 | freenove-esp32s3-display-2.8-lcd | 320×240 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [freenove-esp32s3-display-2.8-lcd](boards.en.md#board-freenove-esp32s3-display-2.8-lcd) |
 | lichuang-dev | 320×240 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [lichuang-dev](boards.en.md#board-lichuang-dev) |
 | xingzhi-metal-1.54-wifi | 240×240 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [xingzhi-metal-1.54-wifi](boards.en.md#board-xingzhi-metal-1.54-wifi) |
@@ -173,6 +170,7 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-s3-touch-amoled-1.8 | 368×448 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-amoled-1.8](boards.en.md#board-esp32-s3-touch-amoled-1.8) |
 | esp32-s3-touch-amoled-2.06 | 410×502 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-amoled-2.06](boards.en.md#board-esp32-s3-touch-amoled-2.06) |
 | esp32-c6-touch-amoled-2.06 | 410×502 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-c6-touch-amoled-2.06](boards.en.md#board-esp32-c6-touch-amoled-2.06) |
+| esp32-c6-touch-amoled-2.16 | 480×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-c6-touch-amoled-2.16](boards.en.md#board-esp32-c6-touch-amoled-2.16) |
 | esp32-c6-touch-amoled-1.8-v2 | 368×448 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-c6-touch-amoled-1.8-v2](boards.en.md#board-esp32-c6-touch-amoled-1.8-v2) |
 | esp32-s3-touch-amoled-1.8-v2 | 368×448 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-amoled-1.8-v2](boards.en.md#board-esp32-s3-touch-amoled-1.8-v2) |
 | esp32-s3-touch-amoled-2.16 | 480×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-amoled-2.16](boards.en.md#board-esp32-s3-touch-amoled-2.16) |
@@ -184,10 +182,12 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-c6-touch-lcd-2.8 | 240×320 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-c6-touch-lcd-2.8](boards.en.md#board-esp32-c6-touch-lcd-2.8) |
 | esp32-s3-touch-lcd-3.49 | 172×640 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-lcd-3.49](boards.en.md#board-esp32-s3-touch-lcd-3.49) |
 | esp32-s3-touch-lcd-3.49-v2 | 172×640 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-lcd-3.49-v2](boards.en.md#board-esp32-s3-touch-lcd-3.49-v2) |
+| chd-esp32s3-box-lcd35 | 480×320 · Touchscreen: tap items, swipe to browse | up button/down button: choose; BOOT: open; confirm button: return · BOOT ×2 ↩ | [chd-esp32s3-box-lcd35](boards.en.md#board-chd-esp32s3-box-lcd35) |
 | m5stack-core-s3 | 320×240 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [m5stack-core-s3](boards.en.md#board-m5stack-core-s3) |
 | stackchan | 320×240 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [stackchan](boards.en.md#board-stackchan) |
-| esp32-s3-touch-lcd-4.3c | 800×480 · Touchscreen: tap items, swipe to browse | Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [esp32-s3-touch-lcd-4.3c](boards.en.md#board-esp32-s3-touch-lcd-4.3c) |
-| esp32-s3-touch-lcd-7c | 800×480 · Touchscreen: tap items, swipe to browse | Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [esp32-s3-touch-lcd-7c](boards.en.md#board-esp32-s3-touch-lcd-7c) |
+| esp32-s3-touch-lcd-4.3c | 800×480 · Touchscreen: tap items, swipe to browse | Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [esp32-s3-touch-lcd-4.3c](boards.en.md#board-esp32-s3-touch-lcd-4.3c) |
+| esp32-s3-touch-lcd-7c | 800×480 · Touchscreen: tap items, swipe to browse | Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [esp32-s3-touch-lcd-7c](boards.en.md#board-esp32-s3-touch-lcd-7c) |
+| esp-s3-lcd-ev-board-2 | 800×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp-s3-lcd-ev-board-2](boards.en.md#board-esp-s3-lcd-ev-board-2) |
 | esp32-s3-touch-lcd-4b | 480×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-lcd-4b](boards.en.md#board-esp32-s3-touch-lcd-4b) |
 | esp32-c5-touch-lcd-3.5 | 320×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-c5-touch-lcd-3.5](boards.en.md#board-esp32-c5-touch-lcd-3.5) |
 | esp32-s3-touch-lcd-3.5b | 480×320 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s3-touch-lcd-3.5b](boards.en.md#board-esp32-s3-touch-lcd-3.5b) |
@@ -200,8 +200,6 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-p4x-nano-10.1-a | 800×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-nano-10.1-a](boards.en.md#board-esp32-p4x-nano-10.1-a) |
 | esp32-p4-wifi6-touch-lcd-7b | 1024×600 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-7b](boards.en.md#board-esp32-p4-wifi6-touch-lcd-7b) |
 | esp32-p4x-wifi6-touch-lcd-7b | 1024×600 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-7b](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-7b) |
-| esp32-p4-wifi6-touch-lcd-4c | 720×720 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-4c](boards.en.md#board-esp32-p4-wifi6-touch-lcd-4c) |
-| esp32-p4x-wifi6-touch-lcd-4c | 720×720 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-4c](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-4c) |
 | esp32-p4-wifi6-touch-lcd-8 | 800×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-8](boards.en.md#board-esp32-p4-wifi6-touch-lcd-8) |
 | esp32-p4x-wifi6-touch-lcd-8 | 800×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-8](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-8) |
 | esp32-p4-wifi6-touch-lcd-10.1 | 800×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-10.1](boards.en.md#board-esp32-p4-wifi6-touch-lcd-10.1) |
@@ -214,6 +212,7 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-p4x-wifi6-touch-lcd-5 | 720×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-5](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-5) |
 | esp32-p4-wifi6-touch-lcd-7 | 720×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-7](boards.en.md#board-esp32-p4-wifi6-touch-lcd-7) |
 | esp32-p4x-wifi6-touch-lcd-7 | 720×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-7](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-7) |
+| m5stack-corep4x | 480×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [m5stack-corep4x](boards.en.md#board-m5stack-corep4x) |
 | m5stack-tab5 | 720×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [m5stack-tab5](boards.en.md#board-m5stack-tab5) |
 | m5stack-tab5-p4x | 720×1280 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [m5stack-tab5-p4x](boards.en.md#board-m5stack-tab5-p4x) |
 | esp32-s31-korvo-1 | 800×480 · Touchscreen: tap items, swipe to browse | BOOT: next; double: execute | [esp32-s31-korvo-1](boards.en.md#board-esp32-s31-korvo-1) |
@@ -226,7 +225,6 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-c6-touch-amoled-1.32 | 466×466 · Round screen: content stays within the visible area | PWR: choose; BOOT: execute; double: back | [esp32-c6-touch-amoled-1.32](boards.en.md#board-esp32-c6-touch-amoled-1.32) |
 | esp32-s3-touch-amoled-1.32 | 466×466 · Round screen: content stays within the visible area | PWR: choose; BOOT: execute; double: back | [esp32-s3-touch-amoled-1.32](boards.en.md#board-esp32-s3-touch-amoled-1.32) |
 | esp32-s3-touch-amoled-1.43c | 466×466 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-s3-touch-amoled-1.43c](boards.en.md#board-esp32-s3-touch-amoled-1.43c) |
-| esp32-c6-touch-amoled-2.16 | 480×480 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-c6-touch-amoled-2.16](boards.en.md#board-esp32-c6-touch-amoled-2.16) |
 | movecall-moji2-esp32c5 | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [movecall-moji2-esp32c5](boards.en.md#board-movecall-moji2-esp32c5) |
 | esp32-s3-touch-amoled-1.75 | 466×466 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-s3-touch-amoled-1.75](boards.en.md#board-esp32-s3-touch-amoled-1.75) |
 | esp32-s3-touch-amoled-1.75c | 466×466 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-s3-touch-amoled-1.75c](boards.en.md#board-esp32-s3-touch-amoled-1.75c) |
@@ -237,13 +235,15 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 | esp32-s3-touch-lcd-1.85b | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-s3-touch-lcd-1.85b](boards.en.md#board-esp32-s3-touch-lcd-1.85b) |
 | esp32-s3-touch-lcd-1.85c | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-s3-touch-lcd-1.85c](boards.en.md#board-esp32-s3-touch-lcd-1.85c) |
 | cyber-vocat-v2.0 | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [cyber-vocat-v2.0](boards.en.md#board-cyber-vocat-v2.0) |
-| taiji-pi-s3 | 360×360 · Round screen: content stays within the visible area | Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [taiji-pi-s3](boards.en.md#board-taiji-pi-s3) |
-| taiji-pi-s3-pdm | 360×360 · Round screen: content stays within the visible area | Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [taiji-pi-s3-pdm](boards.en.md#board-taiji-pi-s3-pdm) |
-| cyber-vocat-v2.1 | 360×360 · Round screen: content stays within the visible area | Tap an app to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [cyber-vocat-v2.1](boards.en.md#board-cyber-vocat-v2.1) |
+| taiji-pi-s3 | 360×360 · Round screen: content stays within the visible area | Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [taiji-pi-s3](boards.en.md#board-taiji-pi-s3) |
+| taiji-pi-s3-pdm | 360×360 · Round screen: content stays within the visible area | Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [taiji-pi-s3-pdm](boards.en.md#board-taiji-pi-s3-pdm) |
+| cyber-vocat-v2.1 | 360×360 · Round screen: content stays within the visible area | Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation. | [cyber-vocat-v2.1](boards.en.md#board-cyber-vocat-v2.1) |
 | m5stack-stopwatch | 466×466 · Round screen: content stays within the visible area | down button: choose; confirm button: execute; double: back | [m5stack-stopwatch](boards.en.md#board-m5stack-stopwatch) |
 | sensecap-watcher | 412×412 · Round screen: content stays within the visible area | Turn: choose; knob: execute; double: back | [sensecap-watcher](boards.en.md#board-sensecap-watcher) |
 | esp32-p4-wifi6-touch-lcd-3.4c | 800×800 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-3.4c](boards.en.md#board-esp32-p4-wifi6-touch-lcd-3.4c) |
 | esp32-p4x-wifi6-touch-lcd-3.4c | 800×800 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-3.4c](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-3.4c) |
+| esp32-p4-wifi6-touch-lcd-4c | 720×720 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-p4-wifi6-touch-lcd-4c](boards.en.md#board-esp32-p4-wifi6-touch-lcd-4c) |
+| esp32-p4x-wifi6-touch-lcd-4c | 720×720 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp32-p4x-wifi6-touch-lcd-4c](boards.en.md#board-esp32-p4x-wifi6-touch-lcd-4c) |
 | esp-vocat | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp-vocat](boards.en.md#board-esp-vocat) |
 | esp-vocat-v1.0 | 360×360 · Round screen: content stays within the visible area | BOOT: next; double: execute | [esp-vocat-v1.0](boards.en.md#board-esp-vocat-v1.0) |
 | esp32-s3-epaper-1.54-v1 | 200×200 · E-paper: static text, complete wrapped instructions | BOOT: next; double: execute | [esp32-s3-epaper-1.54-v1](boards.en.md#board-esp32-s3-epaper-1.54-v1) |

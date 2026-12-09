@@ -18,7 +18,7 @@ Before flashing, use the exact board code to check the display, hardware revisio
 ## Install and use
 
 1. Open the [web flasher](https://xiaoke.click/tools/web-flasher/) and select the exact device model, launcher, language, and theme.
-2. Connect the board over USB and flash the full image. Full flashing erases existing firmware and settings.
+2. Connect the board over USB and write the launcher flash package. Full flashing erases existing firmware and settings.
 3. Join the device's setup hotspot and open `http://192.168.4.1/` to set up Wi-Fi. Enter the device registration code in **My devices** on XiaoKe Hub.
 4. Browse and install firmware from the device. For on-device controls and local installation, see the [user guide](https://xiaoke.click/docs/).
 
@@ -33,7 +33,7 @@ python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --r
 python3 scripts/validate_base_board_matrix.py
 ```
 
-Use `--list-combinations` to see board, language, and theme combinations. `factory/full.bin` is for initial flashing and recovery. `base.bin` is the OTA image. For Hub publication, use the launcher code associated with your release and follow the [publishing guide](https://xiaoke.click/docs/develop.html#base-files).
+Use `--list-combinations` to see board, language, and theme combinations. `factory/full.bin` is for initial flashing and recovery. `base.bin` is the launcher update package. For Hub publication, use the launcher code associated with your release and follow the [publishing guide](https://xiaoke.click/docs/develop.html#base-files).
 
 ## Develop
 

@@ -93,7 +93,7 @@ class BoardUsageTest(unittest.TestCase):
 
  def test_touch_with_physical_key_documents_both_input_paths(self):
   d=usage('esp32-s3-touch-lcd-3.5')['steps']['zh-CN']
-  self.assertTrue(any('点击应用打开'in x for x in d));self.assertTrue(any('BOOT'in x and '双击'in x for x in d))
+  self.assertTrue(any('点击固件打开'in x for x in d));self.assertTrue(any('BOOT'in x and '双击'in x for x in d))
   self.assertTrue(any('按住BOOT3秒'in x for x in d))
   self.assertTrue(any('左滑到下一页' in x and '右滑到上一页' in x for x in d));self.assertTrue(any('长按BOOT'in x for x in d))
   self.assertFalse(any('屏幕 BOOT'in x for x in d))
