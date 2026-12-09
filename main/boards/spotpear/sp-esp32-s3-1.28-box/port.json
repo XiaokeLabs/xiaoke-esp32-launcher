@@ -1,0 +1,116 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "spotpear/sp-esp32-s3-1.28-box",
+  "variants": [
+    "sp-esp32-s3-1.28-box"
+  ],
+  "target": "esp32s3",
+  "display": "gc9a01",
+  "display_config": {
+    "type": "sp-esp32-s3-1.28-box",
+    "width": 240,
+    "height": 240,
+    "mosi": 2,
+    "sclk": 4,
+    "cs": 5,
+    "dc": 47,
+    "reset": 38,
+    "backlight": 42,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": true,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "round": true,
+  "touch": {
+    "driver": "cst816s",
+    "sda": 11,
+    "scl": 7,
+    "reset": 6,
+    "interrupt": 12
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9a01",
+    "width": 240,
+    "height": 240,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "sp-esp32-s3-1.28-box": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "sp-esp32-s3-1.28-box": {
+        "codec": "Es8311",
+        "sda": 15,
+        "scl": 14,
+        "mclk": 16,
+        "bclk": 9,
+        "ws": 45,
+        "dout": 8,
+        "din": 10,
+        "pa": 46,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

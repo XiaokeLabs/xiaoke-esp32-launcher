@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT; ST712x panel sources Apache-2.0",
+  "sources": {
+    "config.h": "88141245d63193da63e94a0bf332e45e532efb6310ea3953463c727fb56a8169",
+    "config.json": "3afe2b0becf5dc1be3cc88869028aba07bcae19c0d1ab128a706f4b75bb6688f",
+    "m5stack_tab5.cc": "9ff87a360ff2cdbb22b9634048db1d91043e490f4840147e900a606288034123",
+    "esp_lcd_st7121.c": "f0807759f08811a88db81005e24207307634447554886a57af3145281ce04ffb",
+    "esp_lcd_st7121.h": "6ef51a5a2ad27c7d82c88b175f4661bc6e88f33666ab187704294275b9bc57c0",
+    "esp_lcd_st7123.c": "17b80a894bf9beba9b9593dd073689567bd82d5fe2a950abbe357b4f79e603c7",
+    "esp_lcd_st7123.h": "2498c56e4c73dfd45ee233741ffb5073c12719fc2ee72a999555716ff3a0a343"
+  },
+  "local_changes": [
+    "Base-only native display, power, keys and optional touch; omit audio/camera/USB host/diagnostic bus scans",
+    "One shared DSI owner with native panel detection and Hosted network",
+    "ST7123 command payload lengths corrected: A3=39, E8=14"
+  ]
+}

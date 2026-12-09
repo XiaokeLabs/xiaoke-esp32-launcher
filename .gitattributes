@@ -1,0 +1,2 @@
+# Preserve the pinned upstream portal's formatting; our code keeps normal checks.
+main/network/wifi_portal/*.html whitespace=-blank-at-eol

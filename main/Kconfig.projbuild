@@ -1,0 +1,78 @@
+menu "ESP32 App Manager"
+
+choice BOARD_TYPE
+    prompt "Base hardware adapter"
+    default BOARD_TYPE_BREAD_COMPACT_WIFI
+config BOARD_TYPE_BREAD_COMPACT_WIFI
+    bool "xiaozhi bread-compact-wifi (SSD1306)"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_BREAD_COMPACT_WIFI_LCD
+    bool "xiaozhi bread-compact-wifi-lcd (ST7789 240x320)"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY
+    bool "Xiaoke S3 ST7735 80x160 three-key GPIO38/39"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY
+    bool "Xiaoke S3 ST7789 240x240 GPIO4/5/14 and BOOT"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_XIAOKE_BREAD_ST7735
+    bool "Xiaoke S3 N16R8 ST7735 80x160 / ICS43434 / MAX98357A"
+    depends on IDF_TARGET_ESP32S3
+rsource "boards/Kconfig.adapters"
+endchoice
+
+config BASE_OLED_HEIGHT
+    int "SSD1306 height (upstream build variant)"
+    range 32 64
+    default 32
+
+config XIAOKE_LAB_DIAGNOSTICS
+    bool "USB serial UI diagnostics (local lab builds only)"
+    default n
+
+config XIAOKE_BASE_CODE
+    string "Hub base code"
+    default "xiaoke-esp32-core"
+
+config OTA_BASE_URL
+    string "OTA / API base URL"
+    default "https://xiaoke.click"
+    help
+        No trailing slash. The marketplace index is {URL}/index.json.
+
+menu "Firmware UI language (one language per image)"
+    comment "CMake generates only the selected locale into this firmware image."
+    comment "Host previews may independently use i18n/sync.sh for ten languages."
+
+    choice I18N_DEFAULT_LANG
+        prompt "Compiled UI language"
+        default I18N_DEFAULT_LANG_EN
+        help
+            Each image contains exactly one locale and cannot switch to another
+            locale at runtime. English source keys remain lookup/fallback text.
+            Choose the matching --language in scripts/build_board.py.
+
+    config I18N_DEFAULT_LANG_EN
+        bool "English (en)"
+    config I18N_DEFAULT_LANG_ZH_CN
+        bool "简体中文 (zh-CN)"
+    config I18N_DEFAULT_LANG_JA
+        bool "日本語 (ja)"
+    config I18N_DEFAULT_LANG_ZH_TW
+        bool "繁體中文 (zh-TW)"
+    config I18N_DEFAULT_LANG_KO
+        bool "한국어 (ko)"
+    config I18N_DEFAULT_LANG_DE
+        bool "Deutsch (de)"
+    config I18N_DEFAULT_LANG_FR
+        bool "Français (fr)"
+    config I18N_DEFAULT_LANG_ES
+        bool "Español (es)"
+    config I18N_DEFAULT_LANG_PT_BR
+        bool "Português do Brasil (pt-BR)"
+    config I18N_DEFAULT_LANG_RU
+        bool "Русский (ru)"
+    endchoice
+endmenu
+
+endmenu

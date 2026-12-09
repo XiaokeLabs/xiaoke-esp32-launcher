@@ -1,0 +1,91 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "xmini/c3",
+  "variants": [
+    "xmini-c3"
+  ],
+  "target": "esp32c3",
+  "display": "ssd1306",
+  "display_width": 128,
+  "display_heights": [
+    64
+  ],
+  "display_config": {
+    "type": "xmini-c3",
+    "width": 128,
+    "height": 64,
+    "sda": 3,
+    "scl": 4,
+    "mirror_x": true,
+    "mirror_y": true
+  },
+  "navigation": {
+    "action": 9,
+    "up": -1,
+    "down": -1,
+    "back": -1
+  },
+  "power_latch": null,
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "ssd1306",
+    "width": 128,
+    "height": 64,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 9,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "xmini-c3": {
+      "width": 128,
+      "height": 64
+    }
+  },
+  "voice": {
+    "input": "push-to-talk: button hold in voice view",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8311",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false
+  }
+}

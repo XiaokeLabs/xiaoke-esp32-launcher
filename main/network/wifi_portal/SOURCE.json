@@ -1,0 +1,36 @@
+{
+  "repository": "https://github.com/78/esp-wifi-connect",
+  "version": "3.3.1",
+  "commit": "cc103899ea8199b0fbf18c9b6e65152d9a92091e",
+  "changes": [
+    "Saved SSIDs rendered as text rather than HTML; no visual or flow changes",
+    "Deterministic gzip storage; HTTP Content-Encoding gzip",
+    "Local provisioning controls and Feather icons integrated in the current page",
+    "Removed the inactive custom OTA URL control and constant advanced-settings flags",
+    "Both pages request the browser system font",
+    "Both pages use solid system-style backgrounds in light and dark mode",
+    "Aligned light/dark surfaces and compact controls with Hub; preserved offline flows and enabled keyboard navigation and zoom",
+    "Align scan signal and security indicators at the end of each row",
+    "Reduce vertical form and panel spacing while retaining touch control sizes",
+    "Use compact panel spacing on the centered completion page",
+    "Add keyboard-accessible password visibility control in every portal language",
+    "Password eye artwork reflects the current visibility; action labels remain explicit",
+    "Align the offline brand/language header with the shared 52px header height",
+    "Retain neutral input borders with a single soft focus halo, consistent with Hub composite fields",
+    "Localize dynamic connection/save feedback in all 38 portal languages, preserve feedback on language changes, and set language/direction on both pages"
+  ],
+  "files": {
+    "wifi_configuration.html": {
+      "upstream_sha256": "5052565dbcfe6ad200ec93b91a9c5e026b8e0f8eb5c6cd99f6a93e0cb07dfb31",
+      "sha256": "358971c2a86b1c307e1e5aa71012d52be04a9297a17a048e55f3dbb4cfce3953",
+      "bytes": 106885,
+      "gzip_bytes": 24479
+    },
+    "wifi_configuration_done.html": {
+      "upstream_sha256": "f3e5d8a09d16157edc2da9df6d0f6693efb5ca9a89b2bfb7a55dfea2f0debe84",
+      "sha256": "a36b474d7f6643cb0fee7f6f6ead461e8304cf96acd7a0233cda6dd1f50a9fd2",
+      "bytes": 6661,
+      "gzip_bytes": 2775
+    }
+  }
+}

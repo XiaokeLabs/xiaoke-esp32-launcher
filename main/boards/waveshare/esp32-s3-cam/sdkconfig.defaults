@@ -1,0 +1,5 @@
+# Exact S3-CAM hardware memory; no camera/audio features.
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y

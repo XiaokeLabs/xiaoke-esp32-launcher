@@ -1,0 +1,15 @@
+{
+  "version": "2.1.1",
+  "source": "https://github.com/espressif/esp-iot-solution/tree/58c2f852125cb1606c2137fc9b697efc3ce1c3d0/components/display/lcd/esp_lcd_st77922",
+  "origin": "pinned Xiaozhi dependency cache",
+  "modifications": "IDF 6 split driver dependencies and fixed version macros",
+  "files": {
+    "esp_lcd_st77922.c": "a475cab6aefe2999e391347caff537628a47ac86e7d3edee2ab04cfe1314b423",
+    "esp_lcd_st77922_rgb.c": "f74036c482f00852640b093a60a5d0598cb217cba80ea1c8a650c49f66fd6f58",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "esp_lcd_st77922_mipi.c": "a067a203b7705e4b7c8e76c604e53366f4f47f33eb8bf8700221426b8654ba1d",
+    "esp_lcd_st77922_general.c": "3131f21099b7c5ab706e078b5559b4dcaf5b39ace358b33b7e8fa619c75f1620",
+    "include/esp_lcd_st77922.h": "034e826e499349845f2af18ebd8598cd20a0f87597192d2f46df7c0805542a56",
+    "priv_include/st77922_interface.h": "55a17ebc6cd895e7fa8020d927ecefa00330af538d4c742607192d11d23e6440"
+  }
+}

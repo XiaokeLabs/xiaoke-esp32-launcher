@@ -1,0 +1,134 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "nologo/xingzhi-metal-1.54-wifi",
+  "variants": [
+    "xingzhi-metal-1.54-wifi"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "xingzhi-metal-1.54-wifi",
+    "width": 240,
+    "height": 240,
+    "mosi": 10,
+    "sclk": 9,
+    "cs": 14,
+    "dc": 8,
+    "reset": 18,
+    "backlight": 13,
+    "spi_mode": 3,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [
+    {
+      "pin": 48,
+      "high": true
+    }
+  ],
+  "hardware_verified": false,
+  "touch": {
+    "driver": "cst816s",
+    "sda": 41,
+    "scl": 42,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 240,
+    "y_max": 240,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 100000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "input_review": "native touch plus physical fallback",
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      {
+        "pin": 48,
+        "high": true
+      }
+    ],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "xingzhi-metal-1.54-wifi": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "xingzhi-metal-1.54-wifi": {
+        "codec": "Es8311",
+        "sda": 41,
+        "scl": 42,
+        "mclk": 5,
+        "bclk": 6,
+        "ws": 4,
+        "dout": 15,
+        "din": 17,
+        "pa": 21,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

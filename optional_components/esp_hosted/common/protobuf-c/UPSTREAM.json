@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/protobuf-c/protobuf-c",
+  "version": "1.5.2",
+  "commit": "4719fdd7760624388c2c5b9d6759eb6a47490626",
+  "license": "BSD-2-Clause",
+  "files": {
+    "protobuf-c/protobuf-c.c": "e1b4481e4b2b1f139a3186a11601f1a6575bfd7e3468fe5a9b809d689f91096b",
+    "protobuf-c/protobuf-c.h": "e0e544af6430e16259a8c54ac7b4a0548eaa76d9fd66d8602f9619a5d3390aba",
+    "LICENSE": "2d1d028bd27f8c85bc970d720519d2069ca6213fcb26b9dea444a7c39d24bbb3"
+  },
+  "local_changes": [
+    "Replace ESP-Hosted submodule 1.4.1 with maintained runtime 1.5.2 including unknown_fields memory corruption fix (upstream PR 703). Generated 1.4.1 RPC descriptors remain ABI-compatible."
+  ]
+}

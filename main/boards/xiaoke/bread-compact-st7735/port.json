@@ -1,0 +1,87 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "xiaoke/bread-compact-st7735",
+  "variants": [
+    "bread-compact-wifi-lcd-st7735-80x160"
+  ],
+  "target": "esp32s3",
+  "screen": {
+    "driver": "st7735",
+    "width": 160,
+    "height": 80,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "physical_size": {
+      "width": 80,
+      "height": 160
+    },
+    "address_offset": {
+      "x": 1,
+      "y": 26,
+      "hardware_verified": false
+    }
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "bread-compact-wifi-lcd-st7735-80x160": {
+      "width": 160,
+      "height": 80
+    }
+  },
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream ESP32-S3 defaults"
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "microphone": "ICS43434",
+    "amplifier": "MAX98357A",
+    "microphone_slot_mask": 1
+  },
+  "source_kind": "local_user_hardware",
+  "parent_upstream_board": "bread-compact-wifi-lcd",
+  "hardware_evidence": {
+    "source": "User supplied module photos and confirmed standard GPIO wiring on 2026-11-06",
+    "wired": false,
+    "note": "Panel crop/color and acoustic gain require first physical verification"
+  }
+}

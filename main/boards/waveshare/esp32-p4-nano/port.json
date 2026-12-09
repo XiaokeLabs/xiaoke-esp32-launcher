@@ -1,0 +1,163 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-p4-nano",
+  "variants": [
+    "esp32-p4-nano-10.1-a",
+    "esp32-p4x-nano-10.1-a"
+  ],
+  "target": "esp32p4",
+  "display": "jd9365",
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "hex",
+    "source": "upstream exact variant Flash and P4 HEX defaults"
+  },
+  "screen": {
+    "driver": "jd9365",
+    "width": 800,
+    "height": 1280,
+    "physical_width": 800,
+    "physical_height": 1280,
+    "orientation": "native",
+    "safe_inset_px": 0,
+    "orientation_verified": false
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 35,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "esp-hosted-sdio",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true,
+    "coprocessor": "esp32c6",
+    "config_owner": "base",
+    "connection_recreated_by_app": true,
+    "prerequisite": "onboard ESP32-C6 must run compatible ESP-Hosted firmware"
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "audio_enabled": false,
+    "amplifier_gpio": 53,
+    "display_controller": {
+      "address": 69,
+      "startup": [
+        [
+          149,
+          17
+        ],
+        [
+          149,
+          23
+        ],
+        [
+          150,
+          0
+        ]
+      ],
+      "backlight_on": [
+        [
+          150,
+          255
+        ]
+      ]
+    }
+  },
+  "display_config": {
+    "width": 800,
+    "height": 1280,
+    "dpi_mhz": 80,
+    "lane_mbps": 1500,
+    "lanes": 2,
+    "ldo_channel": 3,
+    "ldo_mv": 2500,
+    "horizontal": [
+      20,
+      20,
+      40
+    ],
+    "vertical": [
+      10,
+      4,
+      30
+    ],
+    "reset": -1,
+    "backlight": -1,
+    "backlight_active_low": false,
+    "num_fbs": 2
+  },
+  "touch": {
+    "driver": "gt911",
+    "port": 1,
+    "sda": 7,
+    "scl": 8,
+    "address": 93,
+    "backup_address": 20,
+    "x_max": 800,
+    "y_max": 1280,
+    "reset": -1,
+    "interrupt": -1,
+    "clock_hz": 100000,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-p4-nano-10.1-a": {
+        "codec": "Es8311",
+        "sda": 7,
+        "scl": 8,
+        "mclk": 13,
+        "bclk": 12,
+        "ws": 10,
+        "dout": 9,
+        "din": 11,
+        "pa": 53,
+        "address": 48,
+        "i2c_port": 1,
+        "use_mclk": true,
+        "pa_inverted": false
+      },
+      "esp32-p4x-nano-10.1-a": {
+        "codec": "Es8311",
+        "sda": 7,
+        "scl": 8,
+        "mclk": 13,
+        "bclk": 12,
+        "ws": 10,
+        "dout": 9,
+        "din": 11,
+        "pa": 53,
+        "address": 48,
+        "i2c_port": 1,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

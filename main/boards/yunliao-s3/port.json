@@ -1,0 +1,107 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "yunliao-s3",
+  "variants": [
+    "yunliao-s3"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "yunliao-s3",
+    "width": 320,
+    "height": 240,
+    "mosi": 40,
+    "sclk": 42,
+    "cs": -1,
+    "dc": 41,
+    "reset": 45,
+    "backlight": 46,
+    "spi_mode": 3,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": true,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 2,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 320,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 2,
+    "navigation": [
+      "single-click-next",
+      "double-click-confirm",
+      "hold-back"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "boost_gpio": 3,
+    "boost_active_high": true,
+    "modem_power_gpio": 5,
+    "modem_enable_gpio": 6
+  },
+  "notes": "ST7789 320×240，SPI mode 3（以驱动初始化为准）；GPIO2 单击下一项/双击确认/长按返回。Base 先支持 Wi-Fi；4G 未移植，不能宣称已验证。",
+  "voice": {
+    "profiles": {
+      "yunliao-s3": {
+        "codec": "Es8388",
+        "sda": 18,
+        "scl": 21,
+        "mclk": 14,
+        "bclk": 13,
+        "ws": 11,
+        "dout": 12,
+        "din": 10,
+        "pa": 17,
+        "address": 32,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

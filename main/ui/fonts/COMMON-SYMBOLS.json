@@ -1,0 +1,27 @@
+{
+  "name": "XiaoKe Pixel common symbols",
+  "source_sha256": "1ee89e1669362dee13851129c0a8a791a87521eb4148e5efbf5d26596738e25b",
+  "source_provenance": "SOURCE-PROVENANCE.json",
+  "ranges": [
+    [
+      160,
+      255
+    ],
+    [
+      8364,
+      8364
+    ],
+    [
+      8482,
+      8482
+    ],
+    [
+      8592,
+      8595
+    ]
+  ],
+  "bitmap_bytes": 1836,
+  "bitmap_sha256": "0db87095909df8058665f7a5e4a2d487f54a90dcbd491ef93fdcdf8a0db21821",
+  "license": "SIL Open Font License 1.1",
+  "source_cmap_coverage_verified": true
+}

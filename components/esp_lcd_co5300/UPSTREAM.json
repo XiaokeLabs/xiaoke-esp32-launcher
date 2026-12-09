@@ -1,0 +1,14 @@
+{
+  "version": "2.2.0",
+  "source": "https://github.com/espressif/esp-iot-solution/tree/2d289eb1f14431e345b345c3fd6fc299a555d770/components/display/lcd/esp_lcd_co5300",
+  "origin": "pinned Xiaozhi dependency cache",
+  "modifications": "IDF 6 split driver dependencies and fixed version macros",
+  "files": {
+    "esp_lcd_co5300_mipi.c": "cd4e6edd89883ab39899b888fc6b90a5380cdd7b3d13eda40edea0de2f1f90ac",
+    "esp_lcd_co5300_spi.c": "823bda75000ebe4236ef06911cf26fc873e6507c8cc5de17a5104d89d19a9c34",
+    "esp_lcd_co5300.c": "db5c9331ca11428c896ea247a78acc1495486f842fc9644e059fcf62762f1893",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_co5300.h": "2566021c1d1b327f9b53667d64c596a97049150c78ff6aec84f6e6cf0b31ce1a",
+    "priv_include/esp_lcd_co5300_interface.h": "e341959b5e50bdc1bdf468274c4bd6689ec3f06c38756cab4ae12a76125c993d"
+  }
+}

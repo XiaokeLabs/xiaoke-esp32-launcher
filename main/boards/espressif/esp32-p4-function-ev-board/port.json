@@ -1,0 +1,148 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp32-p4-function-ev-board",
+  "variants": [
+    "esp32-p4-function-ev-board",
+    "esp32-p4x-function-ev-board"
+  ],
+  "target": "esp32p4",
+  "display": "ek79007",
+  "display_config": {
+    "type": "esp32-p4-function-ev-board",
+    "width": 1024,
+    "height": 600,
+    "reset": 27,
+    "backlight": 26,
+    "lanes": 2,
+    "lane_mbps": 1000,
+    "ldo_channel": 3,
+    "ldo_mv": 2500,
+    "dpi_mhz": 52,
+    "num_fbs": 2,
+    "mirror_x": true,
+    "mirror_y": true,
+    "horizontal": [
+      10,
+      160,
+      160
+    ],
+    "vertical": [
+      1,
+      23,
+      12
+    ]
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "hex",
+    "source": "P4 HEX PSRAM defaults; independent P4/P4X silicon profiles"
+  },
+  "screen": {
+    "driver": "ek79007",
+    "width": 1024,
+    "height": 600,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "physical_width": 1024,
+    "physical_height": 600
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "esp-hosted-sdio",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true,
+    "coprocessor": "esp32c6",
+    "config_owner": "base",
+    "connection_recreated_by_app": true,
+    "prerequisite": "onboard ESP32-C6 must run compatible ESP-Hosted firmware"
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "display_ldo": {
+      "channel": 3,
+      "mv": 2500
+    },
+    "audio_enabled": false,
+    "amplifier_gpio": 53
+  },
+  "touch": {
+    "driver": "gt911",
+    "sda": 7,
+    "scl": 8,
+    "port": 1,
+    "address": 93,
+    "backup_address": 20,
+    "clock_hz": 400000,
+    "command_bits": 16,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 1024,
+    "y_max": 600,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-p4-function-ev-board": {
+        "codec": "Es8311",
+        "sda": 7,
+        "scl": 8,
+        "mclk": 13,
+        "bclk": 12,
+        "ws": 10,
+        "dout": 9,
+        "din": 11,
+        "pa": 53,
+        "address": 48,
+        "i2c_port": 1,
+        "use_mclk": true,
+        "pa_inverted": false
+      },
+      "esp32-p4x-function-ev-board": {
+        "codec": "Es8311",
+        "sda": 7,
+        "scl": 8,
+        "mclk": 13,
+        "bclk": 12,
+        "ws": 10,
+        "dout": 9,
+        "din": 11,
+        "pa": 53,
+        "address": 48,
+        "i2c_port": 1,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

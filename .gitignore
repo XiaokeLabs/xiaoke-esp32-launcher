@@ -1,0 +1,42 @@
+# ESP-IDF / build
+**/build/
+**/sdkconfig
+**/sdkconfig.old
+**/dependencies.lock
+**/managed_components/
+**/dist/
+
+# IDE / OS
+**/.vscode/
+**/.idea/
+*.swp
+*.pyc
+.DS_Store
+Thumbs.db
+
+# App template generated partition copy
+
+# Host tests
+host_test/build/
+*.gcda
+*.gcno
+*.o
+*.obj
+
+# Local secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Host coverage reports
+*.gcov
+__pycache__/
+
+# Local build/voice matrix caches
+.cache/
+
+# Build/test logs and local caches (do not publish)
+*.log

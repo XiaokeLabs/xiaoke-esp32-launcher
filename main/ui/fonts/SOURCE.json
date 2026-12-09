@@ -1,0 +1,29 @@
+{
+  "name": "XiaoKe Pixel CJK",
+  "upstream": "https://github.com/adobe-fonts/source-han-sans",
+  "source_file": "SourceHanSansSC-Normal.otf",
+  "source_sha256": "1ee89e1669362dee13851129c0a8a791a87521eb4148e5efbf5d26596738e25b",
+  "license": "SIL Open Font License 1.1",
+  "size": [
+    12,
+    12
+  ],
+  "bits_per_pixel": 1,
+  "ranges": [
+    [
+      12288,
+      12351
+    ],
+    [
+      19968,
+      40959
+    ],
+    [
+      65280,
+      65519
+    ]
+  ],
+  "glyph_bytes": 18,
+  "bitmap_bytes": 383328,
+  "bitmap_sha256": "a4ac5821649c7fdad41f2fd3c0c7669590ad15666f559704e02bad9bf929e73c"
+}

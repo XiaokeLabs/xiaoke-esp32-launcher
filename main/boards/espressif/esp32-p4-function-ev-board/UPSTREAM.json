@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "c9904adf6e1b411293f80f3ec65153e094692b42e1a518017c565c353a2886cf",
+    "config.json": "06aae5a2a7c727581578843f2a398587281712a36071899464ff4286d2fa5d90",
+    "esp32-p4-function-ev-board.cc": "c053f160af600f6b0837955c8bb613c72a1d20dca805556268f11144f1824209"
+  },
+  "local_changes": [
+    "Base-only EK79007/GT911 display and input; omit audio/SD/camera",
+    "native esp_wifi API through pinned ESP-Hosted and remote Wi-Fi",
+    "two native DPI framebuffers and synchronous scan-boundary ownership",
+    "exact P4/P4X silicon revision build fragments"
+  ]
+}

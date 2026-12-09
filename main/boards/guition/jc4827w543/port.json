@@ -1,0 +1,122 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "guition/jc4827w543",
+  "variants": [
+    "guition-jc4827w543",
+    "guition-jc4827w543-ext-amp"
+  ],
+  "target": "esp32s3",
+  "display": "nv3041a",
+  "display_config": {
+    "type": "guition-jc4827w543",
+    "width": 480,
+    "height": 272,
+    "mosi": 21,
+    "sclk": 47,
+    "cs": 45,
+    "dc": -1,
+    "reset": -1,
+    "backlight": 1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "quad_mode": true,
+    "data1": 48,
+    "data2": 40,
+    "data3": 39
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 4,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "nv3041a",
+    "width": 480,
+    "height": 272,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "touch_config": {
+    "sda": 8,
+    "scl": 4,
+    "reset": 38,
+    "interrupt": 3,
+    "address": 93,
+    "backup_address": 20,
+    "command_bits": 16,
+    "address_latched_on_reset": true
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "guition-jc4827w543": {
+        "codec": "I2sSimplex",
+        "bclk": 42,
+        "ws": 2,
+        "dout": 41,
+        "mic_bclk": 6,
+        "mic_ws": 7,
+        "din": 15
+      },
+      "guition-jc4827w543-ext-amp": {
+        "codec": "I2sSimplex",
+        "bclk": 9,
+        "ws": 14,
+        "dout": 16,
+        "mic_bclk": 6,
+        "mic_ws": 7,
+        "din": 15
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

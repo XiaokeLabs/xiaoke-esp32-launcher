@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>本地安装 App · 小壳启动器</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="install.js"></script>
+</head>
+<body>
+  <main>
+    <header><span>小壳 <b>ESP32</b></span><select id="language" aria-label="语言"><option value="en">English</option><option value="zh-CN">简体中文</option><option value="zh-TW">繁體中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="pt-BR">Português (Brasil)</option><option value="ru">Русский</option></select></header>
+    <section id="sign-in">
+      <h1 data-i18n="sign_in">登录设备</h1>
+      <form id="login">
+        <div class="field"><span id="pin-label" data-i18n="pin_label">设备 PIN</span><div class="password-control"><input id="pin" type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" autocomplete="off" aria-labelledby="pin-label" aria-describedby="pin-hint" required><button type="button" class="password-toggle" aria-controls="pin" aria-label="显示 PIN" title="显示 PIN"><svg class="password-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg><svg class="password-icon-hide" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3l18 18M10.2 5.7a10 10 0 0 1 1.8-.2c6.4 0 10 6.5 10 6.5a15 15 0 0 1-2.9 3.5m-2.5 2.1a10 10 0 0 1-4.6.9C5.6 18.5 2 12 2 12a16 16 0 0 1 4.9-4.9m3.3 3.1a2.5 2.5 0 0 0 3.6 3.6" />
+        </svg></button></div></div>
+        <p id="pin-hint" data-i18n="pin_hint">请在设备的「系统信息」查看 6 位 PIN。每次提交登录，成功或失败都会换码。</p>
+        <p id="login-status" role="status"></p>
+        <button type="submit" data-i18n="login">登录</button>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <h1 data-i18n="heading">本地安装 App</h1>
+      <p data-i18n="help">选择从社区一起下载的两个文件，然后点「上传并安装」。</p>
+      <form id="install">
+        <div class="field">
+          <span id="binary-label" data-i18n="binary">应用文件（.bin）</span>
+          <span class="file-row">
+            <span class="file-name" aria-hidden="true" data-i18n="no_file">未选择</span>
+            <span class="file-action" aria-hidden="true" data-i18n="choose_file">选择文件</span>
+            <input id="binary" type="file" accept=".bin" aria-labelledby="binary-label" required>
+          </span>
+        </div>
+        <div class="field">
+          <span id="manifest-label" data-i18n="manifest_label">安装清单（.json）</span>
+          <span class="file-row">
+            <span class="file-name" aria-hidden="true" data-i18n="no_file">未选择</span>
+            <span class="file-action" aria-hidden="true" data-i18n="choose_file">选择文件</span>
+            <input id="manifest" type="file" accept=".json,application/json" aria-labelledby="manifest-label" required>
+          </span>
+        </div>
+        <p id="package" hidden></p>
+        <button type="submit" disabled data-i18n="upload">上传并安装</button>
+        <progress max="100" aria-label="安装进度" hidden></progress>
+        <p id="status" role="status">请先选择文件。</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

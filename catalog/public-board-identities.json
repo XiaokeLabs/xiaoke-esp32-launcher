@@ -1,0 +1,855 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/78/xiaozhi-esp32",
+  "commit": "aef367f23bea76b31ba5e95ce29efd8ed9a81a8c",
+  "verified_at": "2026-12-09",
+  "scope": "Public release identities only; hardware provenance remains pinned separately.",
+  "excluded_local_variants": [
+    "bread-compact-wifi-lcd-st7735-80x160",
+    "bread-compact-wifi-lcd-st7735-80x160-3key",
+    "bread-compact-wifi-s3cam-st7789-240x240-4key",
+    "esp-vocat-v1.0"
+  ],
+  "configs": [
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3/config.json",
+      "git_blob_sha1": "59995cc0e41512170e809bb1a49d5efceeb25fd4",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_240X240_25FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3-box/config.json",
+      "git_blob_sha1": "db01d272e80ac7bc48f1d06d5d83190a0768b34c",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3-box\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3-box\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3-box0/config.json",
+      "git_blob_sha1": "a85dcf9cfdf4efe935b427abbd1a44a6c5ceeb72",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3-box0\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3-box0\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3-box2-4g/config.json",
+      "git_blob_sha1": "5c870776c5e6656f8251839ca22fb8ab6f33bd29",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3-box2-4g\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3-box2-4g\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3-box2-wifi/config.json",
+      "git_blob_sha1": "2c2585e2a996eb6c665ee7ec07914c6c23016662",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3-box2-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3-box2-wifi\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3-box3/config.json",
+      "git_blob_sha1": "7da016663472ea8f8e056f84dce01bb22c71b459",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3-box3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atk-dnesp32s3-box3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_GC0308=y\",\n                \"CONFIG_CAMERA_GC0308_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_GC0308_DVP_YUV422_320X240_20FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3m-4g/config.json",
+      "git_blob_sha1": "3dfed6a59befca18f0880332baf5fff3ea98abfd",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3m-4g\",\n    \"target\": \"esp32s3\",\n    \"builds\": []\n}\n"
+    },
+    {
+      "path": "main/boards/alientek/atk-dnesp32s3m-wifi/config.json",
+      "git_blob_sha1": "d4cb7a87a15974124c29dd83cfd1cfb4e97e12b9",
+      "content": "{\n    \"manufacturer\": \"alientek\",\n    \"type\": \"atk-dnesp32s3m-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": []\n}\n"
+    },
+    {
+      "path": "main/boards/bread-compact-esp32/config.json",
+      "git_blob_sha1": "5c0ffda73f9c8bf69968fd90d8c3512419824344",
+      "content": "{\n    \"type\": \"bread-compact-esp32\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-esp32\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X64=y\"\n            ]\n        },\n        {\n            \"name\": \"bread-compact-esp32-128x32\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X32=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/bread-compact-esp32-lcd/config.json",
+      "git_blob_sha1": "2b164290226ce8142d1700a0e20b10246e2e3975",
+      "content": "{\n    \"type\": \"bread-compact-esp32-lcd\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-esp32-lcd\",\n            \"sdkconfig_append\": [\n                \"CONFIG_LCD_ST7789_240X240_7PIN=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/bread-compact-ml307/config.json",
+      "git_blob_sha1": "89b7127010a94404a8b1f3d9fd2d88581fe6746d",
+      "content": "{\n    \"type\": \"bread-compact-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-ml307\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X32=y\"\n            ]\n        },\n        {\n            \"name\": \"bread-compact-ml307-128x64\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X64=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/bread-compact-nt26/config.json",
+      "git_blob_sha1": "9262a9876a40ed389dced1b658d8ec62064cc017",
+      "content": "{\n    \"type\": \"bread-compact-nt26\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-nt26\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X32=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/bread-compact-wifi/config.json",
+      "git_blob_sha1": "2a0d810c6d756d83154ab70c6e8e04039e56f8ef",
+      "content": "{\n    \"type\": \"bread-compact-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-wifi\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X32=y\"\n            ]\n        },\n        {\n            \"name\": \"bread-compact-wifi-128x64\",\n            \"sdkconfig_append\": [\n                \"CONFIG_OLED_SSD1306_128X64=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/bread-compact-wifi-lcd/config.json",
+      "git_blob_sha1": "747b25da901a32a180dffadcc0cde3377c763e8c",
+      "content": "{\n    \"type\": \"bread-compact-wifi-lcd\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-wifi-lcd\",\n            \"sdkconfig_append\": [\n                \"CONFIG_LCD_ST7789_240X320=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/bread-compact-wifi-s3cam/config.json",
+      "git_blob_sha1": "38a03e8e8f8e01a8f1f67edf6e35782cc2f1cf5e",
+      "content": "{\n    \"type\": \"bread-compact-wifi-s3cam\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"bread-compact-wifi-s3cam\",\n            \"build_options\": {\n                \"camera_hmirror\": false,\n                \"camera_vflip\": false\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_LCD_ST7789_240X320=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/chd/chd-esp32s3-box/config.json",
+      "git_blob_sha1": "cc23cc12285f92f2c30fc61e71c6c233c8a6820e",
+      "content": "{\n    \"manufacturer\": \"chd\",\n    \"type\": \"chd-esp32s3-box\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"chd-esp32s3-box\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        },\n        {\n            \"name\": \"chd-esp32s3-box-lcd35\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CHD_ESP32S3_BOX_LCD_35=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/chd/chd-esp32s3-eye/config.json",
+      "git_blob_sha1": "dfdce6fb42240529e338d4d8609501673dca63be",
+      "content": "{\n    \"manufacturer\": \"chd\",\n    \"type\": \"chd-esp32s3-eye\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"chd-esp32s3-eye\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/cyberai/cyber-vocat-v2.0/config.json",
+      "git_blob_sha1": "7cf771cfd6f54e1bf3456532e048c2066aa8c844",
+      "content": "{\n    \"manufacturer\": \"cyberai\",\n    \"type\": \"cyber-vocat-v2.0\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"cyber-vocat-v2.0\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_EMOTE_MESSAGE_STYLE=y\",\n                \"CONFIG_MMAP_FILE_NAME_LENGTH=32\",\n                \"CONFIG_FLASH_EXPRESSION_ASSETS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/cyberai/cyber-vocat-v2.1/config.json",
+      "git_blob_sha1": "03b0b99ca895ba3b5ca12859ab20c9408307d529",
+      "content": "{\n    \"manufacturer\": \"cyberai\",\n    \"type\": \"cyber-vocat-v2.1\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"cyber-vocat-v2.1\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_EMOTE_MESSAGE_STYLE=y\",\n                \"CONFIG_MMAP_FILE_NAME_LENGTH=32\",\n                \"CONFIG_FLASH_EXPRESSION_ASSETS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/dfrobot/df-k10/config.json",
+      "git_blob_sha1": "b90aa457a56e243f5fe5bebc690ee346b0c8c02d",
+      "content": "{\n    \"manufacturer\": \"dfrobot\",\n    \"type\": \"df-k10\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"df-k10\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_OCT=y\",\n                \"CONFIG_CAMERA_GC2145=y\",\n                \"CONFIG_CAMERA_GC2145_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_GC2145_DVP_RGB565_800X600_20FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/dfrobot/df-s3-ai-cam/config.json",
+      "git_blob_sha1": "e733ed428b35e4ad64d38aa1a2ad154dfe26a69d",
+      "content": "{\n    \"manufacturer\": \"dfrobot\",\n    \"type\": \"df-s3-ai-cam\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"df-s3-ai-cam\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=10\",\n                \"CONFIG_ESP_PHY_MAX_TX_POWER=10\",\n                \"CONFIG_SPIRAM_MODE_OCT=y\",\n                \"CONFIG_CAMERA_OV2640=n\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_240X240_25FPS=y\",\n                \"CONFIG_CAMERA_OV3660=y\",\n                \"CONFIG_CAMERA_OV3660_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV3660_DVP_YUV422_240X240_24FPS=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/doit-s3-aibox/config.json",
+      "git_blob_sha1": "74b09028b4a3e2560a27280a5d0bdf9f50f50887",
+      "content": "{\n    \"type\": \"doit-s3-aibox\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"doit-s3-aibox\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/du-chatx/config.json",
+      "git_blob_sha1": "66e610315e4714fc46b3254340ec4761d1d7a215",
+      "content": "{\n    \"type\": \"du-chatx\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"du-chatx\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/electron-bot/config.json",
+      "git_blob_sha1": "9fe8292940a58360b595714591b55baa7796f308",
+      "content": "{\n    \"type\": \"electron-bot\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"electron-bot\",\n            \"sdkconfig_append\": [\n                \"CONFIG_HTTPD_WS_SUPPORT=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-hi/config.json",
+      "git_blob_sha1": "020b52ed648b2e9bb1b4638ac12f1ea2f7a33870",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-hi\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-hi\",\n            \"sdkconfig_append\": [\n                \"CONFIG_IDF_TARGET=\\\"esp32c3\\\"\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/4m.csv\\\"\",\n                \"CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=3\",\n                \"CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=4\",\n                \"CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n\",\n                \"CONFIG_ESP_WIFI_RX_BA_WIN=4\",\n                \"CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=n\",\n                \"CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM=0\",\n                \"CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_ESP_MAIN_TASK_STACK_SIZE=7168\",\n                \"CONFIG_FREERTOS_HZ=1000\",\n                \"CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=768\",\n                \"CONFIG_LWIP_MAX_SOCKETS=10\",\n                \"CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=16\",\n                \"CONFIG_LWIP_IPV6=n\",\n                \"CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=2048\",\n                \"CONFIG_MBEDTLS_DYNAMIC_FREE_CONFIG_DATA=y\",\n                \"CONFIG_NEWLIB_NANO_FORMAT=y\",\n                \"CONFIG_ESP_CONSOLE_NONE=y\",\n                \"CONFIG_COMPILER_OPTIMIZATION_SIZE=y\",\n                \"CONFIG_CODEC_DATA_ADC_SUPPORT=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-mosaico/config.json",
+      "git_blob_sha1": "d231a201dd9933da980f5aa940d2cf60632ba524",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-mosaico\",\n    \"target\": \"esp32s31\",\n    \"preview\": true,\n    \"builds\": [\n        {\n            \"name\": \"esp-mosaico\",\n            \"idf_version\": \">=6.1\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_SPEED_250M=y\",\n                \"CONFIG_ESP_CONSOLE_UART_DEFAULT=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=n\",\n                \"CONFIG_ESP_CONSOLE_SECONDARY_USB_SERIAL_JTAG=n\",\n                \"CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=n\",\n                \"CONFIG_CAMERA_OV3640=y\",\n                \"CONFIG_CAMERA_OV3640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV3640_DVP_YUV422_UYVY_1024X768_25FPS=y\",\n                \"CONFIG_CAMERA_OV3640_DVP_DEFAULT_FMT_YUV422_UYVY_1024X768_25FPS=y\",\n                \"CONFIG_CAMERA_SC101IOT=y\",\n                \"CONFIG_CAMERA_SC101IOT_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_SC101IOT_DVP_YUV422_1280X720_15FPS=y\",\n                \"CONFIG_CAMERA_SC101IOT_DVP_DEFAULT_FMT_YUV422_1280X720_15FPS=y\",\n                \"CONFIG_ESP_VIDEO_ENABLE_DVP_VIDEO_DEVICE=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-sensairshuttle/config.json",
+      "git_blob_sha1": "03acb71e7c496cffa3e4bc51f88849745383bd1e",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-sensairshuttle\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"esp-sensairshuttle\",\n            \"sdkconfig_append\": [\n                \"CONFIG_IDF_TARGET=\\\"esp32c5\\\"\",\n                \"CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=6\",\n                \"CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n\",\n                \"CONFIG_ESP_WIFI_ENABLE_WPA3_SAE=n\",\n                \"CONFIG_ESP_WIFI_ESPNOW_MAX_ENCRYPT_NUM=0\",\n                \"CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n\",\n                \"CONFIG_FREERTOS_IDLE_TASK_STACKSIZE=768\",\n                \"CONFIG_LWIP_TCPIP_TASK_STACK_SIZE=2048\",\n                \"CONFIG_MBEDTLS_DYNAMIC_FREE_CONFIG_DATA=y\",\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=3072\",\n                \"CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y\",\n                \"CONFIG_LWIP_IPV6=n\",\n                \"CONFIG_USE_EMOTE_MESSAGE_STYLE=y\",\n                \"CONFIG_MMAP_FILE_NAME_LENGTH=32\",\n                \"CONFIG_FLASH_CUSTOM_ASSETS=y\",\n                \"CONFIG_CUSTOM_ASSETS_FILE=\\\"https://dl.espressif.com/AE/wn9_nihaoxiaozhi_tts-font_puhui_common_20_4-echoear.bin\\\"\",\n                \"CONFIG_CODEC_DATA_ADC_SUPPORT=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-sparkbot/config.json",
+      "git_blob_sha1": "6cc47c9455167e0a2c13c37acc8c73cc875e0e41",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-sparkbot\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-sparkbot\",\n            \"sdkconfig_append\": [\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_240X240_25FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-spot/config.json",
+      "git_blob_sha1": "0eb52bd81e2b1d7ba16ae80cbf66de0cb8e4804b",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-spot\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"esp-spot-c5\",\n            \"legacy_names\": [\"esp-spot\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp-vocat/config.json",
+      "git_blob_sha1": "12f91a4ffc5813f4e4d1554331e7ed90b3d56b79",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-vocat\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-vocat\",\n             \"sdkconfig_append\": [\n                 \"CONFIG_USE_EMOTE_MESSAGE_STYLE=y\",\n                 \"CONFIG_MMAP_FILE_NAME_LENGTH=32\",\n                 \"CONFIG_FLASH_EXPRESSION_ASSETS=y\"\n             ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-p4-function-ev-board/config.json",
+      "git_blob_sha1": "f4e0553c1572da536ff76815310b55b3ab272c9b",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp32-p4-function-ev-board\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-p4-function-ev-board\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SLAVE_IDF_TARGET_ESP32C6=y\",\n                \"CONFIG_ESP_HOSTED_P4_DEV_BOARD_FUNC_BOARD=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y\",\n                \"CONFIG_SPI_FLASH_SUPPORT_GD_CHIP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-function-ev-board\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SLAVE_IDF_TARGET_ESP32C6=y\",\n                \"CONFIG_ESP_HOSTED_P4_DEV_BOARD_FUNC_BOARD=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y\",\n                \"CONFIG_SPI_FLASH_SUPPORT_GD_CHIP=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-box/config.json",
+      "git_blob_sha1": "65e883ed9eecd1601dc033de6c415f7a8f2d3c24",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-box\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-box\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-box-3/config.json",
+      "git_blob_sha1": "dfeae18ba387ab2f5f328fd38f10f39d92b04279",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-box-3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-box-3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-box-lite/config.json",
+      "git_blob_sha1": "dbce3899309f4e3d8ca6a564de1d4739256727a1",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-box-lite\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-box-lite\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SOC_ADC_SUPPORTED=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-korvo-2-v3.0/config.json",
+      "git_blob_sha1": "5ecf99851ea87a0b9ae37a122a4649cf3e02f463",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp32s3-korvo2-v3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32s3-korvo2-v3\",\n            \"build_options\": {\n                \"camera_hmirror\": false,\n                \"camera_vflip\": true\n            },\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-korvo-2-v3.0-rndis/config.json",
+      "git_blob_sha1": "7f984e364c3c4f50e72902f644f069050e006b04",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp32s3-korvo2-v3-rndis\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32s3-korvo2-v3-rndis\",\n            \"build_options\": {\n                \"camera_hmirror\": false,\n                \"camera_vflip\": true\n            },\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-lcd-ev-board/config.json",
+      "git_blob_sha1": "02a0f0acc2b1b9ef5d9149059f6616d02b9d561b",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-s3-lcd-ev-board\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-s3-lcd-ev-board-1p4\",\n            \"legacy_names\": [\"esp-s3-lcd-ev-board\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_ESP32_S3_LCD_EV_BOARD_V1_4=y\"\n            ]\n        },\n        {\n            \"name\": \"esp-s3-lcd-ev-board-1p5\",\n            \"legacy_names\": [\"esp-s3-lcd-ev-board\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_ESP32_S3_LCD_EV_BOARD_V1_5=y\"\n            ]\n        }\n    ]\n} \n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s3-lcd-ev-board-2/config.json",
+      "git_blob_sha1": "7a3aa36c63a1332ae7c7dd4c1f29a4466f839311",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp-s3-lcd-ev-board-2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp-s3-lcd-ev-board-2\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s31-function-coreboard-1/config.json",
+      "git_blob_sha1": "299ae9268b78e1567b35ccfd232cec8e439d554d",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp32-s31-function-coreboard-1\",\n    \"target\": \"esp32s31\",\n    \"preview\": true,\n    \"builds\": [\n        {\n            \"name\": \"esp32-s31-function-coreboard-1\",\n            \"idf_version\": \">=6.1\"\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/espressif/esp32-s31-korvo-1/config.json",
+      "git_blob_sha1": "0eedd71c3f03f013fe0355ec6d05196503264862",
+      "content": "{\n    \"manufacturer\": \"espressif\",\n    \"type\": \"esp32-s31-korvo-1\",\n    \"target\": \"esp32s31\",\n    \"preview\": true,\n    \"builds\": [\n        {\n            \"name\": \"esp32-s31-korvo-1\",\n            \"idf_version\": \">=6.1\",\n            \"build_options\": {\n                \"camera_orientation\": \"auto\"\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_CAMERA_OV3660=y\",\n                \"CONFIG_CAMERA_SC101IOT=y\",\n                \"CONFIG_CAMERA_SC101IOT_DVP_YUV422_640X480_15FPS=y\",\n                \"CONFIG_CAMERA_SC101IOT_DVP_YUV422_1280X720_15FPS=n\",\n                \"CONFIG_CAMERA_SC101IOT_DVP_DEFAULT_FMT_YUV422_640X480_15FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/folotoy/ai-passport/config.json",
+      "git_blob_sha1": "0737fe40cc836238ec6afa3520a8f8a443aa5d0a",
+      "content": "{\n    \"manufacturer\": \"folotoy\",\n    \"type\": \"ai-passport\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"ai-passport\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_WAKE_WORD_DISABLED=y\",\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_USE_MULTILINE_CHAT_MESSAGE=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/freenove-esp32s3-display-2.8-lcd/config.json",
+      "git_blob_sha1": "e8c4b66f33c3a547cfb30aaa1fd1fcf13b3f74ec",
+      "content": "{\n    \"type\": \"freenove-esp32s3-display-2.8-lcd\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"freenove-esp32s3-display-2.8-lcd\"\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/genjutech-s3-1.54tft/config.json",
+      "git_blob_sha1": "de02723afec44e6fc54aca1ab3b390c72707f953",
+      "content": "{\n    \"type\": \"genjutech-s3-1.54tft\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"genjutech-s3-1.54tft\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/guition/jc4827w543/config.json",
+      "git_blob_sha1": "7e2f9a22513e7726ea2e826827dbe7f8b71743e3",
+      "content": "{\n    \"manufacturer\": \"guition\",\n    \"type\": \"guition-jc4827w543\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"guition-jc4827w543\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/4m.csv\\\"\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_WAKE_WORD_DISABLED=y\"\n            ]\n        },\n        {\n            \"name\": \"guition-jc4827w543-ext-amp\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/4m.csv\\\"\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_WAKE_WORD_DISABLED=y\",\n                \"CONFIG_JC4827W543_EXTERNAL_AMP=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/hu-087/config.json",
+      "git_blob_sha1": "775f2f99b14a173fd8b8a67d85226f9c7de85365",
+      "content": "{\n    \"type\": \"hu-087\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"hu-087\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/jiuchuan-s3/config.json",
+      "git_blob_sha1": "474f65dcd297efd7a22879e8d7c2d805098e67c4",
+      "content": "{\n    \"type\": \"jiuchuan-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"jiuchuan-s3\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/kevin/box-2/config.json",
+      "git_blob_sha1": "cf1879fd24478ff829d00e8bce4ba8539f6f82ed",
+      "content": "{\n    \"manufacturer\": \"kevin\",\n    \"type\": \"kevin-box-2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"kevin-box-2\",\n            \"legacy_names\": [\"tudouzi\"],\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/kevin/c3/config.json",
+      "git_blob_sha1": "daf13564ce1d12e15d918e48b1ae1b34c4fcf272",
+      "content": "{\n    \"manufacturer\": \"kevin\",\n    \"type\": \"kevin-c3\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"kevin-c3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESP_WIFI_ENTERPRISE_SUPPORT=n\",\n                \"CONFIG_LWIP_IPV6=n\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/kevin/sp-v4-dev/config.json",
+      "git_blob_sha1": "bc3f75c1053be58da99c553d339042cadb7dae7d",
+      "content": "{\n    \"manufacturer\": \"kevin\",\n    \"type\": \"kevin-sp-v4-dev\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"kevin-sp-v4-dev\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/kevin/yuying-313lcd/config.json",
+      "git_blob_sha1": "8386df01329ba7122b626b8af0556f74b2c113fd",
+      "content": "{\n    \"manufacturer\": \"kevin\",\n    \"type\": \"kevin-yuying-313lcd\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"kevin-yuying-313lcd\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/labplus/ledong-v2/config.json",
+      "git_blob_sha1": "2211ffd4a4aa7e738ba02b1a42c945c3444d4d0e",
+      "content": "{\n    \"manufacturer\": \"labplus\",\n    \"type\": \"labplus-ledong-v2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"labplus-ledong-v2\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/labplus/mpython-v3/config.json",
+      "git_blob_sha1": "f0504da6863fefbcc13fa99da34737c44aff02c2",
+      "content": "{\n    \"manufacturer\": \"labplus\",\n    \"type\": \"labplus-mpython-v3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"labplus-mpython-v3\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lc-s3-wifi-1.54tft/config.json",
+      "git_blob_sha1": "f6d9973d1177ef5fd72bed4f2f433b28b33e5187",
+      "content": "{\n    \"type\": \"lc-s3-wifi-1.54tft\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lc-s3-wifi-1.54tft\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/lcdwiki-es3c35p/config.json",
+      "git_blob_sha1": "77786d89947ec178e7ae44087b5d67cea259bf93",
+      "content": "{\n    \"type\": \"lcdwiki-es3c35p\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lcdwiki-es3c35p\"\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lceda-course-examples/eda-robot-pro/config.json",
+      "git_blob_sha1": "135fbb00de7a0735b3ce9248f6793f59324dd9e7",
+      "content": "{\n    \"manufacturer\": \"lceda-course-examples\",\n    \"type\": \"eda-robot-pro\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"eda-robot-pro\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v1/16m.csv\\\"\",\n                \"CONFIG_OLED_SSD1306_128X64=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/lceda-course-examples/eda-super-bear/config.json",
+      "git_blob_sha1": "c852bd9a9e3837a95a659e2b2662777bc4c0d05b",
+      "content": "{\n    \"manufacturer\": \"lceda-course-examples\",\n    \"type\": \"eda-super-bear\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"eda-super-bear\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v1/16m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/lceda-course-examples/eda-tv-pro/config.json",
+      "git_blob_sha1": "aac3b7068619e47df68e716deb29776fbbbd880c",
+      "content": "{\n    \"manufacturer\": \"lceda-course-examples\",\n    \"type\": \"eda-tv-pro\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"eda-tv-pro\",\n            \"sdkconfig_append\": [\n                \"CONFIG_LCD_ST7789_240X240_7PIN=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lckfb/szpi-esp32c3/config.json",
+      "git_blob_sha1": "117eb6656b8fb7ea7da1d9fc44b4145f25623a98",
+      "content": "{\n    \"manufacturer\": \"lckfb\",\n    \"type\": \"lichuang-c3-dev\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"lichuang-c3-dev\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lckfb/szpi-esp32s3/config.json",
+      "git_blob_sha1": "3ad1c117f1cc3ee3b74af5477bf6dda40f851026",
+      "content": "{\n    \"manufacturer\": \"lckfb\",\n    \"type\": \"lichuang-dev\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lichuang-dev\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lilygo/t-cameraplus-s3/config.json",
+      "git_blob_sha1": "9ff27bfd2d7f57bb75f44dec2510d12c06940c4f",
+      "content": "{\n    \"manufacturer\": \"lilygo\",\n    \"type\": \"lilygo-t-cameraplus-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lilygo-t-cameraplus-s3\",\n            \"build_options\": {\n                \"camera_hmirror\": true,\n                \"camera_vflip\": true\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_240X240_25FPS=y\"\n            ]\n        },\n        {\n            \"name\": \"lilygo-t-cameraplus-s3-v1.2\",\n            \"legacy_names\": [\"lilygo-t-cameraplus-s3_v1_2\"],\n            \"build_options\": {\n                \"camera_hmirror\": true,\n                \"camera_vflip\": true\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_240X240_25FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lilygo/t-circle-s3/config.json",
+      "git_blob_sha1": "4df4f6cb7ef9b13cfc1b16ffb616ce3fd3e2c32e",
+      "content": "{\n    \"manufacturer\": \"lilygo\",\n    \"type\": \"lilygo-t-circle-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lilygo-t-circle-s3\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/lilygo/t-circle-s3-v11/config.json",
+      "git_blob_sha1": "2fec732a813748f1f73a11abe0ea28c5f2984116",
+      "content": "{\n    \"manufacturer\": \"lilygo\",\n    \"type\": \"lilygo-t-circle-s3-v11\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lilygo-t-circle-s3-v11\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/lilygo/t-display-s3-pro-mvsrlora/config.json",
+      "git_blob_sha1": "f74c672e9899568ce05db0e65f82de062c8e454b",
+      "content": "{\n    \"manufacturer\": \"lilygo\",\n    \"type\": \"lilygo-t-display-s3-pro-mvsrlora\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"lilygo-t-display-s3-pro-mvsrlora\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/atom-echos3r/config.json",
+      "git_blob_sha1": "25dbfbb0e5f07ef5f76101aa7beca7f947d23dc2",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atom-echos3r\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atom-echos3r\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/atommatrix-echo-base/config.json",
+      "git_blob_sha1": "4794cfc71534e954174123c4e5e2d407391dcf08",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atommatrix-echo-base\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"atommatrix-echo-base\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/atoms3-echo-base/config.json",
+      "git_blob_sha1": "4648e117c1a77c23fd54fb1ada4cdcd4cba00df9",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atoms3-echo-base\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atoms3-echo-base\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/atoms3r-cam-m12-echo-base/config.json",
+      "git_blob_sha1": "9d5c94bf120016d09135484143dbb84f611fbd3e",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atoms3r-cam-m12-echo-base\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atoms3r-cam-m12-echo-base\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/atoms3r-echo-base/config.json",
+      "git_blob_sha1": "f7fdffeee3cb0b2cd348e15b63703142f72ccca4",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atoms3r-echo-base\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atoms3r-echo-base\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/atoms3r-echo-pyramid/config.json",
+      "git_blob_sha1": "a36e96d4973f24e89d36e08ac4712554c60026c2",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"atoms3r-echo-pyramid\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"atoms3r-echo-pyramid\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/cardputer/config.json",
+      "git_blob_sha1": "50886d867419ef14df5102ce96a7f03d6380c92c",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-cardputer\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-cardputer\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/cardputer-adv/config.json",
+      "git_blob_sha1": "c50f4607200532d3d2c24e4d9765bddb44832735",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-cardputer-adv\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-cardputer-adv\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/core-s3/config.json",
+      "git_blob_sha1": "0180483a28b5a8131ec2015962d75efcd7323612",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-core-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-core-s3\",\n            \"build_options\": {\n                \"camera_hmirror\": false,\n                \"camera_vflip\": false\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_CAMERA_GC0308=y\",\n                \"CONFIG_CAMERA_GC0308_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_GC0308_DVP_YUV422_320X240_20FPS=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/corep4x/config.json",
+      "git_blob_sha1": "2c9c35f39608d32cf8e023629cc465dd41b2e6ca",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-corep4x\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-corep4x\",\n            \"idf_version\": \">=6.0\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_M5STACK_CORE_P4X=y\",\n                \"CONFIG_SLAVE_IDF_TARGET_ESP32C6=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_HOST_INTERFACE=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_4_BIT_BUS=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y\",\n                \"CONFIG_ESP_HOSTED_SDIO_SLOT_1=y\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=44\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=43\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=45\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=46\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=47\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=48\",\n                \"CONFIG_ESP_HOSTED_SDIO_GPIO_RESET_SLAVE=42\",\n                \"CONFIG_ESP32P4_REV_MIN_300=y\",\n                \"CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP=n\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/stackchan/config.json",
+      "git_blob_sha1": "bcb1ec65d1e326b0e08970a99f1a9323217805dc",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"stackchan\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"stackchan\",\n            \"build_options\": {\n                \"camera_hmirror\": false,\n                \"camera_vflip\": false\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_CAMERA_GC0308=y\",\n                \"CONFIG_CAMERA_GC0308_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_GC0308_DVP_YUV422_320X240_20FPS=y\",\n                \"CONFIG_USE_EMOTE_MESSAGE_STYLE=y\",\n                \"CONFIG_FLASH_EXPRESSION_ASSETS=y\",\n                \"CONFIG_USE_HOTSPOT_WIFI_PROVISIONING=y\",\n                \"CONFIG_MMAP_FILE_NAME_LENGTH=32\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/stick-s3/config.json",
+      "git_blob_sha1": "f5a2e39cc80a9d420344675cce96b53d4064cdd4",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-stick-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-stick-s3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_SPIRAM=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/stopwatch/config.json",
+      "git_blob_sha1": "f8f2a62d143f1e7057698b15afbf70e74607a51c",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-stopwatch\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-stopwatch\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MODE_OCT=y\",\n                \"CONFIG_SPIRAM_SPEED_80M=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/m5stack/tab5/config.json",
+      "git_blob_sha1": "925ca87c818b104fd7b8721dfb23d349223bf68a",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-tab5\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-tab5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_M5STACK_CORE_TAB5=y\",\n                \"CONFIG_CAMERA_SC202CS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_ROTATE_CAMERA_IMAGE=y\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=13\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=12\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=11\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=10\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=9\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=8\",\n                \"CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"m5stack-tab5-p4x\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_M5STACK_CORE_TAB5=y\",\n                \"CONFIG_CAMERA_SC202CS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_ROTATE_CAMERA_IMAGE=y\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CMD_SLOT_1=13\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_CLK_SLOT_1=12\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D0_SLOT_1=11\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D1_4BIT_BUS_SLOT_1=10\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D2_4BIT_BUS_SLOT_1=9\",\n                \"CONFIG_ESP_HOSTED_PRIV_SDIO_PIN_D3_4BIT_BUS_SLOT_1=8\",\n                \"CONFIG_ESP_HOSTED_MEMPOOL_PREFER_SPIRAM=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/magiclick/2p4/config.json",
+      "git_blob_sha1": "e78a1174635a5e65c765c6b6b199d0d1feed2426",
+      "content": "{\n    \"manufacturer\": \"magiclick\",\n    \"type\": \"magiclick-2p4\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"magiclick-2p4\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/magiclick/2p5/config.json",
+      "git_blob_sha1": "5d6df96b1c92517f604811a4ba7b698998e8cdbf",
+      "content": "{\n    \"manufacturer\": \"magiclick\",\n    \"type\": \"magiclick-2p5\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"magiclick-2p5\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/magiclick/c3/config.json",
+      "git_blob_sha1": "17a2c06950bd54f29b4c08b85f13728510c0653a",
+      "content": "{\n    \"manufacturer\": \"magiclick\",\n    \"type\": \"magiclick-c3\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"magiclick-c3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_WAKE_WORD_DISABLED=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/magiclick/c3-v2/config.json",
+      "git_blob_sha1": "74dc0b4a42f3b23ad07d3b74cf436d5703f2fdb9",
+      "content": "{\n    \"manufacturer\": \"magiclick\",\n    \"type\": \"magiclick-c3-v2\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"magiclick-c3-v2\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_WAKE_WORD_DISABLED=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/maza-ai/esp32-s3/config.json",
+      "git_blob_sha1": "b6bc3ba0a587225484ef316a040f181a1957750c",
+      "content": "{\n    \"manufacturer\": \"maza-ai\",\n    \"type\": \"maza-ai-esp32-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"maza-ai-esp32-s3\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/maza-ai/esp32-s31/config.json",
+      "git_blob_sha1": "8d782bb0e7f4b11187f4fa461d90975d7ae72910",
+      "content": "{\n    \"manufacturer\": \"maza-ai\",\n    \"type\": \"maza-ai-esp32-s31\",\n    \"target\": \"esp32s31\",\n    \"preview\": true,\n    \"builds\": [\n        {\n            \"name\": \"maza-ai-esp32-s31\",\n            \"idf_version\": \">=6.1\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/minsi-k08-dual/config.json",
+      "git_blob_sha1": "3035e21ed9ad9e026988a23d98a6f858e022c2a7",
+      "content": "{\n    \"type\": \"minsi-k08-dual\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"minsi-k08-dual\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/mixgo-nova/config.json",
+      "git_blob_sha1": "10375d0a6223e83c51b5e15430e9549cb62da21d",
+      "content": "{\n    \"type\": \"mixgo-nova\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"mixgo-nova\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_LCD_ST7735_128X160=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/movecall/cuican-esp32s3/config.json",
+      "git_blob_sha1": "c774620610202bf2384e31bc908879112251c812",
+      "content": "{\n    \"manufacturer\": \"movecall\",\n    \"type\": \"movecall-cuican-esp32s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"movecall-cuican-esp32s3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_COMPILER_OPTIMIZATION_SIZE=y\"  \n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/movecall/moji-esp32s3/config.json",
+      "git_blob_sha1": "9149852054d33e2bbb0032b56f9215a1dd2fa07d",
+      "content": "{\n    \"manufacturer\": \"movecall\",\n    \"type\": \"movecall-moji-esp32s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"movecall-moji-esp32s3\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/movecall/moji2-esp32c5/config.json",
+      "git_blob_sha1": "c45f66d14221891639e9dae7ba8afead00b90360",
+      "content": "{\n    \"manufacturer\": \"movecall\",\n    \"type\": \"movecall-moji2-esp32c5\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"movecall-moji2-esp32c5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_SPIRAM_SPEED_80M=y\",\n                \"CONFIG_SPI_FLASH_FREQ_LIMIT_C5_240MHZ=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-abs-2.0/config.json",
+      "git_blob_sha1": "9137f3114ff65c54834f01c0a7bc271ac8ebe155",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-abs-2.0\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-abs-2.0\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-0.85tft-ml307/config.json",
+      "git_blob_sha1": "b14a92e737a677a8c12404f09bbb4f4250a91812",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-0.85tft-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-0.85tft-ml307\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-0.85tft-wifi/config.json",
+      "git_blob_sha1": "7cba2534154483c176fd0cc0ac21ba04658d9260",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-0.85tft-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-0.85tft-wifi\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-0.96oled-ml307/config.json",
+      "git_blob_sha1": "d578171ad7524a2d7bba2959ba23ac772ef5ca29",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-0.96oled-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-0.96oled-ml307\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-0.96oled-wifi/config.json",
+      "git_blob_sha1": "3845d28ad5e65a9bf69e842e8763a889fa9a6968",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-0.96oled-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-0.96oled-wifi\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-1.54tft-ml307/config.json",
+      "git_blob_sha1": "6c99e3f2d63f01db19c535c50d012854c894d5d9",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-1.54tft-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-1.54tft-ml307\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-cube-1.54tft-wifi/config.json",
+      "git_blob_sha1": "41c73ae545105b1442d2798448fb654de6e8dd4f",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-cube-1.54tft-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-cube-1.54tft-wifi\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nologo/xingzhi-metal-1.54-wifi/config.json",
+      "git_blob_sha1": "61a94bb4bc8b3db5a058770519f9cccc8d53c881",
+      "content": "{\n    \"manufacturer\": \"nologo\",\n    \"type\": \"xingzhi-metal-1.54-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xingzhi-metal-1.54-wifi\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/nulllab-ai-vox-v3/config.json",
+      "git_blob_sha1": "cfc69aa81053d43707335dd861fb6bb28e458c8c",
+      "content": "{\n    \"type\": \"nulllab-ai-vox-v3\",\n  \"target\": \"esp32s3\",\n  \"builds\": [\n    {\n      \"name\": \"nulllab-ai-vox-v3\",\n      \"sdkconfig_append\": [\"CONFIG_ESP_CONSOLE_NONE=y\"]\n    }\n  ]\n}\n"
+    },
+    {
+      "path": "main/boards/otto-robot/config.json",
+      "git_blob_sha1": "b9cbc2d8b0788c783c776a8c64c19eeeb1be1c54",
+      "content": "{\n    \"type\": \"otto-robot\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"otto-robot\",\n            \"build_options\": {\n                \"camera_hmirror\": true,\n                \"camera_vflip\": true\n            },\n            \"sdkconfig_append\": [\n                \"CONFIG_HTTPD_WS_SUPPORT=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV3660=y\",\n                \"CONFIG_GC2145_SUPPORT=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/quandong/esp32-s3-qspi-3.5/config.json",
+      "git_blob_sha1": "87ec25a405261b36b1f9d302ee3431436f589513",
+      "content": "{\n    \"manufacturer\": \"quandong\",\n    \"type\": \"esp32-s3-qspi-3.5\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-qspi-3.5\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/quandong/esp32-s3-spi-2.8/config.json",
+      "git_blob_sha1": "9dc4c7ba1185315e31abc929b0a94f856524c776",
+      "content": "{\n    \"manufacturer\": \"quandong\",\n    \"type\": \"quandong-s3-dev\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"quandong-s3-dev\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/quandong/esp32-s3-spi-4.0/config.json",
+      "git_blob_sha1": "fd9f3d5cf751405af5dadfd3389905de78165cba",
+      "content": "{\n    \"manufacturer\": \"quandong\",\n    \"type\": \"esp32-s3-spi-4.0\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-spi-4.0\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/rymcu/bigsmart/config.json",
+      "git_blob_sha1": "79244ffa6051287b70f39761745c3ac741845030",
+      "content": "{\n    \"manufacturer\": \"rymcu\",\n    \"type\": \"bigsmart\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"rymcu-bigsmart\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/seeed/xiao-esp32s3-respeaker-xvf3800/config.json",
+      "git_blob_sha1": "9c3cd0453c59d9b36c62d32a6bd2bcf3afb4f351",
+      "content": "{\n    \"type\": \"xiao-esp32s3-respeaker-xvf3800\",\n    \"manufacturer\": \"seeed\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"xiao-esp32s3-respeaker-xvf3800\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_SEEED_XIAO_ESP32S3_RESPEAKER_XVF3800=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        },\n        {\n            \"name\": \"xiao-esp32s3-respeaker-flex-circular-48k\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_SEEED_XIAO_ESP32S3_RESPEAKER_XVF3800=y\",\n                \"CONFIG_RESPEAKER_I2S_EXTERNAL_CLOCK_48K=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/sensecap-watcher/config.json",
+      "git_blob_sha1": "3ff0ee4c430478506b54cbb255527dba76384b87",
+      "content": "{\n    \"type\": \"sensecap-watcher\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"sensecap-watcher\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/32m.csv\\\"\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_ESPTOOLPY_FLASH_MODE_AUTO_DETECT=n\",\n                \"CONFIG_IDF_EXPERIMENTAL_FEATURES=y\",\n                \"CONFIG_FREERTOS_HZ=1000\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/spotpear/sp-esp32-s3-1.28-box/config.json",
+      "git_blob_sha1": "c7e2fb58b66bd5bb771e939e244cd0a67425c035",
+      "content": "{\n    \"manufacturer\": \"spotpear\",\n    \"type\": \"sp-esp32-s3-1.28-box\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"sp-esp32-s3-1.28-box\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/spotpear/sp-esp32-s3-1.54-muma/config.json",
+      "git_blob_sha1": "4c5a0071394988e6f708714605d9a14c4a3a9a96",
+      "content": "{\n    \"manufacturer\": \"spotpear\",\n    \"type\": \"sp-esp32-s3-1.54-muma\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"sp-esp32-s3-1.54-muma\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/surfer-c3-1.14tft/config.json",
+      "git_blob_sha1": "9e811b30d36c87b5e8283d66ec824ad617a6f802",
+      "content": "{\n    \"type\": \"surfer-c3-1.14tft\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"surfer-c3-1.14tft\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/taiji-pi-s3/config.json",
+      "git_blob_sha1": "ca4742cc0e19825ce18335a4e781e9402b0adbb9",
+      "content": "{\n    \"type\": \"taiji-pi-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"taiji-pi-s3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y\",\n                \"CONFIG_TAIJIPAI_I2S_TYPE_STD=y\"\n            ]\n        },\n        {\n            \"name\": \"taiji-pi-s3-pdm\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y\",\n                \"CONFIG_TAIJIPAI_I2S_TYPE_PDM=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-1.69/config.json",
+      "git_blob_sha1": "b9d0c722879a6ff10507fc61bff25d657eae6920",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c5-touch-lcd-1.69\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c5-touch-lcd-1.69\",\n            \"sdkconfig_append\": [\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_SPIRAM_SPEED_80M=y\",\n                \"CONFIG_SPI_FLASH_FREQ_LIMIT_C5_240MHZ=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-2.8/config.json",
+      "git_blob_sha1": "e21900de9c84643e5f8533c91e269dfbc3883ef6",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c5-touch-lcd-2.8\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c5-touch-lcd-2.8\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_SPIRAM_SPEED_80M=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-3.5/config.json",
+      "git_blob_sha1": "b2e9c19f06b5c0b0d72730e4e1b570126d4258bd",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c5-touch-lcd-3.5\",\n    \"target\": \"esp32c5\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c5-touch-lcd-3.5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM=y\",\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_SPIRAM_SPEED_80M=y\",\n                \"CONFIG_XPOWERS_ESP_IDF_NEW_API=y\",\n                \"CONFIG_ESP_VIDEO_ENABLE_SPI_VIDEO_DEVICE=y\",\n                \"CONFIG_CAM_CTLR_SPI_ENABLE_PARLIO=y\",\n                \"CONFIG_CAMERA_BF3901=y\",\n                \"CONFIG_CAMERA_BF3901_AUTO_DETECT_SPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_BF3901_SPI_YUV422_240X320_15FPS=n\",\n                \"CONFIG_CAMERA_BF3901_SPI2_YUV422_YUYV_240X320_18FPS=y\",\n                \"CONFIG_CAMERA_BF3901_SPI2_DEFAULT_FMT_YUV422_YUYV_240X320_18FPS=y\",\n                \"CONFIG_CAMERA_SENSOR_XCLK_INPUT_24M=y\",\n                \"CONFIG_CAMERA_XCLK_USE_LEDC=y\",\n                \"CONFIG_MBEDTLS_HARDWARE_AES=n\",\n                \"CONFIG_MBEDTLS_HARDWARE_SHA=n\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-epaper-1.54/config.json",
+      "git_blob_sha1": "889656f9d95740070821b387235e1ab7bf8915dc",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-epaper-1.54\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-epaper-1.54\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-lcd-0.85/config.json",
+      "git_blob_sha1": "31aa710594ef97726a2faf5bb9bd0e03d7a1e072",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-lcd-0.85\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-lcd-0.85\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-lcd-1.69/config.json",
+      "git_blob_sha1": "7725244188735e597f3918238a82cf72395f2f11",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-lcd-1.69\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-lcd-1.69\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-1.32/config.json",
+      "git_blob_sha1": "27e37b2c573bc3f0db68342dc22c54276c82dafe",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-1.32\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-1.32\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-1.43/config.json",
+      "git_blob_sha1": "56b319fef7eac03103c5a7fe2bd3328250d51367",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-1.43\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-1.43\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-1.8/config.json",
+      "git_blob_sha1": "76fdc80ac98bb42ab6603b55cdb1945c5599045c",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-1.8\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-1.8\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-1.8-v2/config.json",
+      "git_blob_sha1": "7c11865323ab0d4daf3c2a26bdc5ccd9534b9ab0",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-1.8-v2\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-1.8-v2\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-2.06/config.json",
+      "git_blob_sha1": "fcd29f9e62bdfd29c39676ba8b478b422c4e80ba",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-2.06\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-2.06\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-amoled-2.16/config.json",
+      "git_blob_sha1": "908a5d502d491c2680f8af3899b90df70414bbd0",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-amoled-2.16\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-amoled-2.16\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEFAULT_MESSAGE_STYLE=y\",\n                \"CONFIG_USE_MULTILINE_CHAT_MESSAGE=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-lcd-1.54/config.json",
+      "git_blob_sha1": "448f31b8a82ded2293a889fece3a78d4d5b17b99",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-lcd-1.54\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-lcd-1.54\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-lcd-1.83/config.json",
+      "git_blob_sha1": "b8842bd2c8f78d806bfe1548516945441227d01e",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-lcd-1.83\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-lcd-1.83\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c6-touch-lcd-2.8/config.json",
+      "git_blob_sha1": "5d10bfd9ea659d7735c481bb983d55ab4fcfef03",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-c6-touch-lcd-2.8\",\n    \"target\": \"esp32c6\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-c6-touch-lcd-2.8\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-p4-nano/config.json",
+      "git_blob_sha1": "3234597864d2580c9571efbc4cd6b3dc03962c3b",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-p4-nano\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-p4-nano-10.1-a\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-nano-10.1-a\",\n            \"legacy_names\": [\"esp32-p4-nano-10.1-a-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.json",
+      "git_blob_sha1": "cabfac7710035e37de053e7d9c084d522bb48d09",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-p4-wifi6-touch-lcd\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-4b\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-4b\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-4b-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-4.3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-4.3\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-4.3-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-5\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-5-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-7b\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/32m.csv\\\"\",\n                \"CONFIG_ESPTOOLPY_FLASH_MODE_AUTO_DETECT=n\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-7b\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-7b-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/32m.csv\\\"\",\n                \"CONFIG_ESPTOOLPY_FLASH_MODE_AUTO_DETECT=n\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-3.4c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-3.4c\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-3.4c-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-4c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-4c\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-4c-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-7\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-7\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-7-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-8\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-8\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-8-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-10.1\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-10.1\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-10.1-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5647_MIPI_RAW8_800X800_50FPS=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd-3.5/config.json",
+      "git_blob_sha1": "51cc16690af832e73a3a5022dfcdcb7d5e6aae4d",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-p4-wifi6-touch-lcd-3.5\",\n    \"target\": \"esp32p4\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-p4-wifi6-touch-lcd-3.5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\",\n                \"CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y\",\n                \"CONFIG_ESP32P4_REV_MIN_100=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-p4x-wifi6-touch-lcd-3.5\",\n            \"legacy_names\": [\"esp32-p4-wifi6-touch-lcd-3.5-p4x\"],\n            \"sdkconfig_append\": [\n                \"CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=0\",\n                \"CONFIG_BOOTLOADER_CACHE_32BIT_ADDR_QUAD_FLASH=y\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5=y\",\n                \"CONFIG_CAMERA_OV5647=y\",\n                \"CONFIG_CAMERA_OV5647_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y\",\n                \"CONFIG_XIAOZHI_ENABLE_CAMERA_ENDIANNESS_SWAP=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-audio-board/config.json",
+      "git_blob_sha1": "1e69597cc0478c43a4d37e2b5fdcac320dfa09a2",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-audio-board\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-audio-board\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_640X480_6FPS=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_IF_FORMAT_INDEX_DEFAULT=1\",\n                \"CONFIG_CAMERA_OV5640=y\",\n                \"CONFIG_CAMERA_OV5640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_YUV422_800X600_10FPS=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_IF_FORMAT_INDEX_DEFAULT=0\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-cam/config.json",
+      "git_blob_sha1": "c7a217c42f61eff0b408561ef33be06139eed279",
+      "content": "{\n\"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-cam\",\n\"target\": \"esp32s3\",\n\"builds\": [\n    {\n        \"name\": \"esp32-s3-cam-2\",\n        \"build_options\": {\n            \"camera_hmirror\": false,\n            \"camera_vflip\": true\n        },\n        \"sdkconfig_append\": [\n            \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX=y\",\n            \"CONFIG_USE_DEVICE_AEC=y\",\n            \"CONFIG_BSP_LCD_SIZE_2INCH=y\"\n        ]\n    },\n    {\n        \"name\": \"esp32-s3-cam-2.8\",\n        \"build_options\": {\n            \"camera_hmirror\": false,\n            \"camera_vflip\": true\n        },\n        \"sdkconfig_append\": [\n            \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX=y\",\n            \"CONFIG_USE_DEVICE_AEC=y\",\n            \"CONFIG_BSP_LCD_SIZE_2_8INCH=y\"\n        ]\n    },\n    {\n        \"name\": \"esp32-s3-cam-3.5\",\n        \"build_options\": {\n            \"camera_hmirror\": false,\n            \"camera_vflip\": true\n        },\n        \"sdkconfig_append\": [\n            \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX=y\",\n            \"CONFIG_USE_DEVICE_AEC=y\",\n            \"CONFIG_BSP_LCD_SIZE_3_5INCH=y\"\n        ]\n    },\n    {\n        \"name\": \"esp32-s3-cam-1.83\",\n        \"build_options\": {\n            \"camera_hmirror\": false,\n            \"camera_vflip\": true\n        },\n        \"sdkconfig_append\": [\n            \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX=y\",\n            \"CONFIG_USE_DEVICE_AEC=y\",\n            \"CONFIG_BSP_LCD_SIZE_1_83INCH=y\"\n        ]\n    }\n]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-epaper-1.54/config.json",
+      "git_blob_sha1": "8c5e46bd211b674c9f41decfb480953117dc4ed9",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-epaper-1.54\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-epaper-1.54-v2\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_USE_MULTILINE_CHAT_MESSAGE=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-s3-epaper-1.54-v1\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1=y\",\n                \"CONFIG_SPIRAM_MODE_QUAD=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/4m.csv\\\"\",\n                \"CONFIG_USE_MULTILINE_CHAT_MESSAGE=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-epaper-3.97/config.json",
+      "git_blob_sha1": "1a4016a58e02c3821755f8f65db2674514a7d308",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-epaper-3.97\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-epaper-3.97\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-lcd-0.85/config.json",
+      "git_blob_sha1": "23beb31f02d724913a6e43a60219c9ef955f335f",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-lcd-0.85\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-lcd-0.85\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-rgb-matrix/config.json",
+      "git_blob_sha1": "8976995867d25e48dcf152bba4c6d76e2db6ffef",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-rgb-matrix\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-rgb-matrix\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-rlcd-4.2/config.json",
+      "git_blob_sha1": "f6a9e769230f383eb60b1987a08c3c81f2ce31ea",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-rlcd-4.2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-rlcd-4.2\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-1.32/config.json",
+      "git_blob_sha1": "f6e8ba46687193b7794fd6561ede4d6ea55780c1",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-1.32\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.32\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-1.43c/config.json",
+      "git_blob_sha1": "ac5191a2c0960ab64399fe9e1498ca2c39751a7b",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-1.43c\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.43c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-1.75/config.json",
+      "git_blob_sha1": "8623b0cd05b79a0c6b8aef0f6f05829ceb7107d7",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-1.75\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.75\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75=y\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        },\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.75c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C=y\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-1.8/config.json",
+      "git_blob_sha1": "cb024ad44d739e9839a2465152d33467ec2bc718",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-1.8\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.8\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-1.8-v2/config.json",
+      "git_blob_sha1": "735d52702738fea1f7422b7bb23c360b24a8608c",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-1.8-v2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-1.8-v2\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-2.06/config.json",
+      "git_blob_sha1": "99f7bddb89d2074b08219da099930621ea431f8e",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-2.06\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-2.06\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-amoled-2.16/config.json",
+      "git_blob_sha1": "235109f22a13cd2a8be2b80f5b81d16ccbd986ac",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-amoled-2.16\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-amoled-2.16\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.46/config.json",
+      "git_blob_sha1": "af45cbcffa708da6792228a97f5b6006ef0dc392",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.46\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.46\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.54/config.json",
+      "git_blob_sha1": "fde48a88b57b277276e4a538559e6021b5eb1690",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.54\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.54\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.83/config.json",
+      "git_blob_sha1": "25e023ef2a3cedde1630e5d4c7115c9a58c36bf9",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.83\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.83\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.85/config.json",
+      "git_blob_sha1": "e5ea9ae1204c5c5dd33f465974d4d9f04c11d07f",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.85\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.85\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.85b/config.json",
+      "git_blob_sha1": "5fc79d5c8fa4d3dfdaf0241abf15b80394da0b9e",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.85b\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.85b\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-1.85c/config.json",
+      "git_blob_sha1": "c72f4e0bfec4cd98d6b867267b766c094008efb1",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-1.85c\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-1.85c\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-3.49/config.json",
+      "git_blob_sha1": "a274ca78652c904e2cbcc230f082054473418954",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-3.49\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-3.49\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-3.49-v2/config.json",
+      "git_blob_sha1": "72549a4ff680b763bbaddb795fe684d6494d7249",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-3.49-v2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-3.49-v2\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-3.5/config.json",
+      "git_blob_sha1": "5544b88d5e99290c105494388d28f4d150bc8911",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-3.5\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-3.5\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_640X480_6FPS=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_IF_FORMAT_INDEX_DEFAULT=1\",\n                \"CONFIG_CAMERA_OV5640=y\",\n                \"CONFIG_CAMERA_OV5640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_YUV422_800X600_10FPS=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_IF_FORMAT_INDEX_DEFAULT=0\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-3.5b/config.json",
+      "git_blob_sha1": "3d2d452f94600d99e781a5ebbc02cdeac4b2563d",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-3.5b\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-3.5b\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=y\",\n                \"CONFIG_CAMERA_OV2640=y\",\n                \"CONFIG_CAMERA_OV2640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_YUV422_640X480_6FPS=y\",\n                \"CONFIG_CAMERA_OV2640_DVP_IF_FORMAT_INDEX_DEFAULT=1\",\n                \"CONFIG_CAMERA_OV5640=y\",\n                \"CONFIG_CAMERA_OV5640_AUTO_DETECT_DVP_INTERFACE_SENSOR=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_YUV422_800X600_10FPS=y\",\n                \"CONFIG_CAMERA_OV5640_DVP_IF_FORMAT_INDEX_DEFAULT=0\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-4.3c/config.json",
+      "git_blob_sha1": "5cfd5e97086f0002d6438d323ee68919734e3f79",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-4.3c\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-4.3c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C=y\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y\",\n                \"CONFIG_SPIRAM_RODATA=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-4b/config.json",
+      "git_blob_sha1": "42fbf22ff03cd927f7bc23ce66e859ba601b6967",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-4b\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-4b\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-s3-touch-lcd-7c/config.json",
+      "git_blob_sha1": "de53019370874127cae3e5f0e8ca4f92d3309837",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-s3-touch-lcd-7c\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-s3-touch-lcd-7c\",\n            \"sdkconfig_append\": [\n                \"CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C=y\",\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_32MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/32m.csv\\\"\",\n                \"CONFIG_USE_DEVICE_AEC=y\",\n                \"CONFIG_SPIRAM_FETCH_INSTRUCTIONS=y\",\n                \"CONFIG_SPIRAM_RODATA=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-touch-lcd-3.5/config.json",
+      "git_blob_sha1": "9c9c386335a2d6e8ddc9ead9b1cb2601fc6ef9b3",
+      "content": "{\n    \"manufacturer\": \"waveshare\",\n    \"type\": \"esp32-touch-lcd-3.5\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-touch-lcd-3.5\"\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/wdmomo/esp32-cgc/config.json",
+      "git_blob_sha1": "79b0acfefbc6e3478af4186fe237a08b579d5cda",
+      "content": "{\n    \"manufacturer\": \"wdmomo\",\n    \"type\": \"esp32-cgc\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-cgc\",\n            \"sdkconfig_append\": [\n                \"CONFIG_LCD_ST7735_128X128=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/wdmomo/esp32-cgc-144/config.json",
+      "git_blob_sha1": "40afb67d2bef1347f348156c5f176726a6a56b00",
+      "content": "{\n    \"manufacturer\": \"wdmomo\",\n    \"type\": \"esp32-cgc-144\",\n    \"target\": \"esp32\",\n    \"builds\": [\n        {\n            \"name\": \"esp32-cgc-144\",\n            \"sdkconfig_append\": [\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/wk-esp32s3-dev/config.json",
+      "git_blob_sha1": "0bfe6b90d0dab90e11b8b57865f54f9782d795c9",
+      "content": "{\n    \"type\": \"wk-esp32s3-dev\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"wk-esp32s3-dev\"\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/xmini/c3/config.json",
+      "git_blob_sha1": "5f6dd87baea456cd003def5957110c4942f19392",
+      "content": "{\n    \"manufacturer\": \"xmini\",\n    \"type\": \"xmini-c3\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"xmini-c3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/xmini/c3-4g/config.json",
+      "git_blob_sha1": "f8d79f36e78e5a2524dc0a51a411000cfac882f2",
+      "content": "{\n    \"manufacturer\": \"xmini\",\n    \"type\": \"xmini-c3-4g\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"xmini-c3-4g\",\n            \"sdkconfig_append\": [\n                \"CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y\",\n                \"CONFIG_PARTITION_TABLE_CUSTOM_FILENAME=\\\"partitions/v2/8m.csv\\\"\",\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/xmini/c3-v3/config.json",
+      "git_blob_sha1": "5c1bb9f5086d3f624afc28d4a5cbc1e7f0105df0",
+      "content": "{\n    \"manufacturer\": \"xmini\",\n    \"type\": \"xmini-c3-v3\",\n    \"target\": \"esp32c3\",\n    \"builds\": [\n        {\n            \"name\": \"xmini-c3-v3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_PM_ENABLE=y\",\n                \"CONFIG_FREERTOS_USE_TICKLESS_IDLE=y\",\n                \"CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y\"\n            ]\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/xorigin/aipi-lite/config.json",
+      "git_blob_sha1": "5e1d8272bda8cb2666bdca98e46b03c4a987b0d4",
+      "content": "{\n    \"manufacturer\": \"xorigin\",\n    \"type\": \"aipi-lite\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"aipi-lite\"\n        }\n    ]\n}\n"
+    },
+    {
+      "path": "main/boards/yunliao-s3/config.json",
+      "git_blob_sha1": "69bf9b8b918589e09d28ac959d87b828f6969322",
+      "content": "{\n    \"type\": \"yunliao-s3\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"yunliao-s3\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/zectrix/zectrix-s3-epaper-4.2/config.json",
+      "git_blob_sha1": "f55ea0554a090d7a11f6380b505ae30aa2e195ee",
+      "content": "{\n    \"manufacturer\": \"zectrix\",\n    \"type\": \"zectrix-s3-epaper-4.2\",\n    \"target\": \"esp32s3\",\n    \"builds\": [{\n        \"name\": \"zectrix-s3-epaper-4.2\",\n        \"sdkconfig_append\": [\n            \"CONFIG_USE_WECHAT_MESSAGE_STYLE=n\",\n            \"CONFIG_USE_MULTILINE_CHAT_MESSAGE=y\"\n        ]\n    }]\n}\n"
+    },
+    {
+      "path": "main/boards/zhengchen/1.54tft-ml307/config.json",
+      "git_blob_sha1": "e8aac196bf893471a4c2dd11f85a7731e3697c72",
+      "content": "{\n    \"manufacturer\": \"zhengchen\",\n    \"type\": \"zhengchen-1.54tft-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"zhengchen-1.54tft-ml307\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/zhengchen/1.54tft-wifi/config.json",
+      "git_blob_sha1": "c10d0e9efb614cd7ce98cf41b9744704d3ec0b21",
+      "content": "{\n    \"manufacturer\": \"zhengchen\",\n    \"type\": \"zhengchen-1.54tft-wifi\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"zhengchen-1.54tft-wifi\",\n            \"sdkconfig_append\": []\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/zhengchen/cam/config.json",
+      "git_blob_sha1": "58672182e733e3ddd818707568ea68e29c7df25d",
+      "content": "{\n    \"manufacturer\": \"zhengchen\",\n    \"type\": \"zhengchen-cam\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"zhengchen-cam\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\",\n\t\t\t\t\"CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=48\",\n\t\t\t\t\"CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=32\",\n\t\t\t\t\"CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_0=n\",\n\t\t\t\t\"CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_1=y\",\n\t\t\t\t\"CONFIG_LV_USE_FONT_COMPRESSED=y\",\n\t\t\t\t\"CONFIG_LV_USE_FONT_PLACEHOLDER=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/zhengchen/cam-ml307/config.json",
+      "git_blob_sha1": "04505ef53a1439d1d622a6a42003692dabb14ec5",
+      "content": "{\n    \"manufacturer\": \"zhengchen\",\n    \"type\": \"zhengchen-cam-ml307\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"zhengchen-cam-ml307\",\n            \"sdkconfig_append\": [\n                \"CONFIG_USE_DEVICE_AEC=y\",\n\t\t\t\t\"CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=48\",\n\t\t\t\t\"CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=32\",\n\t\t\t\t\"CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_0=n\",\n\t\t\t\t\"CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_1=y\",\n\t\t\t\t\"CONFIG_LV_USE_FONT_COMPRESSED=y\",\n\t\t\t\t\"CONFIG_LV_USE_FONT_PLACEHOLDER=y\"\n            ]\n        }\n    ]\n}"
+    },
+    {
+      "path": "main/boards/m5stack/chain-captain/config.json",
+      "git_blob_sha1": "34b908f8223fa9e172742497971218dde4f9f9ec",
+      "content": "{\n    \"manufacturer\": \"m5stack\",\n    \"type\": \"m5stack-chain-captain\",\n    \"target\": \"esp32s3\",\n    \"builds\": [\n        {\n            \"name\": \"m5stack-chain-captain\"\n        }\n    ]\n}\n"
+    }
+  ]
+}

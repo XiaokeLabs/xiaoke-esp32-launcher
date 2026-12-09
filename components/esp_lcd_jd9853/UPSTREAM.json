@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "Apache-2.0",
+  "source": "waveshare/esp32-s3-audio-board/esp_lcd_jd9853.c",
+  "source_sha256": "91ec0b377a33676cd4ba96505bd6e77c079d34458ec5b19f0d414fbce6f67a53",
+  "modifications": [
+    "IDF 6 split dependency CMake",
+    "propagate asynchronous color submission failure instead of returning success"
+  ]
+}

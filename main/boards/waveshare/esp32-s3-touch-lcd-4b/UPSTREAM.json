@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source": "waveshare/esp32-s3-touch-lcd-4b/esp32-s3-touch-lcd-4b.cc",
+  "source_sha256": "37b82adaba931aff8ec139a876addf1bc1c9ecc9faad8e75569e1c2061a068aa",
+  "license": "MIT",
+  "local_changes": [
+    "retain only native ST7701 initialization table in standard C++ constants",
+    "Base keeps microphone LDO disabled"
+  ]
+}

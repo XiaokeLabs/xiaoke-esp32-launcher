@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/lewisxhe/SensorLib",
+  "commit": "dff98e79753dedd7ba709d1e92d71b4353c55005",
+  "source": "src/touch/TouchDrvCST226.cpp",
+  "sha256": "f05cea8bd146ba2d0cea49ac17562350a57233181dd08ccbb51f305c508922f5",
+  "license": "MIT",
+  "local_changes": [
+    "native ESP-IDF touch integration; no Arduino/HAL dependency",
+    "bounded single-contact parsing and raw-coordinate validation",
+    "no shared interrupt registration or auxiliary tasks",
+    "always leave command mode after firmware check"
+  ]
+}

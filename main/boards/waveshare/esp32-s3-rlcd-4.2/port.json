@@ -1,0 +1,102 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-rlcd-4.2",
+  "variants": [
+    "esp32-s3-rlcd-4.2"
+  ],
+  "target": "esp32s3",
+  "display": "rlcd",
+  "display_config": {
+    "type": "esp32-s3-rlcd-4.2",
+    "width": 400,
+    "height": 300,
+    "mosi": 12,
+    "sclk": 11,
+    "cs": 40,
+    "dc": 5,
+    "reset": 41,
+    "clock_hz": 40000000
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "rlcd",
+    "width": 400,
+    "height": 300,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false,
+    "physical_width": 400,
+    "physical_height": 300,
+    "monochrome": true
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "amplifier_gpio": 46,
+    "amplifier_enabled": false
+  },
+  "power_outputs": [],
+  "refresh": {
+    "mode": "native-packed-full-frame",
+    "bytes": 15000,
+    "extra_pixel_lookup_tables": false,
+    "te_pin": 6,
+    "te_interrupt_used": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-rlcd-4.2": {
+        "codec": "Es8311",
+        "sda": 13,
+        "scl": 14,
+        "mclk": 16,
+        "bclk": 9,
+        "ws": 45,
+        "dout": 8,
+        "din": 10,
+        "pa": 46,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution.git",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "version": "2.0.3",
+  "license": "Apache-2.0",
+  "files": {
+    "esp_lcd_st7701_mipi.c": "c10b2b35a20207d65cc1d02d2dc4553c8e6fe4cfb8b25ba924aa52dae555760f",
+    "esp_lcd_st7701.c": "ce356f0d44bce2cebd380d0fb7974b377a2bb686d843fe2636f6bba87dd19ef3",
+    "esp_lcd_st7701_rgb.c": "21ae07bfac468c58258ef0ef5c3319450d0eb5d00778a84bd7d4ea249f110c9c",
+    "include/esp_lcd_st7701.h": "88d7139a984ad23e06fa7b279d21c300b958d55313512108c2e7efeab86feaeb",
+    "priv_include/esp_lcd_st7701_interface.h": "aae70a54994b6963f6b9e432b4ea53a5a414448c072734f580caa3b3c0181a62",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "local_changes": [
+    "IDF6 split GPIO dependencies and explicit version macros; P4-only discovery",
+    "P4-only factory dispatch excludes unused RGB transport; only native MIPI implementation is linked"
+  ]
+}

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小壳 · 逐元素审核</title>
+<style>
+:root{color-scheme:light dark;font:15px/1.5 system-ui,sans-serif}body{max-width:1440px;margin:auto;padding:24px}h1{font-size:24px;margin:0 0 8px}h2{font-size:16px;margin:0 0 12px}nav,.screens{display:grid;gap:14px;margin:16px 0}nav{grid-template-columns:repeat(3,minmax(0,1fr))}.screens{grid-template-columns:1fr 1fr}label{display:grid;gap:4px}select,button{font:inherit;min-width:0;padding:5px 7px}article{border:1px solid GrayText;border-radius:10px;padding:14px;min-width:0}img{display:block;max-width:100%;height:auto;image-rendering:pixelated}img[hidden],p[hidden]{display:none}summary{cursor:pointer}.modes{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.modes button[aria-pressed="true"]{font-weight:650}.deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:12px;margin-top:14px}.deck a{color:inherit;text-decoration:none;display:grid;gap:8px;outline-offset:3px}.deck a:hover span{text-decoration:underline}.deck img{max-height:320px;object-fit:contain;object-position:left top}.deck-controls{display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap}[hidden]{display:none!important}pre{white-space:pre-wrap;overflow-wrap:anywhere}p{margin:6px 0 12px}.muted{opacity:.8}.round{clip-path:circle(50%)}@media(max-width:700px){body{padding:12px}nav{grid-template-columns:repeat(2,minmax(0,1fr))}.screens{grid-template-columns:1fr}}
+.review-nav{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:14px}
+.review-nav [role="group"]{display:flex;align-items:center;gap:8px}
+.review-nav button{min-height:36px;padding-inline:10px}
+.review-nav span{min-width:7em;text-align:center;font-variant-numeric:tabular-nums}
+.review-nav small{opacity:.8}
+</style>
+</head>
+<body>
+<h1>小壳 · 逐元素审核</h1>
+<p id="coverage"></p>
+<p>右侧为正式渲染代码的宿主帧。结构检查使用对应状态的参考图。「规格内调整」附规格依据。缺少新版参考的状态可在「全部」中查看。</p>
+<p><a href="reference/apple-system.html?v=2b8ec3cb3b11">原始参考</a> · <a href="boards.csv">板型与页面模式 CSV</a> · <a href="reference-pages.csv">简体逐帧结构记录</a> · <a id="locale-report" href="localized-layout.csv" hidden>其余语言布局记录</a><span id="locale-divider" hidden> · </span><a href="summary.json">原始结构汇总</a> · <a href="firmware.json">固件与许可核验</a></p>
+<p id="spec-review" hidden><a id="spec-report">逐条规格复核</a></p>
+<nav>
+<label>分辨率与触控<select id="size"></select></label>
+<label>板型<select id="board"></select></label>
+<label id="input-filter" hidden>运行时输入<select id="runtime-input"></select></label>
+<label>配色<select id="theme"></select></label>
+<label id="page-filter">页面<select id="scene"></select></label>
+<label id="screen-filter">分页与焦点<select id="part"></select></label>
+<label>固件语言<select id="locale"></select></label>
+<label>核对范围<select id="review-filter"><option value="all">全部</option><option value="open">待复核与缺帧</option></select></label>
+<label>放大<select id="scale"><option value="1">原生</option><option value="2">2×</option><option value="4">4×</option></select></label>
+</nav>
+<div class="modes">
+<button type="button" id="compare" aria-pressed="true">逐页对照</button>
+<button type="button" id="show-all" aria-pressed="false">全部正式渲染帧</button>
+</div>
+<div id="review-nav" class="review-nav" aria-label="逐页对照翻页">
+  <div role="group" aria-label="按页面切换">
+    <button type="button" id="prev-page">上一页</button>
+    <span id="page-position"></span>
+    <button type="button" id="next-page">下一页</button>
+  </div>
+  <div role="group" aria-label="按屏顺序浏览">
+    <button type="button" id="prev-screen">上一屏</button>
+    <span id="screen-position" aria-live="polite"></span>
+    <button type="button" id="next-screen">下一屏</button>
+  </div>
+  <small>可用 ← / → 逐屏浏览。当前页看完后自动进入下一页。</small>
+</div>
+<p id="result"></p><p id="config" class="muted"></p>
+<details id="spec-frame" hidden><summary>本帧规格依据</summary><pre id="spec-evidence"></pre></details>
+<div id="deck-controls" class="deck-controls" hidden>
+<label>搜索画面<input id="frame-search" type="search" placeholder="我的、安装、配网"></label><p id="frame-count" aria-live="polite"></p>
+</div>
+<div id="deck" class="deck" hidden></div>
+<div id="screens" class="screens">
+<article><h2>参考页</h2><img id="reference" alt="参考页"><p id="reference-empty" hidden></p><details><summary>参考元素</summary><pre id="reference-elements"></pre></details></article>
+<article><h2>正式渲染器</h2><img id="actual" alt="正式渲染器宿主帧"><p id="actual-empty" hidden></p><details><summary>宿主帧元素坐标</summary><pre id="actual-elements"></pre></details></article>
+</div>
+<script>
+'use strict';
+const byId = id => document.getElementById(id);
+const [size,board,theme,scene,part,scale] = ['size','board','theme','scene','part','scale'].map(byId);
+const hash = new URLSearchParams(location.hash.slice(1));
+const source = 'reference/';
+const uri = path => path.split('/').map(encodeURIComponent).join('/');
+function choices(element, options, desired) {
+  element.replaceChildren(...options.map(([key,label]) => new Option(label,key)));
+  if (options.some(([key]) => key === desired)) element.value=desired;
+}
+async function start() {
+  const response=await fetch('checks.json');
+  if(!response.ok) throw new Error('读取逐帧数据失败');
+  const data=await response.json();
+  byId('spec-review').hidden=!data.spec_review;
+  if(data.spec_review)byId('spec-report').href=data.spec_review.path;
+  const audits=new Set(['有可比差异','缺对应帧','规格内调整 · 待补参考','规格调整验证失败']);
+  const checked=frame=>locale.value==='zh-CN'?frame?.spec_review:null;
+  const isOpen=frame=>{
+    const review=checked(frame);
+    if(review)return ['已证实违反规格','仍需同态参考或复核'].includes(review[0]);
+    const status=frame.localized_checks?.[locale.value]?.[0];
+    return audits.has(frame.state)||status==='有布局差异'||status==='此语言无同名分屏'||status==='规格状态检查失败';
+  };
+  const label=p=>p.size.join('×')+(p.touch?' 触控':' 非触控');
+  const group=new Map(), boards=new Map(), fallbacks=new Map();
+  for(const p of data.profiles){
+    if(p.fallback_for){fallbacks.set(p.fallback_for,p);continue;}
+    const id=label(p);
+    if(!group.has(id))group.set(id,[]);
+    group.get(id).push(p);
+    for(const id of Object.keys(p.boards))boards.set(id,p);
+  }
+  const locales=data.locales || ['zh-CN'];
+  byId('locale-report').hidden=byId('locale-divider').hidden=locales.length<2;
+  const locale=byId('locale'), runtimeInput=byId('runtime-input'), reviewFilter=byId('review-filter');
+  if(hash.get('filter')==='open')reviewFilter.value='open';
+  const localeNames=new Intl.DisplayNames(['zh-CN'], {type:'language'});
+  choices(locale,locales.map(code=>[code,localeNames.of(code)]),hash.get('locale')||'zh-CN');
+  const totals=data.spec_review?.results||data.totals;
+  byId('coverage').textContent=`${data.profiles.length} 组显示与实体输入 · ${boards.size} 个板型 · ${Object.entries(totals).map(([name,count])=>`${name} ${count.toLocaleString()}`).join(' · ')}`;
+  let epoch=0;
+  let showAll=hash.get('view')==='all';
+  const current=()=>{
+    const p=runtimeInput.value==='fallback'?fallbacks.get(board.value):boards.get(board.value);
+    return {p,mode:p.boards[board.value],renderTheme:theme.value==='mono'?'light':theme.value};
+  };
+  const info=()=>{
+    const {p,mode,renderTheme}=current();
+    return data.results[[p.id,mode,renderTheme].join('|')];
+  };
+  const frameSuffix=/ (page|focus) (\d+|reader)$/;
+  function previewFrames() {
+    const result=info();
+    return result.localized_scenes?.[locale.value]||result.extras;
+  }
+  function previewPage(name) {
+    return name.replace(frameSuffix,'');
+  }
+  function framesFor(key) {
+    if(!key.startsWith('@'))return info().scenes[key]||[];
+    const base=key.slice(1);
+    return previewFrames().filter(name=>previewPage(name)===base).map(name=>{
+      const suffix=name.match(frameSuffix);
+      const page=suffix?.[1]==='page'?Number(suffix[2]):1;
+      const focus=suffix?.[1]==='focus'&&suffix[2]!=='reader'?Number(suffix[2]):-1;
+      const reader=suffix?.[2]==='reader';
+      return {name,page,focus,reader,state:'正式渲染器状态',gaps:[]};
+    }).sort((a,b)=>a.page-b.page||Number(a.reader)-Number(b.reader)||a.focus-b.focus);
+  }
+  function paint(id,path,p,empty) {
+    const img=byId(id);
+    img.className=p.rounded?'round':'';
+    img.style.width=p.size[0]*Number(scale.value)+'px';
+    img.hidden=!path;
+    if (path) img.src=path;
+    else img.removeAttribute('src');
+    byId(id+'-empty').hidden=!!path;
+    byId(id+'-empty').textContent=empty;
+  }
+  function stateLink(params) {
+    const state=new URLSearchParams({board:board.value,theme:theme.value,scene:scene.value,part:part.value,scale:scale.value,locale:locale.value,input:runtimeInput.value,filter:reviewFilter.value});
+    for(const [key,value] of Object.entries(params))state.set(key,value);
+    return '#'+state;
+  }
+  function renderDeck(folder,p,available) {
+    const cur=info();
+    const frameIndex=new Map();
+    for (const [code,frames] of Object.entries(cur.scenes)) {
+      frames.forEach((frame,index)=>{
+        if(frame.name && !frameIndex.has(frame.name))
+          frameIndex.set(frame.name,{code,index,title:frame.label,part:frame.page,focus:frame.focus});
+      });
+    }
+    const ordered=[...frameIndex.keys()].filter(name=>!available||available.includes(name));
+    ordered.push(...(available||cur.extras).filter(name=>!frameIndex.has(name)));
+    const query=byId('frame-search').value.trim().toLowerCase();
+    const cards=[];
+    for(const name of ordered){
+      const item=frameIndex.get(name);
+      const title=item?[item.title,item.part>1?'第 '+item.part+' 屏':null,item.focus>=0?'焦点 '+(item.focus+1):null].filter(Boolean).join(' · '):name;
+      if(query && !(title+' '+name).toLowerCase().includes(query))continue;
+      const panel=document.createElement('article');
+      const link=document.createElement('a');
+      const nativeKey='@'+previewPage(name);
+      const [key,index]=item?[item.code,String(item.index)]:[nativeKey,String(framesFor(nativeKey).findIndex(frame=>frame.name===name))];
+      link.href=stateLink({scene:key,part:index,view:'compare',filter:'all'});
+      const image=document.createElement('img');
+      image.loading='lazy';
+      image.decoding='async';
+      image.alt=title;
+      image.width=p.size[0];
+      image.height=p.size[1];
+      image.style.width=Math.max(128,p.size[0]*Number(scale.value))+'px';
+      image.className=p.rounded?'round':'';
+      image.src=uri(folder+'/'+name+'.png');
+      const text=document.createElement('span');
+      text.textContent=title;
+      link.append(image,text);
+      panel.append(link);
+      cards.push(panel);
+    }
+    byId('deck').replaceChildren(...cards);
+    byId('frame-count').textContent=`${cards.length} / ${ordered.length} 张 · 含分页和焦点状态`;
+  }
+  function updateReviewNavigation() {
+    const page = scene.selectedIndex;
+    const screen = Math.max(0, part.selectedIndex);
+    const count = Math.max(1, part.options.length);
+    const firstPage = page <= 0;
+    const lastPage = page >= scene.options.length - 1;
+    byId('page-position').textContent = `页 ${page + 1} / ${scene.options.length}`;
+    byId('screen-position').textContent = `屏 ${screen + 1} / ${count}`;
+    byId('prev-page').disabled = firstPage;
+    byId('next-page').disabled = lastPage;
+    byId('prev-screen').disabled = firstPage && screen === 0;
+    byId('next-screen').disabled = lastPage && screen === count - 1;
+  }
+  function movePage(direction, openLastScreen = false) {
+    const target = scene.options[scene.selectedIndex + direction];
+    if (!target) return;
+    scene.value = target.value;
+    const frames=framesFor(scene.value);
+    const last=frames.findLastIndex(f=>reviewFilter.value!=='open'||isOpen(f));
+    changeScene(openLastScreen ? String(Math.max(0, last)) : '0');
+  }
+  function moveScreen(direction) {
+    const next = Math.max(0, part.selectedIndex) + direction;
+    if (part.options[next]) {
+      part.selectedIndex = next;
+      render();
+    } else {
+      movePage(direction, direction < 0);
+    }
+  }
+  function render() {
+    const sequence=++epoch;
+    const {p,mode}=current();
+    const frames=framesFor(scene.value);
+    const frame=frames[Number(part.value)];
+    const name=frame?.name ?? (scene.value.startsWith('@')?scene.value.slice(1):null);
+    const folder=locale.value==='zh-CN'?info().folder:info().folder.replace(/\/zh-CN$/, '/'+locale.value);
+    const available=locale.value==='zh-CN'?null:info().localized_scenes?.[locale.value];
+    const captured=!!name&&(!available||available.includes(name));
+    byId('compare').setAttribute('aria-pressed',String(!showAll));
+    byId('show-all').setAttribute('aria-pressed',String(showAll));
+    byId('screens').hidden=showAll;
+    byId('review-nav').hidden=showAll;
+    byId('page-filter').hidden=byId('screen-filter').hidden=reviewFilter.closest('label').hidden=showAll;
+    byId('deck-controls').hidden=byId('deck').hidden=!showAll;
+    byId('result').hidden=showAll;
+    byId('spec-frame').hidden=showAll||!checked(frame);
+    byId('config').textContent=[p.id,(p.page_mode==='one'?'一页':'六页'),({'single-key':'单键','two-key':'双键','direction-keys':'方向键','boot-alias':'主副 BOOT','return-key':'独立返回','rotary':'旋钮','keyboard':'键盘','touch-only':'纯触控'})[mode],p.rounded?'圆屏':null,p.mono?'单色':null,p.flash4?'4 MB':null,p.runtime_fallbacks?.[board.value]].filter(Boolean).join(' · ');
+    history.replaceState(null,'',stateLink({view:showAll?'all':'compare'}));
+    if(showAll){
+      renderDeck(folder,p,available);
+      return;
+    }
+    byId('deck').replaceChildren();
+    updateReviewNavigation();
+    const referenceMissing=Object.keys(info().scenes).length===0;
+    const comparisonReference=frame?.comparison_reference||frame?.reference;
+    paint('reference',comparisonReference?source+uri(comparisonReference):null,p,
+      referenceMissing?'此显示与触控组合没有参考稿。':'此项为固件现有状态。');
+    paint('actual',captured?uri(folder+'/'+name+'.png'):null,p,(name && !captured ? '该语言的文案占用不同屏数，可在全部正式渲染帧查看。' : frame?.gaps.join(' · '))||'缺少对应宿主帧');
+    const localized=frame?.localized_checks?.[locale.value];
+    const review=checked(frame);
+    byId('spec-evidence').textContent=review?.[1]?.replaceAll('｜',' · ')||'';
+    byId('result').textContent=review?.[0]||(frame?(localized?[frame.adjustment_findings?'规格内调整的状态检查':'对照简体参考的布局',...localized,...(frame.reason?[frame.reason]:[])]
+      : [frame.state,...(frame.reason?[frame.reason]:[]),...frame.gaps]).join(' · '):'正式渲染器额外状态');
+    byId('reference-elements').textContent=frame?.regions?.map(([role,bounds,selected])=>role+' '+bounds.join(', ')+(selected?'（选中）':'')).join('\n')||'';
+    byId('actual-elements').textContent='';
+    if(captured)fetch(uri(folder+'/'+name+'.tsv')).then(response=>response.ok?response.text():'').then(body=>{
+      if(sequence!==epoch)return;
+      byId('actual-elements').textContent=body.split('\n').filter(Boolean).map(line=>{
+        const [role,x,y,right,bottom,font,color,focus,text]=line.split('\t');
+        const bits=Number(color);
+        const ink=bits<0?'':` rgb565=${bits.toString(16).padStart(4,'0')}`;
+        return `${role}  ${x}, ${y}, ${right}, ${bottom}${font==='0'?'':'  '+font}${ink}${focus==='1'?'  选中':''}${text?'  '+text:''}`;
+      }).join('\n');
+    }).catch(()=>{});
+
+  }
+  function changeScene(pick) {
+    const frames=framesFor(scene.value);
+    const options=frames.flatMap((f,i)=>reviewFilter.value==='open'&&!isOpen(f)?[]:[[String(i),`第 ${f.page} 屏${f.reader?' · 简介焦点':f.focus>=0?' · 焦点 '+(f.focus+1):''} · ${checked(f)?.[0]||f.localized_checks?.[locale.value]?.[0]||f.state}`]]);
+    choices(part,options,pick);
+    part.disabled=options.length<2;
+    render();
+  }
+  function changeTheme(pickScene,pickPart) {
+    const cur=info();
+    const hasReference=Object.keys(cur.scenes).length>0;
+    const native=reviewFilter.value==='open'&&hasReference?[]:[...new Set(previewFrames().map(previewPage))];
+    choices(scene,[...Object.entries(cur.scenes).filter(([,frames])=>frames.some(f=>reviewFilter.value==='open'?isOpen(f):f.state!=='不适用')).map(([code,frames])=>[code,code.slice(0,2)+' · '+frames[0].label]),
+                   ...native.map(name=>['@'+name,name+'（宿主）'])],pickScene);
+    changeScene(pickPart);
+  }
+  function changeBoard(pickTheme,pickScene,pickPart,pickInput) {
+    const p=boards.get(board.value);
+    const fallback=fallbacks.has(board.value);
+    byId('input-filter').hidden=!fallback;
+    const inputOptions=board.value==='sensecap-watcher'
+      ? [['normal','触控与旋钮'],['fallback','仅旋钮 · 一页']]
+      : [['normal','ADC 键可用'],['fallback','ADC 键不可用 · 单 BOOT']];
+    choices(runtimeInput,fallback?inputOptions:[['normal','默认']],pickInput);
+    choices(theme,p.mono?[['mono','单色']]:[['light','浅色'],['dark','深色']],pickTheme);
+    changeTheme(pickScene,pickPart);
+  }
+  function changeSize(pickBoard,pickTheme,pickScene,pickPart,pickInput) {
+    choices(board,group.get(size.value).flatMap(p=>Object.keys(p.boards).map(id=>[id,id])),pickBoard);
+    changeBoard(pickTheme,pickScene,pickPart,pickInput);
+  }
+  const initial=hash.get('board')||'esp32-s3-rgb-matrix';
+  choices(size,[...group.keys()].map(id=>[id,id]),label(boards.get(initial)||data.profiles[0]));
+  if(['1','2','4'].includes(hash.get('scale')))scale.value=hash.get('scale');
+  changeSize(initial,hash.get('theme'),hash.get('scene')||'13-installed',hash.get('part'),hash.get('input'));
+  size.onchange=()=>changeSize(null,theme.value,scene.value,part.value);
+  board.onchange=()=>changeBoard(theme.value,scene.value,part.value);
+  theme.onchange=()=>changeTheme(scene.value,part.value);
+  scene.onchange=()=>changeScene('');
+  part.onchange=scale.onchange=render;
+  reviewFilter.onchange=runtimeInput.onchange=locale.onchange=()=>changeTheme(scene.value,part.value);
+  byId('compare').onclick=()=>{showAll=false;render();};
+  byId('show-all').onclick=()=>{showAll=true;render();};
+  byId('frame-search').oninput=render;
+  byId('prev-page').onclick=()=>movePage(-1);
+  byId('next-page').onclick=()=>movePage(1);
+  byId('prev-screen').onclick=()=>moveScreen(-1);
+  byId('next-screen').onclick=()=>moveScreen(1);
+  window.addEventListener('keydown',event=>{
+    if (showAll || event.defaultPrevented || event.altKey || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.target.isContentEditable ||
+        event.target.closest?.('input,select,textarea')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    moveScreen(event.key === 'ArrowLeft' ? -1 : 1);
+  });
+  window.addEventListener('hashchange',()=>{
+    const next=new URLSearchParams(location.hash.slice(1));
+    const target=boards.get(next.get('board'));
+    if(!target)return;
+    showAll=next.get('view')==='all';
+    reviewFilter.value=next.get('filter')==='open'?'open':'all';
+    if(locales.includes(next.get('locale')))locale.value=next.get('locale');
+    size.value=label(target);
+    scale.value=['1','2','4'].includes(next.get('scale'))?next.get('scale'):'1';
+    changeSize(next.get('board'),next.get('theme'),next.get('scene'),next.get('part'),next.get('input'));
+  });
+}
+start().catch(error=>byId('result').textContent=error.message);
+</script>
+</body>
+</html>

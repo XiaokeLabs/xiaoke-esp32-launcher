@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "4c1173abdfd14d30c01b04a11de8091e26c012c6200e4af4ec73916e25f924b0",
+    "config.json": "b25d9a92ffddf424cfeacd292b4ad817e9f0304d718d7ebbc7f18e446ec8946b",
+    "m5stack_corep4.cc": "55f6067635f4bdc6206af92462abe0be93c6cdfb80da0507cb9df8a702c6a461"
+  },
+  "local_changes": [
+    "Base-only native DPI and MIT panel data; no third-party runtime HAL",
+    "Masked M5IOE1 startup, display backlight PWM, audio kept off; retain PMIC charging policy",
+    "Independent GPIO0 navigation; no unused touch driver"
+  ]
+}

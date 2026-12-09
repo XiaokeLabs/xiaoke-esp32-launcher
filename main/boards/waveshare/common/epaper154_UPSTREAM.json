@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "waveshare/esp32-s3-epaper-1.54/custom_lcd_display.cc": "8135193cda75430ae60154928fdfd81f94c262270daf58cc7ec6a1c6f3db2939",
+    "waveshare/esp32-c6-epaper-1.54/custom_lcd_display.cc": "7d1b706e8a98cc2ba4917e56a0b89095960e9d0d9efc82be9f6f5dcf2b14bcaa"
+  },
+  "local_changes": [
+    "share byte-identical full/partial waveforms only",
+    "bounded busy wait; cache unchanged frames; periodic full refresh",
+    "omit LVGL/chat/audio/power LED tasks"
+  ]
+}

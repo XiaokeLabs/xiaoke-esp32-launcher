@@ -1,0 +1,167 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-cam",
+  "variants": [
+    "esp32-s3-cam-1.83",
+    "esp32-s3-cam-2",
+    "esp32-s3-cam-2.8",
+    "esp32-s3-cam-3.5"
+  ],
+  "target": "esp32s3",
+  "display": "st7789-or-st7796",
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 320,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "screen_variants": {
+    "esp32-s3-cam-1.83": {
+      "width": 240,
+      "height": 284,
+      "driver": "st7789",
+      "mirror_x": false,
+      "bgr": false
+    },
+    "esp32-s3-cam-2": {
+      "width": 240,
+      "height": 320,
+      "driver": "st7789",
+      "mirror_x": false,
+      "bgr": false
+    },
+    "esp32-s3-cam-2.8": {
+      "width": 240,
+      "height": 320,
+      "driver": "st7789",
+      "mirror_x": false,
+      "bgr": false
+    },
+    "esp32-s3-cam-3.5": {
+      "width": 320,
+      "height": 480,
+      "driver": "st7796",
+      "mirror_x": true,
+      "bgr": true
+    }
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream ESP32-S3 defaults; no memory override in any exact S3-CAM variant"
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "ch32v003",
+    "i2c_address": 36,
+    "output_mask": 83,
+    "reset_mask": 3,
+    "reset_delay_ms": 10,
+    "pwm_active_low": true,
+    "power_verified": false
+  },
+  "hardware_verified": false,
+  "voice": {
+    "profiles": {
+      "esp32-s3-cam-1.83": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 10,
+        "bclk": 11,
+        "ws": 12,
+        "dout": 14,
+        "din": 13,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      },
+      "esp32-s3-cam-2": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 10,
+        "bclk": 11,
+        "ws": 12,
+        "dout": 14,
+        "din": 13,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      },
+      "esp32-s3-cam-2.8": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 10,
+        "bclk": 11,
+        "ws": 12,
+        "dout": 14,
+        "din": 13,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      },
+      "esp32-s3-cam-3.5": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 10,
+        "bclk": 11,
+        "ws": 12,
+        "dout": 14,
+        "din": 13,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

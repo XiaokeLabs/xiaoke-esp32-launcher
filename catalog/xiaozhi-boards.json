@@ -1,0 +1,3123 @@
+{
+  "schema_version": 1,
+  "source": "https://github.com/78/xiaozhi-esp32",
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "idf_version": "6.1.0",
+  "sdk_commit": "9a97f6c54ec638111ce55cd36581b3c192f15207",
+  "board_count": 165,
+  "variant_count": 200,
+  "idf_compatible_variant_count": 200,
+  "variants": [
+    {
+      "board": "alientek/atk-dnesp32s3",
+      "name": "atk-dnesp32s3",
+      "type": "atk-dnesp32s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3",
+      "full_name": "alientek-atk-dnesp32s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "alientek/atk-dnesp32s3-box",
+      "name": "atk-dnesp32s3-box",
+      "type": "atk-dnesp32s3-box",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX",
+      "full_name": "alientek-atk-dnesp32s3-box",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3-box",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "alientek/atk-dnesp32s3-box0",
+      "name": "atk-dnesp32s3-box0",
+      "type": "atk-dnesp32s3-box0",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX0",
+      "full_name": "alientek-atk-dnesp32s3-box0",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3-box0",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX0"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "alientek/atk-dnesp32s3-box2-4g",
+      "name": "atk-dnesp32s3-box2-4g",
+      "type": "atk-dnesp32s3-box2-4g",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX2_4G",
+      "full_name": "alientek-atk-dnesp32s3-box2-4g",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3-box2-4g",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX2_4G"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "alientek/atk-dnesp32s3-box2-wifi",
+      "name": "atk-dnesp32s3-box2-wifi",
+      "type": "atk-dnesp32s3-box2-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX2_WIFI",
+      "full_name": "alientek-atk-dnesp32s3-box2-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3-box2-wifi",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX2_WIFI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "alientek/atk-dnesp32s3-box3",
+      "name": "atk-dnesp32s3-box3",
+      "type": "atk-dnesp32s3-box3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ATK_DNESP32S3_BOX3",
+      "full_name": "alientek-atk-dnesp32s3-box3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "alientek/atk-dnesp32s3-box3",
+        "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-esp32",
+      "name": "bread-compact-esp32",
+      "type": "bread-compact-esp32",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_ESP32",
+      "full_name": "bread-compact-esp32",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-esp32",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-esp32",
+      "name": "bread-compact-esp32-128x32",
+      "type": "bread-compact-esp32",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_ESP32",
+      "full_name": "bread-compact-esp32-128x32",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-esp32",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32",
+        "oled_height": 32
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-esp32-lcd",
+      "name": "bread-compact-esp32-lcd",
+      "type": "bread-compact-esp32-lcd",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_ESP32_LCD",
+      "full_name": "bread-compact-esp32-lcd",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-esp32-lcd",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-ml307",
+      "name": "bread-compact-ml307",
+      "type": "bread-compact-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_ML307",
+      "full_name": "bread-compact-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-ml307",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_ML307",
+        "oled_height": 32
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-ml307",
+      "name": "bread-compact-ml307-128x64",
+      "type": "bread-compact-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_ML307",
+      "full_name": "bread-compact-ml307-128x64",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-ml307",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_ML307",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-nt26",
+      "name": "bread-compact-nt26",
+      "type": "bread-compact-nt26",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_NT26",
+      "full_name": "bread-compact-nt26",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-nt26",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_NT26"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-wifi",
+      "name": "bread-compact-wifi",
+      "type": "bread-compact-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI",
+      "full_name": "bread-compact-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-wifi",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI",
+        "oled_height": 32
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-wifi",
+      "name": "bread-compact-wifi-128x64",
+      "type": "bread-compact-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI",
+      "full_name": "bread-compact-wifi-128x64",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-wifi",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-wifi-lcd",
+      "name": "bread-compact-wifi-lcd",
+      "type": "bread-compact-wifi-lcd",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_LCD",
+      "full_name": "bread-compact-wifi-lcd",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-wifi-lcd",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "bread-compact-wifi-s3cam",
+      "name": "bread-compact-wifi-s3cam",
+      "type": "bread-compact-wifi-s3cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_BREAD_COMPACT_WIFI_CAM",
+      "full_name": "bread-compact-wifi-s3cam",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "bread-compact-wifi-s3cam",
+        "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI_CAM"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "chd/chd-esp32s3-box",
+      "name": "chd-esp32s3-box",
+      "type": "chd-esp32s3-box",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_CHD_ESP32S3_BOX",
+      "full_name": "chd-esp32s3-box",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "chd/chd-esp32s3-box",
+        "kconfig": "BOARD_TYPE_CHD_ESP32S3_BOX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "chd/chd-esp32s3-box",
+      "name": "chd-esp32s3-box-lcd35",
+      "type": "chd-esp32s3-box",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_CHD_ESP32S3_BOX",
+      "full_name": "chd-esp32s3-box-lcd35",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "chd/chd-esp32s3-box-lcd35",
+        "kconfig": "BOARD_TYPE_CHD_ESP32S3_BOX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "chd/chd-esp32s3-eye",
+      "name": "chd-esp32s3-eye",
+      "type": "chd-esp32s3-eye",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_CHD_ESP32S3_EYE",
+      "full_name": "chd-esp32s3-eye",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "chd/chd-esp32s3-eye",
+        "kconfig": "BOARD_TYPE_CHD_ESP32S3_EYE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "cyberai/cyber-vocat-v2.0",
+      "name": "cyber-vocat-v2.0",
+      "type": "cyber-vocat-v2.0",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_CYBERAI_VOCAT_V2_0",
+      "full_name": "cyberai-cyber-vocat-v2.0",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "cyberai/cyber-vocat-v2.0",
+        "kconfig": "BOARD_TYPE_CYBERAI_VOCAT_V2_0"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "cyberai/cyber-vocat-v2.1",
+      "name": "cyber-vocat-v2.1",
+      "type": "cyber-vocat-v2.1",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_CYBERAI_VOCAT_V2_1",
+      "full_name": "cyberai-cyber-vocat-v2.1",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "cyberai/cyber-vocat-v2.1",
+        "kconfig": "BOARD_TYPE_CYBERAI_VOCAT_V2_1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "dfrobot/df-k10",
+      "name": "df-k10",
+      "type": "df-k10",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_DF_K10",
+      "full_name": "dfrobot-df-k10",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "dfrobot/df-k10",
+        "kconfig": "BOARD_TYPE_DF_K10"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "dfrobot/df-s3-ai-cam",
+      "name": "df-s3-ai-cam",
+      "type": "df-s3-ai-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_DF_S3_AI_CAM",
+      "full_name": "dfrobot-df-s3-ai-cam",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "doit-s3-aibox",
+      "name": "doit-s3-aibox",
+      "type": "doit-s3-aibox",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_DOIT_S3_AIBOX",
+      "full_name": "doit-s3-aibox",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "du-chatx",
+      "name": "du-chatx",
+      "type": "du-chatx",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_DU_CHATX",
+      "full_name": "du-chatx",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "du-chatx",
+        "kconfig": "BOARD_TYPE_DU_CHATX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "electron-bot",
+      "name": "electron-bot",
+      "type": "electron-bot",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ELECTRON_BOT",
+      "full_name": "electron-bot",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "electron-bot",
+        "kconfig": "BOARD_TYPE_ELECTRON_BOT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-hi",
+      "name": "esp-hi",
+      "type": "esp-hi",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_ESP_HI",
+      "full_name": "espressif-esp-hi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-hi",
+        "kconfig": "BOARD_TYPE_ESP_HI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-mosaico",
+      "name": "esp-mosaico",
+      "type": "esp-mosaico",
+      "target": "esp32s31",
+      "config": "CONFIG_BOARD_TYPE_ESP_MOSAICO",
+      "full_name": "espressif-esp-mosaico",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-mosaico",
+        "kconfig": "BOARD_TYPE_ESP_MOSAICO"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-sensairshuttle",
+      "name": "esp-sensairshuttle",
+      "type": "esp-sensairshuttle",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_ESP_SENSAIRSHUTTLE",
+      "full_name": "espressif-esp-sensairshuttle",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-sensairshuttle",
+        "kconfig": "BOARD_TYPE_ESP_SENSAIRSHUTTLE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-sparkbot",
+      "name": "esp-sparkbot",
+      "type": "esp-sparkbot",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP_SPARKBOT",
+      "full_name": "espressif-esp-sparkbot",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-sparkbot",
+        "kconfig": "BOARD_TYPE_ESP_SPARKBOT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-spot",
+      "name": "esp-spot-c5",
+      "type": "esp-spot",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_ESP_SPOT_C5",
+      "full_name": "espressif-esp-spot-c5",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp-vocat",
+      "name": "esp-vocat",
+      "type": "esp-vocat",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP_VOCAT",
+      "full_name": "espressif-esp-vocat",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-vocat",
+        "kconfig": "BOARD_TYPE_ESP_VOCAT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-p4-function-ev-board",
+      "name": "esp32-p4-function-ev-board",
+      "type": "esp32-p4-function-ev-board",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD",
+      "full_name": "espressif-esp32-p4-function-ev-board",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-p4-function-ev-board",
+        "kconfig": "BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-p4-function-ev-board",
+      "name": "esp32-p4x-function-ev-board",
+      "type": "esp32-p4-function-ev-board",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD",
+      "full_name": "espressif-esp32-p4x-function-ev-board",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-p4-function-ev-board",
+        "kconfig": "BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-box",
+      "name": "esp-box",
+      "type": "esp-box",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_BOX",
+      "full_name": "espressif-esp-box",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s3-box",
+        "kconfig": "BOARD_TYPE_ESP32_S3_BOX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-box-3",
+      "name": "esp-box-3",
+      "type": "esp-box-3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_BOX_3",
+      "full_name": "espressif-esp-box-3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s3-box-3",
+        "kconfig": "BOARD_TYPE_ESP32_S3_BOX_3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-box-lite",
+      "name": "esp-box-lite",
+      "type": "esp-box-lite",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_BOX_LITE",
+      "full_name": "espressif-esp-box-lite",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s3-box-lite",
+        "kconfig": "BOARD_TYPE_ESP32_S3_BOX_LITE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-korvo-2-v3.0",
+      "name": "esp32s3-korvo2-v3",
+      "type": "esp32s3-korvo2-v3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_KORVO_2_V3",
+      "full_name": "espressif-esp32s3-korvo2-v3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s3-korvo-2-v3.0",
+        "kconfig": "BOARD_TYPE_ESP32_S3_KORVO_2_V3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-korvo-2-v3.0-rndis",
+      "name": "esp32s3-korvo2-v3-rndis",
+      "type": "esp32s3-korvo2-v3-rndis",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_KORVO_2_V3_RNDIS",
+      "full_name": "espressif-esp32s3-korvo2-v3-rndis",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s3-korvo-2-v3.0-rndis",
+        "kconfig": "BOARD_TYPE_ESP32_S3_KORVO_2_V3_RNDIS"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-lcd-ev-board",
+      "name": "esp-s3-lcd-ev-board-1p4",
+      "type": "esp-s3-lcd-ev-board",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_LCD_EV_BOARD",
+      "full_name": "espressif-esp-s3-lcd-ev-board-1p4",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-s3-lcd-ev-board-1p4",
+        "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-lcd-ev-board",
+      "name": "esp-s3-lcd-ev-board-1p5",
+      "type": "esp-s3-lcd-ev-board",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_LCD_EV_BOARD",
+      "full_name": "espressif-esp-s3-lcd-ev-board-1p5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-s3-lcd-ev-board-1p5",
+        "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s3-lcd-ev-board-2",
+      "name": "esp-s3-lcd-ev-board-2",
+      "type": "esp-s3-lcd-ev-board-2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S3_LCD_EV_BOARD_2",
+      "full_name": "espressif-esp-s3-lcd-ev-board-2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-s3-lcd-ev-board-2",
+        "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD_2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s31-function-coreboard-1",
+      "name": "esp32-s31-function-coreboard-1",
+      "type": "esp32-s31-function-coreboard-1",
+      "target": "esp32s31",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S31_FUNCTION_COREBOARD_1",
+      "full_name": "espressif-esp32-s31-function-coreboard-1",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "espressif/esp32-s31-korvo-1",
+      "name": "esp32-s31-korvo-1",
+      "type": "esp32-s31-korvo-1",
+      "target": "esp32s31",
+      "config": "CONFIG_BOARD_TYPE_ESP32_S31_KORVO_1",
+      "full_name": "espressif-esp32-s31-korvo-1",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp32-s31-korvo-1",
+        "kconfig": "BOARD_TYPE_ESP32_S31_KORVO_1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "folotoy/ai-passport",
+      "name": "ai-passport",
+      "type": "ai-passport",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_FOLOTOY_AI_PASSPORT",
+      "full_name": "folotoy-ai-passport",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "folotoy/ai-passport",
+        "kconfig": "BOARD_TYPE_FOLOTOY_AI_PASSPORT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "freenove-esp32s3-display-2.8-lcd",
+      "name": "freenove-esp32s3-display-2.8-lcd",
+      "type": "freenove-esp32s3-display-2.8-lcd",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD",
+      "full_name": "freenove-esp32s3-display-2.8-lcd",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "freenove-esp32s3-display-2.8-lcd",
+        "kconfig": "BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "genjutech-s3-1.54tft",
+      "name": "genjutech-s3-1.54tft",
+      "type": "genjutech-s3-1.54tft",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_GENJUTECH_S3_1_54TFT",
+      "full_name": "genjutech-s3-1.54tft",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "genjutech-s3-1.54tft",
+        "kconfig": "BOARD_TYPE_GENJUTECH_S3_1_54TFT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "guition/jc4827w543",
+      "name": "guition-jc4827w543",
+      "type": "guition-jc4827w543",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_GUITION_JC4827W543",
+      "full_name": "guition-jc4827w543",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "guition/jc4827w543",
+        "kconfig": "BOARD_TYPE_GUITION_JC4827W543"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "guition/jc4827w543",
+      "name": "guition-jc4827w543-ext-amp",
+      "type": "guition-jc4827w543",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_GUITION_JC4827W543",
+      "full_name": "guition-jc4827w543-ext-amp",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "guition/jc4827w543",
+        "kconfig": "BOARD_TYPE_GUITION_JC4827W543"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "hu-087",
+      "name": "hu-087",
+      "type": "hu-087",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_HU_087",
+      "full_name": "hu-087",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "hu-087",
+        "kconfig": "BOARD_TYPE_HU_087",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "jiuchuan-s3",
+      "name": "jiuchuan-s3",
+      "type": "jiuchuan-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_JIUCHUAN",
+      "full_name": "jiuchuan-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "jiuchuan-s3",
+        "kconfig": "BOARD_TYPE_JIUCHUAN"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "kevin/box-2",
+      "name": "kevin-box-2",
+      "type": "kevin-box-2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_KEVIN_BOX_2",
+      "full_name": "kevin-box-2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "kevin/box-2",
+        "kconfig": "BOARD_TYPE_KEVIN_BOX_2",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "kevin/c3",
+      "name": "kevin-c3",
+      "type": "kevin-c3",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_KEVIN_C3",
+      "full_name": "kevin-c3",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "kevin/sp-v4-dev",
+      "name": "kevin-sp-v4-dev",
+      "type": "kevin-sp-v4-dev",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_KEVIN_SP_V4_DEV",
+      "full_name": "kevin-sp-v4-dev",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "kevin/sp-v4-dev",
+        "kconfig": "BOARD_TYPE_KEVIN_SP_V4_DEV"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "kevin/yuying-313lcd",
+      "name": "kevin-yuying-313lcd",
+      "type": "kevin-yuying-313lcd",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_KEVIN_YUYING_313LCD",
+      "full_name": "kevin-yuying-313lcd",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "kevin/yuying-313lcd",
+        "kconfig": "BOARD_TYPE_KEVIN_YUYING_313LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "labplus/ledong-v2",
+      "name": "labplus-ledong-v2",
+      "type": "labplus-ledong-v2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LABPLUS_LEDONG_V2",
+      "full_name": "labplus-ledong-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "labplus/ledong-v2",
+        "kconfig": "BOARD_TYPE_LABPLUS_LEDONG_V2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "labplus/mpython-v3",
+      "name": "labplus-mpython-v3",
+      "type": "labplus-mpython-v3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LABPLUS_MPYTHON_V3",
+      "full_name": "labplus-mpython-v3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "labplus/mpython-v3",
+        "kconfig": "BOARD_TYPE_LABPLUS_MPYTHON_V3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lc-s3-wifi-1.54tft",
+      "name": "lc-s3-wifi-1.54tft",
+      "type": "lc-s3-wifi-1.54tft",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LC_S3_WIFI_1_54TFT",
+      "full_name": "lc-s3-wifi-1.54tft",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lc-s3-wifi-1.54tft",
+        "kconfig": "BOARD_TYPE_LC_S3_WIFI_1_54TFT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lcdwiki-es3c35p",
+      "name": "lcdwiki-es3c35p",
+      "type": "lcdwiki-es3c35p",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LCDWIKI_ES3C35P",
+      "full_name": "lcdwiki-es3c35p",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lcdwiki-es3c35p",
+        "kconfig": "BOARD_TYPE_LCDWIKI_ES3C35P"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lceda-course-examples/eda-robot-pro",
+      "name": "eda-robot-pro",
+      "type": "eda-robot-pro",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_EDA_ROBOT_PRO",
+      "full_name": "lceda-course-examples-eda-robot-pro",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lceda-course-examples/eda-robot-pro",
+        "kconfig": "BOARD_TYPE_EDA_ROBOT_PRO",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lceda-course-examples/eda-super-bear",
+      "name": "eda-super-bear",
+      "type": "eda-super-bear",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_EDA_SUPER_BEAR",
+      "full_name": "lceda-course-examples-eda-super-bear",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "lceda-course-examples/eda-tv-pro",
+      "name": "eda-tv-pro",
+      "type": "eda-tv-pro",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_EDA_TV_PRO",
+      "full_name": "lceda-course-examples-eda-tv-pro",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lceda-course-examples/eda-tv-pro",
+        "kconfig": "BOARD_TYPE_EDA_TV_PRO"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lckfb/szpi-esp32c3",
+      "name": "lichuang-c3-dev",
+      "type": "lichuang-c3-dev",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_LICHUANG_DEV_C3",
+      "full_name": "lckfb-lichuang-c3-dev",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lckfb/szpi-esp32c3",
+        "kconfig": "BOARD_TYPE_LICHUANG_DEV_C3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lckfb/szpi-esp32s3",
+      "name": "lichuang-dev",
+      "type": "lichuang-dev",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LICHUANG_DEV_S3",
+      "full_name": "lckfb-lichuang-dev",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lckfb/szpi-esp32s3",
+        "kconfig": "BOARD_TYPE_LICHUANG_DEV_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lilygo/t-cameraplus-s3",
+      "name": "lilygo-t-cameraplus-s3",
+      "type": "lilygo-t-cameraplus-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1",
+      "full_name": "lilygo-t-cameraplus-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lilygo/lilygo-t-cameraplus-s3",
+        "kconfig": "BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lilygo/t-cameraplus-s3",
+      "name": "lilygo-t-cameraplus-s3-v1.2",
+      "type": "lilygo-t-cameraplus-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2",
+      "full_name": "lilygo-t-cameraplus-s3-v1.2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lilygo/lilygo-t-cameraplus-s3-v1.2",
+        "kconfig": "BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lilygo/t-circle-s3",
+      "name": "lilygo-t-circle-s3",
+      "type": "lilygo-t-circle-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LILYGO_T_CIRCLE_S3",
+      "full_name": "lilygo-t-circle-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lilygo/t-circle-s3",
+        "kconfig": "BOARD_TYPE_LILYGO_T_CIRCLE_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lilygo/t-circle-s3-v11",
+      "name": "lilygo-t-circle-s3-v11",
+      "type": "lilygo-t-circle-s3-v11",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LILYGO_T_CIRCLE_S3_V11",
+      "full_name": "lilygo-t-circle-s3-v11",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lilygo/t-circle-s3-v11",
+        "kconfig": "BOARD_TYPE_LILYGO_T_CIRCLE_S3_V11"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "lilygo/t-display-s3-pro-mvsrlora",
+      "name": "lilygo-t-display-s3-pro-mvsrlora",
+      "type": "lilygo-t-display-s3-pro-mvsrlora",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA",
+      "full_name": "lilygo-t-display-s3-pro-mvsrlora",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "lilygo/t-display-s3-pro-mvsrlora",
+        "kconfig": "BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atom-echos3r",
+      "name": "atom-echos3r",
+      "type": "atom-echos3r",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_ECHOS3R",
+      "full_name": "m5stack-atom-echos3r",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atommatrix-echo-base",
+      "name": "atommatrix-echo-base",
+      "type": "atommatrix-echo-base",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_MATRIX_ECHO_BASE",
+      "full_name": "m5stack-atommatrix-echo-base",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atoms3-echo-base",
+      "name": "atoms3-echo-base",
+      "type": "atoms3-echo-base",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_S3_ECHO_BASE",
+      "full_name": "m5stack-atoms3-echo-base",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/atoms3-echo-base",
+        "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3_ECHO_BASE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atoms3r-cam-m12-echo-base",
+      "name": "atoms3r-cam-m12-echo-base",
+      "type": "atoms3r-cam-m12-echo-base",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_CAM_M12_ECHO_BASE",
+      "full_name": "m5stack-atoms3r-cam-m12-echo-base",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atoms3r-echo-base",
+      "name": "atoms3r-echo-base",
+      "type": "atoms3r-echo-base",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_BASE",
+      "full_name": "m5stack-atoms3r-echo-base",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/atoms3r-echo-base",
+        "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_BASE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/atoms3r-echo-pyramid",
+      "name": "atoms3r-echo-pyramid",
+      "type": "atoms3r-echo-pyramid",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID",
+      "full_name": "m5stack-atoms3r-echo-pyramid",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/atoms3r-echo-pyramid",
+        "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/cardputer",
+      "name": "m5stack-cardputer",
+      "type": "m5stack-cardputer",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CARDPUTER",
+      "full_name": "m5stack-cardputer",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/cardputer",
+        "kconfig": "BOARD_TYPE_M5STACK_CARDPUTER"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/cardputer-adv",
+      "name": "m5stack-cardputer-adv",
+      "type": "m5stack-cardputer-adv",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CARDPUTER_ADV",
+      "full_name": "m5stack-cardputer-adv",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/cardputer-adv",
+        "kconfig": "BOARD_TYPE_M5STACK_CARDPUTER_ADV"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/core-s3",
+      "name": "m5stack-core-s3",
+      "type": "m5stack-core-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CORE_S3",
+      "full_name": "m5stack-core-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/core-s3",
+        "kconfig": "BOARD_TYPE_M5STACK_CORE_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/corep4",
+      "name": "m5stack-corep4x",
+      "type": "m5stack-corep4",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CORE_P4",
+      "full_name": "m5stack-corep4x",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/corep4",
+        "kconfig": "BOARD_TYPE_M5STACK_CORE_P4"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/stackchan",
+      "name": "stackchan",
+      "type": "stackchan",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_STACKCHAN",
+      "full_name": "m5stack-stackchan",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/stackchan",
+        "kconfig": "BOARD_TYPE_STACKCHAN"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/stick-s3",
+      "name": "m5stack-stick-s3",
+      "type": "m5stack-stick-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_STICK_S3",
+      "full_name": "m5stack-stick-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/stick-s3",
+        "kconfig": "BOARD_TYPE_M5STACK_STICK_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/stopwatch",
+      "name": "m5stack-stopwatch",
+      "type": "m5stack-stopwatch",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_STOPWATCH",
+      "full_name": "m5stack-stopwatch",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/stopwatch",
+        "kconfig": "BOARD_TYPE_M5STACK_STOPWATCH"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/tab5",
+      "name": "m5stack-tab5",
+      "type": "m5stack-tab5",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CORE_TAB5",
+      "full_name": "m5stack-tab5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/tab5",
+        "kconfig": "BOARD_TYPE_M5STACK_CORE_TAB5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "m5stack/tab5",
+      "name": "m5stack-tab5-p4x",
+      "type": "m5stack-tab5",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_M5STACK_CORE_TAB5",
+      "full_name": "m5stack-tab5-p4x",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "m5stack/tab5",
+        "kconfig": "BOARD_TYPE_M5STACK_CORE_TAB5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "magiclick/2p4",
+      "name": "magiclick-2p4",
+      "type": "magiclick-2p4",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MAGICLICK_S3_2P4",
+      "full_name": "magiclick-2p4",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "magiclick/2p4",
+        "kconfig": "BOARD_TYPE_MAGICLICK_S3_2P4"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "magiclick/2p5",
+      "name": "magiclick-2p5",
+      "type": "magiclick-2p5",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MAGICLICK_S3_2P5",
+      "full_name": "magiclick-2p5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "magiclick/2p5",
+        "kconfig": "BOARD_TYPE_MAGICLICK_S3_2P5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "magiclick/c3",
+      "name": "magiclick-c3",
+      "type": "magiclick-c3",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_MAGICLICK_C3",
+      "full_name": "magiclick-c3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "magiclick/c3",
+        "kconfig": "BOARD_TYPE_MAGICLICK_C3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "magiclick/c3-v2",
+      "name": "magiclick-c3-v2",
+      "type": "magiclick-c3-v2",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_MAGICLICK_C3_V2",
+      "full_name": "magiclick-c3-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "magiclick/c3-v2",
+        "kconfig": "BOARD_TYPE_MAGICLICK_C3_V2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "maza-ai/esp32-s3",
+      "name": "maza-ai-esp32-s3",
+      "type": "maza-ai-esp32-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MAZA_AI_ESP32_S3",
+      "full_name": "maza-ai-esp32-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "maza-ai/esp32-s3",
+        "kconfig": "BOARD_TYPE_MAZA_AI_ESP32_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "maza-ai/esp32-s31",
+      "name": "maza-ai-esp32-s31",
+      "type": "maza-ai-esp32-s31",
+      "target": "esp32s31",
+      "config": "CONFIG_BOARD_TYPE_MAZA_AI_ESP32_S31",
+      "full_name": "maza-ai-esp32-s31",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "maza-ai/esp32-s31",
+        "kconfig": "BOARD_TYPE_MAZA_AI_ESP32_S31"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "minsi-k08-dual",
+      "name": "minsi-k08-dual",
+      "type": "minsi-k08-dual",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MINSI_K08_DUAL",
+      "full_name": "minsi-k08-dual",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "minsi-k08-dual",
+        "kconfig": "BOARD_TYPE_MINSI_K08_DUAL"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "mixgo-nova",
+      "name": "mixgo-nova",
+      "type": "mixgo-nova",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MIXGO_NOVA",
+      "full_name": "mixgo-nova",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "mixgo-nova",
+        "kconfig": "BOARD_TYPE_MIXGO_NOVA"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "movecall/cuican-esp32s3",
+      "name": "movecall-cuican-esp32s3",
+      "type": "movecall-cuican-esp32s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MOVECALL_CUICAN_ESP32S3",
+      "full_name": "movecall-cuican-esp32s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "movecall/cuican-esp32s3",
+        "kconfig": "BOARD_TYPE_MOVECALL_CUICAN_ESP32S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "movecall/moji-esp32s3",
+      "name": "movecall-moji-esp32s3",
+      "type": "movecall-moji-esp32s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_MOVECALL_MOJI_ESP32S3",
+      "full_name": "movecall-moji-esp32s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "movecall/moji-esp32s3",
+        "kconfig": "BOARD_TYPE_MOVECALL_MOJI_ESP32S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "movecall/moji2-esp32c5",
+      "name": "movecall-moji2-esp32c5",
+      "type": "movecall-moji2-esp32c5",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_MOVECALL_MOJI2_ESP32C5",
+      "full_name": "movecall-moji2-esp32c5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "movecall/moji2-esp32c5",
+        "kconfig": "BOARD_TYPE_MOVECALL_MOJI2_ESP32C5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-abs-2.0",
+      "name": "xingzhi-abs-2.0",
+      "type": "xingzhi-abs-2.0",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_ABS_2_0",
+      "full_name": "nologo-xingzhi-abs-2.0",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-abs-2.0",
+        "kconfig": "BOARD_TYPE_XINGZHI_ABS_2_0"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-0.85tft-ml307",
+      "name": "xingzhi-cube-0.85tft-ml307",
+      "type": "xingzhi-cube-0.85tft-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_85TFT_ML307",
+      "full_name": "nologo-xingzhi-cube-0.85tft-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-0.85tft-ml307",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_85TFT_ML307"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-0.85tft-wifi",
+      "name": "xingzhi-cube-0.85tft-wifi",
+      "type": "xingzhi-cube-0.85tft-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI",
+      "full_name": "nologo-xingzhi-cube-0.85tft-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-0.85tft-wifi",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-0.96oled-ml307",
+      "name": "xingzhi-cube-0.96oled-ml307",
+      "type": "xingzhi-cube-0.96oled-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_96OLED_ML307",
+      "full_name": "nologo-xingzhi-cube-0.96oled-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-0.96oled-ml307",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_96OLED_ML307",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-0.96oled-wifi",
+      "name": "xingzhi-cube-0.96oled-wifi",
+      "type": "xingzhi-cube-0.96oled-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_0_96OLED_WIFI",
+      "full_name": "nologo-xingzhi-cube-0.96oled-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-0.96oled-wifi",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_96OLED_WIFI",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-1.54tft-ml307",
+      "name": "xingzhi-cube-1.54tft-ml307",
+      "type": "xingzhi-cube-1.54tft-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_1_54TFT_ML307",
+      "full_name": "nologo-xingzhi-cube-1.54tft-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-1.54tft-ml307",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_1_54TFT_ML307"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-cube-1.54tft-wifi",
+      "name": "xingzhi-cube-1.54tft-wifi",
+      "type": "xingzhi-cube-1.54tft-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_CUBE_1_54TFT_WIFI",
+      "full_name": "nologo-xingzhi-cube-1.54tft-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-cube-1.54tft-wifi",
+        "kconfig": "BOARD_TYPE_XINGZHI_CUBE_1_54TFT_WIFI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nologo/xingzhi-metal-1.54-wifi",
+      "name": "xingzhi-metal-1.54-wifi",
+      "type": "xingzhi-metal-1.54-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XINGZHI_METAL_1_54_WIFI",
+      "full_name": "nologo-xingzhi-metal-1.54-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nologo/xingzhi-metal-1.54-wifi",
+        "kconfig": "BOARD_TYPE_XINGZHI_METAL_1_54_WIFI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "nulllab-ai-vox-v3",
+      "name": "nulllab-ai-vox-v3",
+      "type": "nulllab-ai-vox-v3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_AI_VOX3",
+      "full_name": "nulllab-ai-vox-v3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "nulllab-ai-vox-v3",
+        "kconfig": "BOARD_TYPE_AI_VOX3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "otto-robot",
+      "name": "otto-robot",
+      "type": "otto-robot",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_OTTO_ROBOT",
+      "full_name": "otto-robot",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "otto-robot",
+        "kconfig": "BOARD_TYPE_OTTO_ROBOT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "quandong/esp32-s3-qspi-3.5",
+      "name": "esp32-s3-qspi-3.5",
+      "type": "esp32-s3-qspi-3.5",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_QUANDONG_S3_DEV_3_5_LCD",
+      "full_name": "quandong-esp32-s3-qspi-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "quandong/esp32-s3-qspi-3.5",
+        "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_3_5_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "quandong/esp32-s3-spi-2.8",
+      "name": "quandong-s3-dev",
+      "type": "quandong-s3-dev",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_QUANDONG_S3_DEV_2_8_LCD",
+      "full_name": "quandong-s3-dev",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "quandong/esp32-s3-spi-2.8",
+        "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_2_8_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "quandong/esp32-s3-spi-4.0",
+      "name": "esp32-s3-spi-4.0",
+      "type": "esp32-s3-spi-4.0",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_QUANDONG_S3_DEV_4_0_LCD",
+      "full_name": "quandong-esp32-s3-spi-4.0",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "quandong/esp32-s3-spi-4.0",
+        "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_4_0_LCD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "rymcu/bigsmart",
+      "name": "rymcu-bigsmart",
+      "type": "bigsmart",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_RYMCU_BIGSMART",
+      "full_name": "rymcu-bigsmart",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "rymcu/bigsmart",
+        "kconfig": "BOARD_TYPE_RYMCU_BIGSMART"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "seeed/xiao-esp32s3-respeaker-xvf3800",
+      "name": "xiao-esp32s3-respeaker-flex-circular-48k",
+      "type": "xiao-esp32s3-respeaker-xvf3800",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_SEEED_XIAO_ESP32S3_RESPEAKER_XVF3800",
+      "full_name": "seeed-xiao-esp32s3-respeaker-flex-circular-48k",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "seeed/xiao-esp32s3-respeaker-xvf3800",
+      "name": "xiao-esp32s3-respeaker-xvf3800",
+      "type": "xiao-esp32s3-respeaker-xvf3800",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_SEEED_XIAO_ESP32S3_RESPEAKER_XVF3800",
+      "full_name": "seeed-xiao-esp32s3-respeaker-xvf3800",
+      "sdk_compatible": true,
+      "base_adapter": null,
+      "status": "needs_base_port",
+      "hardware_verified": false
+    },
+    {
+      "board": "sensecap-watcher",
+      "name": "sensecap-watcher",
+      "type": "sensecap-watcher",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER",
+      "full_name": "sensecap-watcher",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "sensecap-watcher",
+        "kconfig": "BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "spotpear/sp-esp32-s3-1.28-box",
+      "name": "sp-esp32-s3-1.28-box",
+      "type": "sp-esp32-s3-1.28-box",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX",
+      "full_name": "spotpear-sp-esp32-s3-1.28-box",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "spotpear/sp-esp32-s3-1.28-box",
+        "kconfig": "BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "spotpear/sp-esp32-s3-1.54-muma",
+      "name": "sp-esp32-s3-1.54-muma",
+      "type": "sp-esp32-s3-1.54-muma",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_SPOTPEAR_ESP32_S3_1_54_MUMA",
+      "full_name": "spotpear-sp-esp32-s3-1.54-muma",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "spotpear/sp-esp32-s3-1.54-muma",
+        "kconfig": "BOARD_TYPE_SPOTPEAR_ESP32_S3_1_54_MUMA"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "surfer-c3-1.14tft",
+      "name": "surfer-c3-1.14tft",
+      "type": "surfer-c3-1.14tft",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_SURFER_C3_1_14TFT",
+      "full_name": "surfer-c3-1.14tft",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "surfer-c3-1.14tft",
+        "kconfig": "BOARD_TYPE_SURFER_C3_1_14TFT"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "taiji-pi-s3",
+      "name": "taiji-pi-s3",
+      "type": "taiji-pi-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_TAIJI_PI_S3",
+      "full_name": "taiji-pi-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "taiji-pi-s3",
+        "kconfig": "BOARD_TYPE_TAIJI_PI_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "taiji-pi-s3",
+      "name": "taiji-pi-s3-pdm",
+      "type": "taiji-pi-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_TAIJI_PI_S3",
+      "full_name": "taiji-pi-s3-pdm",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "taiji-pi-s3",
+        "kconfig": "BOARD_TYPE_TAIJI_PI_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c5-touch-lcd-1.69",
+      "name": "esp32-c5-touch-lcd-1.69",
+      "type": "esp32-c5-touch-lcd-1.69",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_1_69",
+      "full_name": "waveshare-esp32-c5-touch-lcd-1.69",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c5-touch-lcd-1.69",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_1_69"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c5-touch-lcd-2.8",
+      "name": "esp32-c5-touch-lcd-2.8",
+      "type": "esp32-c5-touch-lcd-2.8",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_2_8",
+      "full_name": "waveshare-esp32-c5-touch-lcd-2.8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c5-touch-lcd-2.8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_2_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c5-touch-lcd-3.5",
+      "name": "esp32-c5-touch-lcd-3.5",
+      "type": "esp32-c5-touch-lcd-3.5",
+      "target": "esp32c5",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_3_5",
+      "full_name": "waveshare-esp32-c5-touch-lcd-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c5-touch-lcd-3.5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_3_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-epaper-1.54",
+      "name": "esp32-c6-epaper-1.54",
+      "type": "esp32-c6-epaper-1.54",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_EPAPER_1_54",
+      "full_name": "waveshare-esp32-c6-epaper-1.54",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-epaper-1.54",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_EPAPER_1_54"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-lcd-0.85",
+      "name": "esp32-c6-lcd-0.85",
+      "type": "esp32-c6-lcd-0.85",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_0_85",
+      "full_name": "waveshare-esp32-c6-lcd-0.85",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-lcd-0.85",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_0_85"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-lcd-1.69",
+      "name": "esp32-c6-lcd-1.69",
+      "type": "esp32-c6-lcd-1.69",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_1_69",
+      "full_name": "waveshare-esp32-c6-lcd-1.69",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-lcd-1.69",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_1_69"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-1.32",
+      "name": "esp32-c6-touch-amoled-1.32",
+      "type": "esp32-c6-touch-amoled-1.32",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_32",
+      "full_name": "waveshare-esp32-c6-touch-amoled-1.32",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-1.32",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_32"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-1.43",
+      "name": "esp32-c6-touch-amoled-1.43",
+      "type": "esp32-c6-touch-amoled-1.43",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_43",
+      "full_name": "waveshare-esp32-c6-touch-amoled-1.43",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-1.43",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_43"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-1.8",
+      "name": "esp32-c6-touch-amoled-1.8",
+      "type": "esp32-c6-touch-amoled-1.8",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8",
+      "full_name": "waveshare-esp32-c6-touch-amoled-1.8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-1.8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-1.8-v2",
+      "name": "esp32-c6-touch-amoled-1.8-v2",
+      "type": "esp32-c6-touch-amoled-1.8-v2",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8_V2",
+      "full_name": "waveshare-esp32-c6-touch-amoled-1.8-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-1.8-v2",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8_V2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-2.06",
+      "name": "esp32-c6-touch-amoled-2.06",
+      "type": "esp32-c6-touch-amoled-2.06",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_06",
+      "full_name": "waveshare-esp32-c6-touch-amoled-2.06",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-2.06",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_06"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-amoled-2.16",
+      "name": "esp32-c6-touch-amoled-2.16",
+      "type": "esp32-c6-touch-amoled-2.16",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_16",
+      "full_name": "waveshare-esp32-c6-touch-amoled-2.16",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-amoled-2.16",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_16"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-lcd-1.54",
+      "name": "esp32-c6-touch-lcd-1.54",
+      "type": "esp32-c6-touch-lcd-1.54",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_54",
+      "full_name": "waveshare-esp32-c6-touch-lcd-1.54",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-lcd-1.54",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_54"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-lcd-1.83",
+      "name": "esp32-c6-touch-lcd-1.83",
+      "type": "esp32-c6-touch-lcd-1.83",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_83",
+      "full_name": "waveshare-esp32-c6-touch-lcd-1.83",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-lcd-1.83",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_83"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-c6-touch-lcd-2.8",
+      "name": "esp32-c6-touch-lcd-2.8",
+      "type": "esp32-c6-touch-lcd-2.8",
+      "target": "esp32c6",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_2_8",
+      "full_name": "waveshare-esp32-c6-touch-lcd-2.8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-c6-touch-lcd-2.8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_2_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-nano",
+      "name": "esp32-p4-nano-10.1-a",
+      "type": "esp32-p4-nano",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_NANO",
+      "full_name": "waveshare-esp32-p4-nano-10.1-a",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-nano",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_NANO"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-nano",
+      "name": "esp32-p4x-nano-10.1-a",
+      "type": "esp32-p4-nano",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_NANO",
+      "full_name": "waveshare-esp32-p4x-nano-10.1-a",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-nano",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_NANO"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-10.1",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-10.1",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-10.1",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-3.4c",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-3.4c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-4.3",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-4.3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4.3",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-4b",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-4b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-4c",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-4c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-5",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-7",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-7",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-7b",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-7b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4-wifi6-touch-lcd-8",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-10.1",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-10.1",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-10.1",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-3.4c",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-3.4c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-4.3",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-4.3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4.3",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-4b",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-4b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-4c",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-4c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-5",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-7",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-7",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-7b",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-7b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd",
+      "name": "esp32-p4x-wifi6-touch-lcd-8",
+      "type": "esp32-p4-wifi6-touch-lcd",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+      "name": "esp32-p4-wifi6-touch-lcd-3.5",
+      "type": "esp32-p4-wifi6-touch-lcd-3.5",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5",
+      "full_name": "waveshare-esp32-p4-wifi6-touch-lcd-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+      "name": "esp32-p4x-wifi6-touch-lcd-3.5",
+      "type": "esp32-p4-wifi6-touch-lcd-3.5",
+      "target": "esp32p4",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5",
+      "full_name": "waveshare-esp32-p4x-wifi6-touch-lcd-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-audio-board",
+      "name": "esp32-s3-audio-board",
+      "type": "esp32-s3-audio-board",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD",
+      "full_name": "waveshare-esp32-s3-audio-board",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-audio-board",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-cam",
+      "name": "esp32-s3-cam-1.83",
+      "type": "esp32-s3-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX",
+      "full_name": "waveshare-esp32-s3-cam-1.83",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-cam",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-cam",
+      "name": "esp32-s3-cam-2",
+      "type": "esp32-s3-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX",
+      "full_name": "waveshare-esp32-s3-cam-2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-cam",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-cam",
+      "name": "esp32-s3-cam-2.8",
+      "type": "esp32-s3-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX",
+      "full_name": "waveshare-esp32-s3-cam-2.8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-cam",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-cam",
+      "name": "esp32-s3-cam-3.5",
+      "type": "esp32-s3-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX",
+      "full_name": "waveshare-esp32-s3-cam-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-cam",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-epaper-1.54",
+      "name": "esp32-s3-epaper-1.54-v1",
+      "type": "esp32-s3-epaper-1.54",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1",
+      "full_name": "waveshare-esp32-s3-epaper-1.54-v1",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-epaper-1.54-v1",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-epaper-1.54",
+      "name": "esp32-s3-epaper-1.54-v2",
+      "type": "esp32-s3-epaper-1.54",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2",
+      "full_name": "waveshare-esp32-s3-epaper-1.54-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-epaper-1.54-v2",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-epaper-3.97",
+      "name": "esp32-s3-epaper-3.97",
+      "type": "esp32-s3-epaper-3.97",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_3_97",
+      "full_name": "waveshare-esp32-s3-epaper-3.97",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-epaper-3.97",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_3_97"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-lcd-0.85",
+      "name": "esp32-s3-lcd-0.85",
+      "type": "esp32-s3-lcd-0.85",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_LCD_0_85",
+      "full_name": "waveshare-esp32-s3-lcd-0.85",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-lcd-0.85",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_LCD_0_85"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-rgb-matrix",
+      "name": "esp32-s3-rgb-matrix",
+      "type": "esp32-s3-rgb-matrix",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_RGB_MATRIX",
+      "full_name": "waveshare-esp32-s3-rgb-matrix",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-rgb-matrix",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_RGB_MATRIX"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-rlcd-4.2",
+      "name": "esp32-s3-rlcd-4.2",
+      "type": "esp32-s3-rlcd-4.2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_RLCD_4_2",
+      "full_name": "waveshare-esp32-s3-rlcd-4.2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-rlcd-4.2",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_RLCD_4_2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.32",
+      "name": "esp32-s3-touch-amoled-1.32",
+      "type": "esp32-s3-touch-amoled-1.32",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_32",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.32",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.32",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_32"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.43c",
+      "name": "esp32-s3-touch-amoled-1.43c",
+      "type": "esp32-s3-touch-amoled-1.43c",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_43C",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.43c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.43c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_43C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.75",
+      "name": "esp32-s3-touch-amoled-1.75",
+      "type": "esp32-s3-touch-amoled-1.75",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.75",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.75",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.75",
+      "name": "esp32-s3-touch-amoled-1.75c",
+      "type": "esp32-s3-touch-amoled-1.75",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.75c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.75",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.8",
+      "name": "esp32-s3-touch-amoled-1.8",
+      "type": "esp32-s3-touch-amoled-1.8",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.8",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.8",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-1.8-v2",
+      "name": "esp32-s3-touch-amoled-1.8-v2",
+      "type": "esp32-s3-touch-amoled-1.8-v2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8_v2",
+      "full_name": "waveshare-esp32-s3-touch-amoled-1.8-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-1.8-v2",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8_v2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-2.06",
+      "name": "esp32-s3-touch-amoled-2.06",
+      "type": "esp32-s3-touch-amoled-2.06",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_06",
+      "full_name": "waveshare-esp32-s3-touch-amoled-2.06",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-2.06",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_06"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-amoled-2.16",
+      "name": "esp32-s3-touch-amoled-2.16",
+      "type": "esp32-s3-touch-amoled-2.16",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16",
+      "full_name": "waveshare-esp32-s3-touch-amoled-2.16",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-amoled-2.16",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.46",
+      "name": "esp32-s3-touch-lcd-1.46",
+      "type": "esp32-s3-touch-lcd-1.46",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_46",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.46",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.46",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_46"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.54",
+      "name": "esp32-s3-touch-lcd-1.54",
+      "type": "esp32-s3-touch-lcd-1.54",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_54",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.54",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.54",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_54"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.83",
+      "name": "esp32-s3-touch-lcd-1.83",
+      "type": "esp32-s3-touch-lcd-1.83",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.83",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.83",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.85",
+      "name": "esp32-s3-touch-lcd-1.85",
+      "type": "esp32-s3-touch-lcd-1.85",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.85",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.85",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.85b",
+      "name": "esp32-s3-touch-lcd-1.85b",
+      "type": "esp32-s3-touch-lcd-1.85b",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85B",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.85b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.85b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-1.85c",
+      "name": "esp32-s3-touch-lcd-1.85c",
+      "type": "esp32-s3-touch-lcd-1.85c",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85C",
+      "full_name": "waveshare-esp32-s3-touch-lcd-1.85c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-1.85c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-3.49",
+      "name": "esp32-s3-touch-lcd-3.49",
+      "type": "esp32-s3-touch-lcd-3.49",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49",
+      "full_name": "waveshare-esp32-s3-touch-lcd-3.49",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-3.49",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-3.49-v2",
+      "name": "esp32-s3-touch-lcd-3.49-v2",
+      "type": "esp32-s3-touch-lcd-3.49-v2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49_V2",
+      "full_name": "waveshare-esp32-s3-touch-lcd-3.49-v2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-3.49-v2",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49_V2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-3.5",
+      "name": "esp32-s3-touch-lcd-3.5",
+      "type": "esp32-s3-touch-lcd-3.5",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5",
+      "full_name": "waveshare-esp32-s3-touch-lcd-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-3.5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-3.5b",
+      "name": "esp32-s3-touch-lcd-3.5b",
+      "type": "esp32-s3-touch-lcd-3.5b",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5B",
+      "full_name": "waveshare-esp32-s3-touch-lcd-3.5b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-3.5b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-4.3c",
+      "name": "esp32-s3-touch-lcd-4.3c",
+      "type": "esp32-s3-touch-lcd-4.3c",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C",
+      "full_name": "waveshare-esp32-s3-touch-lcd-4.3c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-4.3c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-4b",
+      "name": "esp32-s3-touch-lcd-4b",
+      "type": "esp32-s3-touch-lcd-4b",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4B",
+      "full_name": "waveshare-esp32-s3-touch-lcd-4b",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-4b",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4B"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-s3-touch-lcd-7c",
+      "name": "esp32-s3-touch-lcd-7c",
+      "type": "esp32-s3-touch-lcd-7c",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C",
+      "full_name": "waveshare-esp32-s3-touch-lcd-7c",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-s3-touch-lcd-7c",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "waveshare/esp32-touch-lcd-3.5",
+      "name": "esp32-touch-lcd-3.5",
+      "type": "esp32-touch-lcd-3.5",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_WAVESHARE_ESP32_TOUCH_LCD_3_5",
+      "full_name": "waveshare-esp32-touch-lcd-3.5",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "waveshare/esp32-touch-lcd-3.5",
+        "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_TOUCH_LCD_3_5"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "wdmomo/esp32-cgc",
+      "name": "esp32-cgc",
+      "type": "esp32-cgc",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_WDMOMO_CGC",
+      "full_name": "wdmomo-esp32-cgc",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "wdmomo/esp32-cgc",
+        "kconfig": "BOARD_TYPE_WDMOMO_CGC"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "wdmomo/esp32-cgc-144",
+      "name": "esp32-cgc-144",
+      "type": "esp32-cgc-144",
+      "target": "esp32",
+      "config": "CONFIG_BOARD_TYPE_WDMOMO_CGC_144",
+      "full_name": "wdmomo-esp32-cgc-144",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "wdmomo/esp32-cgc-144",
+        "kconfig": "BOARD_TYPE_WDMOMO_CGC_144"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "wk-esp32s3-dev",
+      "name": "wk-esp32s3-dev",
+      "type": "wk-esp32s3-dev",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_WK_ESP32S3_DEV",
+      "full_name": "wk-esp32s3-dev",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "wk-esp32s3-dev",
+        "kconfig": "BOARD_TYPE_WK_ESP32S3_DEV"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "xmini/c3",
+      "name": "xmini-c3",
+      "type": "xmini-c3",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_XMINI_C3",
+      "full_name": "xmini-c3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xmini/c3",
+        "kconfig": "BOARD_TYPE_XMINI_C3",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "xmini/c3-4g",
+      "name": "xmini-c3-4g",
+      "type": "xmini-c3-4g",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_XMINI_C3_4G",
+      "full_name": "xmini-c3-4g",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xmini/c3-4g",
+        "kconfig": "BOARD_TYPE_XMINI_C3_4G",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "xmini/c3-v3",
+      "name": "xmini-c3-v3",
+      "type": "xmini-c3-v3",
+      "target": "esp32c3",
+      "config": "CONFIG_BOARD_TYPE_XMINI_C3_V3",
+      "full_name": "xmini-c3-v3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xmini/c3-v3",
+        "kconfig": "BOARD_TYPE_XMINI_C3_V3",
+        "oled_height": 64
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "xorigin/aipi-lite",
+      "name": "aipi-lite",
+      "type": "aipi-lite",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_XORIGIN_AIPI_LITE",
+      "full_name": "xorigin-aipi-lite",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xorigin/aipi-lite",
+        "kconfig": "BOARD_TYPE_XORIGIN_AIPI_LITE"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "yunliao-s3",
+      "name": "yunliao-s3",
+      "type": "yunliao-s3",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_YUNLIAO_S3",
+      "full_name": "yunliao-s3",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "yunliao-s3",
+        "kconfig": "BOARD_TYPE_YUNLIAO_S3"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "zectrix/zectrix-s3-epaper-4.2",
+      "name": "zectrix-s3-epaper-4.2",
+      "type": "zectrix-s3-epaper-4.2",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ZECTRIX_S3_EPAPER_4_2",
+      "full_name": "zectrix-s3-epaper-4.2",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "zectrix/zectrix-s3-epaper-4.2",
+        "kconfig": "BOARD_TYPE_ZECTRIX_S3_EPAPER_4_2"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "zhengchen/1.54tft-ml307",
+      "name": "zhengchen-1.54tft-ml307",
+      "type": "zhengchen-1.54tft-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ZHENGCHEN_1_54TFT_ML307",
+      "full_name": "zhengchen-1.54tft-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "zhengchen/1.54tft-ml307",
+        "kconfig": "BOARD_TYPE_ZHENGCHEN_1_54TFT_ML307"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "zhengchen/1.54tft-wifi",
+      "name": "zhengchen-1.54tft-wifi",
+      "type": "zhengchen-1.54tft-wifi",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ZHENGCHEN_1_54TFT_WIFI",
+      "full_name": "zhengchen-1.54tft-wifi",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "zhengchen/1.54tft-wifi",
+        "kconfig": "BOARD_TYPE_ZHENGCHEN_1_54TFT_WIFI"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "zhengchen/cam",
+      "name": "zhengchen-cam",
+      "type": "zhengchen-cam",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ZHENGCHEN_CAM",
+      "full_name": "zhengchen-cam",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "zhengchen/cam",
+        "kconfig": "BOARD_TYPE_ZHENGCHEN_CAM"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    },
+    {
+      "board": "zhengchen/cam-ml307",
+      "name": "zhengchen-cam-ml307",
+      "type": "zhengchen-cam-ml307",
+      "target": "esp32s3",
+      "config": "CONFIG_BOARD_TYPE_ZHENGCHEN_CAM_ML307",
+      "full_name": "zhengchen-cam-ml307",
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "zhengchen/cam-ml307",
+        "kconfig": "BOARD_TYPE_ZHENGCHEN_CAM_ML307"
+      },
+      "status": "adapter_available",
+      "hardware_verified": false
+    }
+  ],
+  "local_variants": [
+    {
+      "name": "bread-compact-wifi-lcd-st7735-80x160",
+      "board": "xiaoke/bread-compact-st7735",
+      "type": "bread-compact-wifi-lcd-st7735-80x160",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-lcd-st7735-80x160",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735",
+      "parent_upstream_variant": "bread-compact-wifi-lcd",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-lcd-st7735-80x160",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-lcd-st7735-80x160",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735=y"
+            ]
+          }
+        ]
+      },
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xiaoke/bread-compact-st7735",
+        "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7735"
+      },
+      "status": "adapter_available"
+    },
+    {
+      "name": "bread-compact-wifi-lcd-st7735-80x160-3key",
+      "board": "xiaoke/bread-compact-st7735-3key",
+      "type": "bread-compact-wifi-lcd-st7735-80x160-3key",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-lcd-st7735-80x160-3key",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY",
+      "parent_upstream_variant": "bread-compact-wifi-lcd",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-lcd-st7735-80x160-3key",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-lcd-st7735-80x160-3key",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY=y"
+            ]
+          }
+        ]
+      },
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xiaoke/bread-compact-st7735-3key",
+        "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY"
+      },
+      "status": "adapter_available"
+    },
+    {
+      "name": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "board": "xiaoke/bread-s3cam-st7789-240-4key",
+      "type": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY",
+      "parent_upstream_variant": "bread-compact-wifi-s3cam",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY=y"
+            ]
+          }
+        ]
+      },
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "xiaoke/bread-s3cam-st7789-240-4key",
+        "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY"
+      },
+      "status": "adapter_available"
+    },
+    {
+      "name": "esp-vocat-v1.0",
+      "board": "espressif/esp-vocat",
+      "type": "esp-vocat",
+      "target": "esp32s3",
+      "full_name": "espressif-esp-vocat-v1.0",
+      "config": "CONFIG_BOARD_TYPE_ESP_VOCAT",
+      "parent_upstream_variant": "esp-vocat",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "espressif",
+        "type": "esp-vocat",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "esp-vocat-v1.0",
+            "sdkconfig_append": [
+              "CONFIG_USE_EMOTE_MESSAGE_STYLE=y",
+              "CONFIG_MMAP_FILE_NAME_LENGTH=32",
+              "CONFIG_FLASH_EXPRESSION_ASSETS=y",
+              "CONFIG_ESPTOOLPY_OCT_FLASH=y",
+              "CONFIG_ESPTOOLPY_FLASHMODE_OPI=y",
+              "CONFIG_ESPTOOLPY_FLASH_SAMPLE_MODE_DTR=y",
+              "CONFIG_ESPTOOLPY_FLASHFREQ_80M=y",
+              "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y"
+            ]
+          }
+        ]
+      },
+      "sdk_compatible": true,
+      "base_adapter": {
+        "directory": "espressif/esp-vocat",
+        "kconfig": "BOARD_TYPE_ESP_VOCAT"
+      },
+      "status": "adapter_available"
+    }
+  ],
+  "local_variant_count": 4
+}

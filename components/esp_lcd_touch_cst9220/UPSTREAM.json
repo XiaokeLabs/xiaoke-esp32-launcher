@@ -1,0 +1,18 @@
+{
+  "origin": "pinned local component cache",
+  "component_manifest": "dependencies:\n  cmake_utilities: 0.*\n  esp_lcd_touch:\n    public: true\n    version: ^1.2.0\n  idf: '>=5.3'\ndescription: ESP LCD Touch CST9220 - touch controller CST9220\nissues: https://github.com/espressif/esp-iot-solution/issues\nrepository: git://github.com/espressif/esp-iot-solution.git\nrepository_info:\n  commit_sha: 8eee17c20da66048faa20c683ffeb80bfa85d723\n  path: components/display/lcd_touch/esp_lcd_touch_cst9220\nurl: https://github.com/espressif/esp-iot-solution/tree/master/components/display/lcd_touch/esp_lcd_touch_cst9220\nversion: 0.1.1\n",
+  "sha256": {
+    "esp_lcd_touch_cst9220.c": "9f185dd445e057daf9791d8c0080581e421956064b017f2e5496daca354e93af",
+    "CMakeLists.txt": "01be44190f93e921a86f465949b1cdb1a9bfa3624335e5d5f2c1514603a9c0e2",
+    "CHANGELOG.md": "dce97e71531f6266eee79a895245ae4ce07301d8aa3e0ca9aca6b7f5fd06e529",
+    "idf_component.yml": "de7a7adbed606c399b02c2794bc031e731c5a7a0d7faf68713c5bfe685e17605",
+    "README.md": "7240f25f2cbc042022fc2d39f5ecf318f999c61ee6aa8c84619914cc82dd6d5d",
+    "CHECKSUMS.json": "5e71f68ea0c6292028ef7aed05d15b2a143b5069dc791fa4b98a346d996c8f7b",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    ".component_hash": "c663f818b2e4f804dcf9c9c2722dba4193f0ac32054043da22393c49b09c03b2",
+    "include/esp_lcd_touch_cst9220.h": "d245543d26d9a06ae33cd1ac0a08d37ec07d4a8c5a7155d86385a66eb5a0c239"
+  },
+  "local_changes": [
+    "Static IDF6 driver dependencies in CMake"
+  ]
+}

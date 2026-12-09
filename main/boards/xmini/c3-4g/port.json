@@ -1,0 +1,110 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "xmini/c3-4g",
+  "variants": [
+    "xmini-c3-4g"
+  ],
+  "target": "esp32c3",
+  "display": "ssd1306",
+  "display_width": 128,
+  "display_heights": [
+    64
+  ],
+  "display_config": {
+    "type": "xmini-c3-4g",
+    "width": 128,
+    "height": 64,
+    "sda": 21,
+    "scl": 20,
+    "mirror_x": true,
+    "mirror_y": true
+  },
+  "navigation": {
+    "action": 9,
+    "up": -1,
+    "down": -1,
+    "back": -1
+  },
+  "power_latch": null,
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "ssd1306",
+    "width": 128,
+    "height": 64,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 9,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "ml307",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true,
+    "connection_recreated_by_app": true,
+    "uart_tx": 2,
+    "uart_rx": 0,
+    "dtr": 1,
+    "apn": "SIM/operator automatic configuration",
+    "tls": "ESP32 Mbed TLS required certificate chain/time/hostname validation over native ML307 TCP; modem TLS disabled",
+    "ready_timeout_ms": 60000
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      {
+        "gpio": 13,
+        "level": 0,
+        "purpose": "PA disabled"
+      }
+    ],
+    "power_verified": false
+  },
+  "voice": {
+    "profiles": {
+      "xmini-c3-4g": {
+        "codec": "Es8311",
+        "sda": 21,
+        "scl": 20,
+        "mclk": 10,
+        "bclk": 5,
+        "ws": 7,
+        "dout": 8,
+        "din": 6,
+        "pa": 13,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

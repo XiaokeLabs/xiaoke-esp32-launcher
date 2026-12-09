@@ -1,0 +1,39 @@
+# 小壳启动器
+
+简体中文 · [English](README.md)
+
+小壳启动器可在同一块 ESP32 板上安装、切换和更新固件，源码开放。将设备登记到[小壳 Hub](https://xiaoke.click/) 后，可以浏览并安装适配该板型的固件。
+
+## 来源与致谢
+
+- **虾哥小智 · `78/xiaozhi-esp32`**。感谢虾哥小智及其贡献者公开板级实现。小壳启动器从该项目移植了部分板型的引脚配置、屏幕初始化参数和驱动，并使用了设备登记数字语音。具体来源、提交和许可证见 [NOTICE](NOTICE)。 [虾哥小智项目](https://github.com/78/xiaozhi-esp32)
+- **`bmorcelli/Launcher`**。感谢 bmorcelli 和 Launcher 的贡献者。我们在调研 ESP32 固件切换、在线固件目录和 Wi-Fi 密码落盘前的软件加密时参考了这个项目。 [Launcher 项目](https://github.com/bmorcelli/Launcher)
+
+## 安装和使用
+
+1. 打开[刷机页](https://xiaoke.click/tools/web-flasher/)，选择与实物匹配的设备型号、启动器、语言和主题。
+2. 用 USB 连接板卡，刷入完整镜像。全量刷机会清除板上已有固件和设置。
+3. 连接设备显示的热点，打开 `http://192.168.4.1/` 配置 Wi-Fi。到小壳 Hub 的「我的设备」填写设备登记码。
+4. 在设备上浏览并安装固件。按键操作和局域网安装见[使用教程](https://xiaoke.click/docs/)。
+
+## 从源码构建
+
+安装并激活 [SDK 锁定文件](contracts/sdk-lock.json)指定的 ESP-IDF 版本。构建时使用 `--list` 列出的完整板型 code。
+
+```sh
+python3 scripts/build_board.py --list
+python3 scripts/build_board.py bread-compact-wifi --language zh-CN --theme mono --release-version 1.3.3
+./host_test/run.sh
+python3 scripts/validate_base_board_matrix.py
+```
+
+用 `--list-combinations` 查看板型、语言和主题组合。`factory/full.bin` 用于首次安装和全量恢复，`base.bin` 用于在线更新。发布到 Hub 时，使用该发布对象的启动器 code 构建，具体操作见[发布教程](https://xiaoke.click/docs/develop.html#base-files)。
+
+## 参与开发
+
+- [逐板操作说明](docs/device-ui/index.zh-CN.md)
+- [板型移植指南](docs/board-porting.zh-CN.md)
+- [固件安装协议](docs/install-protocol.zh-CN.md)
+- [贡献指南](CONTRIBUTING.zh-CN.md)
+
+启动器按 [MIT 许可证](LICENSE)发布。第三方组件和素材的许可证见 [NOTICE](NOTICE)。

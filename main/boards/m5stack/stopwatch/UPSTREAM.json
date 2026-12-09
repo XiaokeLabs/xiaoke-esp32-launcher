@@ -1,0 +1,17 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "source": "m5stack/stopwatch/m5stack_stopwatch.cc",
+  "source_sha256": "6609384eb186211fbb66bc9697507a9ff73c7f4af41e2431fa44149fcc5dda94",
+  "register_references": {
+    "m5stack__m5ioe1/src/M5IOE1.h": "e55c165ae96a24ae3723aee9e5c0a5c956d45a2f4ff519be7f8fa22f887b23a5",
+    "m5stack__m5ioe1/src/M5IOE1.cpp": "95cc041639d515009ea5fb7f0e431258b668fcecc319710e2f2f362c89e4e3b5",
+    "m5stack__m5pm1/src/M5PM1.h": "209e0a857ac83f03dbe9a60c0cd22da182fded17a13637f036e4393498ccf4a6",
+    "m5stack__m5pm1/src/M5PM1.cpp": "2a81b88c8911369fc6377e8dc2c9e77c9ebbbce09dbed524927c03c7793033ab"
+  },
+  "local_changes": [
+    "Base-only masked power startup, no M5 background polling",
+    "reuse shared SPI panel transport and native two-button navigation"
+  ]
+}

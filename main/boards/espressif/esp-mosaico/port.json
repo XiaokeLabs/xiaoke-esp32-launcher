@@ -1,0 +1,100 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp-mosaico",
+  "variants": [
+    "esp-mosaico"
+  ],
+  "target": "esp32s31",
+  "display": "co5300",
+  "display_config": {
+    "width": 480,
+    "height": 480,
+    "mosi": 36,
+    "sclk": "44(v1.0)/42(v1.1,v1.2)",
+    "reset": "42(v1.0)/44(v1.1,v1.2)",
+    "cs": 50,
+    "data1": 51,
+    "data2": 35,
+    "data3": 9,
+    "clock_hz": 40000000,
+    "quad_mode": true
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "co5300",
+    "width": 480,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 48
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 7,
+    "navigation": [
+      "buttons",
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "hardware_revision": "eFuse USER_DATA 0x0100/0101/0102; reject unknown",
+    "vcc_gpio": 60,
+    "vcc_active_low": true,
+    "shutdown_gpio": 57,
+    "audio_enabled": false
+  },
+  "power_outputs": [],
+  "limitations": [
+    "Battery gauge not enabled"
+  ],
+  "touch": {
+    "driver": "cst9220",
+    "sda": "0(v1.0)/56(v1.1,v1.2)",
+    "scl": "1(v1.0)/3(v1.1,v1.2)",
+    "reset": -1,
+    "interrupt": 6,
+    "address": 90,
+    "width": 480,
+    "height": 480,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "voice": {
+    "input": "push-to-talk: button hold or touch hold in voice view",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8311",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false
+  }
+}

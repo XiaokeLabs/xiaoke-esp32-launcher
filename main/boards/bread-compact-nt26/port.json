@@ -1,0 +1,99 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "bread-compact-nt26",
+  "variants": [
+    "bread-compact-nt26"
+  ],
+  "target": "esp32s3",
+  "display": "ssd1306",
+  "display_width": 128,
+  "display_heights": [
+    32,
+    64
+  ],
+  "display_config": {
+    "type": "bread-compact-nt26",
+    "width": 128,
+    "height": 32,
+    "sda": 41,
+    "scl": 42,
+    "mirror_x": true,
+    "mirror_y": true
+  },
+  "navigation": {
+    "action": 0,
+    "up": 40,
+    "down": 39,
+    "primary_alias": 47
+  },
+  "power_latch": null,
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "ssd1306",
+    "width": 128,
+    "height": 32,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "four-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "primary_alias_gpio": 47
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "bread-compact-nt26": {
+      "width": 128,
+      "height": 32
+    }
+  },
+  "voice": {
+    "profiles": {
+      "bread-compact-nt26": {
+        "codec": "I2sSimplex",
+        "bclk": 15,
+        "ws": 16,
+        "dout": 7,
+        "mic_bclk": 5,
+        "mic_ws": 4,
+        "din": 6
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

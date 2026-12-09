@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/adobe-fonts/source-han-sans",
+  "tag": "2.004R",
+  "source_path": "OTF/Korean/SourceHanSansK-Normal.otf",
+  "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/Korean/SourceHanSansK-Normal.otf",
+  "official_metadata_url": "https://api.github.com/repos/adobe-fonts/source-han-sans/contents/OTF/Korean/SourceHanSansK-Normal.otf?ref=2.004R",
+  "source_bytes": 16410636,
+  "source_sha256": "49931cb7455d41c05e393bdaba03d084fae01173206c7a3d5e1d73602f283d1a",
+  "source_git_blob": "b1e3545f4d0d2b53fb983ca0e104a5ed60aea741",
+  "official_git_blob_verified": true,
+  "license": "SIL Open Font License 1.1",
+  "license_file": "LICENSE.txt"
+}

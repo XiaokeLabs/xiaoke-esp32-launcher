@@ -1,0 +1,141 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "cyberai/cyber-vocat-v2.1",
+  "variants": [
+    "cyber-vocat-v2.1"
+  ],
+  "target": "esp32s3",
+  "display": "st77916",
+  "display_config": {
+    "type": "cyber-vocat-v2.1",
+    "width": 360,
+    "height": 360,
+    "mosi": 14,
+    "sclk": 21,
+    "cs": 10,
+    "dc": -1,
+    "reset": 47,
+    "backlight": 3,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": -1,
+    "up": -1,
+    "down": -1,
+    "vendor_config": "&cyber_lcd::kVendor",
+    "quad_mode": true,
+    "data1": 9,
+    "data2": 13,
+    "data3": 46
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st77916",
+    "width": 360,
+    "height": 360,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "touch-and-head-sensor",
+    "exit_gpio": -1,
+    "exit_method": "head-touch-hold-3s",
+    "navigation": [
+      "touch",
+      "head-touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "hold_gpio": 38,
+    "hold_level": false,
+    "modem_enable_gpio": 17,
+    "modem_enabled": false,
+    "amplifier_enable_gpio": 4,
+    "amplifier_enabled": false,
+    "power_key_gpio": 40,
+    "power_key_active_high": true,
+    "power_key_hold_ms": 2000,
+    "off_pulse_ms": 200
+  },
+  "touch_config": {
+    "sda": 2,
+    "scl": 1,
+    "reset": -1,
+    "reset_shared_with_panel": true,
+    "interrupt": 11,
+    "x_max": 360,
+    "y_max": 360,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "native_input": {
+    "type": "head-touch",
+    "gpio": 20,
+    "active_high": true,
+    "poll_ms": 20,
+    "exit": "native App head-touch task, 3s continuous hold"
+  },
+  "voice": {
+    "profiles": {
+      "cyber-vocat-v2.1": {
+        "codec": "Es8311",
+        "sda": 2,
+        "scl": 1,
+        "mclk": 5,
+        "bclk": 15,
+        "ws": 7,
+        "dout": 6,
+        "din": 16,
+        "pa": 4,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "source": "https://github.com/espressif/esp-bsp/tree/master/components/lcd/esp_lcd_gc9a01",
+  "version": "2.0.4",
+  "origin": "pinned local upstream component cache",
+  "modifications": [
+    "CMake only; no package_manager dependency"
+  ],
+  "sha256": {
+    "CMakeLists.txt": "3170b308bf6fdccd270de83037b2ef4202e0b835b754ffeeb1f748333b19b197",
+    "esp_lcd_gc9a01.c": "ebbe5c17d460ab7484894cedb3835864bc821ddaa7788e5bf51b020dae5a5a88",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_gc9a01.h": "84cf506f4ecca900d949b557d82203224d629cfb8fa43d166a0cb217976b62db"
+  }
+}

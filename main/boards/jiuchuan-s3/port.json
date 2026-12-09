@@ -1,0 +1,113 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "jiuchuan-s3",
+  "variants": [
+    "jiuchuan-s3"
+  ],
+  "target": "esp32s3",
+  "display": "gc9309na",
+  "display_config": {
+    "type": "jiuchuan-s3",
+    "width": 240,
+    "height": 296,
+    "mosi": 40,
+    "sclk": 41,
+    "cs": 9,
+    "dc": 39,
+    "reset": -1,
+    "backlight": 46,
+    "spi_mode": 3,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": 6,
+    "down": 7,
+    "back": -1,
+    "quad_mode": false,
+    "data1": -1,
+    "data2": -1,
+    "data3": -1
+  },
+  "sdmmc": {
+    "slot": 0,
+    "width": 1,
+    "clk": 47,
+    "cmd": 48,
+    "data0": 21,
+    "internal_pullup": false
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9309na",
+    "width": 240,
+    "height": 296,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "power_outputs": [],
+  "voice": {
+    "input": "push-to-talk: button hold",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8311",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "sda": 1,
+      "scl": 2,
+      "mclk": 38,
+      "bclk": 14,
+      "ws": 13,
+      "dout": 12,
+      "din": 11,
+      "pa": 42
+    }
+  }
+}

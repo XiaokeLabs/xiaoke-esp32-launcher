@@ -1,0 +1,238 @@
+xiaoke-esp32-launcher
+Copyright (c) 2026 XiaoKe ESP32 Core contributors
+
+This product includes third-party software:
+
+-------------------------------------------------------------------------------
+Xiaoke Pixel CJK and regional language assets (derived from Source Han Sans SC, TC and K)
+Copyright 2014-2021 Adobe (http://www.adobe.com/)
+License: SIL Open Font License 1.1 (main/ui/fonts/LICENSE.txt)
+Files: main/ui/fonts/cjk12.hpp, cjk12_compact_data.hpp, ui_supplement.hpp,
+and heading_advances.hpp
+Source and checksums: main/ui/fonts/SOURCE.json, SUPPLEMENT.json and COMPACT.json
+Official source match and reproducible generation: main/ui/fonts/SOURCE-PROVENANCE.json
+Regional body and advances: main/ui/fonts/language_assets12.hpp,
+language_advances.hpp, LANGUAGE-ASSETS.json
+Official regional source identities: main/ui/fonts/TC-SOURCE.json and K-SOURCE.json
+These derived font assets remain under SIL Open Font License 1.1; the font
+license does not relicense the surrounding application.
+-------------------------------------------------------------------------------
+XiaoKe UI (derived from Noto Sans and Noto Sans CJK)
+Device UI uses Noto Sans for Latin/Cyrillic and the corresponding Noto Sans
+CJK region for Simplified Chinese, Traditional Chinese, Japanese and Korean.
+Licenses: SIL OFL 1.1 (licenses/NotoSans-OFL.txt and licenses/NotoSansSC-OFL.txt)
+Source identities: main/ui/fonts/DEVICE-FONT-SOURCES.json
+Generated bitmaps: main/ui/fonts/device/
+Rebuild: python3 scripts/generate_device_font_assets.py /path/to/pinned-fonts
+
+-------------------------------------------------------------------------------
+XiaoKe ASCII 5x7 (derived bitmap font from Adafruit GFX classic font)
+Copyright (c) 2012 Adafruit Industries. All rights reserved.
+License: BSD-2-Clause (licenses/Adafruit-GFX-BSD.txt)
+Required upstream attribution: licenses/Adafruit-GFX-README.md
+Source: https://github.com/adafruit/Adafruit-GFX-Library
+Commit: a2995f7efa8d6e44d8c1bb738d7917d5211f2a61
+Upstream file: src/glcdfont.c; ASCII U+0020–U+007E subset only
+Files: main/boards/common/base_display.cpp (inline FONT5X7)
+The comma/g/p/q/y glyphs are moved up one pixel without losing ink, so the
+original eight-row source fits the existing seven-row renderer.
+Source/license hashes and all output glyph checksums: main/ui/fonts/ASCII-SOURCE.json
+Pinned upstream snapshot: main/ui/fonts/upstream/adafruit-glcdfont.c.txt
+Rebuild: python3 scripts/generate_ascii_font.py
+Verify: python3 scripts/generate_ascii_font.py --check
+-------------------------------------------------------------------------------
+cJSON 1.7.19 (Dave Gamble and cJSON contributors)
+License: MIT
+Files: components/cjson/cJSON.{c,h}
+Upstream: https://github.com/DaveGamble/cJSON
+-------------------------------------------------------------------------------
+Wi-Fi SoftAP captive portal HTML
+Source: https://github.com/78/esp-wifi-connect (assets)
+Files: main/network/wifi_portal/*
+Copyright (c) 2024 Terrence
+License: MIT (main/network/wifi_portal/LICENSE)
+Pinned upstream commit and local changes: main/network/wifi_portal/SOURCE.json
+-------------------------------------------------------------------------------
+Feather icons in the Wi-Fi provisioning page (wifi, globe and chevron-down)
+Copyright (c) 2013-2023 Cole Bemis
+License: MIT (licenses/Feather-MIT.txt)
+Source: https://github.com/feathericons/feather
+Commit: 3dc050d97405062eba78aa57115c0a15c63abdaa
+Exact SVG geometry/source checks: main/network/wifi_portal/ICONS-SOURCE.json
+-------------------------------------------------------------------------------
+Espressif ESP-IDF and components (esp_wifi, esp_http_client, etc.)
+are used at build time via the IDF component manager / ESP-IDF installation.
+They are not vendored in this repository; their licenses apply when you build.
+-------------------------------------------------------------------------------
+ESP LCD ILI9341 2.1.0 (Espressif Systems)
+License: Apache-2.0 (components/esp_lcd_ili9341/license.txt)
+Files: components/esp_lcd_ili9341
+Pinned source and checksums: components/esp_lcd_ili9341/UPSTREAM.json
+-------------------------------------------------------------------------------
+ESP LCD GC9A01 2.0.4 (Espressif Systems)
+License: Apache-2.0 (components/esp_lcd_gc9a01/license.txt)
+Files: components/esp_lcd_gc9a01
+Pinned source and checksums: components/esp_lcd_gc9a01/UPSTREAM.json
+-------------------------------------------------------------------------------
+Board pin maps, display initialization parameters and registration digit recordings adapted from xiaozhi-esp32
+Copyright (c) 2025 Shenzhen Xinzhi Future Technology Co., Ltd.
+Copyright (c) 2025 Project Contributors
+License: MIT
+Source: https://github.com/78/xiaozhi-esp32
+Commit: a78ca19d5bc9a12ee0853b9f509530276d36aa03
+Files: main/boards/*/port.json and associated Base-only board sources.
+Digit recordings: main/voice/registration (source paths and hashes in UPSTREAM.json).
+The upstream MIT license is preserved in licenses/xiaozhi-MIT.txt.
+The public board identity catalog and later board configuration updates also
+reference aef367f23bea76b31ba5e95ce29efd8ed9a81a8c from the same project.
+ESP32-S3 Touch AMOLED 2.06 controller detection follows the common Waveshare
+helper in that revision. Jiuchuan S3 SDMMC settings come from its sd_card.cc.
+CoreP4X's M5PM1 charge-enable register is documented by m5stack/m5pm1 1.0.7:
+https://components.espressif.com/components/m5stack/m5pm1/versions/1.0.7/readme
+-------------------------------------------------------------------------------
+bmorcelli/Launcher
+Design reference for firmware switching, firmware catalogs, and saved Wi-Fi
+password encryption.
+Source: https://github.com/bmorcelli/Launcher
+Reviewed revision: 20f41f0d315fefc6903cc4016ef72d571f5f475b
+License of the reference project: MIT.
+-------------------------------------------------------------------------------
+ESP LCD Touch common, CST816S, FT5x06 and GT911 (Espressif Systems)
+License: Apache-2.0 (components/esp_lcd_touch*/license.txt)
+Files: components/esp_lcd_touch*
+Pinned versions and checksums: UPSTREAM.json in each component directory.
+-------------------------------------------------------------------------------
+ESP LCD NV3023 1.0.1, ST7796 1.4.0, ST77916 2.0.2 and SH8601 1.0.2
+Copyright: Espressif Systems and respective component contributors
+License: Apache-2.0 (license.txt in each component directory)
+Files: components/esp_lcd_{nv3023,st7796,st77916,sh8601}
+Pinned source, versions, local changes and checksums: respective UPSTREAM.json.
+-------------------------------------------------------------------------------
+ESP LCD Touch CST9217 1.0.4 (Espressif Systems / Waveshare)
+License: Apache-2.0 (components/esp_lcd_touch_cst9217/license.txt)
+Files: components/esp_lcd_touch_cst9217
+Pinned source and checksums: components/esp_lcd_touch_cst9217/UPSTREAM.json
+-------------------------------------------------------------------------------
+CH32V003 expander register protocol
+Reference: waveshare/custom_io_expander_ch32v003 2.0.0, Apache-2.0
+Source: https://github.com/waveshareteam/Waveshare-ESP32-components/tree/9daffb7168b3c093a330da700988a22092294eef/sensor/custom_io_expander_ch32v003
+Files: main/boards/common/ch32v003.hpp (Base-only register implementation)
+-------------------------------------------------------------------------------
+ESP LCD CO5300 2.2.0 and ST77922 2.1.1 (Espressif Systems)
+License: Apache-2.0 (license.txt in each component directory)
+Files: components/esp_lcd_co5300, components/esp_lcd_st77922
+Pinned source, versions and checksums: respective UPSTREAM.json.
+-------------------------------------------------------------------------------
+ESP LCD GC9D01N and NV3041A board drivers from pinned xiaozhi-esp32
+License: MIT (licenses/xiaozhi-MIT.txt)
+Files: components/esp_lcd_gc9d01n, main/boards/guition/jc4827w543/esp_lcd_nv3041a.*
+Pinned source and checksums: respective UPSTREAM.json.
+GC9309NA board driver: upstream Apache-2.0 file notices preserved in
+main/boards/jiuchuan-s3/esp_lcd_panel_gc9301.*; Apache license text in licenses/Apache-2.0.txt.
+-------------------------------------------------------------------------------
+ESP LCD Touch CST3530 1.0.0 (Espressif Systems / Waveshare)
+License: Apache-2.0 (components/esp_lcd_touch_cst3530/license.txt)
+Files: components/esp_lcd_touch_cst3530
+Pinned source, checksums and local bounds/ownership fixes: UPSTREAM.json.
+-------------------------------------------------------------------------------
+ESP LCD SPD2010 2.0.0~1 and ESP LCD & Touch AXS15231B 2.1.1 (Espressif Systems)
+License: Apache-2.0 (license.txt in each component directory)
+Files: components/esp_lcd_spd2010, components/esp_lcd_axs15231b
+Pinned source, original checksums and local transfer/touch fixes: respective UPSTREAM.json.
+
+-------------------------------------------------------------------------------
+ESP LCD Touch SPD2010 2.1.0 (Espressif Systems)
+License: Apache-2.0 (components/esp_lcd_touch_spd2010/license.txt)
+Files: components/esp_lcd_touch_spd2010
+Pinned source and original checksums: components/esp_lcd_touch_spd2010/UPSTREAM.json.
+
+-------------------------------------------------------------------------------
+GC9503 EV Board panel initialization (Espressif Systems, 2023)
+License: Apache-2.0 (licenses/Apache-2.0.txt)
+Files: main/boards/espressif/lcd-ev-common/gc9503_init.hpp
+Pinned upstream source and local conversion: lcd-ev-common/UPSTREAM.json.
+-------------------------------------------------------------------------------
+Xiaozhi Waveshare 4B ST7701 initialization table (Xiaozhi contributors)
+License: MIT (licenses/xiaozhi-MIT.txt; pinned source: main/boards/waveshare/esp32-s3-touch-lcd-4b/UPSTREAM.json)
+Files: main/boards/waveshare/esp32-s3-touch-lcd-4b/st7701_init.hpp
+
+-------------------------------------------------------------------------------
+Kevin Yuying GC9503 initialization and Waveshare JD9853 panel driver
+Copyright: Espressif Systems (Shanghai) CO LTD, 2022-2023
+License: Apache-2.0 (licenses/Apache-2.0.txt)
+Files: main/boards/kevin/yuying-313lcd/gc9503_init.hpp, components/esp_lcd_jd9853
+Pinned source, hashes and local modifications: respective UPSTREAM.json.
+
+-------------------------------------------------------------------------------
+Xiaozhi CyberVoCat shared ST77916 and M5Stack Stopwatch CO5300 initialization
+License: MIT (licenses/xiaozhi-MIT.txt)
+Files: main/boards/cyberai/common/st77916_init.hpp,
+       main/boards/m5stack/stopwatch/co5300_init.hpp
+Pinned source: respective UPSTREAM.json. M5IOE1/M5PM1 register references retain
+package file hashes; startup code only configures Base display and power.
+
+-------------------------------------------------------------------------------
+CST226SE protocol reference (SensorLib / lewishe)
+License: MIT (components/esp_lcd_touch_cst226se/LICENSE)
+Files: components/esp_lcd_touch_cst226se
+Pinned source, hashes and bounds/ownership changes: component UPSTREAM.json.
+-------------------------------------------------------------------------------
+Xiaozhi native display initialization / electronic-paper waveforms and wiring
+License: MIT (licenses/xiaozhi-MIT.txt)
+Files: main/boards/waveshare/{esp32-c5-touch-lcd-3.5,esp32-s3-touch-lcd-3.5b,
+       esp32-s3-rlcd-4.2,esp32-s3-epaper-3.97,common/epaper154*},
+       main/boards/maza-ai/esp32-s3, main/boards/zectrix/zectrix-s3-epaper-4.2,
+       main/boards/sensecap-watcher
+Pinned original source and checksums: respective UPSTREAM.json files.
+LilyGO MVSR LoRa pin_config.h is identified as GPL in its source; only factual
+numeric wiring is used by the independently written Base startup implementation.
+The external SensorLib protocol reference retains its MIT attribution above.
+
+-------------------------------------------------------------------------------
+ESP-Hosted 2.12.13 and ESP Wi-Fi Remote 1.6.5 (Espressif Systems)
+License: Apache-2.0 (optional_components/{esp_hosted,esp_wifi_remote}/LICENSE)
+Pinned source, original hashes and bounded RPC decoding fixes: UPSTREAM.json.
+Embedded protobuf-c upgraded to 1.5.2 (BSD-2-Clause, bundled LICENSE); retains
+upstream unknown-field memory-corruption fix. Original generated RPC bindings
+are retained and tested with the upgraded runtime.
+-------------------------------------------------------------------------------
+P4 native DSI panel and touch drivers (Espressif Systems / Waveshare)
+Files: optional_components/esp_lcd_{ek79007,jd9365,ili9881c,hx8394,st7703,st7701},
+       optional_components/esp_lcd_touch_st7123,
+       main/boards/m5stack/tab5/esp_lcd_st712{1,3}.*
+License: Apache-2.0 source notices retained; Waveshare repository MIT license
+also retained where distributed upstream. Exact origin, hashes and modifications
+are recorded in each UPSTREAM.json. Tab5 command counts and ST7123 report bounds
+are corrected. No restrictively licensed ST7102 package is incorporated.
+P4 board initialization and wiring follow the pinned MIT Xiaozhi board sources;
+CoreP4 uses independent IDF DPI plus MIT board command data.
+-------------------------------------------------------------------------------
+USB host 1.6.0 (Espressif Systems / esp-usb)
+IoT Ethernet 1.1.0, IoT USB Host CDC 3.1.1 and RNDIS 0.5.2
+(Espressif Systems / esp-iot-solution)
+Files: optional_components/{usb,iot_eth,iot_usbh_cdc,iot_usbh_rndis}
+License: Apache-2.0 (original license files retained in each directory).
+Pinned commits, hashes and RNDIS receive framing/bounds fixes: UPSTREAM.json.
+Only selected USB-network boards discover these components.
+
+-------------------------------------------------------------------------------
+ESP HUB75 0.3.6 (Stuart Parmenter / esphome-libs)
+License: MIT (optional_components/esp_hub75/LICENSE)
+Pinned original source/checksums: optional_components/esp_hub75/UPSTREAM.json.
+Waveshare RGB Matrix hardware facts use the official N32R16V schematic and MIT
+Xiaozhi HUB75 pin configuration; URLs and schematic SHA-256 are in port.json.
+ML307 Base AT implementation uses command descriptions from the published
+CMIOT TCP/IP V3.0.0 and AT Reference V1.2.0 manuals; no modem firmware, PDF or
+proprietary implementation is redistributed. Native command reference: upstream
+78/esp-ml307 3.8.1, Apache-2.0. Base independently implements bounded parsing and
+ESP32-side verified TLS instead of relying on the modem's unauthenticated TLS.
+
+Language-specific UI font profiles
+---------------------------------
+The build-local ui_language_font.hpp and ui_language_heading.hpp are generated
+from the Noto Sans and Noto Sans CJK bitmaps listed above.
+main/ui/fonts/common_symbols.hpp adds Latin-1 and shared symbols from the same
+reviewed Source Han Sans SC 2.004R source, under SIL OFL 1.1; see
+main/ui/fonts/COMMON-SYMBOLS.json. scripts/generate_ui_symbols.py reproduces
+these pixels. Each firmware compiles only its selected language scripts; the
+OTA/factory packages include font-profile.json with coverage and source hashes.

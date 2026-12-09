@@ -1,0 +1,111 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "zectrix/zectrix-s3-epaper-4.2",
+  "variants": [
+    "zectrix-s3-epaper-4.2"
+  ],
+  "target": "esp32s3",
+  "display": "epaper",
+  "display_config": {
+    "type": "zectrix-s3-epaper-4.2",
+    "width": 400,
+    "height": 300,
+    "mosi": 13,
+    "sclk": 12,
+    "cs": 11,
+    "dc": 10,
+    "reset": 9,
+    "busy": 8,
+    "clock_hz": 40000000,
+    "bidirectional": true,
+    "busy_active_low": true
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "uc-like-native-2683",
+    "width": 400,
+    "height": 300,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false,
+    "physical_width": 400,
+    "physical_height": 300,
+    "monochrome": true
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "up_gpio": 39,
+    "down_gpio": 18
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "system_hold_gpio": 17,
+    "epaper_gpio": 6,
+    "epaper_active_high": true,
+    "audio_gpio": 42,
+    "audio_off_level": 1,
+    "amplifier_gpio": 46,
+    "amplifier_enabled": false,
+    "nfc_enabled": false
+  },
+  "power_outputs": [],
+  "refresh": {
+    "mode": "native-full-temperature-compensated",
+    "unchanged_frames_skipped": true,
+    "busy_timeout_ms": 30000,
+    "pixel_wire_format": "two bits per pixel, white=01 black=00"
+  },
+  "voice": {
+    "profiles": {
+      "zectrix-s3-epaper-4.2": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 14,
+        "bclk": 15,
+        "ws": 38,
+        "dout": 45,
+        "din": 16,
+        "pa": 46,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

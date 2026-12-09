@@ -1,0 +1,104 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "wdmomo/esp32-cgc-144",
+  "variants": [
+    "esp32-cgc-144"
+  ],
+  "target": "esp32",
+  "display": "st7789",
+  "display_config": {
+    "type": "esp32-cgc-144",
+    "width": 128,
+    "height": 128,
+    "mosi": 23,
+    "sclk": 18,
+    "cs": 5,
+    "dc": 2,
+    "reset": -1,
+    "backlight": 4,
+    "spi_mode": 0,
+    "clock_hz": 20000000,
+    "offset_x": 2,
+    "offset_y": 3,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": true,
+    "backlight_active_low": true,
+    "action": 0,
+    "up": -1,
+    "down": 13
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 4,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "input_review": "native physical keys; directional hold repeats; confirm and back never repeat",
+  "screen": {
+    "driver": "st7789",
+    "width": 128,
+    "height": 128,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "two-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "esp32-cgc-144": {
+      "width": 128,
+      "height": 128
+    }
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "bclk": 14,
+      "ws": 27,
+      "dout": 33,
+      "mic_bclk": 26,
+      "mic_ws": 25,
+      "din": 32
+    }
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "sensecap-watcher",
+  "variants": [
+    "sensecap-watcher"
+  ],
+  "target": "esp32s3",
+  "display": "spd2010",
+  "display_config": {
+    "width": 412,
+    "height": 412,
+    "mosi": 9,
+    "sclk": 7,
+    "cs": 45,
+    "dc": -1,
+    "reset": -1,
+    "backlight": 8,
+    "quad_mode": true,
+    "data1": 1,
+    "data2": 14,
+    "data3": 13,
+    "spi_mode": 3,
+    "clock_hz": 40000000
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 32,
+    "psram": "oct",
+    "source": "native exact 32MB build and S3 PSRAM defaults"
+  },
+  "screen": {
+    "driver": "spd2010",
+    "width": 412,
+    "height": 412,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "touch": {
+    "driver": "spd2010",
+    "sda": 39,
+    "scl": 38,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 412,
+    "y_max": 412,
+    "address": 83,
+    "command_bits": 0,
+    "clock_hz": 100000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false,
+    "source": "https://github.com/Seeed-Studio/SenseCAP-Watcher-Firmware/tree/8e37f7ccd3d836bb99f483e0f6e74e8252406644/components/sensecap-watcher",
+    "bus": 1
+  },
+  "controls": {
+    "kind": "rotary-and-expander-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "rotary",
+      "expander-keys",
+      "buttons",
+      "touch"
+    ],
+    "input_verified": false,
+    "long_press_ms": 3000,
+    "encoder": {
+      "a": 41,
+      "b": 42,
+      "edges_per_step": 4
+    },
+    "confirm": {
+      "expander": "TCA9555 @0x21",
+      "mask": 8,
+      "active_low": true
+    },
+    "physical_column_gesture": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "expander": "TCA9555 @0x21",
+    "system_hold_bit": 10,
+    "lcd_power_bit": 9,
+    "audio_enabled": false,
+    "camera_enabled": false
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "sensecap-watcher": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 10,
+        "bclk": 11,
+        "ws": 12,
+        "dout": 16,
+        "din": 15,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7243e",
+        "input_address": 40,
+        "input_slots": 2,
+        "input_slot": 1,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "sensecap-watcher": [
+        [
+          47,
+          48,
+          33,
+          3,
+          16,
+          16,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

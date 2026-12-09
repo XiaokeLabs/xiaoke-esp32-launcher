@@ -1,0 +1,82 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "m5stack/cardputer",
+  "variants": [
+    "m5stack-cardputer"
+  ],
+  "target": "esp32s3",
+  "display": "st7789-240x135",
+  "input": "gpio-matrix-keyboard",
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 135,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "keyboard-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "keyboard"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "m5stack-cardputer": {
+      "width": 240,
+      "height": 135
+    }
+  },
+  "voice": {
+    "profiles": {
+      "m5stack-cardputer": {
+        "codec": "Cardputer",
+        "raw_bits": 16,
+        "tx_port": 0,
+        "rx_port": 0,
+        "bclk": 41,
+        "ws": 43,
+        "dout": 42,
+        "mic_ws": 43,
+        "din": 46,
+        "raw_mic_gain": 4,
+        "speaker_slot_mask": 3
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

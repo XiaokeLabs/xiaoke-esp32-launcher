@@ -1,0 +1,116 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp-sensairshuttle",
+  "variants": [
+    "esp-sensairshuttle"
+  ],
+  "target": "esp32c5",
+  "display": "ili9341",
+  "display_config": {
+    "type": "esp-sensairshuttle",
+    "width": 284,
+    "height": 240,
+    "mosi": 23,
+    "sclk": 24,
+    "cs": 25,
+    "dc": 26,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 36,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": true,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 28,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "quad"
+  },
+  "input_review": "native touch and buttons",
+  "touch": {
+    "driver": "cst816s",
+    "sda": 2,
+    "scl": 3,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 240,
+    "y_max": 284,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 100000,
+    "swap_xy": true,
+    "mirror_x": false,
+    "mirror_y": true
+  },
+  "touch_calibration_required": true,
+  "screen": {
+    "driver": "ili9341",
+    "width": 284,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-buttons",
+    "exit_gpio": 28,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "esp-sensairshuttle": {
+      "width": 284,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "esp-sensairshuttle": {
+        "codec": "AdcPdm",
+        "adc_channel": 5,
+        "dout": 7,
+        "pdm_negative": 8,
+        "pa": 1,
+        "raw_bits": 16
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

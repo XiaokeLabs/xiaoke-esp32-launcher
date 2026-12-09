@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "espressif/esp32-s3-korvo-2-v3.0-rndis/config.h": "350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2",
+    "espressif/esp32-s3-korvo-2-v3.0-rndis/config.json": "6ffde58fa5230c63fbde34cef726a9e51e314cc807c82c2c1a167c24d8b0ff7c",
+    "espressif/esp32-s3-korvo-2-v3.0-rndis/esp32s3_korvo2_v3_board.cc": "49cc653f545527d270caf868f7908dd58fc030c0c5013f6ae792cf59d09995cc",
+    "espressif/esp32-s3-korvo-2-v3.0-rndis/power_manager.h": "414f3000136213e68cd207854a5840ff22e4c5c8c020c83459a23ff346b0fc33"
+  },
+  "local_changes": [
+    "Share Korvo native display and ADC six-key input with Wi-Fi sibling; independent bounded RNDIS/DHCP network lifecycle, NVS transport handoff, common verified TLS HTTP."
+  ]
+}

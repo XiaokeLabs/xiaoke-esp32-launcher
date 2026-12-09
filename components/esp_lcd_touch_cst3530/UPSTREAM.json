@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "source": "https://github.com/waveshareteam/Waveshare-ESP32-components/tree/23a6012d5e87d27399cf90fb851cab3689e29159/display/touch/esp_lcd_touch_cst3530",
+  "files": {
+    "esp_lcd_touch_cst3530.c": "27f41c21de78efc972e1f74b461a909e773a9adfd4f93d4c0550d0cf826af77a",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_touch_cst3530.h": "cf467584ee6ba4de0342a7796cbb3423c7e6830730478f3578a9307e9ba36280"
+  },
+  "modifications": "Bound frame checksum/point/button accesses; fix I2C context ownership during constructor failure; check GPIO errors; bound bus timeouts; clear released points"
+}

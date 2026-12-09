@@ -1,0 +1,656 @@
+config BOARD_TYPE_AI_VOX3
+    bool "nulllab-ai-vox-v3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ATK_DNESP32S3
+    bool "alientek/atk-dnesp32s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_BREAD_COMPACT_ESP32
+    bool "bread-compact-esp32"
+    depends on IDF_TARGET_ESP32
+
+config BOARD_TYPE_BREAD_COMPACT_ESP32_LCD
+    bool "bread-compact-esp32-lcd"
+    depends on IDF_TARGET_ESP32
+
+config BOARD_TYPE_BREAD_COMPACT_ML307
+    bool "bread-compact-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_BREAD_COMPACT_WIFI_CAM
+    bool "bread-compact-wifi-s3cam"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_CHD_ESP32S3_EYE
+    bool "chd/chd-esp32s3-eye"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_DU_CHATX
+    bool "du-chatx"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_EDA_ROBOT_PRO
+    bool "lceda-course-examples/eda-robot-pro"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_EDA_TV_PRO
+    bool "lceda-course-examples/eda-tv-pro"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ELECTRON_BOT
+    bool "electron-bot"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_BOX
+    bool "espressif/esp32-s3-box"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_BOX_3
+    bool "espressif/esp32-s3-box-3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_BOX_LITE
+    bool "espressif/esp32-s3-box-lite"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP_HI
+    bool "espressif/esp-hi"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_ESP_SENSAIRSHUTTLE
+    bool "espressif/esp-sensairshuttle"
+    depends on IDF_TARGET_ESP32C5
+
+config BOARD_TYPE_ESP_SPARKBOT
+    bool "espressif/esp-sparkbot"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD
+    bool "freenove-esp32s3-display-2.8-lcd"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_GENJUTECH_S3_1_54TFT
+    bool "genjutech-s3-1.54tft"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_HU_087
+    bool "hu-087"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_KEVIN_BOX_2
+    bool "kevin/box-2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_KEVIN_SP_V4_DEV
+    bool "kevin/sp-v4-dev"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LABPLUS_LEDONG_V2
+    bool "labplus/ledong-v2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LABPLUS_MPYTHON_V3
+    bool "labplus/mpython-v3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LC_S3_WIFI_1_54TFT
+    bool "lc-s3-wifi-1.54tft"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LICHUANG_DEV_C3
+    bool "lckfb/szpi-esp32c3"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_LICHUANG_DEV_S3
+    bool "lckfb/szpi-esp32s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_CARDPUTER
+    bool "m5stack/cardputer"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_CARDPUTER_ADV
+    bool "m5stack/cardputer-adv"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_ATOM_S3_ECHO_BASE
+    bool "m5stack/atoms3-echo-base"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_BASE
+    bool "m5stack/atoms3r-echo-base"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID
+    bool "m5stack/atoms3r-echo-pyramid"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MAGICLICK_C3_V2
+    bool "magiclick/c3-v2"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_MINSI_K08_DUAL
+    bool "minsi-k08-dual"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MIXGO_NOVA
+    bool "mixgo-nova"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MOVECALL_CUICAN_ESP32S3
+    bool "movecall/cuican-esp32s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MOVECALL_MOJI_ESP32S3
+    bool "movecall/moji-esp32s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_QUANDONG_S3_DEV_2_8_LCD
+    bool "quandong/esp32-s3-spi-2.8"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_RYMCU_BIGSMART
+    bool "rymcu/bigsmart"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX
+    bool "spotpear/sp-esp32-s3-1.28-box"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_SPOTPEAR_ESP32_S3_1_54_MUMA
+    bool "spotpear/sp-esp32-s3-1.54-muma"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_SURFER_C3_1_14TFT
+    bool "surfer-c3-1.14tft"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_1_69
+    bool "waveshare/esp32-c5-touch-lcd-1.69"
+    depends on IDF_TARGET_ESP32C5
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_0_85
+    bool "waveshare/esp32-c6-lcd-0.85"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_1_69
+    bool "waveshare/esp32-c6-lcd-1.69"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_54
+    bool "waveshare/esp32-c6-touch-lcd-1.54"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_83
+    bool "waveshare/esp32-c6-touch-lcd-1.83"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_LCD_0_85
+    bool "waveshare/esp32-s3-lcd-0.85"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_54
+    bool "waveshare/esp32-s3-touch-lcd-1.54"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83
+    bool "waveshare/esp32-s3-touch-lcd-1.83"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5
+    bool "waveshare/esp32-s3-touch-lcd-3.5"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_TOUCH_LCD_3_5
+    bool "waveshare/esp32-touch-lcd-3.5"
+    depends on IDF_TARGET_ESP32
+
+config BOARD_TYPE_WDMOMO_CGC
+    bool "wdmomo/esp32-cgc"
+    depends on IDF_TARGET_ESP32
+
+config BOARD_TYPE_WDMOMO_CGC_144
+    bool "wdmomo/esp32-cgc-144"
+    depends on IDF_TARGET_ESP32
+
+config BOARD_TYPE_XINGZHI_ABS_2_0
+    bool "nologo/xingzhi-abs-2.0"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_CUBE_0_96OLED_ML307
+    bool "nologo/xingzhi-cube-0.96oled-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_CUBE_0_96OLED_WIFI
+    bool "nologo/xingzhi-cube-0.96oled-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_CUBE_1_54TFT_ML307
+    bool "nologo/xingzhi-cube-1.54tft-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_CUBE_1_54TFT_WIFI
+    bool "nologo/xingzhi-cube-1.54tft-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_METAL_1_54_WIFI
+    bool "nologo/xingzhi-metal-1.54-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XMINI_C3
+    bool "xmini/c3"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_XMINI_C3_V3
+    bool "xmini/c3-v3"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_ZHENGCHEN_1_54TFT_ML307
+    bool "zhengchen/1.54tft-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ZHENGCHEN_1_54TFT_WIFI
+    bool "zhengchen/1.54tft-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+
+config BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1
+    bool "lilygo/lilygo-t-cameraplus-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2
+    bool "lilygo/lilygo-t-cameraplus-s3-v1.2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ZHENGCHEN_CAM
+    bool "zhengchen/cam"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ZHENGCHEN_CAM_ML307
+    bool "zhengchen/cam-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_STICK_S3
+    bool "m5stack/stick-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_YUNLIAO_S3
+    bool "yunliao-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_BREAD_COMPACT_NT26
+    bool "bread-compact-nt26"
+    depends on IDF_TARGET_ESP32S3
+config BOARD_TYPE_CHD_ESP32S3_BOX
+    bool "CHD ESP32-S3 BOX (ST7789 320x240)"
+    depends on IDF_TARGET_ESP32S3
+
+
+config BOARD_TYPE_MAGICLICK_S3_2P4
+    bool "magiclick/2p4"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MAGICLICK_C3
+    bool "magiclick/c3"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI
+    bool "nologo/xingzhi-cube-0.85tft-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XINGZHI_CUBE_0_85TFT_ML307
+    bool "nologo/xingzhi-cube-0.85tft-ml307"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XORIGIN_AIPI_LITE
+    bool "xorigin/aipi-lite"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_QUANDONG_S3_DEV_4_0_LCD
+    bool "quandong/esp32-s3-spi-4.0"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_43
+    bool "waveshare/esp32-c6-touch-amoled-1.43"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8
+    bool "waveshare/esp32-c6-touch-amoled-1.8"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8
+    bool "waveshare/esp32-s3-touch-amoled-1.8"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_06
+    bool "waveshare/esp32-s3-touch-amoled-2.06"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_32
+    bool "waveshare/esp32-c6-touch-amoled-1.32"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_32
+    bool "waveshare/esp32-s3-touch-amoled-1.32"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_43C
+    bool "waveshare/esp32-s3-touch-amoled-1.43c"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_06
+    bool "waveshare/esp32-c6-touch-amoled-2.06"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_16
+    bool "waveshare/esp32-c6-touch-amoled-2.16"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_ATK_DNESP32S3_BOX0
+    bool "alientek/atk-dnesp32s3-box0"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MOVECALL_MOJI2_ESP32C5
+    bool "movecall/moji2-esp32c5"
+    depends on IDF_TARGET_ESP32C5
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX
+    bool "waveshare/esp32-s3-cam (exact display variant)"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8_V2
+    bool "esp32-c6-touch-amoled-1.8-v2"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75
+    bool "esp32-s3-touch-amoled-1.75"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C
+    bool "esp32-s3-touch-amoled-1.75c"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8_v2
+    bool "esp32-s3-touch-amoled-1.8-v2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16
+    bool "esp32-s3-touch-amoled-2.16"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LCDWIKI_ES3C35P
+    bool "lcdwiki-es3c35p"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_QUANDONG_S3_DEV_3_5_LCD
+    bool "esp32-s3-qspi-3.5"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_GUITION_JC4827W543
+    bool "guition-jc4827w543"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_JIUCHUAN
+    bool "jiuchuan-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LILYGO_T_CIRCLE_S3
+    bool "lilygo-t-circle-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LILYGO_T_CIRCLE_S3_V11
+    bool "lilygo-t-circle-s3-v11"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_2_8
+    bool "esp32-c5-touch-lcd-2.8"
+    depends on IDF_TARGET_ESP32C5
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_2_8
+    bool "esp32-c6-touch-lcd-2.8"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_46
+    bool "esp32-s3-touch-lcd-1.46"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85
+    bool "esp32-s3-touch-lcd-1.85"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85B
+    bool "esp32-s3-touch-lcd-1.85b"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85C
+    bool "esp32-s3-touch-lcd-1.85c"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49
+    bool "esp32-s3-touch-lcd-3.49"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49_V2
+    bool "esp32-s3-touch-lcd-3.49-v2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_CYBERAI_VOCAT_V2_0
+    bool "cyber-vocat-v2.0"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ATK_DNESP32S3_BOX
+    bool "atk-dnesp32s3-box"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ATK_DNESP32S3_BOX2_WIFI
+    bool "atk-dnesp32s3-box2-wifi"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ATK_DNESP32S3_BOX2_4G
+    bool "atk-dnesp32s3-box2-4g"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WK_ESP32S3_DEV
+    bool "wk-esp32s3-dev"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_OTTO_ROBOT
+    bool "otto-robot"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_CORE_S3
+    bool "m5stack-core-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_STACKCHAN
+    bool "stackchan"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MAGICLICK_S3_2P5
+    bool "magiclick-2p5"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_TAIJI_PI_S3
+    bool "taiji-pi-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_FOLOTOY_AI_PASSPORT
+    bool "ai-passport"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C
+    bool "esp32-s3-touch-lcd-4.3c"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C
+    bool "esp32-s3-touch-lcd-7c"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_LCD_EV_BOARD
+    bool "espressif/esp32-s3-lcd-ev-board"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_LCD_EV_BOARD_2
+    bool "espressif/esp32-s3-lcd-ev-board-2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4B
+    bool "esp32-s3-touch-lcd-4b"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_DF_K10
+    bool "df-k10"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_KEVIN_YUYING_313LCD
+    bool "kevin-yuying-313lcd"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_CYBERAI_VOCAT_V2_1
+    bool "cyber-vocat-v2.1"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD
+    bool "esp32-s3-audio-board"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_M5STACK_STOPWATCH
+    bool "m5stack-stopwatch"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_KORVO_2_V3
+    bool "esp32s3-korvo2-v3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_3_5
+    bool "esp32-c5-touch-lcd-3.5"
+    depends on IDF_TARGET_ESP32C5
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5B
+    bool "esp32-s3-touch-lcd-3.5b"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA
+    bool "lilygo-t-display-s3-pro-mvsrlora"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ATK_DNESP32S3_BOX3
+    bool "atk-dnesp32s3-box3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_RLCD_4_2
+    bool "esp32-s3-rlcd-4.2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1
+    bool "esp32-s3-epaper-1.54-v1"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2
+    bool "esp32-s3-epaper-1.54-v2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_C6_EPAPER_1_54
+    bool "esp32-c6-epaper-1.54"
+    depends on IDF_TARGET_ESP32C6
+
+config BOARD_TYPE_MAZA_AI_ESP32_S3
+    bool "maza-ai-esp32-s3"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_3_97
+    bool "esp32-s3-epaper-3.97"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER
+    bool "sensecap-watcher"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ZECTRIX_S3_EPAPER_4_2
+    bool "zectrix-s3-epaper-4.2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD
+    bool "ESP32-P4 / P4X Function EV Board"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5
+    bool "Waveshare P4 / P4X 3.5 SPI"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_NANO
+    bool "Waveshare P4/P4X nano-10.1-a"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B
+    bool "Waveshare P4/P4X 7b"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C
+    bool "Waveshare P4/P4X 3.4c"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C
+    bool "Waveshare P4/P4X 4c"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8
+    bool "Waveshare P4/P4X 8"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1
+    bool "Waveshare P4/P4X 10.1"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B
+    bool "Waveshare P4/P4X 4b"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3
+    bool "Waveshare P4/P4X 4.3"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5
+    bool "Waveshare P4/P4X 5"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7
+    bool "Waveshare P4/P4X 7"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_M5STACK_CORE_P4
+    bool "M5Stack corep4"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_M5STACK_CORE_TAB5
+    bool "M5Stack tab5"
+    depends on IDF_TARGET_ESP32P4
+
+config BOARD_TYPE_ESP_VOCAT
+    bool "Espressif ESP-VoCat PCB1.0/1.2"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_ESP32_S3_KORVO_2_V3_RNDIS
+    bool "Espressif Korvo2 V3 USB RNDIS"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_XMINI_C3_4G
+    bool "Xmini C3 4G native ML307"
+    depends on IDF_TARGET_ESP32C3
+
+config BOARD_TYPE_WAVESHARE_ESP32_S3_RGB_MATRIX
+    bool "Waveshare ESP32-S3 RGB Matrix 64x64"
+    depends on IDF_TARGET_ESP32S3
+
+config BOARD_TYPE_MAZA_AI_ESP32_S31
+    bool "Maza AI ESP32 S31 e-paper"
+    depends on IDF_TARGET_ESP32S31
+
+config BOARD_TYPE_ESP32_S31_KORVO_1
+    bool "ESP32 S31 Korvo 1"
+    depends on IDF_TARGET_ESP32S31
+
+config BOARD_TYPE_ESP_MOSAICO
+    bool "ESP Mosaico"
+    depends on IDF_TARGET_ESP32S31

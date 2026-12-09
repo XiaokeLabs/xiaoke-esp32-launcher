@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source": "kevin/yuying-313lcd/esp_lcd_gc9503.c",
+  "source_sha256": "f1dfdcb030174f7b3c349676a58d6960038911f35bf7e0e4420f63aadcb08159",
+  "license": "Apache-2.0",
+  "local_changes": [
+    "retain exact active initialization commands as C++ constants",
+    "GPIO command pins released before RGB creation",
+    "software orientation on inactive framebuffer"
+  ]
+}

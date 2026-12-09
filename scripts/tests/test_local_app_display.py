@@ -1,0 +1,195 @@
+"""Exercise the installed display records with real flash alignment and interrupted writes."""
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class LocalDisplayTests(unittest.TestCase):
+    def test_install_repair_and_restart(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / 'esp_partition.h').write_text('''#pragma once
+#include <cstddef>
+#include <cstdint>
+using esp_partition_subtype_t=uint8_t;
+constexpr int ESP_OK=0, ESP_PARTITION_TYPE_APP=0, ESP_PARTITION_TYPE_DATA=1, ESP_PARTITION_SUBTYPE_ANY=255;
+constexpr int ESP_PARTITION_SUBTYPE_APP_OTA_MIN=16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX=32;
+struct esp_partition_t { uint32_t address, size; uint8_t type,subtype; };
+const esp_partition_t *esp_partition_find_first(int,int,const char*);
+int esp_partition_read(const esp_partition_t*,uint32_t,void*,size_t);
+int esp_partition_write(const esp_partition_t*,uint32_t,const void*,size_t);
+int esp_partition_erase_range(const esp_partition_t*,uint32_t,size_t);
+''')
+            (path / 'esp_image_format.h').write_text('''#pragma once
+#include <cstdint>
+struct esp_image_metadata_t {uint32_t image_len;};
+struct esp_partition_pos_t {uint32_t address,size;};
+constexpr int ESP_IMAGE_VERIFY_SILENT=0;
+int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*);
+''')
+            (path / 'esp_rom_crc.h').write_text('''#pragma once
+#include <zlib.h>
+inline uint32_t esp_rom_crc32_le(uint32_t crc,const uint8_t*p,size_t n){return crc32(crc,p,n);}
+''')
+            (path / 'test.cc').write_text(r'''
+#include "LocalAppDisplay.hpp"
+#include "esp_image_format.h"
+#include <algorithm>
+#include <cassert>
+#include <cstdio>
+#include <cstring>
+#include <vector>
+
+esp_partition_t part{0x220000,0x10000,0,16};
+uint32_t image_length = 30000;
+unsigned width;
+std::vector<uint8_t> flash(part.size);
+int writes = 0, fail_write = -1;
+unsigned device_card_icon_side() {return width;}
+esp_partition_t companion{0x320000,0,ESP_PARTITION_TYPE_DATA,0x40};
+std::vector<uint8_t> companion_flash;
+const esp_partition_t *esp_partition_find_first(int type,int subtype,const char* label) {
+    if (type==ESP_PARTITION_TYPE_DATA)
+        return companion.size && subtype==companion.subtype && !strcmp(label,"xkd00220000") ? &companion : nullptr;
+    return !strcmp(label,"app5") ? &part : nullptr;
+}
+std::vector<uint8_t> &storage(const esp_partition_t *p) {
+    assert(p==&part || p==&companion);
+    return p==&part ? flash : companion_flash;
+}
+int esp_partition_read(const esp_partition_t* p,uint32_t offset,void*dest,size_t n) {
+    auto &data=storage(p);
+    assert(offset+n<=data.size());memcpy(dest,data.data()+offset,n);return 0;
+}
+int esp_partition_write(const esp_partition_t* p,uint32_t offset,const void*src,size_t n) {
+    auto &data=storage(p);
+    assert((p!=&part || offset>=image_length) && offset+n<=data.size() && offset%16==0 && n%16==0);
+    if (++writes==fail_write) return 1;
+    memcpy(data.data()+offset,src,n); return 0;
+}
+int esp_partition_erase_range(const esp_partition_t* p,uint32_t offset,size_t n) {
+    auto &data=storage(p);
+    assert((p!=&part || offset>=image_length) && offset+n<=data.size() && !(offset%4096) && !(n%4096));
+    memset(data.data()+offset,255,n);return 0;
+}
+int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*out) {
+    out->image_len=image_length;return 0;
+}
+int main() {
+#if XIAOKE_CARD_ARTWORK
+    for (unsigned side : CardIcon::sizes) {
+        width=side;
+        std::fill(flash.begin(),flash.end(),255);
+        std::fill(flash.begin(),flash.begin()+image_length,123);
+        InstalledAppRecord record{};
+        record.valid=1;record.install_id[0]=88;record.address=part.address;record.size=part.size;
+        strcpy(record.id,"arcade");strcpy(record.label,"app5");strcpy(record.version,"1.0.0");
+        ManifestApp app{};
+        strcpy(app.id,record.id);strcpy(app.version,record.version);app.app_image_size=image_length;
+        assert(local_display::required_space(app,nullptr)==0);
+        strcpy(app.description,"推力缓降简介");
+        CardIcon icon;
+        icon.state=CardIcon::Available;icon.side=width;
+        size_t bytes=CardIcon::bytes(width);
+        icon.data.reset(new uint8_t[bytes]);
+        memset(icon.data.get(),73,bytes);
+        const auto space=local_display::required_space(app,&icon);
+        assert(space>=2*4096 && space<=4*4096);
+        // Older installs can have non-erased alignment padding in both banks.
+        std::fill(flash.end()-space,flash.end(),0x5a);
+        const auto legacy=flash;
+        assert(!local_display::save(&part,app,record.install_id,&icon,true) && flash==legacy);
+        assert(local_display::save(&part,app,record.install_id,&icon,false));
+        assert(std::equal(legacy.begin(),legacy.end()-space,flash.begin()));
+        std::fill(flash.end()-space,flash.end(),255);
+        assert(!local_display::icon(record,icon));
+        fail_write=writes+2;
+        assert(!local_display::save(&part,app,record.install_id,&icon,true));
+        fail_write=-1;
+        assert(local_display::save(&part,app,record.install_id,&icon,true));
+        CardIcon stored;
+        char text[128];
+        assert(local_display::icon(record,stored) && stored.side==width && !memcmp(stored.data.get(),icon.data.get(),bytes));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
+        int saved=writes;
+        assert(local_display::save(&part,app,record.install_id,&icon,true) && writes==saved);
+        strcpy(app.description,"更新后的简介");
+        icon.data[0]++;
+        fail_write=writes+2;
+        assert(!local_display::save(&part,app,record.install_id,&icon,true));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,"推力缓降简介"));
+        fail_write=-1;
+        assert(local_display::save(&part,app,record.install_id,&icon,true));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
+        record.install_id[0]++;
+        assert(!local_display::summary(record,text,sizeof(text),nullptr,0));
+        assert(!local_display::save(&part,app,record.install_id,&icon,true));
+        assert(!memcmp(flash.data(),std::vector<uint8_t>(image_length,123).data(),image_length));
+        app.app_image_size=image_length-1;
+        assert(!local_display::save(&part,app,record.install_id,&icon,false));
+        part.subtype=0;
+        assert(!local_display::save(&part,app,record.install_id,&icon,false));
+        part.subtype=16;
+
+        // The original executable fills its slot. Both generations live in the owned data range.
+        const auto existing_flash=flash;
+        companion.size=space;
+        companion_flash.assign(space,255);
+        app.app_image_size=part.size;
+        assert(local_display::save(&part,app,record.install_id,&icon,false));
+        assert(local_display::icon(record,stored) && !memcmp(stored.data.get(),icon.data.get(),bytes));
+        strcpy(app.description,"companion update");
+        fail_write=writes+2;
+        assert(!local_display::save(&part,app,record.install_id,&icon,true));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && strcmp(text,app.description));
+        fail_write=-1;
+        assert(local_display::save(&part,app,record.install_id,&icon,true));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
+        assert(flash==existing_flash);
+        companion.size=0;
+    }
+#else
+    InstalledAppRecord record{};
+    record.valid=1; record.address=part.address; record.size=part.size; record.install_id[0]=88;
+    strcpy(record.id,"arcade"); strcpy(record.version,"1.0.0"); strcpy(record.label,"app5");
+    ManifestApp app{};
+    strcpy(app.id,record.id); strcpy(app.version,record.version);
+    strcpy(app.publisher,"街机作者");
+    const auto space=local_display::required_space(app,nullptr);
+    assert(space==2*4096);
+    for (bool separate : {false,true}) {
+        companion.size=separate ? space : 0;
+        companion_flash.assign(companion.size,255);
+        app.app_image_size=image_length=separate ? part.size : 30000;
+        std::fill(flash.begin(),flash.end(),255);
+        std::fill_n(flash.begin(),image_length,123);
+        strcpy(app.description,"推力缓降简介");
+        assert(local_display::save(&part,app,record.install_id,nullptr,false));
+        char description[128]{}, publisher[64]{};
+        const auto read=[&] { return local_display::summary(record,description,sizeof(description),publisher,sizeof(publisher)); };
+        assert(read() && !strcmp(description,app.description) && !strcmp(publisher,app.publisher));
+        strcpy(app.description,"更新后的简介");
+        fail_write=writes+1;
+        assert(!local_display::save(&part,app,record.install_id,nullptr,true));
+        assert(read() && !strcmp(description,"推力缓降简介"));
+        fail_write=-1;
+        assert(local_display::save(&part,app,record.install_id,nullptr,true));
+        assert(read() && !strcmp(description,app.description));
+        record.install_id[0]++;
+        assert(!read());
+        assert(std::all_of(flash.begin(),flash.begin()+image_length,[](uint8_t value){ return value==123; }));
+    }
+#endif
+}
+''')
+            for artwork in (0, 1):
+                with self.subTest(artwork=artwork):
+                    subprocess.run(['c++', '-std=c++17', '-Wall', '-Wextra', '-Werror',
+                                    '-fsanitize=address,undefined', f'-DXIAOKE_CARD_ARTWORK={artwork}', '-I'+tmp,
+                                    '-I'+str(ROOT/'main/app_manager'), '-I'+str(ROOT/'main/manifest'),
+                                    str(ROOT/'main/app_manager/LocalAppDisplay.cpp'), str(path/'test.cc'),
+                                    '-lz', '-o', str(path/'test')], check=True)
+                    subprocess.run([str(path/'test')], check=True)

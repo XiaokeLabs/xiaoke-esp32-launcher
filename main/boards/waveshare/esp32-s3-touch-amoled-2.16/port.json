@@ -1,0 +1,126 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-touch-amoled-2.16",
+  "variants": [
+    "esp32-s3-touch-amoled-2.16"
+  ],
+  "target": "esp32s3",
+  "display": "co5300",
+  "display_config": {
+    "type": "esp32-s3-touch-amoled-2.16",
+    "width": 480,
+    "height": 480,
+    "mosi": 4,
+    "sclk": 38,
+    "cs": 12,
+    "dc": -1,
+    "reset": 39,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "vendor_config": "&kVendor",
+    "quad_mode": true,
+    "data1": 5,
+    "data2": 6,
+    "data3": 7,
+    "apply_orientation": true
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "co5300",
+    "width": 480,
+    "height": 480,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 48,
+    "round": false
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "touch_config": {
+    "sda": 15,
+    "scl": 14,
+    "reset": 40,
+    "interrupt": 11,
+    "x_max": 480,
+    "y_max": 480,
+    "address": 90,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "esp32-s3-touch-amoled-2.16": {
+        "codec": "Es8311",
+        "sda": 15,
+        "scl": 14,
+        "mclk": 42,
+        "bclk": 9,
+        "ws": 45,
+        "dout": 8,
+        "din": 10,
+        "pa": 46,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30.0,
+        "pa_voltage": 3.3
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

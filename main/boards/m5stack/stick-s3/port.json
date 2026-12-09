@@ -1,0 +1,127 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "m5stack/stick-s3",
+  "variants": [
+    "m5stack-stick-s3"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "m5stack-stick-s3",
+    "width": 135,
+    "height": 240,
+    "mosi": 39,
+    "sclk": 40,
+    "cs": 41,
+    "dc": 45,
+    "reset": 21,
+    "backlight": 38,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 52,
+    "offset_y": 40,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 11,
+    "up": -1,
+    "down": 12
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 135,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "two-button",
+    "exit_gpio": 11,
+    "navigation": [
+      "physical-buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "controller": "m5pm1",
+    "address": 110
+  },
+  "notes": "135×240 窄屏使用统一紧凑卡片；USER 下一项，BOOT 确认/长按返回。PM1 供电寄存器来自上游 M5PM1 文档，不链接音频业务。",
+  "voice": {
+    "profiles": {
+      "m5stack-stick-s3": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 18,
+        "bclk": 17,
+        "ws": 15,
+        "dout": 14,
+        "din": 16,
+        "pa": -1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": false,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "m5stack-stick-s3": [
+        [
+          47,
+          48,
+          110,
+          6,
+          8,
+          8,
+          0,
+          false
+        ],
+        [
+          47,
+          48,
+          110,
+          17,
+          8,
+          8,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

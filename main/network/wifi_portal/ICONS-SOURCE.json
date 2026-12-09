@@ -1,0 +1,35 @@
+{
+  "name": "Feather icons embedded in Wi-Fi provisioning HTML",
+  "upstream": "https://github.com/feathericons/feather",
+  "upstream_commit": "3dc050d97405062eba78aa57115c0a15c63abdaa",
+  "license": "MIT",
+  "license_file": "../../../licenses/Feather-MIT.txt",
+  "license_git_blob": "1f4f4336baff1185dc78ae9e78cac46628dcc869",
+  "license_sha256": "308028e93fcf84972523cdf6e616f73168546b4953895f516d01287f16fe7bee",
+  "copyright": "Copyright (c) 2013-2023 Cole Bemis",
+  "icons": [
+    {
+      "icon": "wifi",
+      "upstream_path": "icons/wifi.svg",
+      "upstream_git_blob": "73eb4b00ff44a415f9b61b5bf89ce114aee0e623",
+      "source_sha256": "a98729d0f3bf26a516674f27727560884bea5756c61b762e7b56ad7f8a807571",
+      "comparison": "All SVG child element names and geometry attributes match the official source exactly; presentation attributes differ."
+    },
+    {
+      "icon": "globe",
+      "upstream_path": "icons/globe.svg",
+      "upstream_git_blob": "2d3720a8362270cf94fd32d18cee70edd38f33d2",
+      "source_sha256": "68f2f1eeac609b6edae282ec5b5846b35bbecd5993fcefec1308aa0533410fe3",
+      "comparison": "All SVG child element names and geometry attributes match the official source exactly; presentation attributes differ."
+    },
+    {
+      "icon": "chevron-down",
+      "upstream_path": "icons/chevron-down.svg",
+      "upstream_git_blob": "ae614b7c34da9d1da03301c55a45890748ed69e6",
+      "source_sha256": "f87ec5c0083b3c327ea98215231e77d642976263c9f2f57f182ef87cf071588e",
+      "comparison": "All SVG child element names and geometry attributes match the official source exactly; presentation attributes differ."
+    }
+  ],
+  "local_file": "wifi_configuration.html",
+  "business_or_visual_changes": false
+}

@@ -1,0 +1,113 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "du-chatx",
+  "variants": [
+    "du-chatx"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "du-chatx",
+    "width": 128,
+    "height": 160,
+    "mosi": 18,
+    "sclk": 17,
+    "cs": 16,
+    "dc": 8,
+    "reset": 20,
+    "backlight": 9,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 2,
+    "offset_y": 1,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [
+    [
+      1,
+      1
+    ]
+  ],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 128,
+    "height": 160,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      [
+        1,
+        1
+      ]
+    ],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "du-chatx": {
+      "width": 128,
+      "height": 160
+    }
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "bclk": 42,
+      "ws": 2,
+      "dout": 40,
+      "mic_bclk": 38,
+      "mic_ws": 39,
+      "din": 7
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "lckfb/szpi-esp32s3",
+  "variants": [
+    "lichuang-dev"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "lichuang-dev",
+    "width": 320,
+    "height": 240,
+    "mosi": 40,
+    "sclk": 41,
+    "cs": -1,
+    "dc": 39,
+    "reset": -1,
+    "backlight": 42,
+    "spi_mode": 2,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": true,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "touch": {
+    "driver": "ft5x06",
+    "sda": 1,
+    "scl": 2,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 240,
+    "y_max": 320,
+    "address": 56,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": true,
+    "mirror_x": true,
+    "mirror_y": false
+  },
+  "input_review": "native touch plus physical fallback",
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "power_review": "PCA9557 @0x19: output 0x04, direction 0xf8; LCD bit0 low, unused amplifier off and camera power off",
+  "screen": {
+    "driver": "st7789",
+    "width": 320,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "lichuang-dev": {
+      "width": 320,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "lichuang-dev": {
+        "codec": "Es8311",
+        "sda": 1,
+        "scl": 2,
+        "mclk": 38,
+        "bclk": 14,
+        "ws": 13,
+        "dout": 45,
+        "din": 12,
+        "pa": -1,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "lichuang-dev": [
+        [
+          1,
+          2,
+          25,
+          1,
+          2,
+          2,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

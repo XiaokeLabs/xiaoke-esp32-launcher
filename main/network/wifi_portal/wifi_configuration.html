@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Network Configuration</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="referrer no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type="text/css">
+        /* ========== Design Tokens ========== */
+        :root {
+            color-scheme: light;
+            --accent: #005fc7;
+            --action: #005fc7;
+            --action-hover: #0054b6;
+            --accent-soft: rgb(0 95 199 / 13%);
+            --bg-body: #f2f2f7;
+            --surface: #ffffff;
+            --surface-muted: #f6f6fa;
+            --border: rgb(60 60 67 / 16%);
+            --border-strong: #cbd5e1;
+            --text: #1c1c1e;
+            --text-muted: #565660;
+            --danger: #dc2626;
+            --success: #16a34a;
+            --radius: 20px;
+            --radius-sm: 12px;
+            --control-compact: 2rem;
+            --control-touch: 2.75rem;
+            --header-height: 52px;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                color-scheme: dark;
+                --accent: #72b6ff;
+                --accent-soft: rgb(114 182 255 / 13%);
+                --bg-body: #000;
+                --surface: #1c1c1e;
+                --surface-muted: #171719;
+                --border: rgb(235 235 245 / 15%);
+                --border-strong: #475569;
+                --text: #f5f5f7;
+                --text-muted: #b4b4bc;
+                --danger: #f87171;
+                --success: #4ade80;
+                --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+            }
+        }
+
+        /* ========== Base Styles ========== */
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 12px 16px 16px;
+            color: var(--text);
+            background-color: var(--bg-body);
+            -webkit-font-smoothing: antialiased;
+            min-height: 100%;
+        }
+
+        .page {
+            max-width: 460px;
+            margin: 0 auto;
+        }
+
+        /* ========== Header ========== */
+        .app-header {
+            display: flex;
+            align-items: center;
+            height: var(--header-height);
+            gap: 10px;
+            margin: 0 4px 10px;
+        }
+        .app-header .logo {
+            width: 32px;
+            height: 32px;
+            flex: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 9px;
+            background: var(--action);
+            color: #fff;
+            box-shadow: var(--shadow);
+        }
+        .app-header .logo svg { width: 19px; height: 19px; }
+
+        /* ========== Card ========== */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        h3 {
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin: 0 0 12px;
+        }
+
+        /* ========== Form Elements ========== */
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        input[type="text"],
+        input[type="password"],
+        select {
+            width: 100%;
+            min-height: var(--control-touch);
+            padding: 6px 12px;
+            font: 1rem/1.3 system-ui, sans-serif;
+            color: var(--text);
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+        input[type="text"]:focus,
+        input[type="password"]:focus,
+        select:focus {
+            background: var(--surface);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 36px;
+            cursor: pointer;
+        }
+        form p { margin: 0 0 12px; }
+        form p:last-child { margin-bottom: 0; }
+
+        input[type="submit"] {
+            width: 100%;
+            min-height: var(--control-touch);
+            background: var(--action);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 6px 12px;
+            font: 600 .875rem/1.25 system-ui, sans-serif;
+            cursor: pointer;
+            transition: background-color 0.15s;
+        }
+        input[type="submit"]:enabled:is(:hover, :active) { background: var(--action-hover); }
+        input[type="submit"]:disabled {
+            background: var(--action);
+            opacity: .45;
+            cursor: not-allowed;
+        }
+        button:focus-visible, input[type="submit"]:focus-visible, #ap_list a:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        .error {
+            color: var(--danger);
+            font-size: 13px;
+            text-align: center;
+            margin: 0 0 12px;
+        }
+        .error:empty {
+            display: none;
+        }
+
+        /* ========== Language Switcher ========== */
+        .language-switch {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: auto;
+        }
+        .language-switch svg {
+            width: 18px;
+            height: 18px;
+            color: var(--text-muted);
+            flex: none;
+        }
+        .language-switch select {
+            width: auto;
+            min-height: var(--control-compact);
+            padding: 3px 30px 3px 10px;
+            font-size: 13px;
+            background-position: right 8px center;
+        }
+
+        /* ========== Tab Styles ========== */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            padding: 6px;
+            margin: 0;
+            background: var(--surface-muted);
+            border-bottom: 1px solid var(--border);
+        }
+        .tab {
+            flex: 1 1 0;
+            min-width: 0;
+            min-height: var(--control-compact);
+            padding: 4px 8px;
+            cursor: pointer;
+            text-align: center;
+            font: 600 .8125rem/1.25 system-ui, sans-serif;
+            overflow-wrap: anywhere;
+            color: var(--text-muted);
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            transition: background-color 0.15s, color 0.15s;
+        }
+        .tab:hover { color: var(--text); }
+        .tab.active {
+            background: var(--accent-soft);
+            color: var(--accent);
+        }
+        .tab-content {
+            display: none;
+            padding: 14px 16px;
+            background: var(--surface);
+        }
+        .tab-content.active {
+            display: block;
+        }
+        #saved_list_container { margin-bottom: 12px; }
+
+        /* ========== Saved Wi-Fi List ========== */
+        #saved_list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        #saved_list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 5px 12px;
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+        }
+        #saved_list li > span:first-child {
+            min-width: 0;
+            font-weight: 500;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #saved_list li > span:last-child {
+            display: flex;
+            flex: none;
+            align-items: center;
+            gap: 4px;
+        }
+        #saved_list li button {
+            display: inline-grid;
+            place-items: center;
+            width: var(--control-compact);
+            height: var(--control-compact);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 1;
+            padding: 0;
+            border-radius: 8px;
+            transition: background 0.15s;
+        }
+        #saved_list li button:hover { background: var(--accent-soft); }
+        #saved_list li button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+        /* ========== AP List Styles ========== */
+        #ap_list {
+            margin: 12px 0 0;
+            padding: 12px 0 0;
+            border-top: 1px solid var(--border);
+        }
+        #ap_list > p:first-child {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin: 0 0 4px;
+        }
+        #ap_list .scanning {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-style: normal;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+        #ap_list .scanning::before {
+            content: "";
+            width: 14px;
+            height: 14px;
+            border: 2px solid var(--border-strong);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        #ap_list a {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            min-height: var(--control-touch);
+            margin-top: 6px;
+            padding: 7px 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.15s, background 0.15s;
+        }
+        #ap_list a:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            text-decoration: none;
+        }
+        .ap-name {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+        .ap-meta {
+            flex: none;
+            color: var(--text-muted);
+            font-size: .75rem;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        /* ========== Advanced rows ========== */
+        .field-inline {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .field-inline label { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+        .field-inline select { width: auto; min-width: 7.5rem; max-width: 50%; margin-inline-start: auto; }
+
+        .switch-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 14px;
+            background: var(--surface-muted);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+        }
+        .switch-row label {
+            margin: 0;
+            color: var(--text);
+            font-weight: 500;
+            flex: 1;
+        }
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--accent);
+            cursor: pointer;
+            flex: none;
+        }
+
+        /* ========== Toast Message Styles ========== */
+        .toast {
+            position: fixed;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%) translateY(12px);
+            background: rgba(15, 23, 42, 0.92);
+            color: #fff;
+            padding: 13px 22px;
+            border-radius: 12px;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            font-size: 14px;
+            box-shadow: var(--shadow);
+            max-width: 90vw;
+            text-align: center;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== Loading Spinner Styles ========== */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgb(29 31 42 / 36%);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .loading-overlay.show { display: flex; }
+        .loading-spinner {
+            width: 28px;
+            height: 28px;
+            border: 2px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        .loading-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            max-width: calc(100% - 32px);
+            padding: 20px 24px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+            box-shadow: var(--shadow);
+        }
+        .loading-text {
+            color: var(--text);
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+.password-control { position: relative; }
+.password-control > input { padding-inline-end: 3.25rem; }
+.password-control > input::-ms-reveal { display: none; }
+.password-control > .password-toggle {
+  position: absolute; inset-block: 1px; inset-inline-end: 1px;
+  display: grid; place-items: center; width: 2.75rem; min-height: 0;
+  margin: 0; padding: 0; border: 0; border-radius: 10px;
+  background: transparent; color: inherit; cursor: pointer;
+}
+.password-control > .password-toggle:hover { background: #8882; }
+.password-control > .password-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+.password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* The artwork shows the current visibility; the label describes the next action. */
+.password-control > input[type="password"] + .password-toggle .password-icon-show,
+.password-control > input[type="text"] + .password-toggle .password-icon-hide { display: none; }
+    </style>
+</head>
+<body>
+    <!-- Toast notification -->
+    <div class="toast" id="toast"></div>
+    
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text" data-lang="connecting">Connecting...</div>
+        </div>
+    </div>
+
+    <div class="page">
+    <!-- Header -->
+    <header class="app-header">
+        <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                <line x1="12" y1="20" x2="12.01" y2="20"/>
+            </svg>
+        </span>
+        <!-- Language switcher -->
+        <div class="language-switch">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+            <select data-lang-aria="language_label" id="language" onchange="changeLanguage()">
+            <option value="ar-SA">العربية</option>
+            <option value="bg-BG">Български</option>
+            <option value="ca-ES">Català</option>
+            <option value="cs-CZ">Čeština</option>
+            <option value="da-DK">Dansk</option>
+            <option value="de-DE">Deutsch</option>
+            <option value="el-GR">Ελληνικά</option>
+            <option value="en-US">English</option>
+            <option value="es-ES">Español</option>
+            <option value="fa-IR">فارسی</option>
+            <option value="fi-FI">Suomi</option>
+            <option value="fil-PH">Filipino</option>
+            <option value="fr-FR">Français</option>
+            <option value="he-IL">עברית</option>
+            <option value="hi-IN">हिन्दी</option>
+            <option value="hr-HR">Hrvatski</option>
+            <option value="hu-HU">Magyar</option>
+            <option value="id-ID">Bahasa Indonesia</option>
+            <option value="it-IT">Italiano</option>
+            <option value="ja-JP">日本語</option>
+            <option value="ko-KR">한국어</option>
+            <option value="ms-MY">Bahasa Melayu</option>
+            <option value="nb-NO">Norsk</option>
+            <option value="nl-NL">Nederlands</option>
+            <option value="pl-PL">Polski</option>
+            <option value="pt-PT">Português</option>
+            <option value="ro-RO">Română</option>
+            <option value="ru-RU">Русский</option>
+            <option value="sk-SK">Slovenčina</option>
+            <option value="sl-SI">Slovenščina</option>
+            <option value="sr-RS">Српски</option>
+            <option value="sv-SE">Svenska</option>
+            <option value="th-TH">ไทย</option>
+            <option value="tr-TR">Türkçe</option>
+            <option value="uk-UA">Українська</option>
+            <option value="vi-VN">Tiếng Việt</option>
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="card">
+    <!-- Tabs -->
+    <div class="tabs">
+        <button type="button" class="tab active" aria-pressed="true" aria-controls="wifi-tab" onclick="switchTab('wifi')" data-lang="wifi_tab">Wi-Fi Config</button>
+        <button type="button" class="tab" aria-pressed="false" aria-controls="advanced-tab" onclick="switchTab('advanced')" data-lang="advanced_tab">Advanced</button>
+    </div>
+
+    <!-- Wi-Fi Configuration Tab -->
+    <div id="wifi-tab" class="tab-content active">
+        <!-- Saved Wi-Fi List -->
+        <div class="section" id="saved_list_container" style="display: none;">
+            <h3 data-lang="saved_wifi">Saved Wi-Fi</h3>
+            <ul id="saved_list">
+                <li><span>SSID</span></li>
+            </ul>
+        </div>
+        
+        <!-- New Wi-Fi Connection -->
+        <div class="section">
+            <h3 data-lang="new_wifi">New Wi-Fi</h3>
+            <p class="error" id="error"></p>
+            <form action="/submit" method="post" onsubmit="submitForm(event)">
+                <p>
+                    <label for="ssid">SSID:</label>
+                    <input type="text" id="ssid" name="ssid" required readonly>
+                </p>
+                <p>
+                    <label for="password" data-lang="password">Password:</label>
+                    <div class="password-control"><input type="password" id="password" name="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="password-toggle" aria-controls="password" aria-label="Show password" title="Show password"><svg class="password-icon-show" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="2.5" />
+        </svg><svg class="password-icon-hide" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3l18 18M10.2 5.7a10 10 0 0 1 1.8-.2c6.4 0 10 6.5 10 6.5a15 15 0 0 1-2.9 3.5m-2.5 2.1a10 10 0 0 1-4.6.9C5.6 18.5 2 12 2 12a16 16 0 0 1 4.9-4.9m3.3 3.1a2.5 2.5 0 0 0 3.6 3.6" />
+        </svg></button></div>
+                </p>
+                <p>
+                    <input type="submit" value="Connect" id="button" data-lang-value="connect">
+                </p>
+            </form>
+            <div id="ap_list"></div>
+        </div>
+    </div>
+
+    <!-- Advanced Configuration Tab -->
+    <div id="advanced-tab" class="tab-content">
+        <form action="/advanced/submit" method="post" onsubmit="submitAdvancedForm(event)">
+            <div>
+                <p class="error" id="advanced_error"></p>
+                
+                <!-- Max TX Power -->
+                <p class="field-inline">
+                    <label for="max_tx_power" data-lang="max_tx_power">Wi-Fi Max TX Power:</label>
+                    <select id="max_tx_power" name="max_tx_power">
+                        <option value="8">2 dBm</option>
+                        <option value="20">5 dBm</option>
+                        <option value="28">7 dBm</option>
+                        <option value="34">8 dBm</option>
+                        <option value="44">11 dBm</option>
+                        <option value="52">13 dBm</option>
+                        <option value="56">14 dBm</option>
+                        <option value="60">15 dBm</option>
+                        <option value="66">16 dBm</option>
+                        <option value="72">18 dBm</option>
+                        <option value="80">20 dBm</option>
+                    </select>
+                </p>
+
+                <!-- Remember BSSID -->
+                <div class="switch-row">
+                    <label for="remember_bssid">
+                        <span data-lang="remember_bssid">Remember BSSID when connecting to Wi-Fi</span>
+                    </label>
+                    <input type="checkbox" id="remember_bssid" name="remember_bssid">
+                </div>
+
+                <!-- Sleep Mode -->
+                <div class="switch-row" id="sleep_config_row">
+                    <label for="sleep_mode">
+                        <span data-lang="sleep_mode">Enable Sleep Mode</span>
+                    </label>
+                    <input type="checkbox" id="sleep_mode" name="sleep_mode">
+                </div>
+
+                <p>
+                    <input type="submit" value="Save" id="advanced_button" data-lang-value="save">
+                </p>
+            </div>
+        </form>
+    </div>
+    </div>
+    </div>
+
+    <script type="text/javascript">
+        // ========== Global Variables ==========
+        const button = document.getElementById('button');
+        const error = document.getElementById('error');
+        const ssid = document.getElementById('ssid');
+        let support5G = false; // Store 5G support status
+
+        // ========== Translation Data ==========
+        const translations = {
+            'ar-SA': {
+                language_label: "اللغة",
+                delete_network: "حذف الشبكة",
+                default_network: "تعيين الشبكة الافتراضية",
+
+                connection_failed: "فشل الاتصال. تحقق من إعدادات Wi-Fi وحاول مجددًا.",
+                save_failed: "تعذر حفظ الإعدادات. حاول مجددًا.",
+                invalid_config: "تحقق من اسم الشبكة وكلمة المرور.",
+                request_failed: "انقطع الاتصال. حاول مجددًا.",
+                config_saved: "تم حفظ الإعدادات",
+
+                password_show: "إظهار كلمة المرور",
+                password_hide: "إخفاء كلمة المرور",
+                title: 'تكوين الشبكة',
+                saved_wifi: 'Wi-Fi المحفوظة',
+                new_wifi: 'Wi-Fi جديد',
+                password: 'كلمة المرور:',
+                connect: 'اتصال',
+                connecting: 'جارٍ الاتصال...',
+                select_wifi: 'حدد Wi-Fi 2.4G من القائمة أدناه:',
+                select_wifi_5g: 'حدد Wi-Fi من القائمة أدناه:',
+                scanning: 'جارٍ المسح...',
+                wifi_tab: 'تكوين Wi-Fi',
+                advanced_tab: 'خيارات متقدمة',
+                max_tx_power: 'أقصى قوة إرسال Wi-Fi:',
+                remember_bssid: 'تذكر BSSID عند الاتصال بـ Wi-Fi',
+                sleep_mode: 'تمكين وضع السكون',
+                save: 'حفظ',
+                config_success: 'تم التكوين بنجاح!'
+            },
+            'bg-BG': {
+                language_label: "Език",
+                delete_network: "Изтриване на мрежата",
+                default_network: "Задаване като мрежа по подразбиране",
+
+                connection_failed: "Връзката е неуспешна. Проверете Wi-Fi настройките и опитайте отново.",
+                save_failed: "Настройките не могат да се запазят. Опитайте отново.",
+                invalid_config: "Проверете името на мрежата и паролата.",
+                request_failed: "Връзката е прекъсната. Опитайте отново.",
+                config_saved: "Настройките са запазени",
+
+                password_show: "Показване на паролата",
+                password_hide: "Скриване на паролата",
+                title: 'Конфигурация на мрежата',
+                saved_wifi: 'Запазени Wi-Fi',
+                new_wifi: 'Нов Wi-Fi',
+                password: 'Парола:',
+                connect: 'Свързване',
+                connecting: 'Свързване...',
+                select_wifi: 'Изберете 2.4G Wi-Fi от списъка по-долу:',
+                select_wifi_5g: 'Изберете Wi-Fi от списъка по-долу:',
+                scanning: 'Сканиране...',
+                wifi_tab: 'Конфигурация на Wi-Fi',
+                advanced_tab: 'Разширени',
+                max_tx_power: 'Макс. мощност на предаване Wi-Fi:',
+                remember_bssid: 'Запомни BSSID при свързване към Wi-Fi',
+                sleep_mode: 'Активиране на режим на заспиване',
+                save: 'Запазване',
+                config_success: 'Конфигурацията е успешна!'
+            },
+            'ca-ES': {
+                language_label: "Idioma",
+                delete_network: "Suprimeix la xarxa",
+                default_network: "Estableix com a xarxa predeterminada",
+
+                connection_failed: "Ha fallat la connexió. Comproveu la configuració Wi-Fi i torneu-ho a provar.",
+                save_failed: "No s’ha pogut desar. Torneu-ho a provar.",
+                invalid_config: "Comproveu el nom de la xarxa i la contrasenya.",
+                request_failed: "Connexió interrompuda. Torneu-ho a provar.",
+                config_saved: "Configuració desada",
+
+                password_show: "Mostra la contrasenya",
+                password_hide: "Amaga la contrasenya",
+                title: 'Configuració de xarxa',
+                saved_wifi: 'Wi-Fi desats',
+                new_wifi: 'Nou Wi-Fi',
+                password: 'Contrasenya:',
+                connect: 'Connectar',
+                connecting: 'Connectant...',
+                select_wifi: 'Selecciona un Wi-Fi 2.4G de la llista següent:',
+                select_wifi_5g: 'Selecciona un Wi-Fi de la llista següent:',
+                scanning: 'Escanejant...',
+                wifi_tab: 'Configuració Wi-Fi',
+                advanced_tab: 'Avançat',
+                max_tx_power: 'Potència màxima TX Wi-Fi:',
+                remember_bssid: 'Recordar BSSID en connectar a Wi-Fi',
+                sleep_mode: 'Activar mode de suspensió',
+                save: 'Desar',
+                config_success: 'Configuració completada correctament!'
+            },
+            'cs-CZ': {
+                language_label: "Jazyk",
+                delete_network: "Odstranit síť",
+                default_network: "Nastavit jako výchozí síť",
+
+                connection_failed: "Připojení selhalo. Zkontrolujte nastavení Wi-Fi a zkuste to znovu.",
+                save_failed: "Nastavení nelze uložit. Zkuste to znovu.",
+                invalid_config: "Zkontrolujte název sítě a heslo.",
+                request_failed: "Spojení přerušeno. Zkuste to znovu.",
+                config_saved: "Nastavení uloženo",
+
+                password_show: "Zobrazit heslo",
+                password_hide: "Skrýt heslo",
+                title: 'Konfigurace sítě',
+                saved_wifi: 'Uložené Wi-Fi',
+                new_wifi: 'Nové Wi-Fi',
+                password: 'Heslo:',
+                connect: 'Připojit',
+                connecting: 'Připojování...',
+                select_wifi: 'Vyberte 2.4G Wi-Fi ze seznamu níže:',
+                select_wifi_5g: 'Vyberte Wi-Fi ze seznamu níže:',
+                scanning: 'Skenování...',
+                wifi_tab: 'Konfigurace Wi-Fi',
+                advanced_tab: 'Pokročilé',
+                max_tx_power: 'Max. vysílací výkon Wi-Fi:',
+                remember_bssid: 'Pamatovat si BSSID při připojení k Wi-Fi',
+                sleep_mode: 'Povolit režim spánku',
+                save: 'Uložit',
+                config_success: 'Konfigurace byla úspěšná!'
+            },
+            'da-DK': {
+                language_label: "Sprog",
+                delete_network: "Slet netværk",
+                default_network: "Angiv som standardnetværk",
+
+                connection_failed: "Forbindelsen mislykkedes. Kontrollér Wi-Fi-indstillingerne, og prøv igen.",
+                save_failed: "Indstillingerne kunne ikke gemmes. Prøv igen.",
+                invalid_config: "Kontrollér netværksnavn og adgangskode.",
+                request_failed: "Forbindelsen blev afbrudt. Prøv igen.",
+                config_saved: "Indstillingerne er gemt",
+
+                password_show: "Vis adgangskode",
+                password_hide: "Skjul adgangskode",
+                title: 'Netværkskonfiguration',
+                saved_wifi: 'Gemte Wi-Fi',
+                new_wifi: 'Ny Wi-Fi',
+                password: 'Adgangskode:',
+                connect: 'Forbind',
+                connecting: 'Forbinder...',
+                select_wifi: 'Vælg en 2.4G Wi-Fi fra listen nedenfor:',
+                select_wifi_5g: 'Vælg en Wi-Fi fra listen nedenfor:',
+                scanning: 'Scanner...',
+                wifi_tab: 'Wi-Fi-konfiguration',
+                advanced_tab: 'Avanceret',
+                max_tx_power: 'Wi-Fi maks. TX-effekt:',
+                remember_bssid: 'Husk BSSID ved forbindelse til Wi-Fi',
+                sleep_mode: 'Aktiver dvaletilstand',
+                save: 'Gem',
+                config_success: 'Konfigurationen lykkedes!'
+            },
+            'de-DE': {
+                language_label: "Sprache",
+                delete_network: "Netzwerk löschen",
+                default_network: "Als Standardnetzwerk festlegen",
+
+                connection_failed: "Verbindung fehlgeschlagen. WLAN-Einstellungen prüfen und erneut versuchen.",
+                save_failed: "Einstellungen konnten nicht gespeichert werden. Erneut versuchen.",
+                invalid_config: "Netzwerkname und Passwort prüfen.",
+                request_failed: "Verbindung unterbrochen. Erneut versuchen.",
+                config_saved: "Einstellungen gespeichert",
+
+                password_show: "Passwort anzeigen",
+                password_hide: "Passwort ausblenden",
+                title: 'Netzwerk-Konfiguration',
+                saved_wifi: 'Gespeicherte Wi-Fi-Verbindungen',
+                new_wifi: 'Neue Wi-Fi-Verbindung',
+                password: 'Passwort:',
+                connect: 'Verbinden',
+                connecting: 'Verbindung wird hergestellt...',
+                select_wifi: 'Wähle ein 2.4G Wi-Fi aus der Liste:',
+                select_wifi_5g: 'Wähle ein Wi-Fi aus der Liste:',
+                scanning: 'Scanne...',
+                wifi_tab: 'Wi-Fi-Konfiguration',
+                advanced_tab: 'Erweitert',
+                max_tx_power: 'Wi-Fi Max. Sendeleistung:',
+                remember_bssid: 'BSSID beim Verbinden mit Wi-Fi merken',
+                sleep_mode: 'Schlafmodus aktivieren',
+                save: 'Speichern',
+                config_success: 'Konfiguration erfolgreich!'
+            },
+            'el-GR': {
+                language_label: "Γλώσσα",
+                delete_network: "Διαγραφή δικτύου",
+                default_network: "Ορισμός προεπιλεγμένου δικτύου",
+
+                connection_failed: "Αποτυχία σύνδεσης. Ελέγξτε τις ρυθμίσεις Wi-Fi και δοκιμάστε ξανά.",
+                save_failed: "Αδυναμία αποθήκευσης ρυθμίσεων. Δοκιμάστε ξανά.",
+                invalid_config: "Ελέγξτε το όνομα δικτύου και τον κωδικό.",
+                request_failed: "Η σύνδεση διακόπηκε. Δοκιμάστε ξανά.",
+                config_saved: "Οι ρυθμίσεις αποθηκεύτηκαν",
+
+                password_show: "Εμφάνιση κωδικού",
+                password_hide: "Απόκρυψη κωδικού",
+                title: 'Διαμόρφωση δικτύου',
+                saved_wifi: 'Αποθηκευμένα Wi-Fi',
+                new_wifi: 'Νέο Wi-Fi',
+                password: 'Κωδικός πρόσβασης:',
+                connect: 'Σύνδεση',
+                connecting: 'Σύνδεση...',
+                select_wifi: 'Επιλέξτε ένα 2.4G Wi-Fi από την παρακάτω λίστα:',
+                select_wifi_5g: 'Επιλέξτε ένα Wi-Fi από την παρακάτω λίστα:',
+                scanning: 'Σάρωση...',
+                wifi_tab: 'Διαμόρφωση Wi-Fi',
+                advanced_tab: 'Για προχωρημένους',
+                max_tx_power: 'Μέγιστη ισχύς μετάδοσης Wi-Fi:',
+                remember_bssid: 'Απομνημόνευση BSSID κατά τη σύνδεση σε Wi-Fi',
+                sleep_mode: 'Ενεργοποίηση λειτουργίας αναστολής',
+                save: 'Αποθήκευση',
+                config_success: 'Η διαμόρφωση ολοκληρώθηκε με επιτυχία!'
+            },
+            'en-US': {
+                language_label: "Language",
+                delete_network: "Delete network",
+                default_network: "Set default network",
+
+                connection_failed: "Connection failed. Check Wi-Fi settings and try again.",
+                save_failed: "Could not save settings. Try again.",
+                invalid_config: "Check the network name and password.",
+                request_failed: "Connection interrupted. Try again.",
+                config_saved: "Configuration saved",
+
+                password_show: "Show password",
+                password_hide: "Hide password",
+                title: 'Network Configuration',
+                saved_wifi: 'Saved Wi-Fi',
+                new_wifi: 'New Wi-Fi',
+                password: 'Password:',
+                connect: 'Connect',
+                connecting: 'Connecting...',
+                select_wifi: 'Select a 2.4G Wi-Fi from the list below:',
+                select_wifi_5g: 'Select a Wi-Fi from the list below:',
+                scanning: 'Scanning...',
+                wifi_tab: 'Wi-Fi Config',
+                advanced_tab: 'Advanced',
+                max_tx_power: 'Wi-Fi Max TX Power:',
+                remember_bssid: 'Remember BSSID when connecting to Wi-Fi',
+                sleep_mode: 'Enable Sleep Mode',
+                save: 'Save',
+                config_success: 'Configuration successful!'
+            },
+            'es-ES': {
+                language_label: "Idioma",
+                delete_network: "Eliminar red",
+                default_network: "Establecer red predeterminada",
+
+                connection_failed: "No se pudo conectar. Comprueba el Wi-Fi y reinténtalo.",
+                save_failed: "No se pudieron guardar los ajustes. Reinténtalo.",
+                invalid_config: "Comprueba el nombre de red y la contraseña.",
+                request_failed: "Conexión interrumpida. Reinténtalo.",
+                config_saved: "Configuración guardada",
+
+                password_show: "Mostrar contraseña",
+                password_hide: "Ocultar contraseña",
+                title: 'Configuración de red',
+                saved_wifi: 'Wi-Fi guardados',
+                new_wifi: 'Nuevo Wi-Fi',
+                password: 'Contraseña:',
+                connect: 'Conectar',
+                connecting: 'Conectando...',
+                select_wifi: 'Seleccione un Wi-Fi 2.4G de la lista a continuación:',
+                select_wifi_5g: 'Seleccione un Wi-Fi de la lista a continuación:',
+                scanning: 'Escaneando...',
+                wifi_tab: 'Configuración Wi-Fi',
+                advanced_tab: 'Avanzado',
+                max_tx_power: 'Potencia máxima TX Wi-Fi:',
+                remember_bssid: 'Recordar BSSID al conectarse a Wi-Fi',
+                sleep_mode: 'Activar modo de suspensión',
+                save: 'Guardar',
+                config_success: '¡Configuración exitosa!'
+            },
+            'fa-IR': {
+                language_label: "زبان",
+                delete_network: "حذف شبکه",
+                default_network: "تنظیم شبکه پیش‌فرض",
+
+                connection_failed: "اتصال ناموفق بود. تنظیمات وای‌فای را بررسی و دوباره تلاش کنید.",
+                save_failed: "ذخیره تنظیمات ممکن نشد. دوباره تلاش کنید.",
+                invalid_config: "نام شبکه و گذرواژه را بررسی کنید.",
+                request_failed: "ارتباط قطع شد. دوباره تلاش کنید.",
+                config_saved: "تنظیمات ذخیره شد",
+
+                password_show: "نمایش گذرواژه",
+                password_hide: "پنهان کردن گذرواژه",
+                title: 'پیکربندی شبکه',
+                saved_wifi: 'Wi-Fi ذخیره شده',
+                new_wifi: 'Wi-Fi جدید',
+                password: 'رمز عبور:',
+                connect: 'اتصال',
+                connecting: 'در حال اتصال...',
+                select_wifi: 'یک Wi-Fi 2.4G از لیست زیر انتخاب کنید:',
+                select_wifi_5g: 'یک Wi-Fi از لیست زیر انتخاب کنید:',
+                scanning: 'در حال اسکن...',
+                wifi_tab: 'پیکربندی Wi-Fi',
+                advanced_tab: 'پیشرفته',
+                max_tx_power: 'حداکثر قدرت انتقال Wi-Fi:',
+                remember_bssid: 'به خاطر سپردن BSSID هنگام اتصال به Wi-Fi',
+                sleep_mode: 'فعال کردن حالت خواب',
+                save: 'ذخیره',
+                config_success: 'پیکربندی با موفقیت انجام شد!'
+            },
+            'fi-FI': {
+                language_label: "Kieli",
+                delete_network: "Poista verkko",
+                default_network: "Aseta oletusverkoksi",
+
+                connection_failed: "Yhteys epäonnistui. Tarkista Wi-Fi-asetukset ja yritä uudelleen.",
+                save_failed: "Asetuksia ei voitu tallentaa. Yritä uudelleen.",
+                invalid_config: "Tarkista verkon nimi ja salasana.",
+                request_failed: "Yhteys katkesi. Yritä uudelleen.",
+                config_saved: "Asetukset tallennettu",
+
+                password_show: "Näytä salasana",
+                password_hide: "Piilota salasana",
+                title: 'Verkon määritys',
+                saved_wifi: 'Tallennetut Wi-Fi',
+                new_wifi: 'Uusi Wi-Fi',
+                password: 'Salasana:',
+                connect: 'Yhdistä',
+                connecting: 'Yhdistetään...',
+                select_wifi: 'Valitse 2.4G Wi-Fi alla olevasta luettelosta:',
+                select_wifi_5g: 'Valitse Wi-Fi alla olevasta luettelosta:',
+                scanning: 'Etsitään...',
+                wifi_tab: 'Wi-Fi-määritys',
+                advanced_tab: 'Lisäasetukset',
+                max_tx_power: 'Wi-Fi maks. lähetysteho:',
+                remember_bssid: 'Muista BSSID yhdistettäessä Wi-Fi-verkkoon',
+                sleep_mode: 'Ota lepotila käyttöön',
+                save: 'Tallenna',
+                config_success: 'Määritys onnistui!'
+            },
+            'fil-PH': {
+                language_label: "Wika",
+                delete_network: "Burahin ang network",
+                default_network: "Itakda bilang default na network",
+
+                connection_failed: "Hindi makakonekta. Suriin ang Wi-Fi at subukang muli.",
+                save_failed: "Hindi ma-save ang mga setting. Subukang muli.",
+                invalid_config: "Suriin ang pangalan ng network at password.",
+                request_failed: "Naputol ang koneksyon. Subukang muli.",
+                config_saved: "Na-save ang mga setting",
+
+                password_show: "Ipakita ang password",
+                password_hide: "Itago ang password",
+                title: 'Pagsasaayos ng Network',
+                saved_wifi: 'Naka-save na Wi-Fi',
+                new_wifi: 'Bagong Wi-Fi',
+                password: 'Password:',
+                connect: 'Kumonekta',
+                connecting: 'Kumukonekta...',
+                select_wifi: 'Pumili ng 2.4G Wi-Fi mula sa listahan sa ibaba:',
+                select_wifi_5g: 'Pumili ng Wi-Fi mula sa listahan sa ibaba:',
+                scanning: 'Nag-scan...',
+                wifi_tab: 'Pagsasaayos ng Wi-Fi',
+                advanced_tab: 'Advanced',
+                max_tx_power: 'Wi-Fi Max TX Power:',
+                remember_bssid: 'Tandaan ang BSSID kapag kumokonekta sa Wi-Fi',
+                sleep_mode: 'I-enable ang Sleep Mode',
+                save: 'I-save',
+                config_success: 'Matagumpay ang configuration!'
+            },
+            'fr-FR': {
+                language_label: "Langue",
+                delete_network: "Supprimer le réseau",
+                default_network: "Définir le réseau par défaut",
+
+                connection_failed: "Échec de connexion. Vérifiez les paramètres Wi-Fi et réessayez.",
+                save_failed: "Impossible d’enregistrer les paramètres. Réessayez.",
+                invalid_config: "Vérifiez le nom du réseau et le mot de passe.",
+                request_failed: "Connexion interrompue. Réessayez.",
+                config_saved: "Configuration enregistrée",
+
+                password_show: "Afficher le mot de passe",
+                password_hide: "Masquer le mot de passe",
+                title: 'Configuration réseau',
+                saved_wifi: 'Wi-Fi enregistrés',
+                new_wifi: 'Nouveau Wi-Fi',
+                password: 'Mot de passe:',
+                connect: 'Connecter',
+                connecting: 'Connexion en cours...',
+                select_wifi: 'Sélectionnez un Wi-Fi 2.4G dans la liste ci-dessous:',
+                select_wifi_5g: 'Sélectionnez un Wi-Fi dans la liste ci-dessous:',
+                scanning: 'Analyse en cours...',
+                wifi_tab: 'Configuration Wi-Fi',
+                advanced_tab: 'Avancé',
+                max_tx_power: 'Puissance TX maximale Wi-Fi:',
+                remember_bssid: 'Mémoriser le BSSID lors de la connexion au Wi-Fi',
+                sleep_mode: 'Activer le mode veille',
+                save: 'Enregistrer',
+                config_success: 'Configuration réussie !'
+            },
+            'he-IL': {
+                language_label: "שפה",
+                delete_network: "מחיקת רשת",
+                default_network: "הגדרת רשת ברירת מחדל",
+
+                connection_failed: "החיבור נכשל. בדקו את הגדרות ה-Wi-Fi ונסו שוב.",
+                save_failed: "לא ניתן לשמור את ההגדרות. נסו שוב.",
+                invalid_config: "בדקו את שם הרשת והסיסמה.",
+                request_failed: "החיבור נותק. נסו שוב.",
+                config_saved: "ההגדרות נשמרו",
+
+                password_show: "הצגת סיסמה",
+                password_hide: "הסתרת סיסמה",
+                title: 'הגדרות רשת',
+                saved_wifi: 'Wi-Fi שמורים',
+                new_wifi: 'Wi-Fi חדש',
+                password: 'סיסמה:',
+                connect: 'התחבר',
+                connecting: 'מתחבר...',
+                select_wifi: 'בחר Wi-Fi 2.4G מהרשימה למטה:',
+                select_wifi_5g: 'בחר Wi-Fi מהרשימה למטה:',
+                scanning: 'סורק...',
+                wifi_tab: 'הגדרות Wi-Fi',
+                advanced_tab: 'מתקדם',
+                max_tx_power: 'הספק שידור מקסימלי Wi-Fi:',
+                remember_bssid: 'זכור BSSID בעת התחברות ל-Wi-Fi',
+                sleep_mode: 'הפעל מצב שינה',
+                save: 'שמור',
+                config_success: 'ההגדרה הושלמה בהצלחה!'
+            },
+            'hi-IN': {
+                language_label: "भाषा",
+                delete_network: "नेटवर्क हटाएँ",
+                default_network: "डिफ़ॉल्ट नेटवर्क बनाएँ",
+
+                connection_failed: "कनेक्शन विफल। Wi-Fi सेटिंग जाँचें और फिर कोशिश करें।",
+                save_failed: "सेटिंग सहेजी नहीं जा सकीं। फिर कोशिश करें।",
+                invalid_config: "नेटवर्क का नाम और पासवर्ड जाँचें।",
+                request_failed: "कनेक्शन टूट गया। फिर कोशिश करें।",
+                config_saved: "सेटिंग सहेजी गईं",
+
+                password_show: "पासवर्ड दिखाएँ",
+                password_hide: "पासवर्ड छिपाएँ",
+                title: 'नेटवर्क कॉन्फ़िगरेशन',
+                saved_wifi: 'सहेजे गए Wi-Fi',
+                new_wifi: 'नया Wi-Fi',
+                password: 'पासवर्ड:',
+                connect: 'कनेक्ट करें',
+                connecting: 'कनेक्ट हो रहा है...',
+                select_wifi: 'नीचे दी गई सूची से 2.4G Wi-Fi चुनें:',
+                select_wifi_5g: 'नीचे दी गई सूची से Wi-Fi चुनें:',
+                scanning: 'स्कैन कर रहा है...',
+                wifi_tab: 'Wi-Fi कॉन्फ़िगरेशन',
+                advanced_tab: 'उन्नत',
+                max_tx_power: 'Wi-Fi अधिकतम TX पावर:',
+                remember_bssid: 'Wi-Fi से कनेक्ट करते समय BSSID याद रखें',
+                sleep_mode: 'स्लीप मोड सक्षम करें',
+                save: 'सहेजें',
+                config_success: 'कॉन्फ़िगरेशन सफल!'
+            },
+            'hr-HR': {
+                language_label: "Jezik",
+                delete_network: "Izbriši mrežu",
+                default_network: "Postavi zadanu mrežu",
+
+                connection_failed: "Povezivanje nije uspjelo. Provjerite Wi-Fi postavke i pokušajte ponovno.",
+                save_failed: "Postavke nije moguće spremiti. Pokušajte ponovno.",
+                invalid_config: "Provjerite naziv mreže i lozinku.",
+                request_failed: "Veza je prekinuta. Pokušajte ponovno.",
+                config_saved: "Postavke su spremljene",
+
+                password_show: "Prikaži lozinku",
+                password_hide: "Sakrij lozinku",
+                title: 'Konfiguracija mreže',
+                saved_wifi: 'Spremljene Wi-Fi mreže',
+                new_wifi: 'Nova Wi-Fi mreža',
+                password: 'Lozinka:',
+                connect: 'Poveži',
+                connecting: 'Povezivanje...',
+                select_wifi: 'Odaberite 2.4G Wi-Fi s popisa ispod:',
+                select_wifi_5g: 'Odaberite Wi-Fi s popisa ispod:',
+                scanning: 'Skeniranje...',
+                wifi_tab: 'Konfiguracija Wi-Fi',
+                advanced_tab: 'Napredno',
+                max_tx_power: 'Wi-Fi maksimalna TX snaga:',
+                remember_bssid: 'Zapamti BSSID pri povezivanju na Wi-Fi',
+                sleep_mode: 'Omogući način spavanja',
+                save: 'Spremi',
+                config_success: 'Konfiguracija uspješna!'
+            },
+            'hu-HU': {
+                language_label: "Nyelv",
+                delete_network: "Hálózat törlése",
+                default_network: "Beállítás alapértelmezett hálózatként",
+
+                connection_failed: "Sikertelen csatlakozás. Ellenőrizze a Wi-Fi-beállításokat, és próbálja újra.",
+                save_failed: "A beállítások nem menthetők. Próbálja újra.",
+                invalid_config: "Ellenőrizze a hálózat nevét és a jelszót.",
+                request_failed: "A kapcsolat megszakadt. Próbálja újra.",
+                config_saved: "Beállítások mentve",
+
+                password_show: "Jelszó megjelenítése",
+                password_hide: "Jelszó elrejtése",
+                title: 'Hálózati konfiguráció',
+                saved_wifi: 'Mentett Wi-Fi hálózatok',
+                new_wifi: 'Új Wi-Fi hálózat',
+                password: 'Jelszó:',
+                connect: 'Csatlakozás',
+                connecting: 'Csatlakozás...',
+                select_wifi: 'Válasszon egy 2.4G Wi-Fi hálózatot az alábbi listából:',
+                select_wifi_5g: 'Válasszon egy Wi-Fi hálózatot az alábbi listából:',
+                scanning: 'Keresés...',
+                wifi_tab: 'Wi-Fi konfiguráció',
+                advanced_tab: 'Speciális',
+                max_tx_power: 'Wi-Fi max. adási teljesítmény:',
+                remember_bssid: 'BSSID megjegyzése Wi-Fi csatlakozáskor',
+                sleep_mode: 'Alvó mód engedélyezése',
+                save: 'Mentés',
+                config_success: 'Sikeres konfiguráció!'
+            },
+            'id-ID': {
+                language_label: "Bahasa",
+                delete_network: "Hapus jaringan",
+                default_network: "Tetapkan jaringan utama",
+
+                connection_failed: "Koneksi gagal. Periksa pengaturan Wi-Fi dan coba lagi.",
+                save_failed: "Tidak dapat menyimpan pengaturan. Coba lagi.",
+                invalid_config: "Periksa nama jaringan dan kata sandi.",
+                request_failed: "Koneksi terputus. Coba lagi.",
+                config_saved: "Pengaturan disimpan",
+
+                password_show: "Tampilkan kata sandi",
+                password_hide: "Sembunyikan kata sandi",
+                title: 'Konfigurasi Jaringan',
+                saved_wifi: 'Wi-Fi Tersimpan',
+                new_wifi: 'Wi-Fi Baru',
+                password: 'Kata Sandi:',
+                connect: 'Hubungkan',
+                connecting: 'Menghubungkan...',
+                select_wifi: 'Pilih Wi-Fi 2.4G dari daftar di bawah:',
+                select_wifi_5g: 'Pilih Wi-Fi dari daftar di bawah:',
+                scanning: 'Memindai...',
+                wifi_tab: 'Konfigurasi Wi-Fi',
+                advanced_tab: 'Lanjutan',
+                max_tx_power: 'Daya Pancar Maks Wi-Fi:',
+                remember_bssid: 'Ingat BSSID saat menghubungkan ke Wi-Fi',
+                sleep_mode: 'Aktifkan Mode Tidur',
+                save: 'Simpan',
+                config_success: 'Konfigurasi berhasil!'
+            },
+            'it-IT': {
+                language_label: "Lingua",
+                delete_network: "Elimina rete",
+                default_network: "Imposta rete predefinita",
+
+                connection_failed: "Connessione non riuscita. Controlla le impostazioni Wi-Fi e riprova.",
+                save_failed: "Impossibile salvare le impostazioni. Riprova.",
+                invalid_config: "Controlla il nome della rete e la password.",
+                request_failed: "Connessione interrotta. Riprova.",
+                config_saved: "Configurazione salvata",
+
+                password_show: "Mostra password",
+                password_hide: "Nascondi password",
+                title: 'Configurazione di rete',
+                saved_wifi: 'Wi-Fi salvate',
+                new_wifi: 'Nuova Wi-Fi',
+                password: 'Password:',
+                connect: 'Connetti',
+                connecting: 'Connessione in corso...',
+                select_wifi: 'Seleziona una Wi-Fi 2.4G dall\'elenco sottostante:',
+                select_wifi_5g: 'Seleziona una Wi-Fi dall\'elenco sottostante:',
+                scanning: 'Scansione in corso...',
+                wifi_tab: 'Configurazione Wi-Fi',
+                advanced_tab: 'Avanzate',
+                max_tx_power: 'Potenza TX massima Wi-Fi:',
+                remember_bssid: 'Ricorda BSSID durante la connessione al Wi-Fi',
+                sleep_mode: 'Abilita modalità sospensione',
+                save: 'Salva',
+                config_success: 'Configurazione riuscita!'
+            },
+            'ja-JP': {
+                language_label: "言語",
+                delete_network: "ネットワークを削除",
+                default_network: "既定のネットワークに設定",
+
+                connection_failed: "接続に失敗しました。Wi-Fi 設定を確認して再試行してください。",
+                save_failed: "設定を保存できませんでした。再試行してください。",
+                invalid_config: "ネットワーク名とパスワードを確認してください。",
+                request_failed: "接続が切れました。再試行してください。",
+                config_saved: "設定を保存しました",
+
+                password_show: "パスワードを表示",
+                password_hide: "パスワードを非表示",
+                title: 'ネットワーク設定',
+                saved_wifi: '保存済みのWi-Fi',
+                new_wifi: '新しいWi-Fi',
+                password: 'パスワード:',
+                connect: '接続',
+                connecting: '接続中...',
+                select_wifi: '以下のリストから2.4G Wi-Fiを選択してください:',
+                select_wifi_5g: '以下のリストからWi-Fiを選択してください:',
+                scanning: 'スキャン中...',
+                wifi_tab: 'Wi-Fi設定',
+                advanced_tab: '詳細設定',
+                max_tx_power: 'Wi-Fi最大送信電力:',
+                remember_bssid: 'Wi-Fi接続時にBSSIDを記憶する',
+                sleep_mode: 'スリープモードを有効にする',
+                save: '保存',
+                config_success: '設定が完了しました！'
+            },
+            'ko-KR': {
+                language_label: "언어",
+                delete_network: "네트워크 삭제",
+                default_network: "기본 네트워크로 설정",
+
+                connection_failed: "연결하지 못했습니다. Wi-Fi 설정을 확인하고 다시 시도하세요.",
+                save_failed: "설정을 저장하지 못했습니다. 다시 시도하세요.",
+                invalid_config: "네트워크 이름과 비밀번호를 확인하세요.",
+                request_failed: "연결이 끊겼습니다. 다시 시도하세요.",
+                config_saved: "설정을 저장했습니다",
+
+                password_show: "비밀번호 표시",
+                password_hide: "비밀번호 숨기기",
+                title: '네트워크 구성',
+                saved_wifi: '저장된 Wi-Fi',
+                new_wifi: '새 Wi-Fi',
+                password: '비밀번호:',
+                connect: '연결',
+                connecting: '연결 중...',
+                select_wifi: '아래 목록에서 2.4G Wi-Fi를 선택하세요:',
+                select_wifi_5g: '아래 목록에서 Wi-Fi를 선택하세요:',
+                scanning: '스캔 중...',
+                wifi_tab: 'Wi-Fi 구성',
+                advanced_tab: '고급',
+                max_tx_power: 'Wi-Fi 최대 송신 전력:',
+                remember_bssid: 'Wi-Fi 연결 시 BSSID 기억',
+                sleep_mode: '절전 모드 활성화',
+                save: '저장',
+                config_success: '설정이 완료되었습니다!'
+            },
+            'ms-MY': {
+                language_label: "Bahasa",
+                delete_network: "Padam rangkaian",
+                default_network: "Tetapkan rangkaian lalai",
+
+                connection_failed: "Sambungan gagal. Semak tetapan Wi-Fi dan cuba lagi.",
+                save_failed: "Tetapan tidak dapat disimpan. Cuba lagi.",
+                invalid_config: "Semak nama rangkaian dan kata laluan.",
+                request_failed: "Sambungan terputus. Cuba lagi.",
+                config_saved: "Tetapan disimpan",
+
+                password_show: "Tunjukkan kata laluan",
+                password_hide: "Sembunyikan kata laluan",
+                title: 'Konfigurasi Rangkaian',
+                saved_wifi: 'Wi-Fi Tersimpan',
+                new_wifi: 'Wi-Fi Baharu',
+                password: 'Kata Laluan:',
+                connect: 'Sambung',
+                connecting: 'Menyambung...',
+                select_wifi: 'Pilih Wi-Fi 2.4G dari senarai di bawah:',
+                select_wifi_5g: 'Pilih Wi-Fi dari senarai di bawah:',
+                scanning: 'Mengimbas...',
+                wifi_tab: 'Konfigurasi Wi-Fi',
+                advanced_tab: 'Lanjutan',
+                max_tx_power: 'Kuasa TX Maksimum Wi-Fi:',
+                remember_bssid: 'Ingat BSSID semasa menyambung ke Wi-Fi',
+                sleep_mode: 'Dayakan Mod Tidur',
+                save: 'Simpan',
+                config_success: 'Konfigurasi berjaya!'
+            },
+            'nb-NO': {
+                language_label: "Språk",
+                delete_network: "Slett nettverk",
+                default_network: "Angi standardnettverk",
+
+                connection_failed: "Tilkoblingen mislyktes. Kontroller Wi-Fi-innstillingene og prøv igjen.",
+                save_failed: "Kunne ikke lagre innstillingene. Prøv igjen.",
+                invalid_config: "Kontroller nettverksnavnet og passordet.",
+                request_failed: "Tilkoblingen ble brutt. Prøv igjen.",
+                config_saved: "Innstillingene er lagret",
+
+                password_show: "Vis passord",
+                password_hide: "Skjul passord",
+                title: 'Nettverkskonfigurasjon',
+                saved_wifi: 'Lagrede Wi-Fi',
+                new_wifi: 'Nytt Wi-Fi',
+                password: 'Passord:',
+                connect: 'Koble til',
+                connecting: 'Kobler til...',
+                select_wifi: 'Velg et 2.4G Wi-Fi fra listen nedenfor:',
+                select_wifi_5g: 'Velg et Wi-Fi fra listen nedenfor:',
+                scanning: 'Skanner...',
+                wifi_tab: 'Wi-Fi-konfigurasjon',
+                advanced_tab: 'Avansert',
+                max_tx_power: 'Wi-Fi maks. sendeeffekt:',
+                remember_bssid: 'Husk BSSID ved tilkobling til Wi-Fi',
+                sleep_mode: 'Aktiver hvilemodus',
+                save: 'Lagre',
+                config_success: 'Konfigurasjonen var vellykket!'
+            },
+            'nl-NL': {
+                language_label: "Taal",
+                delete_network: "Netwerk verwijderen",
+                default_network: "Standaardnetwerk instellen",
+
+                connection_failed: "Verbinding mislukt. Controleer de wifi-instellingen en probeer opnieuw.",
+                save_failed: "Kan instellingen niet opslaan. Probeer opnieuw.",
+                invalid_config: "Controleer de netwerknaam en het wachtwoord.",
+                request_failed: "Verbinding verbroken. Probeer opnieuw.",
+                config_saved: "Instellingen opgeslagen",
+
+                password_show: "Wachtwoord tonen",
+                password_hide: "Wachtwoord verbergen",
+                title: 'Netwerkconfiguratie',
+                saved_wifi: 'Opgeslagen Wi-Fi',
+                new_wifi: 'Nieuwe Wi-Fi',
+                password: 'Wachtwoord:',
+                connect: 'Verbinden',
+                connecting: 'Verbinden...',
+                select_wifi: 'Selecteer een 2.4G Wi-Fi uit de onderstaande lijst:',
+                select_wifi_5g: 'Selecteer een Wi-Fi uit de onderstaande lijst:',
+                scanning: 'Scannen...',
+                wifi_tab: 'Wi-Fi-configuratie',
+                advanced_tab: 'Geavanceerd',
+                max_tx_power: 'Wi-Fi max. zendvermogen:',
+                remember_bssid: 'BSSID onthouden bij verbinden met Wi-Fi',
+                sleep_mode: 'Slaapmodus inschakelen',
+                save: 'Opslaan',
+                config_success: 'Configuratie gelukt!'
+            },
+            'pl-PL': {
+                language_label: "Język",
+                delete_network: "Usuń sieć",
+                default_network: "Ustaw sieć domyślną",
+
+                connection_failed: "Połączenie nie powiodło się. Sprawdź ustawienia Wi-Fi i spróbuj ponownie.",
+                save_failed: "Nie można zapisać ustawień. Spróbuj ponownie.",
+                invalid_config: "Sprawdź nazwę sieci i hasło.",
+                request_failed: "Połączenie przerwane. Spróbuj ponownie.",
+                config_saved: "Ustawienia zapisane",
+
+                password_show: "Pokaż hasło",
+                password_hide: "Ukryj hasło",
+                title: 'Konfiguracja sieci',
+                saved_wifi: 'Zapisane Wi-Fi',
+                new_wifi: 'Nowe Wi-Fi',
+                password: 'Hasło:',
+                connect: 'Połącz',
+                connecting: 'Łączenie...',
+                select_wifi: 'Wybierz Wi-Fi 2.4G z poniższej listy:',
+                select_wifi_5g: 'Wybierz Wi-Fi z poniższej listy:',
+                scanning: 'Skanowanie...',
+                wifi_tab: 'Konfiguracja Wi-Fi',
+                advanced_tab: 'Zaawansowane',
+                max_tx_power: 'Maksymalna moc nadawania Wi-Fi:',
+                remember_bssid: 'Zapamiętaj BSSID podczas łączenia z Wi-Fi',
+                sleep_mode: 'Włącz tryb uśpienia',
+                save: 'Zapisz',
+                config_success: 'Konfiguracja zakończona sukcesem!'
+            },
+            'pt-PT': {
+                language_label: "Idioma",
+                delete_network: "Eliminar rede",
+                default_network: "Definir rede predefinida",
+
+                connection_failed: "Falha na ligação. Verifique o Wi-Fi e tente novamente.",
+                save_failed: "Não foi possível guardar as definições. Tente novamente.",
+                invalid_config: "Verifique o nome da rede e a palavra-passe.",
+                request_failed: "Ligação interrompida. Tente novamente.",
+                config_saved: "Configuração guardada",
+
+                password_show: "Mostrar palavra-passe",
+                password_hide: "Ocultar palavra-passe",
+                title: 'Configuração de rede',
+                saved_wifi: 'Wi-Fi guardadas',
+                new_wifi: 'Nova Wi-Fi',
+                password: 'Palavra-passe:',
+                connect: 'Ligar',
+                connecting: 'A ligar...',
+                select_wifi: 'Selecione uma Wi-Fi 2.4G da lista abaixo:',
+                select_wifi_5g: 'Selecione uma Wi-Fi da lista abaixo:',
+                scanning: 'A procurar...',
+                wifi_tab: 'Configuração Wi-Fi',
+                advanced_tab: 'Avançado',
+                max_tx_power: 'Potência TX máxima Wi-Fi:',
+                remember_bssid: 'Lembrar BSSID ao ligar ao Wi-Fi',
+                sleep_mode: 'Ativar modo de suspensão',
+                save: 'Guardar',
+                config_success: 'Configuração bem-sucedida!'
+            },
+            'ro-RO': {
+                language_label: "Limbă",
+                delete_network: "Șterge rețeaua",
+                default_network: "Setează rețeaua implicită",
+
+                connection_failed: "Conectarea a eșuat. Verificați setările Wi-Fi și încercați din nou.",
+                save_failed: "Setările nu pot fi salvate. Încercați din nou.",
+                invalid_config: "Verificați numele rețelei și parola.",
+                request_failed: "Conexiunea a fost întreruptă. Încercați din nou.",
+                config_saved: "Setările au fost salvate",
+
+                password_show: "Afișează parola",
+                password_hide: "Ascunde parola",
+                title: 'Configurare rețea',
+                saved_wifi: 'Wi-Fi salvate',
+                new_wifi: 'Wi-Fi nou',
+                password: 'Parolă:',
+                connect: 'Conectare',
+                connecting: 'Se conectează...',
+                select_wifi: 'Selectați o Wi-Fi 2.4G din lista de mai jos:',
+                select_wifi_5g: 'Selectați o Wi-Fi din lista de mai jos:',
+                scanning: 'Se scanează...',
+                wifi_tab: 'Configurare Wi-Fi',
+                advanced_tab: 'Avansat',
+                max_tx_power: 'Putere maximă TX Wi-Fi:',
+                remember_bssid: 'Reține BSSID la conectarea la Wi-Fi',
+                sleep_mode: 'Activează modul de repaus',
+                save: 'Salvare',
+                config_success: 'Configurare reușită!'
+            },
+            'ru-RU': {
+                language_label: "Язык",
+                delete_network: "Удалить сеть",
+                default_network: "Сделать сетью по умолчанию",
+
+                connection_failed: "Не удалось подключиться. Проверьте Wi-Fi и повторите попытку.",
+                save_failed: "Не удалось сохранить настройки. Повторите попытку.",
+                invalid_config: "Проверьте имя сети и пароль.",
+                request_failed: "Связь прервана. Повторите попытку.",
+                config_saved: "Настройки сохранены",
+
+                password_show: "Показать пароль",
+                password_hide: "Скрыть пароль",
+                title: 'Настройка сети',
+                saved_wifi: 'Сохраненные Wi-Fi',
+                new_wifi: 'Новая Wi-Fi',
+                password: 'Пароль:',
+                connect: 'Подключить',
+                connecting: 'Подключение...',
+                select_wifi: 'Выберите Wi-Fi 2.4G из списка ниже:',
+                select_wifi_5g: 'Выберите Wi-Fi из списка ниже:',
+                scanning: 'Сканирование...',
+                wifi_tab: 'Настройка Wi-Fi',
+                advanced_tab: 'Дополнительно',
+                max_tx_power: 'Макс. мощность передачи Wi-Fi:',
+                remember_bssid: 'Запомнить BSSID при подключении к Wi-Fi',
+                sleep_mode: 'Включить режим сна',
+                save: 'Сохранить',
+                config_success: 'Настройка успешно завершена!'
+            },
+            'sk-SK': {
+                language_label: "Jazyk",
+                delete_network: "Odstrániť sieť",
+                default_network: "Nastaviť predvolenú sieť",
+
+                connection_failed: "Pripojenie zlyhalo. Skontrolujte nastavenia Wi-Fi a skúste znova.",
+                save_failed: "Nastavenia sa nedajú uložiť. Skúste znova.",
+                invalid_config: "Skontrolujte názov siete a heslo.",
+                request_failed: "Spojenie bolo prerušené. Skúste znova.",
+                config_saved: "Nastavenia boli uložené",
+
+                password_show: "Zobraziť heslo",
+                password_hide: "Skryť heslo",
+                title: 'Konfigurácia siete',
+                saved_wifi: 'Uložené Wi-Fi',
+                new_wifi: 'Nové Wi-Fi',
+                password: 'Heslo:',
+                connect: 'Pripojiť',
+                connecting: 'Pripájanie...',
+                select_wifi: 'Vyberte 2.4G Wi-Fi zo zoznamu nižšie:',
+                select_wifi_5g: 'Vyberte Wi-Fi zo zoznamu nižšie:',
+                scanning: 'Skenovanie...',
+                wifi_tab: 'Konfigurácia Wi-Fi',
+                advanced_tab: 'Pokročilé',
+                max_tx_power: 'Max. vysielací výkon Wi-Fi:',
+                remember_bssid: 'Zapamätať si BSSID pri pripojení k Wi-Fi',
+                sleep_mode: 'Povoliť režim spánku',
+                save: 'Uložiť',
+                config_success: 'Konfigurácia bola úspešná!'
+            },
+            'sl-SI': {
+                language_label: "Jezik",
+                delete_network: "Izbriši omrežje",
+                default_network: "Nastavi privzeto omrežje",
+
+                connection_failed: "Povezava ni uspela. Preverite nastavitve Wi-Fi in poskusite znova.",
+                save_failed: "Nastavitev ni mogoče shraniti. Poskusite znova.",
+                invalid_config: "Preverite ime omrežja in geslo.",
+                request_failed: "Povezava je prekinjena. Poskusite znova.",
+                config_saved: "Nastavitve so shranjene",
+
+                password_show: "Pokaži geslo",
+                password_hide: "Skrij geslo",
+                title: 'Konfiguracija omrežja',
+                saved_wifi: 'Shranjeni Wi-Fi',
+                new_wifi: 'Nov Wi-Fi',
+                password: 'Geslo:',
+                connect: 'Poveži',
+                connecting: 'Povezovanje...',
+                select_wifi: 'Izberite 2.4G Wi-Fi s spodnjega seznama:',
+                select_wifi_5g: 'Izberite Wi-Fi s spodnjega seznama:',
+                scanning: 'Iskanje...',
+                wifi_tab: 'Konfiguracija Wi-Fi',
+                advanced_tab: 'Napredno',
+                max_tx_power: 'Wi-Fi maks. oddajna moč:',
+                remember_bssid: 'Zapomni si BSSID ob povezovanju na Wi-Fi',
+                sleep_mode: 'Omogoči način spanja',
+                save: 'Shrani',
+                config_success: 'Konfiguracija uspešna!'
+            },
+            'sr-RS': {
+                language_label: "Језик",
+                delete_network: "Обриши мрежу",
+                default_network: "Постави подразумевану мрежу",
+
+                connection_failed: "Повезивање није успело. Проверите Wi-Fi подешавања и покушајте поново.",
+                save_failed: "Подешавања није могуће сачувати. Покушајте поново.",
+                invalid_config: "Проверите назив мреже и лозинку.",
+                request_failed: "Веза је прекинута. Покушајте поново.",
+                config_saved: "Подешавања су сачувана",
+
+                password_show: "Прикажи лозинку",
+                password_hide: "Сакриј лозинку",
+                title: 'Конфигурација мреже',
+                saved_wifi: 'Сачуване Wi-Fi мреже',
+                new_wifi: 'Нова Wi-Fi мрежа',
+                password: 'Лозинка:',
+                connect: 'Повежи',
+                connecting: 'Повезивање...',
+                select_wifi: 'Изаберите 2.4G Wi-Fi са листе испод:',
+                select_wifi_5g: 'Изаберите Wi-Fi са листе испод:',
+                scanning: 'Скенирање...',
+                wifi_tab: 'Конфигурација Wi-Fi',
+                advanced_tab: 'Напредно',
+                max_tx_power: 'Wi-Fi максимална снага преноса:',
+                remember_bssid: 'Запамти BSSID приликом повезивања на Wi-Fi',
+                sleep_mode: 'Омогући режим спавања',
+                save: 'Сачувај',
+                config_success: 'Конфигурација је успешна!'
+            },
+            'sv-SE': {
+                language_label: "Språk",
+                delete_network: "Ta bort nätverk",
+                default_network: "Ange standardnätverk",
+
+                connection_failed: "Anslutningen misslyckades. Kontrollera Wi-Fi-inställningarna och försök igen.",
+                save_failed: "Kunde inte spara inställningarna. Försök igen.",
+                invalid_config: "Kontrollera nätverksnamnet och lösenordet.",
+                request_failed: "Anslutningen avbröts. Försök igen.",
+                config_saved: "Inställningarna har sparats",
+
+                password_show: "Visa lösenord",
+                password_hide: "Dölj lösenord",
+                title: 'Nätverkskonfiguration',
+                saved_wifi: 'Sparade Wi-Fi',
+                new_wifi: 'Nytt Wi-Fi',
+                password: 'Lösenord:',
+                connect: 'Anslut',
+                connecting: 'Ansluter...',
+                select_wifi: 'Välj ett 2.4G Wi-Fi från listan nedan:',
+                select_wifi_5g: 'Välj ett Wi-Fi från listan nedan:',
+                scanning: 'Söker...',
+                wifi_tab: 'Wi-Fi-konfiguration',
+                advanced_tab: 'Avancerat',
+                max_tx_power: 'Wi-Fi max. sändningseffekt:',
+                remember_bssid: 'Kom ihåg BSSID vid anslutning till Wi-Fi',
+                sleep_mode: 'Aktivera viloläge',
+                save: 'Spara',
+                config_success: 'Konfigurationen lyckades!'
+            },
+            'th-TH': {
+                language_label: "ภาษา",
+                delete_network: "ลบเครือข่าย",
+                default_network: "ตั้งเป็นเครือข่ายเริ่มต้น",
+
+                connection_failed: "เชื่อมต่อไม่สำเร็จ ตรวจสอบการตั้งค่า Wi-Fi แล้วลองอีกครั้ง",
+                save_failed: "บันทึกการตั้งค่าไม่ได้ โปรดลองอีกครั้ง",
+                invalid_config: "ตรวจสอบชื่อเครือข่ายและรหัสผ่าน",
+                request_failed: "การเชื่อมต่อขัดข้อง โปรดลองอีกครั้ง",
+                config_saved: "บันทึกการตั้งค่าแล้ว",
+
+                password_show: "แสดงรหัสผ่าน",
+                password_hide: "ซ่อนรหัสผ่าน",
+                title: 'การกำหนดค่าเครือข่าย',
+                saved_wifi: 'Wi-Fi ที่บันทึกไว้',
+                new_wifi: 'Wi-Fi ใหม่',
+                password: 'รหัสผ่าน:',
+                connect: 'เชื่อมต่อ',
+                connecting: 'กำลังเชื่อมต่อ...',
+                select_wifi: 'เลือก Wi-Fi 2.4G จากรายการด้านล่าง:',
+                select_wifi_5g: 'เลือก Wi-Fi จากรายการด้านล่าง:',
+                scanning: 'กำลังสแกน...',
+                wifi_tab: 'การกำหนดค่า Wi-Fi',
+                advanced_tab: 'ขั้นสูง',
+                max_tx_power: 'กำลังส่งสูงสุด Wi-Fi:',
+                remember_bssid: 'จำ BSSID เมื่อเชื่อมต่อกับ Wi-Fi',
+                sleep_mode: 'เปิดใช้งานโหมดสลีป',
+                save: 'บันทึก',
+                config_success: 'กำหนดค่าสำเร็จ!'
+            },
+            'tr-TR': {
+                language_label: "Dil",
+                delete_network: "Ağı sil",
+                default_network: "Varsayılan ağ olarak ayarla",
+
+                connection_failed: "Bağlantı başarısız. Wi-Fi ayarlarını kontrol edip tekrar deneyin.",
+                save_failed: "Ayarlar kaydedilemedi. Tekrar deneyin.",
+                invalid_config: "Ağ adını ve parolayı kontrol edin.",
+                request_failed: "Bağlantı kesildi. Tekrar deneyin.",
+                config_saved: "Ayarlar kaydedildi",
+
+                password_show: "Parolayı göster",
+                password_hide: "Parolayı gizle",
+                title: 'Ağ Yapılandırması',
+                saved_wifi: 'Kaydedilmiş Wi-Fi',
+                new_wifi: 'Yeni Wi-Fi',
+                password: 'Şifre:',
+                connect: 'Bağlan',
+                connecting: 'Bağlanıyor...',
+                select_wifi: 'Aşağıdaki listeden bir 2.4G Wi-Fi seçin:',
+                select_wifi_5g: 'Aşağıdaki listeden bir Wi-Fi seçin:',
+                scanning: 'Taranıyor...',
+                wifi_tab: 'Wi-Fi Yapılandırması',
+                advanced_tab: 'Gelişmiş',
+                max_tx_power: 'Wi-Fi Maks. İletim Gücü:',
+                remember_bssid: 'Wi-Fi\'ye bağlanırken BSSID\'yi hatırla',
+                sleep_mode: 'Uyku Modunu Etkinleştir',
+                save: 'Kaydet',
+                config_success: 'Yapılandırma başarılı!'
+            },
+            'uk-UA': {
+                language_label: "Мова",
+                delete_network: "Видалити мережу",
+                default_network: "Зробити мережею за замовчуванням",
+
+                connection_failed: "Не вдалося підключитися. Перевірте Wi-Fi та повторіть спробу.",
+                save_failed: "Не вдалося зберегти налаштування. Повторіть спробу.",
+                invalid_config: "Перевірте назву мережі та пароль.",
+                request_failed: "Зв’язок перервано. Повторіть спробу.",
+                config_saved: "Налаштування збережено",
+
+                password_show: "Показати пароль",
+                password_hide: "Приховати пароль",
+                title: 'Налаштування мережі',
+                saved_wifi: 'Збережені Wi-Fi',
+                new_wifi: 'Нова Wi-Fi',
+                password: 'Пароль:',
+                connect: 'Підключити',
+                connecting: 'Підключення...',
+                select_wifi: 'Виберіть Wi-Fi 2.4G зі списку нижче:',
+                select_wifi_5g: 'Виберіть Wi-Fi зі списку нижче:',
+                scanning: 'Сканування...',
+                wifi_tab: 'Налаштування Wi-Fi',
+                advanced_tab: 'Додатково',
+                max_tx_power: 'Макс. потужність передачі Wi-Fi:',
+                remember_bssid: 'Запам\'ятати BSSID при підключенні до Wi-Fi',
+                sleep_mode: 'Увімкнути режим сну',
+                save: 'Зберегти',
+                config_success: 'Налаштування успішно завершено!'
+            },
+            'vi-VN': {
+                language_label: "Ngôn ngữ",
+                delete_network: "Xóa mạng",
+                default_network: "Đặt mạng mặc định",
+
+                connection_failed: "Kết nối thất bại. Kiểm tra cài đặt Wi-Fi và thử lại.",
+                save_failed: "Không thể lưu cài đặt. Hãy thử lại.",
+                invalid_config: "Kiểm tra tên mạng và mật khẩu.",
+                request_failed: "Kết nối bị gián đoạn. Hãy thử lại.",
+                config_saved: "Đã lưu cài đặt",
+
+                password_show: "Hiện mật khẩu",
+                password_hide: "Ẩn mật khẩu",
+                title: 'Cấu hình mạng',
+                saved_wifi: 'Wi-Fi đã lưu',
+                new_wifi: 'Wi-Fi mới',
+                password: 'Mật khẩu:',
+                connect: 'Kết nối',
+                connecting: 'Đang kết nối...',
+                select_wifi: 'Chọn Wi-Fi 2.4G từ danh sách bên dưới:',
+                select_wifi_5g: 'Chọn Wi-Fi từ danh sách bên dưới:',
+                scanning: 'Đang quét...',
+                wifi_tab: 'Cấu hình Wi-Fi',
+                advanced_tab: 'Tùy chọn nâng cao',
+                max_tx_power: 'Công suất phát Wi-Fi tối đa:',
+                remember_bssid: 'Ghi nhớ BSSID khi kết nối với Wi-Fi',
+                sleep_mode: 'Bật chế độ ngủ',
+                save: 'Lưu',
+                config_success: 'Cấu hình thành công!'
+            },
+            'zh-CN': {
+                language_label: "语言",
+                delete_network: "删除网络",
+                default_network: "设为默认网络",
+
+                connection_failed: "连接失败，请检查 Wi-Fi 设置后重试。",
+                save_failed: "保存设置失败，请重试。",
+                invalid_config: "请检查网络名称和密码。",
+                request_failed: "连接中断，请重试。",
+                config_saved: "设置已保存",
+
+                password_show: "显示密码",
+                password_hide: "隐藏密码",
+                title: '网络配置',
+                saved_wifi: '已保存的 Wi-Fi',
+                new_wifi: '新的 Wi-Fi',
+                password: '密码:',
+                connect: '连接',
+                connecting: '正在连接...',
+                select_wifi: '从下面列表选择 2.4G Wi-Fi:',
+                select_wifi_5g: '从下面列表选择 Wi-Fi:',
+                scanning: '扫描中...',
+                wifi_tab: 'Wi-Fi 配置',
+                advanced_tab: '高级选项',
+                max_tx_power: 'Wi-Fi 最大发射功率:',
+                remember_bssid: '连接 Wi-Fi 时记住 BSSID',
+                sleep_mode: '启用睡眠模式',
+                save: '保存',
+                config_success: '配置成功！'
+            },
+            'zh-TW': {
+                language_label: "語言",
+                delete_network: "刪除網路",
+                default_network: "設為預設網路",
+
+                connection_failed: "連線失敗，請檢查 Wi-Fi 設定後重試。",
+                save_failed: "儲存設定失敗，請重試。",
+                invalid_config: "請檢查網路名稱與密碼。",
+                request_failed: "連線中斷，請重試。",
+                config_saved: "設定已儲存",
+
+                password_show: "顯示密碼",
+                password_hide: "隱藏密碼",
+                title: '網路設定',
+                saved_wifi: '已儲存的 Wi-Fi',
+                new_wifi: '新的 Wi-Fi',
+                password: '密碼:',
+                connect: '連接',
+                connecting: '正在連接...',
+                select_wifi: '從下方列表選擇 2.4G Wi-Fi:',
+                select_wifi_5g: '從下方列表選擇 Wi-Fi:',
+                scanning: '掃描中...',
+                wifi_tab: 'Wi-Fi 設定',
+                advanced_tab: '進階選項',
+                max_tx_power: 'Wi-Fi 最大發射功率:',
+                remember_bssid: '連接 Wi-Fi 時記住 BSSID',
+                sleep_mode: '啟用睡眠模式',
+                save: '儲存',
+                config_success: '設定成功！'
+            }
+        };
+
+        // ========== Language Mapping ==========
+        // Maps browser language codes to supported language codes
+        const languageMap = {
+            // Arabic
+            'ar': 'ar-SA', 'ar-SA': 'ar-SA', 'ar-EG': 'ar-SA', 'ar-AE': 'ar-SA',
+            // Bulgarian
+            'bg': 'bg-BG', 'bg-BG': 'bg-BG',
+            // Catalan
+            'ca': 'ca-ES', 'ca-ES': 'ca-ES',
+            // Czech
+            'cs': 'cs-CZ', 'cs-CZ': 'cs-CZ',
+            // Danish
+            'da': 'da-DK', 'da-DK': 'da-DK',
+            // German
+            'de': 'de-DE', 'de-DE': 'de-DE', 'de-AT': 'de-DE', 'de-CH': 'de-DE',
+            // Greek
+            'el': 'el-GR', 'el-GR': 'el-GR',
+            // English
+            'en': 'en-US', 'en-US': 'en-US', 'en-GB': 'en-US', 'en-CA': 'en-US', 'en-AU': 'en-US',
+            // Spanish
+            'es': 'es-ES', 'es-ES': 'es-ES', 'es-MX': 'es-ES', 'es-AR': 'es-ES',
+            // Persian
+            'fa': 'fa-IR', 'fa-IR': 'fa-IR',
+            // Finnish
+            'fi': 'fi-FI', 'fi-FI': 'fi-FI',
+            // Filipino
+            'fil': 'fil-PH', 'fil-PH': 'fil-PH', 'tl': 'fil-PH',
+            // French
+            'fr': 'fr-FR', 'fr-FR': 'fr-FR', 'fr-CA': 'fr-FR', 'fr-BE': 'fr-FR',
+            // Hebrew
+            'he': 'he-IL', 'he-IL': 'he-IL', 'iw': 'he-IL',
+            // Hindi
+            'hi': 'hi-IN', 'hi-IN': 'hi-IN',
+            // Croatian
+            'hr': 'hr-HR', 'hr-HR': 'hr-HR',
+            // Hungarian
+            'hu': 'hu-HU', 'hu-HU': 'hu-HU',
+            // Indonesian
+            'id': 'id-ID', 'id-ID': 'id-ID',
+            // Italian
+            'it': 'it-IT', 'it-IT': 'it-IT', 'it-CH': 'it-IT',
+            // Japanese
+            'ja': 'ja-JP', 'ja-JP': 'ja-JP',
+            // Korean
+            'ko': 'ko-KR', 'ko-KR': 'ko-KR',
+            // Malay
+            'ms': 'ms-MY', 'ms-MY': 'ms-MY',
+            // Norwegian
+            'nb': 'nb-NO', 'nb-NO': 'nb-NO', 'no': 'nb-NO', 'nn': 'nb-NO',
+            // Dutch
+            'nl': 'nl-NL', 'nl-NL': 'nl-NL', 'nl-BE': 'nl-NL',
+            // Polish
+            'pl': 'pl-PL', 'pl-PL': 'pl-PL',
+            // Portuguese
+            'pt': 'pt-PT', 'pt-PT': 'pt-PT', 'pt-BR': 'pt-PT',
+            // Romanian
+            'ro': 'ro-RO', 'ro-RO': 'ro-RO',
+            // Russian
+            'ru': 'ru-RU', 'ru-RU': 'ru-RU',
+            // Slovak
+            'sk': 'sk-SK', 'sk-SK': 'sk-SK',
+            // Slovenian
+            'sl': 'sl-SI', 'sl-SI': 'sl-SI',
+            // Serbian
+            'sr': 'sr-RS', 'sr-RS': 'sr-RS',
+            // Swedish
+            'sv': 'sv-SE', 'sv-SE': 'sv-SE',
+            // Thai
+            'th': 'th-TH', 'th-TH': 'th-TH',
+            // Turkish
+            'tr': 'tr-TR', 'tr-TR': 'tr-TR',
+            // Ukrainian
+            'uk': 'uk-UA', 'uk-UA': 'uk-UA',
+            // Vietnamese
+            'vi': 'vi-VN', 'vi-VN': 'vi-VN',
+            // Chinese
+            'zh': 'zh-CN', 'zh-CN': 'zh-CN', 'zh-TW': 'zh-TW', 'zh-HK': 'zh-TW'
+        };
+
+        // ========== Helper Functions ==========
+        
+        /**
+         * Get supported language code from browser language
+         */
+        function getSupportedLanguage(lang) {
+            const tag = String(lang || '').replace(/_/g, '-').toLowerCase();
+            if (/^zh(?:-|$)/.test(tag)) return /(?:hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN';
+            const exact = Object.keys(languageMap).find(key => key.toLowerCase() === tag);
+            return exact ? languageMap[exact] : languageMap[tag.split('-')[0]] || 'en-US';
+        }
+
+        /**
+         * Change the page language
+         */
+        const passwordToggle = document.querySelector('.password-toggle');
+        function updatePasswordToggle() {
+            const lang = document.getElementById('language').value;
+            const key = document.getElementById('password').type === 'password' ? 'password_show' : 'password_hide';
+            passwordToggle.title = translations[lang][key];
+            passwordToggle.setAttribute('aria-label', passwordToggle.title);
+        }
+        passwordToggle.addEventListener('click', () => {
+            const input = document.getElementById('password');
+            input.type = input.type === 'password' ? 'text' : 'password';
+            updatePasswordToggle();
+            updateAccessibleLabels();
+        });
+
+        function updateAccessibleLabels() {
+            const lang = document.getElementById('language').value;
+            document.querySelectorAll('[data-lang-aria]').forEach(node => {
+                node.setAttribute('aria-label', translations[lang][node.dataset.langAria]);
+            });
+        }
+
+        function changeLanguage() {
+            const lang = document.getElementById('language').value;
+            
+            // Check if language is valid
+            if (!translations[lang]) {
+                console.warn(`Unsupported language: ${lang}, defaulting to English`);
+                document.getElementById('language').value = 'en-US';
+                return changeLanguage();
+            }
+            
+            document.documentElement.lang = lang;
+            document.documentElement.dir = /^(ar|fa|he)-/.test(lang) ? 'rtl' : 'ltr';
+            document.querySelectorAll('[data-feedback-key]').forEach(node => {
+                node.textContent = translations[lang][node.dataset.feedbackKey];
+            });
+            // Set page title
+            document.title = translations[lang].title;
+            updatePasswordToggle();
+            updateAccessibleLabels();
+            
+            // Update text content
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                element.textContent = translations[lang][key];
+            });
+            
+            // Update input values
+            document.querySelectorAll('[data-lang-value]').forEach(element => {
+                const key = element.getAttribute('data-lang-value');
+                element.value = translations[lang][key];
+            });
+            
+            // Update AP list text based on 5G support
+            const apList = document.getElementById('ap_list');
+            if (apList.firstChild) {
+                const selectText = support5G ? translations[lang].select_wifi_5g : translations[lang].select_wifi;
+                apList.firstChild.textContent = selectText;
+            }
+            
+            // Save language preference
+            try { localStorage.setItem('preferred_language', lang); } catch {}
+        }
+
+        // ========== Wi-Fi List Management ==========
+        
+        /**
+         * Render saved Wi-Fi list
+         */
+        function renderSavedList(data) {
+            const savedListContainer = document.getElementById('saved_list_container');
+            const savedList = document.getElementById('saved_list');
+            savedList.innerHTML = '';
+            
+            data.forEach((ssid, index) => {
+                const li = document.createElement('li');
+                let html = `<span></span>`;
+                
+                // Only add priority and delete buttons after the first item
+                if (index > 0) {
+                    html += ` <span>
+                        <button type="button" data-lang-aria="default_network" onclick="setDefaultItem(this, ${index})">⬆️</button>
+                        <button type="button" data-lang-aria="delete_network" onclick="deleteItem(this, ${index})">❌</button>
+                    </span>`;
+                } else {
+                    html += ` <span><button type="button" data-lang-aria="delete_network" onclick="deleteItem(this, ${index})">❌</button></span>`;
+                }
+                
+                li.innerHTML = html;
+                li.querySelector('span').textContent = ssid;
+                savedList.appendChild(li);
+            });
+            
+            updateAccessibleLabels();
+            // Show/hide container based on whether there are saved networks
+            savedListContainer.style.display = data.length > 0 ? 'block' : 'none';
+        }
+
+        /**
+         * Delete saved Wi-Fi network
+         */
+        function deleteItem(item, index) {
+            item.disabled = true;
+            fetch('/saved/delete?index=' + index)
+                .then(response => response.json())
+                .then(data => {
+                    loadSavedList();
+                });
+        }
+
+        /**
+         * Set default Wi-Fi network (move to top)
+         */
+        function setDefaultItem(item, index) {
+            item.disabled = true;
+            fetch('/saved/set_default?index=' + index)
+                .then(response => response.json())
+                .then(data => {
+                    loadSavedList();
+                });
+        }
+
+        /**
+         * Load saved Wi-Fi list from server
+         */
+        function loadSavedList() {
+            fetch('/saved/list')
+                .then(response => response.json())
+                .then(data => {
+                    renderSavedList(data);
+                });
+        }
+
+        /**
+         * Load available Wi-Fi networks
+         */
+        function loadAPList() {
+            if (button.disabled) {
+                return;
+            }
+
+            const lang = document.getElementById('language').value;
+            const apList = document.getElementById('ap_list');
+
+            // Check if AP list already has content
+            const hasExistingAPs = apList.querySelector('a') !== null;
+
+            // Only show scanning text if there's no existing AP list
+            if (!hasExistingAPs) {
+                apList.innerHTML = '<p class="scanning">' + translations[lang].scanning + '</p>';
+            }
+
+            fetch('/scan')
+                .then(response => response.json())
+                .then(data => {
+                    // The user may have switched language while scanning.
+                    const lang = document.getElementById('language').value;
+                    // Update global 5G support status
+                    support5G = data.support_5g;
+                    
+                    // Use select_wifi_5g if 5G is supported, otherwise use select_wifi
+                    const selectText = support5G ? translations[lang].select_wifi_5g : translations[lang].select_wifi;
+                    apList.innerHTML = '<p>' + selectText + '</p>';
+                    
+                    // Iterate through available APs
+                    data.aps.forEach(ap => {
+                        const link = document.createElement('a');
+                        link.href = '#';
+                        const name = document.createElement('span');
+                        name.className = 'ap-name';
+                        name.textContent = ap.ssid;
+                        const meta = document.createElement('span');
+                        meta.className = 'ap-meta';
+                        meta.textContent = ' (' + ap.rssi + ' dBm) ' + (ap.authmode === 0 ? '🌐' : '🔒');
+                        link.append(name, meta);
+                        
+                        link.addEventListener('click', event => {
+                            event.preventDefault();
+                            ssid.value = ap.ssid;
+                            ssid.setAttribute('readonly', '');
+                            ssid.blur();
+                        });
+                        
+                        apList.appendChild(link);
+                    });
+                    
+                    // Refresh AP list every 5 seconds
+                    setTimeout(loadAPList, 5000);
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // On error, try again after 5 seconds
+                    setTimeout(loadAPList, 5000);
+                });
+        }
+
+        // ========== Form Submission ==========
+        
+        /**
+         * Submit Wi-Fi connection form
+         */
+        async function submitForm(event) {
+            event.preventDefault();
+            button.disabled = true;
+            error.textContent = '';
+            delete error.dataset.feedbackKey;
+
+            // Show loading animation
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.classList.add('show');
+
+            const payload = {
+                ssid: ssid.value,
+                password: document.getElementById('password').value
+            };
+
+            try {
+                const response = await fetch('/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+                if (!data.success) {
+                    throw Object.assign(new Error(), {feedbackKey: feedbackKey(data.error, 'connection_failed')});
+                }
+
+                // Connection successful, redirect to done page with localized copy.
+                button.disabled = false;
+                const lang = document.getElementById('language').value;
+                const successMessage = (translations[lang] && translations[lang].config_success) ||
+                    translations['en-US'].config_success;
+                const doneUrl = new URL('/done.html', window.location.href);
+                doneUrl.searchParams.set('lang', lang);
+                doneUrl.searchParams.set('message', successMessage);
+                window.location.href = doneUrl.pathname + doneUrl.search;
+            } catch (err) {
+                // Hide loading animation on error
+                loadingOverlay.classList.remove('show');
+                setFeedback(error, err.feedbackKey || 'request_failed');
+                button.disabled = false;
+            }
+        }
+
+        /**
+         * Submit advanced configuration form
+         */
+        async function submitAdvancedForm(event) {
+            event.preventDefault();
+            const advancedButton = document.getElementById('advanced_button');
+            const advancedError = document.getElementById('advanced_error');
+            advancedButton.disabled = true;
+            advancedError.textContent = '';
+            delete advancedError.dataset.feedbackKey;
+
+            const config = {
+                max_tx_power: parseInt(document.getElementById('max_tx_power').value),
+                remember_bssid: document.getElementById('remember_bssid').checked,
+                sleep_mode: document.getElementById('sleep_mode').checked
+            };
+
+            try {
+                const response = await fetch('/advanced/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(config)
+                });
+
+                const data = await response.json();
+                if (!data.success) {
+                    throw Object.assign(new Error(), {feedbackKey: feedbackKey(data.error, 'save_failed')});
+                }
+
+                advancedButton.disabled = false;
+                showToast('config_saved');
+            } catch (err) {
+                setFeedback(advancedError, err.feedbackKey || 'request_failed');
+                advancedButton.disabled = false;
+            }
+        }
+
+        function feedbackKey(message, fallback) {
+            if (/save failed/i.test(message || '')) return 'save_failed';
+            if (['bad payload', 'recv failed', 'invalid json', 'ssid required', 'credentials too long'].includes(message)) return 'invalid_config';
+            return fallback;
+        }
+        function setFeedback(node, key) {
+            node.dataset.feedbackKey = key;
+            node.textContent = translations[document.getElementById('language').value][key];
+        }
+
+        // ========== UI Functions ==========
+        
+        /**
+         * Switch between tabs
+         */
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab').forEach(tab => {
+                const active = tab.getAttribute('aria-controls') === tabName + '-tab';
+                tab.classList.toggle('active', active);
+                tab.setAttribute('aria-pressed', String(active));
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        /**
+         * Show toast notification
+         */
+        function showToast(key) {
+            const toast = document.getElementById('toast');
+            setFeedback(toast, key);
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        /**
+         * Load advanced configuration from server
+         */
+        async function loadAdvancedConfig() {
+            try {
+                const response = await fetch('/advanced/config');
+                const data = await response.json();
+                
+                if (data.max_tx_power) {
+                    document.getElementById('max_tx_power').value = data.max_tx_power;
+                }
+                if (data.remember_bssid !== undefined) {
+                    document.getElementById('remember_bssid').checked = data.remember_bssid;
+                }
+                if (data.sleep_mode !== undefined) {
+                    document.getElementById('sleep_mode').checked = data.sleep_mode;
+                }
+            } catch (error) {
+                console.error('Error loading advanced config:', error);
+            }
+        }
+
+        // ========== Initialization ==========
+        
+        /**
+         * Initialize page on DOM load
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get language setting from URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const langParam = urlParams.get('lang');
+            
+            // Get browser language
+            const browserLang = navigator.language || navigator.userLanguage;
+            
+            // Priority: URL parameter > local storage > browser language setting
+            let storedLanguage;
+            try { storedLanguage = localStorage.getItem('preferred_language'); } catch {}
+            const savedLang = getSupportedLanguage(langParam || storedLanguage || browserLang);
+            
+            document.getElementById('language').value = savedLang;
+            changeLanguage();
+            loadSavedList();
+            loadAPList();
+            loadAdvancedConfig();
+        });
+
+        /**
+         * Handle browser back button
+         */
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                loadSavedList();
+            }
+        });
+
+        /**
+         * SSID input focus handling.
+         * The field stays readonly so the captive-portal webview cannot auto-focus it
+         * and show the on-screen keyboard before the user does anything. We only lift
+         * readonly when the user directly taps the SSID field; selecting an AP or a
+         * scan refresh must not move focus back to SSID.
+         */
+        let allowSsidFocus = false;
+        function isSsidInteraction(event) {
+            const target = event.target;
+            return target === ssid || (target.closest && target.closest('label[for="ssid"]'));
+        }
+        ['touchstart', 'mousedown', 'pointerdown'].forEach(eventName => {
+            document.addEventListener(eventName, event => {
+                allowSsidFocus = isSsidInteraction(event);
+                if (allowSsidFocus) {
+                    ssid.removeAttribute('readonly');
+                }
+            }, { capture: true });
+        });
+        ssid.addEventListener('focus', () => {
+            if (!allowSsidFocus) {
+                // Reject auto focus from captive-portal webviews or AP list refreshes.
+                ssid.blur();
+                return;
+            }
+            ssid.removeAttribute('readonly');
+        });
+        ssid.addEventListener('blur', () => {
+            allowSsidFocus = false;
+            ssid.setAttribute('readonly', '');
+        });
+    </script>
+</body>
+</html>

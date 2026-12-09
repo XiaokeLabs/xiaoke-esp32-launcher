@@ -1,0 +1,125 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-c6-touch-lcd-1.54",
+  "variants": [
+    "esp32-c6-touch-lcd-1.54"
+  ],
+  "target": "esp32c6",
+  "display": "st7789",
+  "display_config": {
+    "type": "esp32-c6-touch-lcd-1.54",
+    "width": 240,
+    "height": 240,
+    "mosi": 2,
+    "sclk": 1,
+    "cs": 11,
+    "dc": 3,
+    "reset": 4,
+    "backlight": 6,
+    "spi_mode": 0,
+    "clock_hz": 24000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 9,
+    "up": -1,
+    "down": 18
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "touch": {
+    "driver": "cst816s",
+    "sda": 8,
+    "scl": 7,
+    "reset": -1,
+    "interrupt": 5,
+    "x_max": 240,
+    "y_max": 240,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 100000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "input_review": "native physical keys; directional hold repeats; confirm and back never repeat",
+  "memory": {
+    "flash_mb": 16,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 9,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "esp32-c6-touch-lcd-1.54": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "esp32-c6-touch-lcd-1.54": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 19,
+        "bclk": 20,
+        "ws": 22,
+        "dout": 23,
+        "din": 21,
+        "pa": 15,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

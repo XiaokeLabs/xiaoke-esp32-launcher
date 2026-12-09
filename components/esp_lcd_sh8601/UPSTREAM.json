@@ -1,0 +1,11 @@
+{
+  "version": "1.0.2",
+  "source": "https://github.com/waveshareteam/Waveshare-ESP32-components/tree/310ccc681289046194f6a1aa7489bf157761888b/display/lcd/esp_lcd_sh8601",
+  "origin": "pinned Xiaozhi dependency cache",
+  "modifications": "CMake uses IDF 6 split driver dependencies and fixed version macros",
+  "files": {
+    "esp_lcd_sh8601.c": "788ed025536431f7197efa9f8d3c2b98f83e94da7d00c9b68180f403a4eac29f",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_sh8601.h": "b0e6d3cba988c7e9098f6c9e9668dc9f2dbfac50058a0f918e2b5a2c9c5d4776"
+  }
+}

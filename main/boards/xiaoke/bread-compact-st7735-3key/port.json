@@ -1,0 +1,99 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "xiaoke/bread-compact-st7735-3key",
+  "variants": [
+    "bread-compact-wifi-lcd-st7735-80x160-3key"
+  ],
+  "target": "esp32s3",
+  "screen": {
+    "driver": "st7735",
+    "width": 160,
+    "height": 80,
+    "orientation": "transposed",
+    "orientation_verified": true,
+    "safe_inset_px": 0,
+    "physical_size": {
+      "width": 80,
+      "height": 160
+    },
+    "address_offset": {
+      "x": 0,
+      "y": 24,
+      "hardware_verified": false
+    },
+    "mirror_x": true,
+    "mirror_y": false,
+    "spi_clock_hz": 4000000
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "up_gpio": 38,
+    "down_gpio": 39,
+    "labels": {
+      "confirm": "BOOT",
+      "back": "BOOT",
+      "previous": "GPIO38",
+      "next": "GPIO39",
+      "reset": "RST"
+    }
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "bread-compact-wifi-lcd-st7735-80x160-3key": {
+      "width": 160,
+      "height": 80
+    }
+  },
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream ESP32-S3 defaults"
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "microphone": "ICS43434",
+    "amplifier": "MAX98357A",
+    "microphone_slot_mask": 1
+  },
+  "source_kind": "local_user_hardware",
+  "parent_upstream_board": "bread-compact-wifi-lcd",
+  "hardware_evidence": {
+    "source": "User photo after Wi-Fi connection, 2026-11-07: upright landscape UI at swapXY=true/MX=true/MY=false; RGB/edges/audio/button acceptance incomplete",
+    "wired": true,
+    "note": "Panel crop/color and acoustic gain require first physical verification"
+  }
+}

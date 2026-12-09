@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": {
+    "config.h": "58bb2225a4034935cdce39ab06b754c600487a76918d7a20e0ced3e81561db9e",
+    "pin_config.h": "39ce373fd2fcbc0e90e105b5765391a4abef7f453cc51636d00649f4e3cde024",
+    "lilygo-t-display-s3-pro-mvsrlora.cc": "8c02a3fce75522b05ad64cc6c7f2041a05b32ae65698d886f37f9d00e031025d"
+  },
+  "local_changes": [
+    "hardware pin facts only; no GPL source text copied from pin_config.h",
+    "native ST7796 222x480 with RAM gap X49",
+    "CST226SE protocol independently verified against pinned SensorLib reference in touch component",
+    "retain charger configuration; no audio/LoRa/SD/IMU business"
+  ]
+}

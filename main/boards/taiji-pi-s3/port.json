@@ -1,0 +1,150 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "taiji-pi-s3",
+  "variants": [
+    "taiji-pi-s3",
+    "taiji-pi-s3-pdm"
+  ],
+  "target": "esp32s3",
+  "display": "st77916",
+  "display_config": {
+    "type": "taiji-pi-s3",
+    "width": 360,
+    "height": 360,
+    "mosi": 11,
+    "sclk": 9,
+    "cs": 10,
+    "dc": -1,
+    "reset": 47,
+    "backlight": 15,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": -1,
+    "up": -1,
+    "down": -1,
+    "vendor_config": "&kVendor",
+    "quad_mode": true,
+    "data1": 12,
+    "data2": 13,
+    "data3": 14
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st77916",
+    "width": 360,
+    "height": 360,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "touch-only",
+    "exit_gpio": -1,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "exit_method": "touch-hold-3s"
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      [
+        48,
+        false
+      ]
+    ],
+    "power_verified": false
+  },
+  "touch_config": {
+    "sda": 7,
+    "scl": 8,
+    "reset": 40,
+    "interrupt": 41,
+    "x_max": 360,
+    "y_max": 360,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "screen_variants": {
+    "taiji-pi-s3": {
+      "width": 360,
+      "height": 360,
+      "driver": "st77916",
+      "init_table": "init_std.hpp"
+    },
+    "taiji-pi-s3-pdm": {
+      "width": 360,
+      "height": 360,
+      "driver": "st77916",
+      "init_table": "init_pdm.hpp"
+    }
+  },
+  "voice": {
+    "profiles": {
+      "taiji-pi-s3": {
+        "codec": "I2sSimplex",
+        "bclk": 18,
+        "ws": 16,
+        "dout": 17,
+        "mic_bclk": 42,
+        "mic_ws": 45,
+        "din": 46,
+        "pa": 48
+      },
+      "taiji-pi-s3-pdm": {
+        "codec": "Pdm",
+        "bclk": 18,
+        "ws": 16,
+        "dout": 17,
+        "mic_bclk": 42,
+        "mic_ws": 45,
+        "din": 46,
+        "raw_bits": 16,
+        "tx_port": 1,
+        "rx_port": 0,
+        "pa": 48
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

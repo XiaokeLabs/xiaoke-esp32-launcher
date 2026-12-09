@@ -1,0 +1,119 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "lilygo/t-circle-s3",
+  "variants": [
+    "lilygo-t-circle-s3"
+  ],
+  "target": "esp32s3",
+  "display": "gc9d01n",
+  "display_config": {
+    "type": "lilygo-t-circle-s3",
+    "width": 160,
+    "height": 160,
+    "mosi": 17,
+    "sclk": 15,
+    "cs": 13,
+    "dc": 16,
+    "reset": -1,
+    "backlight": 18,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9d01n",
+    "width": 160,
+    "height": 160,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "rotary-touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "rotary",
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "encoder": {
+      "a": 47,
+      "b": 48,
+      "edges_per_step": 4,
+      "driver": "pcnt"
+    }
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "touch_config": {
+    "sda": 11,
+    "scl": 14,
+    "reset": -1,
+    "interrupt": 12,
+    "address": 21,
+    "command_bits": 8
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "lilygo-t-circle-s3": {
+        "codec": "I2sSimplex",
+        "raw_bits": 16,
+        "tx_port": 1,
+        "rx_port": 0,
+        "raw_input_slots": 2,
+        "microphone_slot_mask": 3,
+        "speaker_slot_mask": 3,
+        "mic_bclk": 7,
+        "mic_ws": 9,
+        "din": 8,
+        "bclk": 5,
+        "ws": 4,
+        "dout": 6,
+        "pa": 45
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

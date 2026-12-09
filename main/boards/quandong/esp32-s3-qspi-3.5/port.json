@@ -1,0 +1,120 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "quandong/esp32-s3-qspi-3.5",
+  "variants": [
+    "esp32-s3-qspi-3.5"
+  ],
+  "target": "esp32s3",
+  "display": "st77922",
+  "display_config": {
+    "type": "esp32-s3-qspi-3.5",
+    "width": 320,
+    "height": 480,
+    "mosi": 11,
+    "sclk": 12,
+    "cs": 10,
+    "dc": -1,
+    "reset": -1,
+    "backlight": 41,
+    "spi_mode": 0,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "vendor_config": "&kVendor",
+    "quad_mode": true,
+    "data1": 13,
+    "data2": 14,
+    "data3": 9,
+    "apply_orientation": false
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st77922",
+    "width": 320,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "touch_config": {
+    "sda": 38,
+    "scl": 39,
+    "reset": 48,
+    "interrupt": 47,
+    "address": 85,
+    "command_bits": 16,
+    "max_points": 5,
+    "protocol": "st77922_module"
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "esp32-s3-qspi-3.5": {
+        "codec": "Es8311",
+        "sda": 38,
+        "scl": 39,
+        "mclk": 17,
+        "bclk": 18,
+        "ws": 21,
+        "dout": 15,
+        "din": 16,
+        "pa": 1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": true
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-touch-lcd-3.5",
+  "variants": [
+    "esp32-s3-touch-lcd-3.5"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "esp32-s3-touch-lcd-3.5",
+    "width": 480,
+    "height": 320,
+    "mosi": 1,
+    "sclk": 5,
+    "cs": -1,
+    "dc": 3,
+    "reset": -1,
+    "backlight": 6,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "touch": {
+    "driver": "ft5x06",
+    "sda": 8,
+    "scl": 7,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 320,
+    "y_max": 480,
+    "address": 56,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": true,
+    "mirror_x": true,
+    "mirror_y": true
+  },
+  "input_review": "native touch plus physical fallback",
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 480,
+    "height": 320,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "esp32-s3-touch-lcd-3.5": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-touch-lcd-3.5": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 7,
+        "mclk": 12,
+        "bclk": 13,
+        "ws": 15,
+        "dout": 16,
+        "din": 14,
+        "pa": -1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "esp32-s3-touch-lcd-3.5": [
+        [
+          8,
+          7,
+          32,
+          1,
+          128,
+          128,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

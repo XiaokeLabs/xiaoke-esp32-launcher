@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "path": "components/usb/iot_usbh_rndis",
+  "version": "0.5.2",
+  "license": "Apache-2.0",
+  "original_sha256": {
+    "iot_usbh_rndis_descriptor.c": "3265ba723ad0c6e227470e3d4e25b68369ad5c9419e9a03c9147483aa59fc11e",
+    "CMakeLists.txt": "4f46c574b3800173a365f6af6cc56da66bb7e0a2ee2446faea375fa3d18f6e7d",
+    "CHANGELOG.md": "c60707ed37b4f6f41297b3cc299b1dcb64178a2315ca14c53739c88f0e964d02",
+    "idf_component.yml": "70633585a6a75068dd4c67539cca75f617773ff8910dd300c4f6b3cdc068a685",
+    "Kconfig": "93bcb62c10b8ec1bf0c7a30d2fc0b761632527be58e932446bb9b92ed2191699",
+    "README.md": "ec8a0ad42c54c365b1aba39dc1fc8dfbc189a40aac7e394203f43a529a1576b9",
+    "iot_usbh_rndis.c": "f261709d46b118c0ab2bc594741c40d0316e1b4eff1aa932b534eb0f9450adfd",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/iot_usbh_rndis.h": "6ce4de6f5db7f4673ab283a75d95e18bffd9c71508dcd9bc9ec42b9d5ffc4145",
+    "test_apps/CMakeLists.txt": "e7b54dd83bfa2c0094065f5b18e3ec3fe9f7c49047dbccbf5cd2dce5cc38e78c",
+    "test_apps/sdkconfig.defaults": "cbc34356879a22ce491cae4b5b1a22182363b99477ca6d6c580ef04435978344",
+    "priv_include/ndis.h": "e9480de7e47b9e317991fadab401c541c092acc3c8ed259b24b0975206ea063e",
+    "priv_include/iot_usbh_rndis_descriptor.h": "ebe346e10265e491376976856627f63ee2b351205809b4ee3f167043f54bd4ee",
+    "priv_include/usbh_rndis_protocol.h": "de3cebd672d9149933aabb410e81fa14f21c404101a541413a40d67b7578ca87",
+    "test_apps/main/CMakeLists.txt": "5308c4c7b95de81eeb0a2289944d3dabae29bdf2430c6406d1a2ad019e9d499d",
+    "test_apps/main/test_usbh_rndis.c": "0c263b330cb92ec617e1982435e61f91a18074564faff24b9368fd92aa0477b3"
+  },
+  "local_changes": [
+    "Discover components only through the selected board; use explicit native dependency graph and pinned version macros instead of cmake_utilities.",
+    "Bound complete RX messages to 2048 bytes; validate little-endian header, offsets, Ethernet payload length and unsupported metadata before allocation; assemble fragmented messages, respect padding/multiple packets, remove USB-controlled assert."
+  ]
+}

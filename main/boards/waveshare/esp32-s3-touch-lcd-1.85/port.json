@@ -1,0 +1,133 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-touch-lcd-1.85",
+  "variants": [
+    "esp32-s3-touch-lcd-1.85"
+  ],
+  "target": "esp32s3",
+  "display": "st77916",
+  "display_config": {
+    "type": "esp32-s3-touch-lcd-1.85",
+    "width": 360,
+    "height": 360,
+    "mosi": 46,
+    "sclk": 40,
+    "cs": 21,
+    "dc": -1,
+    "reset": -1,
+    "backlight": 5,
+    "spi_mode": 0,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "vendor_config": "nullptr",
+    "quad_mode": true,
+    "data1": 45,
+    "data2": 42,
+    "data3": 41,
+    "apply_orientation": true
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st77916",
+    "width": 360,
+    "height": 360,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "touch": {
+    "driver": "cst816s",
+    "sda": 1,
+    "scl": 3,
+    "reset": -1,
+    "interrupt": 4,
+    "x_max": 360,
+    "y_max": 360,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false,
+    "bus": 1,
+    "source": "https://docs.waveshare.com/ESP32-S3-Touch-LCD-1.85",
+    "reset_source": "TCA9554 EXIO1, board power-up"
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons",
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "reset": "TCA9554@0x20 bits 0+1",
+    "hold_gpio": 7,
+    "hold_level": true
+  },
+  "panel_revision_probe": {
+    "command": "0x03000400",
+    "clock_hz": 3000000,
+    "revision1": "007f7f7f",
+    "revision2": "00027f7f",
+    "fallback": "revision1"
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "bclk": 48,
+      "ws": 38,
+      "dout": 47,
+      "mic_bclk": 15,
+      "mic_ws": 2,
+      "din": 39
+    },
+    "speaker_slot_mask": 3,
+    "microphone_slot_mask": 2
+  }
+}

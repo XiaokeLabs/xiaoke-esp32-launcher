@@ -1,0 +1,155 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "xiaoke/bread-s3cam-st7789-240-4key",
+  "variants": [
+    "bread-compact-wifi-s3cam-st7789-240x240-4key"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+    "width": 240,
+    "height": 240,
+    "mosi": 20,
+    "sclk": 19,
+    "cs": 45,
+    "dc": 47,
+    "reset": 21,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 20000000,
+    "offset_x": 0,
+    "offset_y": 80,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": 3,
+    "down": 46,
+    "primary_alias": 14
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "class_override": "medium",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "user_view_rotation_degrees": 180,
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "rotation_degrees": 180
+  },
+  "controls": {
+    "kind": "four-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "up_gpio": 3,
+    "down_gpio": 46,
+    "labels": {
+      "confirm": "BOOT",
+      "reset": "RST"
+    },
+    "primary_alias_gpio": 14
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "bread-compact-wifi-s3cam-st7789-240x240-4key": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "codec": "I2sDuplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "bclk": 2,
+      "ws": 1,
+      "dout": 41,
+      "din": 42
+    },
+    "microphone": "INMP441",
+    "amplifier": "MAX98357A",
+    "microphone_slot_mask": 1
+  },
+  "source_kind": "local_user_hardware",
+  "parent_upstream_board": "bread-compact-wifi-s3cam",
+  "hardware_evidence": {
+    "source": "Final wiring confirmed by user on 2026-11-12",
+    "camera_present": true,
+    "serial": "Use the TTL USB-C port; GPIO19/20 are the LCD signals",
+    "physical_acceptance": false,
+    "camera_sensor": "OV2640",
+    "tf_card_present": true,
+    "tf_card_working_user_reported": true
+  },
+  "camera": {
+    "sensor": "OV2640",
+    "interface": "DVP",
+    "pins": {
+      "siod": 4,
+      "sioc": 5,
+      "vsync": 6,
+      "href": 7,
+      "xclk": 15,
+      "pclk": 13,
+      "d0": 11,
+      "d1": 9,
+      "d2": 8,
+      "d3": 10,
+      "d4": 12,
+      "d5": 18,
+      "d6": 17,
+      "d7": 16
+    }
+  },
+  "tf_card": {
+    "interface": "sdmmc",
+    "bus_width": 1,
+    "pins": {
+      "cmd": 38,
+      "clk": 39,
+      "dat0": 40
+    }
+  }
+}

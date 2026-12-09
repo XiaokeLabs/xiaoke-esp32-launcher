@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source": "main/boards/waveshare/esp32-s3-touch-lcd-3.5b/waveshare-s3-touch-lcd-3.5b.cc",
+  "sha256": "8b813c8cb1ac8b030134d1f0edeb0df6a3cad6da0fc24d95ba682fd8d32ee986",
+  "license": "MIT",
+  "command_count": 34,
+  "local_changes": [
+    "native vendor commands converted to static C++ constants",
+    "sequential physical 320x480 stripes with software clockwise rotation to 480x320 UI",
+    "raw touch bounds precede native mirror/swap; GPIO0 retained",
+    "Base disables amplifier and omits camera/audio/PMIC drivers"
+  ]
+}

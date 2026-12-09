@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "7a76a152e91ce4f8a68f192e69429fef808432abd4d4154509893dd9020d2913",
+    "config.json": "def6128ac38aeb95f763111aea319000006bcdffc257f0b77e6fa552c3880332",
+    "esp32-p4-wifi6-touch-lcd-3.5.cc": "ae2a046d7153ea20c493171306dc5b1ec9cb358df815cefeb052dd5be504ba59"
+  },
+  "local_changes": [
+    "Base-only native SPI, touch, power and remote Wi-Fi; no audio/camera",
+    "correct raw touch dimensions before driver mirror/swap; I2C0 owns sole Base I2C bus",
+    "exact silicon build fragments; compact bootloader logging with validation retained"
+  ]
+}

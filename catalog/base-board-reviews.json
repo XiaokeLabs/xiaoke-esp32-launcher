@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "scope": "仅适用于锁定的上游硬件变体；外接屏幕后的新板型必须重新审查，Hub 不消费此清单。",
+  "reviews": [
+    {
+      "name": "df-s3-ai-cam",
+      "board": "dfrobot/df-s3-ai-cam",
+      "decision": "excluded_no_display",
+      "reason": "锁定上游板定义只有音频/摄像头/状态灯及按键，没有 LCD/OLED 面板接线或显示初始化；默认 NoDisplay，不能承载 Base 应用商店。",
+      "evidence": [
+        {
+          "path": "dfrobot/df-s3-ai-cam/README.md",
+          "sha256": "bc2dc26ff922013997add8b9ae54851720c42716ce656887306ff22909444dca"
+        },
+        {
+          "path": "dfrobot/df-s3-ai-cam/config.h",
+          "sha256": "00d8530d7ae550609fe7c485cde37a11647e1d62e5e1ed7e5cb6ceefa5ad72ca"
+        },
+        {
+          "path": "dfrobot/df-s3-ai-cam/df_s3_ai_cam.cc",
+          "sha256": "32c0731d695f0739c2fa96967eef6a3807108fb3b02d5a49ee6d804a891859d2"
+        }
+      ]
+    },
+    {
+      "name": "doit-s3-aibox",
+      "board": "doit-s3-aibox",
+      "decision": "excluded_no_display",
+      "reason": "锁定上游板定义只有音频/摄像头/状态灯及按键，没有 LCD/OLED 面板接线或显示初始化；默认 NoDisplay，不能承载 Base 应用商店。",
+      "evidence": [
+        {
+          "path": "doit-s3-aibox/README.md",
+          "sha256": "8d69d00a9cc9a861888f3c2fb0e238607ae6d7a2371922a3486762f7d713d480"
+        },
+        {
+          "path": "doit-s3-aibox/config.h",
+          "sha256": "0641bdba89fd6c3408d63eb83f0ef94db15f2570031596be1a29fb8eab2f7502"
+        },
+        {
+          "path": "doit-s3-aibox/doit_s3_aibox.cc",
+          "sha256": "029f948750229aa40cce7ce729295b3c08ee409af9772df264d585914bbb5b90"
+        }
+      ]
+    },
+    {
+      "name": "esp-spot-c5",
+      "board": "espressif/esp-spot",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确 ESP-Spot 不带屏幕，只有 RGB 指示灯及两个按钮。",
+      "evidence": [
+        {
+          "path": "espressif/esp-spot/README.md",
+          "sha256": "c635d67f86de4e2adf625e4c728b7c32e0b0ee7049eddebe7e446062890bc557"
+        },
+        {
+          "path": "espressif/esp-spot/config.h",
+          "sha256": "2f35bdf5220f1f2cee67ba7331d2cb93cd4ece99470202966a4d538b4a3b227c"
+        },
+        {
+          "path": "espressif/esp-spot/esp_spot_board.cc",
+          "sha256": "f88228b3b4b4b637161614eace5415d27319ae3ecf50e6efce1d90be979a3589"
+        }
+      ]
+    },
+    {
+      "name": "esp32-s31-function-coreboard-1",
+      "board": "espressif/esp32-s31-function-coreboard-1",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确 no display / NoDisplay；可扩展 GPIO 不等同于此板定义自带可用显示屏。",
+      "evidence": [
+        {
+          "path": "espressif/esp32-s31-function-coreboard-1/README.md",
+          "sha256": "a913cb7409089572060c4914d99e2bfe85fb7bb4fcd68ef784347a99261e4cac"
+        },
+        {
+          "path": "espressif/esp32-s31-function-coreboard-1/config.h",
+          "sha256": "9761e8071af6a76275f6473c5e959a3dd72cbe72a866d2279f3af5aa1d4f94f4"
+        },
+        {
+          "path": "espressif/esp32-s31-function-coreboard-1/esp32_s31_function_coreboard_1.cc",
+          "sha256": "6e96e1c7fbf2401f8482d357d7a11c9ddf8201c79fd94c20b02e940d2fe68448"
+        }
+      ]
+    },
+    {
+      "name": "kevin-c3",
+      "board": "kevin/c3",
+      "decision": "excluded_no_display",
+      "reason": "锁定上游板定义只有音频/摄像头/状态灯及按键，没有 LCD/OLED 面板接线或显示初始化；默认 NoDisplay，不能承载 Base 应用商店。",
+      "evidence": [
+        {
+          "path": "kevin/c3/config.h",
+          "sha256": "d542759e14b296089040c36327f154a73b155531e5ac385b0579003634f43701"
+        },
+        {
+          "path": "kevin/c3/kevin_c3_board.cc",
+          "sha256": "db15f93a5fa17efc15905a204417c77249fe6d176df14bdf509d0f62f803ab46"
+        },
+        {
+          "path": "kevin/c3/led_strip_control.cc",
+          "sha256": "bd9fd708e086df4a225de9f9197fe7fd3106ed1bd46708fad0936732698dd2f1"
+        },
+        {
+          "path": "kevin/c3/led_strip_control.h",
+          "sha256": "319ae54e5b2dd5481af696d5fff785721ce3e40ef31691d2264474bf04752b80"
+        }
+      ]
+    },
+    {
+      "name": "eda-super-bear",
+      "board": "lceda-course-examples/eda-super-bear",
+      "decision": "excluded_no_display",
+      "reason": "上游 InitializeDisplay 明确构造 NoDisplay，注释说明无物理显示屏；舵机动作不能代替商店交互。",
+      "evidence": [
+        {
+          "path": "lceda-course-examples/eda-super-bear/README.md",
+          "sha256": "7de6c62dd69addf4a852d67490c665d8a5e73dfa8f328105653f22970f50debc"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/config.h",
+          "sha256": "ca7557166d4e0bdb5ee863de7f3a9731266911f33e041b7c1d2aa7f82bb5b74f"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/eda_super_bear.cc",
+          "sha256": "b0bbc833354fe14aaa7f475d11e6a8602d88d7d6a9df1f64246f9f7fe7566d17"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/eda_super_bear_controller.cc",
+          "sha256": "d985d4979e41b4805f9a1cd6713e0e06b639ef7522417fc975ae057684dee2d0"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/eda_super_bear_movements.cc",
+          "sha256": "96a721dc3fa1af1702ae384c14be53e787e2a71bffe78d0e44c4acfcf0199a89"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/eda_super_bear_movements.h",
+          "sha256": "9e8b3bea7ad4e69c2086c18ed8451409e154be25b4df8e55ab68a3f920a35fa2"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/oscillator.cc",
+          "sha256": "5a05beef6cd6d35ff34a79bb7fbbd94d94a47931ba18c1c5caba375f19685b21"
+        },
+        {
+          "path": "lceda-course-examples/eda-super-bear/oscillator.h",
+          "sha256": "603e6f6a0187c87b7ef504af392c0a695b86b9fc6104a51d1bc5487ba93931a6"
+        }
+      ]
+    },
+    {
+      "name": "atom-echos3r",
+      "board": "m5stack/atom-echos3r",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确说明此型号不带屏幕，源码未建立任何显示面板；摄像头不是输出屏幕。",
+      "evidence": [
+        {
+          "path": "m5stack/atom-echos3r/README.md",
+          "sha256": "b541efca353707abef919318045266cb60de55af846c1f03907d61ec946e552f"
+        },
+        {
+          "path": "m5stack/atom-echos3r/atom_echos3r.cc",
+          "sha256": "09998b4d7786b0deb8588a26d24385e465a30cce84baf46fc5431e5bf28353e6"
+        },
+        {
+          "path": "m5stack/atom-echos3r/config.h",
+          "sha256": "884d99761c143b436fbed796a0472a783409c9dfbcee942d851390764700a84c"
+        }
+      ]
+    },
+    {
+      "name": "atommatrix-echo-base",
+      "board": "m5stack/atommatrix-echo-base",
+      "decision": "excluded_no_display",
+      "reason": "该配置仅有 25 颗 RGB 状态灯（5×5），没有文字显示面板，不能显示 Base 商店、网络配置及安装确认。",
+      "evidence": [
+        {
+          "path": "m5stack/atommatrix-echo-base/README.md",
+          "sha256": "b5ff64dd446e3d93d8e1c8b2c564a4c47392c57d75f1af9da9686860d36d8cea"
+        },
+        {
+          "path": "m5stack/atommatrix-echo-base/atommatrix_echo_base.cc",
+          "sha256": "853b412303f5ef701cc778c245f20aec60d6811a3146bf0529b4e01c2f7c4d43"
+        },
+        {
+          "path": "m5stack/atommatrix-echo-base/config.h",
+          "sha256": "4feab93415d412b6ea2d12e4c40f4f2d345b065c441d521eb9067982af07756f"
+        }
+      ]
+    },
+    {
+      "name": "atoms3r-cam-m12-echo-base",
+      "board": "m5stack/atoms3r-cam-m12-echo-base",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确说明此型号不带屏幕，源码未建立任何显示面板；摄像头不是输出屏幕。",
+      "evidence": [
+        {
+          "path": "m5stack/atoms3r-cam-m12-echo-base/README.md",
+          "sha256": "de43d20c9459da879e45f688952d2bc9e822f8c614a462a7f5e896caf5336f91"
+        },
+        {
+          "path": "m5stack/atoms3r-cam-m12-echo-base/atoms3r_cam_m12_echo_base.cc",
+          "sha256": "22d59cf445e309f03c53b5ef6d68d762b2eec50497da12e1331c7b251045c484"
+        },
+        {
+          "path": "m5stack/atoms3r-cam-m12-echo-base/config.h",
+          "sha256": "e3305c60930268c5d26db25575f19ba4494b7021261575c22311b03944210283"
+        }
+      ]
+    },
+    {
+      "name": "xiao-esp32s3-respeaker-flex-circular-48k",
+      "board": "seeed/xiao-esp32s3-respeaker-xvf3800",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确使用默认 NoDisplay；此变体是 XIAO+麦克风阵列，并未定义外接显示屏。",
+      "evidence": [
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/README.md",
+          "sha256": "43a9d65f8bc2f877e3683117d471152a0c6dc11320f6f6a6cf9c7c9bcfbcb7bc"
+        },
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/README_zh.md",
+          "sha256": "c36f946b0d9c1461f26edf308310fe52f15d7c6b2878b87e53b1218d22a397aa"
+        },
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/xiao_esp32s3_respeaker_xvf3800.cc",
+          "sha256": "6ee6270368acfd78776b69c8139555c104a4307b3ae4a579b63cf759765d0c97"
+        }
+      ]
+    },
+    {
+      "name": "xiao-esp32s3-respeaker-xvf3800",
+      "board": "seeed/xiao-esp32s3-respeaker-xvf3800",
+      "decision": "excluded_no_display",
+      "reason": "上游 README 明确使用默认 NoDisplay；此变体是 XIAO+麦克风阵列，并未定义外接显示屏。",
+      "evidence": [
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/README.md",
+          "sha256": "43a9d65f8bc2f877e3683117d471152a0c6dc11320f6f6a6cf9c7c9bcfbcb7bc"
+        },
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/README_zh.md",
+          "sha256": "c36f946b0d9c1461f26edf308310fe52f15d7c6b2878b87e53b1218d22a397aa"
+        },
+        {
+          "path": "seeed/xiao-esp32s3-respeaker-xvf3800/xiao_esp32s3_respeaker_xvf3800.cc",
+          "sha256": "6ee6270368acfd78776b69c8139555c104a4307b3ae4a579b63cf759765d0c97"
+        }
+      ]
+    }
+  ]
+}

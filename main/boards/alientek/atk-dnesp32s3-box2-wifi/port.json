@@ -1,0 +1,146 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "alientek/atk-dnesp32s3-box2-wifi",
+  "variants": [
+    "atk-dnesp32s3-box2-wifi"
+  ],
+  "target": "esp32s3",
+  "display": "st7789-i80",
+  "display_config": {
+    "type": "atk-dnesp32s3-box2-wifi",
+    "width": 240,
+    "height": 320,
+    "reset": -1,
+    "backlight": 21,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "vendor_config": "nullptr",
+    "apply_orientation": true,
+    "direct_confirm": true
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789-i80",
+    "width": 240,
+    "height": 320,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "expander-and-gpio-buttons",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "expander_keys": {
+      "previous": {
+        "bit": 5,
+        "active_high": false
+      },
+      "next": {
+        "bit": 7,
+        "active_high": true
+      },
+      "confirm": "GPIO0 short click; hold back/settings"
+    }
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander": "TCA9555/XL9555@0x20",
+    "i2c": {
+      "sda": 48,
+      "scl": 47
+    },
+    "power_verified": false
+  },
+  "bus_config": {
+    "cs": 14,
+    "dc": 12,
+    "wr": 11,
+    "rd": 10,
+    "data": [
+      13,
+      9,
+      8,
+      7,
+      6,
+      5,
+      4,
+      3
+    ],
+    "clock_hz": 20000000,
+    "dc_idle_high": true
+  },
+  "voice": {
+    "profiles": {
+      "atk-dnesp32s3-box2-wifi": {
+        "codec": "Es8389",
+        "sda": 48,
+        "scl": 47,
+        "mclk": 38,
+        "bclk": 40,
+        "ws": 42,
+        "dout": 41,
+        "din": 39,
+        "pa": -1,
+        "address": 32,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "atk-dnesp32s3-box2-wifi": [
+        [
+          48,
+          47,
+          32,
+          3,
+          2,
+          2,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

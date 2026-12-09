@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a",
+    "config.json": "02e1de0b82a17a0fc5aa53f699707197d131da2929bb175f474a5062e63437a5",
+    "esp32-p4-wifi6-touch-lcd.cc": "8b91bdc5917f4210234580d5860a48068b27a973edf4d8316fb0ce6821e1301b"
+  },
+  "local_changes": [
+    "Native display timing, panel commands, input pins and power only; no audio/camera/chat",
+    "Shared DSI frame ownership, GT911 input and Hosted network; exact silicon defaults"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "ffda060815fdb1136b4aab292b5bd536405722fa7bd248e190e0de2d13e4e1c4",
+    "config.json": "dd5bfc1dc5b9a6519f03b83b0307a76bf52497d451345af2ddabfb49749b3a8f",
+    "rgb_matrix_display.cc": "2dc8f5b4ef93f02e3436b7a613ce8e8ce275987e939dfdff0c6cd2d30fa5a9f9"
+  },
+  "local_changes": [
+    "Base native HUB75 only, no LVGL/chat/audio",
+    "Use the upstream 16MB Flash profile and actual BOOT GPIO0 for full single-key menu control",
+    "Preserve exact native matrix wiring and panel scan type."
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "version": "2.1.0",
+  "source": "https://github.com/espressif/esp-bsp/tree/93460b932beba7022a8a4ec4186e0d6b7533d05f/components/lcd/esp_lcd_ili9341",
+  "source_sha256": "0155a9421945bb68ad66308e7d060cfeb15f569eacb1d2bb6b0d6d5196970382",
+  "modifications": "CMake dependency declaration only; driver unchanged",
+  "cmake_sha256": "a6876413ae75a6ef5ca2ca2438dd92ce4e3b47dbdeeb79e2489e373ebc448aad"
+}

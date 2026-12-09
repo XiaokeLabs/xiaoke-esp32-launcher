@@ -1,0 +1,159 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "license_file": "licenses/xiaozhi-MIT.txt",
+  "locales": {
+    "en": {
+      "sources": {
+        "main/assets/locales/en-US/0.ogg": "f5e8670b4765e41f22b52721479d006c6163dac9e563bee101731bafb235a282",
+        "main/assets/locales/en-US/1.ogg": "207be4c4549f767145c1fe82bedfb6edf56d7705b25d3be73456657f57bf774e",
+        "main/assets/locales/en-US/2.ogg": "24b66ac09426986928ddd2f708f8fe849de269d9705b523bf84b7fb503bee956",
+        "main/assets/locales/en-US/3.ogg": "f3a29ae21d4ebc961f3a4f930a140924e0681e43cfe9b7aef7bf46839de8c5f6",
+        "main/assets/locales/en-US/4.ogg": "f37672abe3baea2c0ce4cfd6f644468e81e569de8617ece0200d7022046e0ae6",
+        "main/assets/locales/en-US/5.ogg": "40681a03246b3da7b0349fb3d7eee67b078bec5cc58e43abc266f877ded62b25",
+        "main/assets/locales/en-US/6.ogg": "184c2902fbf280ea5f1ff6e099e8e0c973222a8cc801d06e90cb801f4119ac0d",
+        "main/assets/locales/en-US/7.ogg": "5da3958efddc39870f409c846533c9037752cc319aea316d0bc1ebc68419bb50",
+        "main/assets/locales/en-US/8.ogg": "2ce130b680b7c135252e55f84dba8b4a545b37f4f0d5d281ca741799c47cdae6",
+        "main/assets/locales/en-US/9.ogg": "5725061706cf3fd8f091d85e54cf4f9063c66f2f6f15eec7af4494e1dfcf04ac"
+      },
+      "sha256": "a627299d1775075fa74285cde259e8d0f92df391af0d904776adfbd1c0970b62"
+    },
+    "de": {
+      "sources": {
+        "main/assets/locales/de-DE/0.ogg": "fe483e114ab4cef473be6827653ea4c7afa4bcdaec4caacc68aff5f8ef3f1843",
+        "main/assets/locales/de-DE/1.ogg": "7a027d2ff93b0f68998006dbfb5333dbdfc63292cc8334ac31698935494c82d4",
+        "main/assets/locales/de-DE/2.ogg": "5dd0f0252a8755e66cf7efd4fc7514ba6cbb4652e6dd4673083a32f604c99662",
+        "main/assets/locales/de-DE/3.ogg": "c10dd85f919cf2c72485ed0a78c0e100c1eb99e2e8bbed9c596f5cb65d869825",
+        "main/assets/locales/de-DE/4.ogg": "328ec25310b328862e156c41d59eb2bc978efa5e669371b5f218a307b9c4443a",
+        "main/assets/locales/de-DE/5.ogg": "5d99d4377f79ccf28e33cadc24faaa70bb33dc1b312512a3b59cea40214bb177",
+        "main/assets/locales/de-DE/6.ogg": "687372879141027c0226f44dc5a4f2960be53d7992e93a2d8b3763a7d03dd215",
+        "main/assets/locales/de-DE/7.ogg": "be580bdbd2c96e66525efc7d0b8e7f3a9c0a298c7f261822a037f746dca0cb39",
+        "main/assets/locales/de-DE/8.ogg": "82e8ec2b2cf17fbf587ec5d819934b09dff5ed5284ff0a855de7ca03b55734fb",
+        "main/assets/locales/de-DE/9.ogg": "0b64d67b537877a1c70d184d3473bfc97779dc4c5014a08e2437699a4d83fc1a"
+      },
+      "sha256": "8ade6803c5ba150d7484c3313f03619a71a78197fd65e6400f19886e1e080e38"
+    },
+    "es": {
+      "sources": {
+        "main/assets/locales/es-ES/0.ogg": "5350bc19ceec27e4b61c0e543a331e3d6557218d1a87a57cad27ace422df18b4",
+        "main/assets/locales/es-ES/1.ogg": "96ca98163d0e0c26d5815b73c04d3a44006b62be75d610a8e5de539553a6f41b",
+        "main/assets/locales/es-ES/2.ogg": "efeca8202761605de060be9fe630f20aeb0733089a77b5014b0c6ea5ead437e6",
+        "main/assets/locales/es-ES/3.ogg": "dc69224616bda81e172f4f8472271ebc1d85409295d26f66ac365e5ecf5d8962",
+        "main/assets/locales/es-ES/4.ogg": "acfa6545ec8e6e4f5cb66e1ea91d04426a8c487d13c1ad232720b7a3b2392253",
+        "main/assets/locales/es-ES/5.ogg": "a932620ac74b8a7663c1e654d2864eb79b6ce8f3bd7717a40d68cee3839cb35f",
+        "main/assets/locales/es-ES/6.ogg": "d9783443d5b064d17786c9989ae83960cdd98f0a4ea944c1f488e5fb82550026",
+        "main/assets/locales/es-ES/7.ogg": "ea29800e2e1333deb2ccf7861287a06883b9fe181e5263aa64edbb36774a6090",
+        "main/assets/locales/es-ES/8.ogg": "60c481603ae65de4c790156d9eb2e23984597887f3c089a7381a5421879ae26c",
+        "main/assets/locales/es-ES/9.ogg": "65938dd9b84c6f692db163bd990f54a3eee92d51a39a8249106089f4ac67b446"
+      },
+      "sha256": "6be3faf8676ba7738affc348bbf9aa203038ad0f8b27d997ef85a9c841c87d19"
+    },
+    "fr": {
+      "sources": {
+        "main/assets/locales/fr-FR/0.ogg": "b3d89c96c8fb8bcbe5e3b50acf9a644e18519f8eed0c54c515f503c062859b31",
+        "main/assets/locales/fr-FR/1.ogg": "9c0bac2fc1c84c9f3adf50c0c1c40f92d49c94b97e7cbfe9c5a661ea78466b02",
+        "main/assets/locales/fr-FR/2.ogg": "4f43d00ac06217361854dff192a0406a29b97c80d8a9242e5a38be9909f89cfa",
+        "main/assets/locales/fr-FR/3.ogg": "ec2fd5924e4e8d5946097dfa32c98f4ff98e403db7d2ffbfcd72bd19fe120cc6",
+        "main/assets/locales/fr-FR/4.ogg": "980d98bb3dc3338bbb6a083a8929174d7bc2ff64c3069e6595455f072826bc75",
+        "main/assets/locales/fr-FR/5.ogg": "742e96a264764fb6177b3e9ef45fb4e8276ba94dfade02a9296addfd602b5106",
+        "main/assets/locales/fr-FR/6.ogg": "2a26f2ca4c0d4bcbf8563f774a678f9f68855b0ebe4102674a4787f7fe2a7b44",
+        "main/assets/locales/fr-FR/7.ogg": "b9ddd93c6724c6dcc382d859d14ee786792fe4fad44c01bd60dc45a3b25b2143",
+        "main/assets/locales/fr-FR/8.ogg": "b5aea92add895cc1e47854da94dad81ebacb31f602a5bb24d43daf8cde45dc13",
+        "main/assets/locales/fr-FR/9.ogg": "38ce1485068084d3e75d98ffc45d5ea3afe446894064a986c8fa2373b8c256c1"
+      },
+      "sha256": "23bb7ed19994249b4a2341f2ca8b25d837d41a15ebe08f946f546d30cf145954"
+    },
+    "ja": {
+      "sources": {
+        "main/assets/locales/ja-JP/0.ogg": "b986e72a9f1977652ba9856227a52fe1aa34dd1263982708c8dfa7650773abfc",
+        "main/assets/locales/ja-JP/1.ogg": "34f54ab32615011f4863a992213c70bf1f7490d353c9da254ab20d5c9a9c561f",
+        "main/assets/locales/ja-JP/2.ogg": "037b8e9fc4d9113b7d10852a5801a91536063f84029514f690967d5b35c43252",
+        "main/assets/locales/ja-JP/3.ogg": "f482a58d93b2da15840d6ff0b461cfd80637fafb6d0b17546bbf11b98db5d660",
+        "main/assets/locales/ja-JP/4.ogg": "79a288301b570e85ec1384391a6a02991e96fb074f7c48fa46f16d46eab05f14",
+        "main/assets/locales/ja-JP/5.ogg": "24b3032956947c7dc417c04875cc07e176d2f4b8f7889dec3c510d4bc964dda6",
+        "main/assets/locales/ja-JP/6.ogg": "c991a3789820922b4e6f47b32bab71945c06d9b2cf9ea06d9d0c12fd31192f7a",
+        "main/assets/locales/ja-JP/7.ogg": "b7791d1e6fe9ecfc777f52a37d830fec529d3f02ee40f7216d572f6326cd3845",
+        "main/assets/locales/ja-JP/8.ogg": "bb51b13b58cef1faeb66189f080c9fb59954f2af0b8365e52109f007fb0e95da",
+        "main/assets/locales/ja-JP/9.ogg": "0ffbb554e14f810b8444b67223752425cdd6772570a773ddb16e1c97f90b07c8"
+      },
+      "sha256": "5d397c997c3887d53bb621cbd3e661ec6385f111796e917f36debc3b6e32d83a"
+    },
+    "ko": {
+      "sources": {
+        "main/assets/locales/ko-KR/0.ogg": "7400fcc80833779009edfc95beeeaf2f247d2f42c6ce5044e55115fad17f6c35",
+        "main/assets/locales/ko-KR/1.ogg": "cd120520b9369ab9fbc2cdbdce44b92679ed6ec05a2b8c54334810be536c4254",
+        "main/assets/locales/ko-KR/2.ogg": "bc5667bc4f81ad4c17831a7bd22a93af909da3b3ca234255522c5ad1a9c53e4b",
+        "main/assets/locales/ko-KR/3.ogg": "38d66fc6a8de6181bc55b0f8b383bd6c2e3efdbd1b0038bb8959060c26515cf3",
+        "main/assets/locales/ko-KR/4.ogg": "391af75e610424f395ac0ed5a5a997fb147504a26f993f782745d67a36b3d72f",
+        "main/assets/locales/ko-KR/5.ogg": "398cabafaf9fc43239c6ead2722e0f725e565152147f50ccc7bc4bd74f573cac",
+        "main/assets/locales/ko-KR/6.ogg": "4a78fca9600c9726f33a2e9b59dc033544b6b2022389a7c7b4079f46c01658bd",
+        "main/assets/locales/ko-KR/7.ogg": "92bad914a57403d933bd18d069801ea48f44d690146509a52de8f9511be5a819",
+        "main/assets/locales/ko-KR/8.ogg": "4152b79811080f5ecd84da777929960c30730f473609098f17a6cbe6ed9a9787",
+        "main/assets/locales/ko-KR/9.ogg": "77f9838153b35265ad00d2b3812181d7f6ceaebf3fe710843d4fd57217c4d166"
+      },
+      "sha256": "ed5ef5b90250f43e87cc35b632f55e14b803c94df95d36c7257090718df49824"
+    },
+    "ru": {
+      "sources": {
+        "main/assets/locales/ru-RU/0.ogg": "170aff370c0dca2edfccfabbe1d641b93a4fb5d1700eb32b7f08394f6f9fcb42",
+        "main/assets/locales/ru-RU/1.ogg": "bdbe8bd168e5355e9790690991bdb6ebea606877a8f6a88b8166abfe8bbbc649",
+        "main/assets/locales/ru-RU/2.ogg": "16e5a9b4ce167c5b3823c7fd346ccb3b133c2d45bd19c538315009e4eafe52ca",
+        "main/assets/locales/ru-RU/3.ogg": "edf9497dae8eddf58a4fddb40bf90f8a13b35eec998d327586b823bcd7e04712",
+        "main/assets/locales/ru-RU/4.ogg": "1b8d9554eea3c0fe6c1c925ecefd07aeeafba8ebbd253a811d449991f762c94a",
+        "main/assets/locales/ru-RU/5.ogg": "2c48338b3711ef4bd59912843de38dc653b8b141cde1e9428b543096db9f291c",
+        "main/assets/locales/ru-RU/6.ogg": "d2de4c2d3987cc0cccaccf5b82d38cd67a61bdcc11d2f2cdec3411771eac7dc6",
+        "main/assets/locales/ru-RU/7.ogg": "91bee23d328512f2ae8061e9a5c8641601725d601ef819ee44e3c2189e8b6615",
+        "main/assets/locales/ru-RU/8.ogg": "cd3f8739b0b6e36aacaf841ec649f6bd727d8695edc8acf7ae527c9a4666747b",
+        "main/assets/locales/ru-RU/9.ogg": "2fa7b2544c3265d05e0a135e3dee2c56a9918d07c97f30fc494c732d8c41133d"
+      },
+      "sha256": "b71ab639c761225920e6e10735629991023660d1fc501d340d0d0757630f89d1"
+    },
+    "pt-BR": {
+      "sources": {
+        "main/assets/locales/pt-BR/0.ogg": "c48ea6b580da95c85c1e922d531edb44cb8bea30d54423a159e2d2a6b4f4b7b8",
+        "main/assets/locales/pt-BR/1.ogg": "bfaa9e9b3cdef769df4b6759bbc9844c79599bdd9026e45b0c381f6afcd15a2b",
+        "main/assets/locales/pt-BR/2.ogg": "8f2bdd4c93008ed7c1a0d366c22c1afe0f53083db2d65072bbee5729eac40e79",
+        "main/assets/locales/pt-BR/3.ogg": "c39a132e714a0f5da57a85c2b6349eb3e9d83f55c71c07aa1c26221f00ba3ccd",
+        "main/assets/locales/pt-BR/4.ogg": "be6f78efa38a074b039bc64a047437b9715821dac8002e7fc670247a5c5565e4",
+        "main/assets/locales/pt-BR/5.ogg": "4ed25610788dcb7851d8bafada3370fa97a1b4b7abd21fb913d1e74bbb64d6ba",
+        "main/assets/locales/pt-BR/6.ogg": "3e3a410089581c65f68f7250cd6cb59305bc687da1962e4daa7b4211dc5ff4d8",
+        "main/assets/locales/pt-BR/7.ogg": "fcbb3e7ff5eb5d27a4049884ffa044ef793a77b8a9c1472b21326da495fa9978",
+        "main/assets/locales/pt-BR/8.ogg": "f795508bf6dbed89471a76892c2e20e55c557af1d02dc90698cb54334f984b93",
+        "main/assets/locales/pt-BR/9.ogg": "46f869c7784dcefd5555fe972b9162dd7e6e01bd4381f9895c4f12874bdb7607"
+      },
+      "sha256": "7f6718f9933ea90170d1fad69f3bbdc6090fd0340df1daa5b884d20fec296ee9"
+    },
+    "zh-CN": {
+      "sources": {
+        "main/assets/locales/zh-CN/0.ogg": "cadc88f48d9ef7bc761880e3d8da9c5c8cc54cfa9488e9b89dd4f3c0dddc7ab1",
+        "main/assets/locales/zh-CN/1.ogg": "4f47d7f6543dfd3805bb1a6f93ae5edddc9133106257897c00b6d8afca958397",
+        "main/assets/locales/zh-CN/2.ogg": "1560482e66c1ddcd04de9a52c702a2dc6c31e785339a61cf59bba6984423f094",
+        "main/assets/locales/zh-CN/3.ogg": "80e64ec8e33756fbc88e24d65d58786e538cbc136a097d96e9d3f05fdeb2c0da",
+        "main/assets/locales/zh-CN/4.ogg": "4dd1001918bb7e76a74cd02c9640fd8dc68321546e5263db5fe83358991e1df5",
+        "main/assets/locales/zh-CN/5.ogg": "271012d6165c88010a2b203f2b3ac24fb59ddcc5e623691b5e9e11781fb1d2a5",
+        "main/assets/locales/zh-CN/6.ogg": "0d352e834451ee2f7936a14a38d602bba6dc6712ed12b03aa2974ca65ecdceaf",
+        "main/assets/locales/zh-CN/7.ogg": "6a906b484c62284ef073d13c4d2c6ab170bdc80d10a5e453a74301ad35b263fb",
+        "main/assets/locales/zh-CN/8.ogg": "11d91766156da1e594cc6ed416256bd800856c89a270175d1bd0e59155b9b569",
+        "main/assets/locales/zh-CN/9.ogg": "65dda65d4fc7c230e06ba1f1a51d149274050c8c79bde2ca30475db463b01389"
+      },
+      "sha256": "dfd539bde7bd972aaf65d0ca7e31d3e10f65a7b3583eec527be11f12559efacb"
+    },
+    "zh-TW": {
+      "sources": {
+        "main/assets/locales/zh-TW/0.ogg": "cadc88f48d9ef7bc761880e3d8da9c5c8cc54cfa9488e9b89dd4f3c0dddc7ab1",
+        "main/assets/locales/zh-TW/1.ogg": "4f47d7f6543dfd3805bb1a6f93ae5edddc9133106257897c00b6d8afca958397",
+        "main/assets/locales/zh-TW/2.ogg": "1560482e66c1ddcd04de9a52c702a2dc6c31e785339a61cf59bba6984423f094",
+        "main/assets/locales/zh-TW/3.ogg": "80e64ec8e33756fbc88e24d65d58786e538cbc136a097d96e9d3f05fdeb2c0da",
+        "main/assets/locales/zh-TW/4.ogg": "4dd1001918bb7e76a74cd02c9640fd8dc68321546e5263db5fe83358991e1df5",
+        "main/assets/locales/zh-TW/5.ogg": "271012d6165c88010a2b203f2b3ac24fb59ddcc5e623691b5e9e11781fb1d2a5",
+        "main/assets/locales/zh-TW/6.ogg": "0d352e834451ee2f7936a14a38d602bba6dc6712ed12b03aa2974ca65ecdceaf",
+        "main/assets/locales/zh-TW/7.ogg": "6a906b484c62284ef073d13c4d2c6ab170bdc80d10a5e453a74301ad35b263fb",
+        "main/assets/locales/zh-TW/8.ogg": "11d91766156da1e594cc6ed416256bd800856c89a270175d1bd0e59155b9b569",
+        "main/assets/locales/zh-TW/9.ogg": "65dda65d4fc7c230e06ba1f1a51d149274050c8c79bde2ca30475db463b01389"
+      },
+      "sha256": "dfd539bde7bd972aaf65d0ca7e31d3e10f65a7b3583eec527be11f12559efacb"
+    }
+  },
+  "license_sha256": "0a5a839033bfe18fe75d32b50d9d028912cf876f69ef59c2791aeb2971335d05"
+}

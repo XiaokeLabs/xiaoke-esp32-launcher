@@ -1,0 +1,33 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "path": "components/usb/iot_usbh_cdc",
+  "version": "3.1.1",
+  "license": "Apache-2.0",
+  "original_sha256": {
+    "iot_usbh_cdc.c": "59006cdd01a290a0094fb6f539e8b0f9a2b59c45d04b4626f8e0361814847661",
+    "CMakeLists.txt": "559787d2d4d483a67f4dfe199c2ef7a231379d4a391d0d5f8d95ca5a888e669f",
+    "CHANGELOG.md": "851b36aaa6ebeb1ca9995228138209cfa46709a29bd1c66bdee647b84bd43066",
+    "idf_component.yml": "ddc0ea46a5043be77cf703d9c019890125e7c610dd0b99b81315670e7ea78228",
+    "Kconfig": "392de6c4ea99541b3fadee934b9901c33b9ecf22726d17044bfd34543a77b4d7",
+    "README.md": "ce9a7922d4a240c027d2037cb803e39c3dc20711c6088f169b4947a93283fc77",
+    "usbh_helper.c": "5b9a6c804ad226e8eb631b85375b1c22bd09ad9d7c57d06924d17b8dd30ab45f",
+    "iot_usbh_descriptor.c": "69ed40b0c73693802e54ef3e50e8b17478d811daaf1020bbf16bca3a4ad4a269",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "private_include/iot_usbh_descriptor.h": "46684959dd733ff8a667503e415632313944e5d44e2b9a6151776391f29d8652",
+    "include/usbh_helper.h": "d93f32f6ec9020d66943cfa5f49eb4042572a693d776fe348a7bd9487c7cfd8e",
+    "include/iot_usbh_cdc_type.h": "25b13d94661d6cdfa444f5978dc7952ecf0d5fceb1f5dd5cedbcb4e9cfc3f9f1",
+    "include/iot_usbh_cdc.h": "d8531367697f2940591042ef4ec65212b4d1d0d75e919a83d9fa00db800ab819",
+    "test_apps/sdkconfig.ci.p4rev3": "fcabe5f2c28e0f0b5c0e487a6b37e7fadf0ebe2e7904e40dc9fe94208e2fc26c",
+    "test_apps/CMakeLists.txt": "eb7b1bc4f04bfced4211ca5d4d2c4c9074cec5134a8f9a905e642d0214ff98f5",
+    "test_apps/sdkconfig.defaults.esp32p4": "fdfbe7682eb549c7142485d215df771483234253abebfd6a5f922202d31b5ea3",
+    "test_apps/pytest_iot_usbh_cdc.py": "40b85d0fc24fe720dcc8882c80bc5dd826f1bc837bda82fe9c8269d1b71cdc6b",
+    "test_apps/sdkconfig.defaults": "dad40db127f54a209c2744f88b3cf6b69526f7100ba7845e66cc25285732b6d2",
+    "test_apps/main/CMakeLists.txt": "fc2bdb2979204713cc549ec5e21d945057a159c79f3d81935c92800fd93caa41",
+    "test_apps/main/test_usbh_cdc.c": "1c4129e592451edabfd21aff71b14cdc9bd2828042112f17b4a401a59463bd18",
+    "test_apps/main/test_usbh_helper.c": "44cb44a6dd1558556aea6119aa01d86e7d4a6ee66fa937634422ea324393f629"
+  },
+  "local_changes": [
+    "Discover components only through the selected board; use explicit native dependency graph and pinned version macros instead of cmake_utilities."
+  ]
+}

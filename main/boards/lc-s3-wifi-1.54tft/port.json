@@ -1,0 +1,106 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "lc-s3-wifi-1.54tft",
+  "variants": [
+    "lc-s3-wifi-1.54tft"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "lc-s3-wifi-1.54tft",
+    "width": 240,
+    "height": 240,
+    "mosi": 15,
+    "sclk": 14,
+    "cs": 13,
+    "dc": 10,
+    "reset": 16,
+    "backlight": 21,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": 40,
+    "down": 39
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "lc-s3-wifi-1.54tft": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "input": "push-to-talk: button hold or touch hold in voice view",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8311",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "sda": 7,
+      "scl": 6,
+      "mclk": 5,
+      "bclk": 4,
+      "ws": 2,
+      "dout": 1,
+      "din": 3,
+      "pa": 8
+    }
+  }
+}

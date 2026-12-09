@@ -1,0 +1,144 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "m5stack/stopwatch",
+  "variants": [
+    "m5stack-stopwatch"
+  ],
+  "target": "esp32s3",
+  "display": "co5300",
+  "display_config": {
+    "type": "m5stack-stopwatch",
+    "width": 466,
+    "height": 466,
+    "mosi": 41,
+    "sclk": 40,
+    "cs": 39,
+    "dc": -1,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 6,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 2,
+    "up": -1,
+    "down": 1,
+    "vendor_config": "&stopwatch_lcd::kVendor",
+    "quad_mode": true,
+    "data1": 42,
+    "data2": 46,
+    "data3": 45
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults and exact variant overrides"
+  },
+  "screen": {
+    "driver": "co5300",
+    "width": 466,
+    "height": 466,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 56,
+    "round": true
+  },
+  "controls": {
+    "kind": "two-button",
+    "exit_gpio": 2,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "i2c_sda": 47,
+    "i2c_scl": 48,
+    "expander": "M5IOE1 @0x4f",
+    "pmic": "M5PM1 @0x6e",
+    "display_power_bit": 7,
+    "display_reset_bit": 4,
+    "codec_power_bit": 2,
+    "codec_enabled": false,
+    "amplifier_bit": 9,
+    "amplifier_enabled": false,
+    "motor_bit": 8,
+    "motor_enabled": false,
+    "charge_current_ma": 425,
+    "power_verified": false
+  },
+  "voice": {
+    "profiles": {
+      "m5stack-stopwatch": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 18,
+        "bclk": 17,
+        "ws": 15,
+        "dout": 21,
+        "din": 16,
+        "pa": -1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": false,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "m5stack-stopwatch": [
+        [
+          47,
+          48,
+          79,
+          5,
+          4,
+          4,
+          0,
+          false
+        ],
+        [
+          47,
+          48,
+          79,
+          6,
+          2,
+          2,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

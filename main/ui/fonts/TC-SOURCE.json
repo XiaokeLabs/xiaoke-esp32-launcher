@@ -1,0 +1,13 @@
+{
+  "upstream": "https://github.com/adobe-fonts/source-han-sans",
+  "tag": "2.004R",
+  "source_path": "OTF/TraditionalChinese/SourceHanSansTC-Normal.otf",
+  "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/TraditionalChinese/SourceHanSansTC-Normal.otf",
+  "official_metadata_url": "https://api.github.com/repos/adobe-fonts/source-han-sans/contents/OTF/TraditionalChinese/SourceHanSansTC-Normal.otf?ref=2.004R",
+  "source_bytes": 16413432,
+  "source_sha256": "e4edd5c9299e355fec5b3072de898dda4fda754eaadb7a2a4a2f079cffb8c5a5",
+  "source_git_blob": "84124e75cefbae3c460012f2a45e4a8c08789d5f",
+  "official_git_blob_verified": true,
+  "license": "SIL Open Font License 1.1",
+  "license_file": "LICENSE.txt"
+}

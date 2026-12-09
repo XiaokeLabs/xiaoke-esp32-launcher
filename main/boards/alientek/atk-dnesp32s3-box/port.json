@@ -1,0 +1,118 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "alientek/atk-dnesp32s3-box",
+  "variants": [
+    "atk-dnesp32s3-box"
+  ],
+  "target": "esp32s3",
+  "display": "st7789-i80",
+  "display_config": {
+    "type": "atk-dnesp32s3-box",
+    "width": 320,
+    "height": 240,
+    "reset": -1,
+    "backlight": -1,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "vendor_config": "nullptr",
+    "apply_orientation": true,
+    "direct_confirm": false
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789-i80",
+    "width": 320,
+    "height": 240,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander": "TCA9555/XL9555@0x20",
+    "i2c": {
+      "sda": 48,
+      "scl": 45
+    },
+    "power_verified": false
+  },
+  "bus_config": {
+    "cs": 1,
+    "dc": 2,
+    "wr": 42,
+    "rd": 41,
+    "data": [
+      40,
+      39,
+      38,
+      12,
+      11,
+      10,
+      9,
+      46
+    ],
+    "clock_hz": 10000000,
+    "dc_idle_high": false
+  },
+  "voice": {
+    "profiles": {
+      "atk-dnesp32s3-box": {
+        "codec": "Es8311",
+        "use_mclk": false,
+        "sda": 48,
+        "scl": 45,
+        "mclk": -1,
+        "bclk": 21,
+        "ws": 13,
+        "dout": 14,
+        "din": 47,
+        "pa": -1
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

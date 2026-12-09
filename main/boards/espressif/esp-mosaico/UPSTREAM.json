@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": {
+    "esp_mosaico.cc": "f1a1c939e6657190aea09f821f1b0f2d8ab8fb245ca155544d74a2991788b4ec",
+    "config.h": "ca519b802890416349f613bf0d3a75fec7053c953d9a894f34969847fc386719"
+  },
+  "local_changes": [
+    "Native Base QSPI and CST9220 touch; revision-specific pins and power; AI button gestures; no camera/audio/gauge"
+  ]
+}

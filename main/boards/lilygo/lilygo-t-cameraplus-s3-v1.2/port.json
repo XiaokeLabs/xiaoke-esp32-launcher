@@ -1,0 +1,122 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "lilygo/t-cameraplus-s3",
+  "variants": [
+    "lilygo-t-cameraplus-s3-v1.2"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "lilygo-t-cameraplus-s3-v1.2",
+    "width": 240,
+    "height": 240,
+    "mosi": 34,
+    "sclk": 35,
+    "cs": 36,
+    "dc": 45,
+    "reset": -1,
+    "backlight": 46,
+    "spi_mode": 0,
+    "clock_hz": 60000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": 17
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "quad",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-buttons",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "physical-buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "controller": "sy6970",
+    "sd_cs": 21
+  },
+  "notes": "KEY1 下一项、BOOT 确认/长按返回，触摸直达统一菜单；两个硬件修订分别构建。",
+  "touch": {
+    "driver": "cst816s",
+    "sda": 33,
+    "scl": 37,
+    "reset": -1,
+    "interrupt": 47,
+    "x_max": 240,
+    "y_max": 240,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 100000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "voice": {
+    "profiles": {
+      "lilygo-t-cameraplus-s3-v1.2": {
+        "codec": "Pdm",
+        "raw_bits": 16,
+        "tx_port": 1,
+        "rx_port": 0,
+        "raw_input_slots": 1,
+        "microphone_slot_mask": 1,
+        "speaker_slot_mask": 3,
+        "mic_bclk": -1,
+        "mic_ws": 40,
+        "din": 38,
+        "bclk": 41,
+        "ws": 42,
+        "dout": 39,
+        "input_rate": 32000,
+        "rail_pin": 18,
+        "rail_active_high": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

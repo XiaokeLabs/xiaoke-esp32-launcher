@@ -1,0 +1,133 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "lilygo/t-display-s3-pro-mvsrlora",
+  "variants": [
+    "lilygo-t-display-s3-pro-mvsrlora"
+  ],
+  "target": "esp32s3",
+  "display": "st7796",
+  "display_config": {
+    "type": "lilygo-t-display-s3-pro-mvsrlora",
+    "width": 222,
+    "height": 480,
+    "mosi": 17,
+    "sclk": 18,
+    "cs": 39,
+    "dc": 9,
+    "reset": 47,
+    "backlight": 48,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 49,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7796",
+    "class_override": "medium",
+    "width": 222,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "pmic": "SY6970 @0x6a",
+    "watchdog": "disable retained charger watchdog only",
+    "amplifier_gpio": 41,
+    "amplifier_enabled": false,
+    "microphone_enable_gpio": 3,
+    "unused_spi_cs_high": [
+      14,
+      7
+    ],
+    "touch_shared_interrupt_gpio": 21,
+    "touch_interrupt_policy": "poll; do not reconfigure shared IRQ"
+  },
+  "touch_config": {
+    "sda": 5,
+    "scl": 6,
+    "reset": 13,
+    "interrupt": -1,
+    "x_max": 222,
+    "y_max": 480,
+    "address": 90,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "power_outputs": [],
+  "voice": {
+    "profiles": {
+      "lilygo-t-display-s3-pro-mvsrlora": {
+        "codec": "Pdm",
+        "raw_bits": 16,
+        "tx_port": 1,
+        "rx_port": 0,
+        "raw_input_slots": 1,
+        "microphone_slot_mask": 1,
+        "speaker_slot_mask": 3,
+        "mic_bclk": -1,
+        "mic_ws": 1,
+        "din": 2,
+        "bclk": 4,
+        "ws": 15,
+        "dout": 11,
+        "input_rate": 32000,
+        "pa": 41,
+        "rail_pin": 3,
+        "rail_active_high": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}
