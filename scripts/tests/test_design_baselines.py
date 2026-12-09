@@ -138,12 +138,12 @@ class DesignBaselineTests(unittest.TestCase):
                  'spacing_tokens': [6, 12, 18]}
         plans = [{'action': name, 'font_px': 14, 'selected': n == 0,
                   'control_bounds': [12 + 154 * n, 194, 154 + 154 * n, 234]}
-                 for n, name in enumerate(['保留应用', '确认移除'])]
+                 for n, name in enumerate(['保留固件', '确认移除'])]
         panel = ('confirm-dialog', [20, 60, 300, 180], 0, 0, -1, '移除')
         title = ('title', [36, 66, 284, 94], 22, 0, -1, '移除')
-        keep = ('control', [26, 134, 154, 174], 14, 0, 1, '保留应用')
+        keep = ('control', [26, 134, 154, 174], 14, 0, 1, '保留固件')
         remove = ('control', [166, 134, 294, 174], 14, 0, 0, '确认移除')
-        labels = [('text', [62, 144, 118, 164], 14, 0, -1, '保留应用'),
+        labels = [('text', [62, 144, 118, 164], 14, 0, -1, '保留固件'),
                   ('text', [202, 144, 258, 164], 14, 0, -1, '确认移除')]
         def check(controls, widgets):
             return checked_native_action_rail(frame, plans, controls, widgets, True, None, None, 'zh-CN')
@@ -639,7 +639,7 @@ preview_ = new SpiLcdDisplay(io, panel, 480, 480, 0, 0);
             listing = dict(frame, scene='01-startup', action_labels=[{'action': 'BOOT'}])
             capture = root / 'en' / 'Startup apps.tsv'
             args = ('Startup apps', root / 'zh-CN', {'en': {'Startup apps'}})
-            one = trace_line.format(12, 80, 'Voice apps')
+            one = trace_line.format(12, 80, 'Voice assistant')
             capture.write_text(one)
             self.assertEqual(localized_layout(listing, *args, touch=True)['en'], ['布局检查通过'])
             capture.write_text(one + trace_line.format(82, 120, 'End voice'))
@@ -665,7 +665,7 @@ preview_ = new SpiLcdDisplay(io, panel, 480, 480, 0, 0);
         self.assertIsNone(touch_header_return(frame, elements, False, 'zh-CN'))
         self.assertIsNone(touch_header_return(frame, [title, *app_actions, voice], True, 'zh-CN'))
         self.assertIsNone(touch_header_return(frame, [*elements, header], True, 'zh-CN'))
-        label = (*app_actions[1][:5], '更新应用')
+        label = (*app_actions[1][:5], '更新固件')
         self.assertIn('控件操作有差异', compare(frame, [title, header, app_actions[0], label, voice],
                                                     header_return=adjustment))
         invalid_voice = ('control', [24, 40, 94, 56], 12, 0, -1, '按住说话')
@@ -673,7 +673,7 @@ preview_ = new SpiLcdDisplay(io, panel, 480, 480, 0, 0);
                          (1, None))
 
     def test_system_information_rejects_old_network_buttons(self):
-        labels = ('基座版本', '网络', '可用空间', '设备登记')
+        labels = ('启动器版本', '网络', '可用空间', '设备登记')
         fields = [('text', [6, 30 + i * 16, 78, 46 + i * 16], 12, 0, -1, label)
                   for i, label in enumerate(labels)]
         labels = ('更换Wi-Fi', '插入SIM卡，检查信号', '连接USB网络适配器')
@@ -736,7 +736,7 @@ preview_ = new SpiLcdDisplay(io, panel, 480, 480, 0, 0);
         self.assertIsNone(compact_body_difference(dict(frame, content_part=1), {ACTIVE}, elements))
         self.assertIsNone(compact_body_difference(dict(frame, focus_index=1), {ACTIVE}, elements))
         self.assertIsNone(compact_body_difference(frame, {ACTIVE}, elements[:-1]))
-        complete = [*elements, ('text', [2, 0, 126, 13], 12, 65535, -1, '请保持供电，应用和登记信息将保留')]
+        complete = [*elements, ('text', [2, 0, 126, 13], 12, 65535, -1, '请保持供电，固件和登记信息将保留')]
         self.assertIsNone(compact_body_difference(frame, {ACTIVE}, complete))
 
     def test_strict_visual_coverage_requires_locales_and_actual_image_comparison(self):
@@ -1798,9 +1798,9 @@ Backlight *GetBacklight() override { return backlight; }
         cancel.append(element('control', '取消安装', 1))
         self.assertIn('正在取消时出现冲突动作',
                       adjusted_scene_findings('35-cancel-pending', cancel, [cancel], 'six', touch=True))
-        remove = [element('control', '保留应用', 0), element('control', '确认移除', 1)]
+        remove = [element('control', '保留固件', 0), element('control', '确认移除', 1)]
         self.assertEqual(adjusted_scene_findings('41-remove-confirm', remove, [remove], 'one'),
-                         ['移除确认的初始焦点没有保护应用'])
+                         ['移除确认的初始焦点没有保护固件'])
 
     def test_replacement_state_accepts_reviewed_localized_short_offline_notice(self):
         row = ('card', [2, 42, 126, 60], 12, 0, 0, 'Xiaozhi AI')

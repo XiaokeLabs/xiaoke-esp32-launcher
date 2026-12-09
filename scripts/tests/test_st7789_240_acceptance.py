@@ -39,9 +39,9 @@ EXPECTED = {
     "Register device": ("123456", "返回"),
     "Registration checking with code": ("123456",),
     "Registration offline": ("未联网", "返回"),
-    "Remove": ("保留应用", "确认移除"),
+    "Remove": ("保留固件", "确认移除"),
     "Remove busy": ("移除", "请稍候"),
-    "Replace app in place": ("返回", "更新应用"),
+    "Replace app in place": ("返回", "更新固件"),
     "Installation binding changed": ("设备绑定已变更，请取消安装", "取消安装", "返回"),
     "Installation retry offline": ("未联网", "取消安装", "返回"),
     "Installation retry needs registration": ("未登记", "取消安装", "返回"),
@@ -49,17 +49,17 @@ EXPECTED = {
     "Installation paused": ("下载失败，请重试", "重试下载"),
     "Package verification failed": ("安装包校验失败", "重试下载"),
     "Package checksum mismatch": ("安装文件有误，请重新下载", "重试下载"),
-    "Installation needs space": ("选择清理应用", "返回"),
+    "Installation needs space": ("选择清理固件", "返回"),
     "Installed": ("已安装", "打开", "返回"),
     "Download": ("42%",),
     "Installing with Wi-Fi sharing": ("安装中", "共享网络名和密码", "取消安装", "返回"),
     "Verify package": ("100%",),
     "Prepare storage": ("0%",),
     "Storage unavailable": ("存储不可用",),
-    "Core update in progress": ("更新基座", "正在下载并校验", "取消安装", "返回"),
+    "Core update in progress": ("更新启动器", "正在下载并校验", "取消安装", "返回"),
     "Core update local verification": ("正在校验本地安装包", "取消安装", "返回"),
     "Core update verifying": ("42%", "正在校验本地安装包", "取消安装", "返回"),
-    "Core update paused": ("基座更新已暂停",),
+    "Core update paused": ("启动器更新已暂停",),
 }
 LOCALE = json.loads((ROOT / "i18n/locales/zh-CN.json").read_text())
 SHORT = {LOCALE["ui"][key]: value for key, value in LOCALE["ui_compact"].items()}
@@ -176,12 +176,12 @@ class St7789Acceptance(unittest.TestCase):
     def test_compact_core_update_keeps_stage_and_both_actions_visible(self):
         expected = {"Core update in progress": "下载校验",
                     "Core update power notice": "请保持供电",
-                    "Core update apps kept": "保留应用",
+                    "Core update apps kept": "保留固件",
                     "Core update pairing kept": "保留登记"}
         stages = {"Core update local verification": "校验",
                   "Core update preparing": "准备存储 0%",
                   "Core update verifying": "校验 42%",
-                  "Core update writing": "安装应用 100%"}
+                  "Core update writing": "安装固件 100%"}
         scenes = (*[scene + suffix for scene in expected for suffix in ("", " focus 0", " focus 1")], *stages)
         boards = (("esp32-s3-rgb-matrix", "light", 64, 64),
                   ("esp32-s3-rgb-matrix", "dark", 64, 64),
@@ -254,7 +254,7 @@ class St7789Acceptance(unittest.TestCase):
                 self.assertTrue(any(e.kind == "text" and e.text == "等待续装" for e in waiting))
                 self.assertTrue(any(e.kind == "title" and e.text == "安装中" for e in writing))
                 self.assertEqual(sum(e.kind == "text" and e.text == "安装中" for e in writing), 1)
-                self.assertTrue(any(e.kind == "text" and e.text == "安装应用" for e in writing))
+                self.assertTrue(any(e.kind == "text" and e.text == "安装固件" for e in writing))
                 self.assertEqual(sum(e.kind == "text" and e.text == "68%" for e in writing), 1)
                 self.assertFalse(any(e.kind == "text" and "%" in e.text for e in waiting))
                 if fixture == "normal":
@@ -336,7 +336,7 @@ class St7789Acceptance(unittest.TestCase):
             self.assertEqual({(element.left, element.right) for element in cards}, {(8, 232)})
             self.assertEqual([element.text for element in elements if element.kind == "page"], ["1/3"])
         if scene == "My apps offline":
-            offline, = (e for e in texts if e.text == "离线，可打开已安装应用")
+            offline, = (e for e in texts if e.text == "离线，可打开已安装固件")
             self.assertGreaterEqual(offline.top, 216)
         if scene == "App saved" or scene.startswith("App saved focus "):
             self.assertIn("已收藏", [e.text for e in texts])
@@ -415,7 +415,7 @@ class St7789Acceptance(unittest.TestCase):
             self.assertLessEqual(max(ink_tops) - min(ink_tops), 1)
             self.assertEqual(len(set(ink_bottoms)), 1)
         if scene.startswith("Core update in progress"):
-            self.assertNotIn("基座更新已暂停", all_labels)
+            self.assertNotIn("启动器更新已暂停", all_labels)
             self.assertFalse(any(label.endswith("%") for label in all_labels))
             ring, = (e for e in elements if e.kind == 'ring')
             self.assertEqual(ring.left + ring.right, WIDTH)
