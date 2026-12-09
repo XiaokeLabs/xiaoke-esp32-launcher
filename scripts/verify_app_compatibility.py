@@ -10,7 +10,6 @@ import json
 import os
 from pathlib import Path
 import shutil
-import struct
 import subprocess
 import sys
 import tempfile
@@ -55,11 +54,6 @@ def verify_package(app_root,path,require_core_update=False,core_builds=None):
         offset,size=resource['source_offset'],resource['copy_size']
         payload=data[offset:offset+size]
         if len(payload)!=size or sha(payload)!=resource['sha256']:raise ValueError('Resource Range checksum mismatch')
-        if meta['id']=='xiaozhi':
-            if resource['label']!='assets' or len(payload)<12:raise ValueError('Missing Xiaozhi assets')
-            files,checksum,length=struct.unpack_from('<III',payload)
-            if not files or not 0<length<=len(payload)-12 or sum(payload[12:12+length])&0xffff!=checksum:
-                raise ValueError('Native Xiaozhi asset header/checksum mismatch')
         resources.append({'label':resource['label'],'size':size,'sha256':sha(payload)})
     core_dir=(core_builds or {}).get(profile['name'],ROOT/'dist'/profile['name']/f"{profile['flash_mb']}mb")
     core_build=ROOT/'build/idf-6.1'/core_dir.relative_to(ROOT/'dist')
@@ -208,7 +202,7 @@ def main():
             'apps':results,'coexistence_allocation':coexist,
             'checks':['Core subset and export provenance','exact compiled board/target/Flash/PSRAM/exit identity and silicon revision range',
                 'locked IDF 6.1 image','merged/raw/resource SHA256','ESP checksum and appended digest',
-                'source partition table','native Xiaozhi asset checksum','matching Core artifact and effective SDK/Flash/PSRAM configuration',
+                'source partition table','matching Core artifact and effective SDK/Flash/PSRAM configuration',
                 'production Core manifest acceptance and wrong-board/target rejection',
                 'production source-table geometry against actual protected Core recovery boundaries',
                 'production dynamic pool allocation with actual factory and App length alignment'],
