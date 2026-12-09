@@ -1,0 +1,7 @@
+{
+  "touch_bus_helper": {
+    "header": "main/boards/waveshare/amoled_2_06_touch.h",
+    "include": "boards/waveshare/amoled_2_06_touch.h",
+    "function": "AddAmoled206Touch"
+  }
+}

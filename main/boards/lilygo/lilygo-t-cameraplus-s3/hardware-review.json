@@ -1,0 +1,14 @@
+{
+  "header_selectors": {
+    "main/boards/lilygo/t-cameraplus-s3/pin_config.h": [
+      "d2f4899eeaef8ad7cf68f1db0da03b2189ecdbe8fb5d8a4c1b35af49428fbfdc",
+      [
+        "T_CameraPlus_S3_V1_0_V1_1",
+        "T_CameraPlus_S3_V1_2"
+      ]
+    ]
+  },
+  "codec_headers": {
+    "Tcamerapluss3AudioCodec": "main/boards/lilygo/t-cameraplus-s3/tcamerapluss3_audio_codec.h"
+  }
+}

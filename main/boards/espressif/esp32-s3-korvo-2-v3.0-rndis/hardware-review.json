@@ -1,0 +1,35 @@
+{
+  "header_selectors": {
+    "main/boards/espressif/esp32-s3-korvo-2-v3.0-rndis/config.h": [
+      "350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2",
+      [
+        "LCD_TYPE_ILI9341_SERIAL"
+      ]
+    ]
+  },
+  "boot": {
+    "role": "adc-ladder-and-digital-boot-on-gpio5",
+    "shared_adc_gpio": 5,
+    "upstream_gpio": 5,
+    "upstream_steps": [
+      "boot_button_(BOOT_BUTTON_GPIO)",
+      "adc_cfg.adc_channel = ADC_CHANNEL_4;",
+      ".unit_id = ADC_UNIT_1,",
+      "new AdcButton(adc_cfg)"
+    ],
+    "core_steps": [
+      "AdcInput adc_{5};",
+      "adc_.ReadMillivolts(mv)",
+      "KorvoDisplayBoard(\""
+    ],
+    "headers": [
+      "main/boards/espressif/esp32-s3-korvo-2-v3.0/korvo_board.hpp"
+    ]
+  },
+  "display_methods": {
+    "LCD_TYPE_ILI9341_SERIAL": [
+      "InitializeIli9341Display",
+      "InitializeSt7789Display"
+    ]
+  }
+}

@@ -24,14 +24,13 @@ from verify_device_spec_coverage import COVERAGE, SPEC, attach_execution, spec_c
 from ui_frame_acceptance import check_elements
 from verify_upstream_board_hardware import (CODEC_HEADERS, UPSTREAM_COMPONENTS, UPSTREAM_SPI_DISPLAY,
                                            active_board_code, active_board_headers, active_variant_source,
-                                           attach_active_panel_reset, attach_documented_touch_bus, attach_esp_hi_backlight,
+                                           attach_active_panel_reset, attach_documented_touch_bus, board_review_module,
                                            attach_factory_orientation,
                                            attach_indirect_control_roles, attach_panel_initializers, attach_polled_touch_gpio, audio_checks,
                                            audio_gpio_arguments, board_directory_routes,
                                            compare_boot_route, compare_fields, compare_indirect_backlight, compare_indirect_boot,
-                                           compare_lilygo_shared_touch_irq, compare_vocat_audio,
-                                           compare_magiclick_display, compare_otto_wiring, compare_panel_owned_inversion,
-                                           compare_panel_probe_clock, compare_spotpear_touch,
+                                           compare_panel_owned_inversion,
+                                           compare_panel_probe_clock,
                                            compare_transposed_panel, panel_runtime_flags,
                                            disabled_kconfig_defaults, display_choices, effective_panel,
                                            epaper_transfer_values, exact_source_gaps, explicit_sdk_options,
@@ -40,6 +39,14 @@ from verify_upstream_board_hardware import (CODEC_HEADERS, UPSTREAM_COMPONENTS, 
                                            local_headers, matches_board_route, memory_checks, numeric_macros,
                                            panel_display_dimensions, panel_initializer_values, runtime_panel_gaps, touch_i2c_bus_values,
                                            upstream_inventory, variant_settings, verify_file_blobs)
+
+
+compare_lilygo_shared_touch_irq = board_review_module('lilygo/t-display-s3-pro-mvsrlora').compare_lilygo_shared_touch_irq
+compare_magiclick_display = board_review_module('magiclick/2p5').compare_magiclick_display
+compare_otto_wiring = board_review_module('otto-robot').compare_otto_wiring
+compare_spotpear_touch = board_review_module('spotpear/sp-esp32-s3-1.54-muma').compare_spotpear_touch
+compare_vocat_audio = board_review_module('espressif/esp-vocat').compare_vocat_audio
+esp_hi_review = board_review_module('espressif/esp-hi')
 
 
 class DesignBaselineTests(unittest.TestCase):
@@ -832,16 +839,15 @@ esp_lcd_new_panel_io_spi(QSPI, &io, &handle);
         source = b'#if CONFIG_PANEL_A\n#define PANEL_A\n#else\n#define PANEL_B\n#endif\n'
         source += b'#ifdef PANEL_A\n#define LCD_WIDTH 240\n#endif\n#ifdef PANEL_B\n#define LCD_WIDTH 320\n#endif\n'
         private = {path: (hashlib.sha256(source).hexdigest(), ('PANEL_A', 'PANEL_B'))}
-        with patch('verify_upstream_board_hardware.PRIVATE_PANEL_SELECTORS', private):
-            for choose_a, width in ((True, 240), (False, 320)):
-                headers, selectors = active_board_headers({path: source}, 'main/boards/test/',
-                                                           {'CONFIG_PANEL_A': choose_a})
-                self.assertEqual(selectors, {'PANEL_A': choose_a, 'PANEL_B': not choose_a})
-                self.assertEqual(numeric_macros(headers[path])['LCD_WIDTH'], {width})
-            for files in ({path: source + b'\n'}, {path: source, 'main/CMakeLists.txt': b'add_definitions(-DPANEL_B)'}):
-                headers, selectors = active_board_headers(files, 'main/boards/test/', {'CONFIG_PANEL_A': True})
-                self.assertFalse(selectors)
-                self.assertEqual(numeric_macros(headers[path])['LCD_WIDTH'], {240, 320})
+        for choose_a, width in ((True, 240), (False, 320)):
+            headers, selectors = active_board_headers({path: source}, 'main/boards/test/',
+                                                       {'CONFIG_PANEL_A': choose_a}, private)
+            self.assertEqual(selectors, {'PANEL_A': choose_a, 'PANEL_B': not choose_a})
+            self.assertEqual(numeric_macros(headers[path])['LCD_WIDTH'], {width})
+        for files in ({path: source + b'\n'}, {path: source, 'main/CMakeLists.txt': b'add_definitions(-DPANEL_B)'}):
+            headers, selectors = active_board_headers(files, 'main/boards/test/', {'CONFIG_PANEL_A': True}, private)
+            self.assertFalse(selectors)
+            self.assertEqual(numeric_macros(headers[path])['LCD_WIDTH'], {240, 320})
 
     def test_panel_clock_follows_st7701_vendor_config_and_repeated_spi_io(self):
         source = b"""
@@ -935,10 +941,11 @@ codec = new Codec(storage, 0x25);
 '''
         settings = {'CONFIG_BOARD_TYPE_TEST': True}
         selector = {'LCD_TYPE_ILI9341_SERIAL': True}
-        self.assertNotIn(b'run_st7789', active_board_code(source, settings, selector))
-        self.assertIn(b'run_st7789', active_board_code(source, settings, {}))
+        methods = {'LCD_TYPE_ILI9341_SERIAL': ('InitializeIli9341Display', 'InitializeSt7789Display')}
+        self.assertNotIn(b'run_st7789', active_board_code(source, settings, selector, methods))
+        self.assertIn(b'run_st7789', active_board_code(source, settings, {}, methods))
         reused = source + b'void secondary() { InitializeSt7789Display(); }'
-        self.assertIn(b'run_st7789', active_board_code(reused, settings, selector))
+        self.assertIn(b'run_st7789', active_board_code(reused, settings, selector, methods))
 
     def test_documented_touch_requires_both_pins_and_distinguishes_a_wrong_gpio(self):
         sda = '| IO38 | I2C SDA | 音频+触摸共用 |'
@@ -1237,15 +1244,15 @@ endmenu
             contents = {'devices.yaml': b'devices', 'peripherals.yaml': b'peripherals', 'setup.c': b'setup'}
             proof = {'files': [{'file': name, 'sha256': hashlib.sha256(content).hexdigest()}
                                for name, content in contents.items()]}
-            with patch('verify_upstream_board_hardware.ESP_HI_BOARD_MANAGER', proof):
+            with patch.object(esp_hi_review, 'ESP_HI_BOARD_MANAGER', proof):
                 check = {'field': 'panel.backlight', 'core': -1, 'status': 'unresolved'}
-                attach_esp_hi_backlight([*identity, check], root)
+                esp_hi_review.attach_esp_hi_backlight([*identity, check], root)
                 self.assertEqual(check['status'], 'unresolved')
                 for name, content in contents.items():
                     (root / name).write_bytes(content)
-                attach_esp_hi_backlight([*identity[:-1], check], root)
+                esp_hi_review.attach_esp_hi_backlight([*identity[:-1], check], root)
                 self.assertEqual(check['status'], 'unresolved')
-                attach_esp_hi_backlight([*identity, check], root)
+                esp_hi_review.attach_esp_hi_backlight([*identity, check], root)
                 self.assertEqual(check['status'], 'runtime-match')
 
     def test_adc_ladder_cannot_hide_an_active_upstream_boot(self):
@@ -1254,7 +1261,7 @@ endmenu
         for prefix, status in ((b'', 'unused-gpio-option'), (b'Button boot(BOOT_BUTTON_GPIO);', 'unresolved')):
             row = {'field': 'input.boot', 'status': 'unresolved', 'upstream_candidates': [-1],
                    'symbols': ['BOOT_BUTTON_GPIO']}
-            compare_indirect_boot([row], 'folotoy/ai-passport', [('board.cc', prefix + code)], core, ['core.cc'])
+            compare_indirect_boot([row], json.loads((ROOT / 'main/boards/folotoy/ai-passport/hardware-review.json').read_text())['boot'], [('board.cc', prefix + code)], core, ['core.cc'])
             self.assertEqual(row['status'], status)
 
     def test_vocat_compares_both_revisions_against_the_codec_argument(self):

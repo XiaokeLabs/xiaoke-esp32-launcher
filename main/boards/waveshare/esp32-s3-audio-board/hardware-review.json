@@ -1,0 +1,18 @@
+{
+  "lvgl_orientation": true,
+  "header_selectors": {
+    "main/boards/waveshare/esp32-s3-audio-board/config.h": [
+      "ca48ec52964ee3611d414af14e9889a5b179a13c94a093e163c2f7dd0487fdb7",
+      [
+        "LCD_TYPE_JD9853_SERIAL",
+        "LCD_TYPE_ST7789_SERIAL"
+      ]
+    ]
+  },
+  "display_methods": {
+    "LCD_TYPE_JD9853_SERIAL": [
+      "InitializeJd9853Display",
+      "InitializeSt7789Display"
+    ]
+  }
+}

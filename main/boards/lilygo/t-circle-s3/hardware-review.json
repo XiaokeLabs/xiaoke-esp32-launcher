@@ -1,0 +1,5 @@
+{
+  "codec_headers": {
+    "Tcircles3AudioCodec": "main/boards/lilygo/t-circle-s3/tcircles3_audio_codec.h"
+  }
+}

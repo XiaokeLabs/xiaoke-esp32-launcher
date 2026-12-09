@@ -1,0 +1,15 @@
+{
+  "header_selectors": {
+    "main/boards/chd/chd-esp32s3-box/config.h": [
+      "1500c7c6dae73a4ac62806c6d102ff15aaf2b1fab673938862a67931ad92a310",
+      [
+        "USE_LCD_2_8",
+        "USE_LCD_3_5",
+        "USE_LCD_3_5_TFT",
+        "USE_LCD_ST7789_320X240_2_8",
+        "USE_LCD_ST7796_480X320_3_5",
+        "USE_LCD_ST7796_480X320_3_5_TFT"
+      ]
+    ]
+  }
+}

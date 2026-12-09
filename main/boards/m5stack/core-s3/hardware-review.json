@@ -1,0 +1,28 @@
+{
+  "touch_schematic": {
+    "file": "m5stack-core-s3-schematic.pdf",
+    "sha256": "58a15454eccb11d2668e1a9a3ad85943b9a58b104c5f1ed137b790192ec27c04",
+    "source": "https://m5stack-doc.oss-cn-shenzhen.aliyuncs.com/490/Sch_M5_CoreS3_v1.0.pdf",
+    "drawing_sections": [
+      "CTP1 M5_TOUCH_8P",
+      "I2C_SYS_SDA/SCL",
+      "AW9523B"
+    ],
+    "indirect_nets": {
+      "interrupt": "AW9523B P1.2",
+      "reset": "AW9523B P0.0"
+    },
+    "pins": {
+      "sda": 12,
+      "scl": 11,
+      "interrupt": -1,
+      "reset": -1
+    }
+  },
+  "expander_audio": {
+    "include": "hardware.hpp",
+    "header": "main/boards/m5stack/core-s3/hardware.hpp",
+    "codec": "main/boards/m5stack/core-s3/cores3_audio_codec.cc",
+    "adapter": "m5stack/core-s3"
+  }
+}
