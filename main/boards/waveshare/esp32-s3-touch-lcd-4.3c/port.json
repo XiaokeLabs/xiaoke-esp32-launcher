@@ -1,0 +1,149 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-touch-lcd-4.3c",
+  "variants": [
+    "esp32-s3-touch-lcd-4.3c"
+  ],
+  "target": "esp32s3",
+  "display": "rgb565",
+  "display_config": {
+    "width": 800,
+    "height": 480,
+    "clock_hz": 16000000,
+    "hsync": 46,
+    "vsync": 3,
+    "de": 5,
+    "pclk": 7,
+    "data": [
+      14,
+      38,
+      18,
+      17,
+      10,
+      39,
+      0,
+      45,
+      48,
+      47,
+      21,
+      1,
+      2,
+      42,
+      41,
+      40
+    ],
+    "hsync_pulse_width": 4,
+    "hsync_back_porch": 4,
+    "hsync_front_porch": 8,
+    "vsync_pulse_width": 4,
+    "vsync_back_porch": 4,
+    "vsync_front_porch": 8,
+    "pclk_active_neg": true,
+    "bounce_rows": 10,
+    "framebuffers": 2
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "rgb565",
+    "width": 800,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch",
+    "exit_gpio": -1,
+    "exit_method": "touch-hold-3s",
+    "navigation": [
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander": "CH32V003 @0x24",
+    "output_mask": 14,
+    "levels": 6,
+    "amplifier": "disabled",
+    "backlight": "inverted PWM",
+    "power_verified": false
+  },
+  "touch": {
+    "driver": "gt911",
+    "sda": 8,
+    "scl": 9,
+    "reset": "CH32V003 bit1",
+    "interrupt": -1,
+    "address_select_gpio": 4,
+    "address": 93,
+    "width": 800,
+    "height": 480,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-touch-lcd-4.3c": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 9,
+        "mclk": 6,
+        "bclk": 44,
+        "ws": 16,
+        "dout": 15,
+        "din": 43,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "esp32-s3-touch-lcd-4.3c": [
+        [
+          8,
+          9,
+          36,
+          3,
+          8,
+          8,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

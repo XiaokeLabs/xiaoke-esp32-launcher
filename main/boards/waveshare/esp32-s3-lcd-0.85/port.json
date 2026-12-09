@@ -1,0 +1,119 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-lcd-0.85",
+  "variants": [
+    "esp32-s3-lcd-0.85"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "esp32-s3-lcd-0.85",
+    "width": 128,
+    "height": 128,
+    "mosi": 39,
+    "sclk": 38,
+    "cs": 21,
+    "dc": 45,
+    "reset": 40,
+    "backlight": 46,
+    "spi_mode": 3,
+    "clock_hz": 40000000,
+    "offset_x": 2,
+    "offset_y": 1,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 5,
+    "up": 4,
+    "down": 0
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "oct"
+  },
+  "input_review": "native physical controls",
+  "power_outputs": [
+    {
+      "pin": 2,
+      "high": true
+    }
+  ],
+  "screen": {
+    "driver": "st7789",
+    "width": 128,
+    "height": 128,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      {
+        "pin": 2,
+        "high": true
+      }
+    ],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "esp32-s3-lcd-0.85": {
+      "width": 128,
+      "height": 128
+    }
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-lcd-0.85": {
+        "codec": "Es8311",
+        "sda": 42,
+        "scl": 41,
+        "mclk": 8,
+        "bclk": 9,
+        "ws": 10,
+        "dout": 12,
+        "din": 11,
+        "pa": 7,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "origin": "pinned local component cache",
+  "component_manifest": "dependencies:\n  esp_lcd_touch:\n    public: true\n    version: ^1.2.0\n  idf: '>=5.2'\ndescription: ESP LCD Touch GT1151 - touch controller GT1151\nrepository: git://github.com/espressif/esp-bsp.git\nrepository_info:\n  commit_sha: 684b63a9e3dc7ba7445a031d9e598fea2457f664\n  path: components/lcd_touch/esp_lcd_touch_gt1151\nurl: https://github.com/espressif/esp-bsp/tree/master/components/lcd_touch/esp_lcd_touch_gt1151\nversion: 1.1.1\n",
+  "sha256": {
+    "CMakeLists.txt": "91c434d4c50c0c621250e89de42ffc631386fad08773c18ab713411665b3bce9",
+    "idf_component.yml": "697d1639525e49db709c84604b6f05c4f17ea829e682887e656b6b3a871df781",
+    "README.md": "dec1653e1d70fd05d8c67be2c20904c160e404743376cc485ca37bfe3603517f",
+    "CHECKSUMS.json": "c38393c5aca8fa26ddaa6455d33cc7f55f2d3027797800fb539794097eb01127",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "esp_lcd_touch_gt1151.c": "2998453224e17ce5eaa61a868ae675810fb904f6eb8e14289c7b01401f95e169",
+    ".component_hash": "6320da9308f99182384cb9e5abd736723d6ef97c71955c45067c79bbae0e8865",
+    "include/esp_lcd_touch_gt1151.h": "6fcf09a2815d40db48ce8e151afe91fdb492af33499c8bf4ae1b2fa33b6dcc36"
+  },
+  "local_changes": [
+    "Static IDF6 driver dependencies in CMake"
+  ]
+}

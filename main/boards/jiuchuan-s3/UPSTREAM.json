@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/78/xiaozhi-esp32/tree/a78ca19d5bc9a12ee0853b9f509530276d36aa03/main/boards/jiuchuan-s3",
+  "license": "MIT; GC9309NA files additionally carry Apache-2.0 notices",
+  "files": {
+    "esp_lcd_panel_gc9301.c": "355c9baf61a7b3024d7e35141925699f4351cef2355fdf3ef8584e21a3eccddb",
+    "esp_lcd_panel_gc9301.h": "b025672d76ef1971e40b7c0702727d9a7953ee2d1cef8564e834c2d7adeb99ed"
+  },
+  "modifications": "GC9309NA header uses current public esp_lcd_panel_vendor.h"
+}

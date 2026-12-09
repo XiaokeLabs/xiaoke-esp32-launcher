@@ -1,0 +1,104 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-epaper-1.54",
+  "variants": [
+    "esp32-s3-epaper-1.54-v1"
+  ],
+  "target": "esp32s3",
+  "display": "ssd1681",
+  "display_config": {
+    "type": "esp32-s3-epaper-1.54-v1",
+    "width": 200,
+    "height": 200,
+    "clock_hz": 40000000,
+    "mosi": 13,
+    "clock": 12,
+    "cs": 11,
+    "dc": 10,
+    "reset": 9,
+    "busy": 8
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 4,
+    "psram": "quad",
+    "source": "pinned exact build override and upstream Kconfig PSRAM defaults"
+  },
+  "screen": {
+    "driver": "ssd1681",
+    "width": 200,
+    "height": 200,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false,
+    "physical_width": 200,
+    "physical_height": 200,
+    "monochrome": true
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "expander": null,
+    "audio_enabled": false,
+    "flash_revision": "v1"
+  },
+  "power_outputs": [],
+  "refresh": {
+    "mode": "full-frame cache with native partial waveform",
+    "unchanged_frames_skipped": true,
+    "periodic_full_after_partial_updates": 12,
+    "busy_timeout_ms": 10000
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-epaper-1.54-v1": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 14,
+        "bclk": 15,
+        "ws": 38,
+        "dout": 45,
+        "din": 16,
+        "pa": 46,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false,
+        "rail_pin": 42,
+        "rail_active_high": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

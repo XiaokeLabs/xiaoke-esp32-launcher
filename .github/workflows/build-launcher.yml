@@ -1,0 +1,66 @@
+name: Build Launcher firmware
+
+on:
+  workflow_dispatch:
+    inputs:
+      board:
+        description: Exact board code from scripts/build_board.py --list
+        required: true
+        type: string
+      language:
+        description: Firmware language
+        required: true
+        type: string
+        default: en
+      theme:
+        description: Select light or dark for color displays, and mono for monochrome displays
+        required: true
+        type: choice
+        options: [light, dark, mono]
+        default: light
+
+permissions:
+  contents: read
+
+jobs:
+  firmware:
+    runs-on: ubuntu-latest
+    container: espressif/idf:release-v6.1
+    env:
+      BOARD: ${{ inputs.board }}
+      LANGUAGE: ${{ inputs.language }}
+      THEME: ${{ inputs.theme }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Build the selected board and verify its packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          read -r sdk_commit target < <(python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          lock = json.loads(Path('contracts/sdk-lock.json').read_text())
+          catalog = json.loads(Path('catalog/base-boards.json').read_text())
+          board = next((row for row in catalog['variants'] if row['name'] == os.environ['BOARD']), None)
+          if board is None or not board.get('sdk_compatible'):
+              raise SystemExit('Unknown or non-buildable board code')
+          print(lock['commit'], board['target'])
+          PY
+          )
+          git -C "$IDF_PATH" fetch origin "$sdk_commit"
+          git -C "$IDF_PATH" checkout --detach "$sdk_commit"
+          git -C "$IDF_PATH" submodule update --init --recursive
+          "$IDF_PATH/install.sh" "$target"
+          . "$IDF_PATH/export.sh"
+          python3 scripts/validate_base_board_matrix.py
+          python3 scripts/build_ui_matrix.py "$BOARD" --language "$LANGUAGE" --theme "$THEME" --output dist/launcher
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: launcher-${{ inputs.board }}-${{ inputs.language }}-${{ inputs.theme }}
+          path: dist/launcher/
+          if-no-files-found: error
+          retention-days: 7

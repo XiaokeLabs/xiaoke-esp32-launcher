@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/78/xiaozhi-esp32/tree/a78ca19d5bc9a12ee0853b9f509530276d36aa03/main/boards/lilygo/t-circle-s3",
+  "license": "MIT",
+  "files": {
+    "LICENSE": "0a5a839033bfe18fe75d32b50d9d028912cf876f69ef59c2791aeb2971335d05",
+    "esp_lcd_gc9d01n.c": "e7e053f142fe2d11a531317357a4f7def542c59fc2e1c3ba701d82ec22e43d92",
+    "include/esp_lcd_gc9d01n.h": "40f637007de6d04cb3f8cff1f2b17e2274230186fb6aa5874929fed9b1096772"
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "alientek/atk-dnesp32s3-box3",
+  "variants": [
+    "atk-dnesp32s3-box3"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "atk-dnesp32s3-box3",
+    "width": 320,
+    "height": 240,
+    "mosi": 16,
+    "sclk": 15,
+    "cs": 47,
+    "dc": 48,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 60000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "direct_confirm": true
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 320,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "expander-and-gpio-buttons",
+    "exit_gpio": 0,
+    "navigation": [
+      "expander-keys",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false,
+    "labels": {
+      "confirm": "BOOT",
+      "back": "BOOT",
+      "previous": "K1",
+      "next": "K2"
+    }
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "expander": "native BSP tca95xx_16bit @0x59 (board header calls it AW9523B)",
+    "register_map": "input 0/1, output 2/3, direction 6/7; verified native component",
+    "i2c_sda": 3,
+    "i2c_scl": 2,
+    "outputs": "3V3 hold/ADC select/VBAT high; LCD BL low; PA/camera rails low",
+    "keys": "K1 bit0 active low; K2 bit1 active high"
+  },
+  "voice": {
+    "profiles": {
+      "atk-dnesp32s3-box3": {
+        "codec": "Es8311",
+        "sda": 3,
+        "scl": 2,
+        "mclk": 21,
+        "bclk": 38,
+        "ws": 39,
+        "dout": 40,
+        "din": 41,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "atk-dnesp32s3-box3": [
+        [
+          3,
+          2,
+          89,
+          3,
+          32,
+          32,
+          0,
+          false
+        ],
+        [
+          3,
+          2,
+          89,
+          2,
+          32,
+          32,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

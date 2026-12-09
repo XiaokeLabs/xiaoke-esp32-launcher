@@ -1,0 +1,41 @@
+{
+  "name": "XiaoKe ASCII 5x7",
+  "license": "BSD-2-Clause",
+  "upstream": "https://github.com/adafruit/Adafruit-GFX-Library",
+  "upstream_commit": "a2995f7efa8d6e44d8c1bb738d7917d5211f2a61",
+  "source_path": "src/glcdfont.c",
+  "source_url": "https://github.com/adafruit/Adafruit-GFX-Library/blob/a2995f7efa8d6e44d8c1bb738d7917d5211f2a61/src/glcdfont.c",
+  "source_git_blob": "535da3a396867b55e88dcee7c806ec83f43bd9f3",
+  "source_sha256": "bd6d60ecb9cc350a83f209d7c62de2fe5f6ce3402d5598cde2988b5b44e83e02",
+  "source_snapshot": "upstream/adafruit-glcdfont.c.txt",
+  "license_file": "../../../licenses/Adafruit-GFX-BSD.txt",
+  "license_git_blob": "7492e93a134119acae08098a6f7fe1e81d1b3122",
+  "license_sha256": "3e7bede50526352926c2283e640f2823d9f9f2165d1852044c4fb1bbac283106",
+  "readme_notice": "../../../licenses/Adafruit-GFX-README.md",
+  "size": [
+    5,
+    7
+  ],
+  "advance_px": 6,
+  "line_height_px": 8,
+  "ranges": [
+    [
+      32,
+      126
+    ]
+  ],
+  "layout": "five column bytes per glyph; bit0 is top row",
+  "transformation": {
+    "ascii_subset_only": true,
+    "move_up_one_pixel_without_losing_ink": [
+      44,
+      103,
+      112,
+      113,
+      121
+    ],
+    "reason": "The source top row of these eight-row glyphs is empty; moving up preserves every ink pixel inside the existing seven-row cell."
+  },
+  "bitmap_bytes": 475,
+  "bitmap_sha256": "5acc67f2da4bea775cb175ed5b35d4d27b1ba56b7d155591f96362fbf20f3585"
+}

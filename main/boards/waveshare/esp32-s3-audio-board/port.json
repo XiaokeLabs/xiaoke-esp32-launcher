@@ -1,0 +1,130 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-audio-board",
+  "variants": [
+    "esp32-s3-audio-board"
+  ],
+  "target": "esp32s3",
+  "display": "jd9853",
+  "display_config": {
+    "type": "esp32-s3-audio-board",
+    "width": 320,
+    "height": 172,
+    "mosi": 9,
+    "sclk": 4,
+    "cs": 3,
+    "dc": 7,
+    "reset": -1,
+    "backlight": 5,
+    "spi_mode": 0,
+    "clock_hz": 20000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": true,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults and exact variant overrides"
+  },
+  "screen": {
+    "driver": "jd9853",
+    "width": 320,
+    "height": 172,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander": "TCA9555 @0x20",
+    "sda": 11,
+    "scl": 10,
+    "display_reset_bits": [
+      0,
+      1
+    ],
+    "reset_high_low_high_ms": 10,
+    "amplifier_bit": 8,
+    "amplifier_enabled": false,
+    "camera_reset_bit": 5,
+    "camera_powerdown_bit": 6,
+    "camera_enabled": false,
+    "power_verified": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-audio-board": {
+        "codec": "Es8311",
+        "sda": 11,
+        "scl": 10,
+        "mclk": 12,
+        "bclk": 13,
+        "ws": 14,
+        "dout": 16,
+        "din": 15,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "esp32-s3-audio-board": [
+        [
+          11,
+          10,
+          32,
+          3,
+          1,
+          1,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "path": "components/iot_eth",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "original_sha256": {
+    "CMakeLists.txt": "545c90b919e5f2d4ba526df72d09e254049625c8bed96c34eb69788a9c4a0218",
+    "iot_eth_netif_glue.c": "5e493a2d5e40f73aa64bf6479dfa4e5293194f8704da966106a30fbaa2dbd80d",
+    "CHANGELOG.md": "c4429d877a3e5c166719b1fe2b1139794bc1e10a220e6b69fef2e5428f435228",
+    "idf_component.yml": "ad1fbdabe0c089d55f47d7754f1a19016879b56cf91f92c8f30ba2434e69f10d",
+    "README.md": "c29eb79a3e3c85cdf1845cb28fd2d3c198dbeaaf176d43935a08ff92ee016bcb",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "iot_eth.c": "04e0a66558e2a56809bc1d62764faee6e14762b45dbae1c468b2ac9227dc7e58",
+    "interface/iot_eth_interface.h": "c4635c6f4df34a301b60cb7dbd7ca974bbd4693f4532c8b49808c115b05dcd05",
+    "include/iot_eth_types.h": "7d0da0859ce9c4ece78db270b717b2e4f277ba8b86c3c574bb26abf9c8fc6427",
+    "include/iot_eth.h": "b648a0588321a264f069b9fa44b7a3b8e9b67f3679654795c25be3a53ace8c4c",
+    "include/iot_eth_netif_glue.h": "2ceb49686310f33811c437d910184de0f4109dcda5586a12b5c2cb893268df90",
+    "test_apps/CMakeLists.txt": "d8da41dea52111274d13c36ec7e3417b68e9c698721e8d24f7c1dccc14b17f14",
+    "test_apps/sdkconfig.ci.ipv6": "9bb1ac77f4319a30169c4abe3a5ad2098b5848222ced8cbfab4b1ca8c95e0d08",
+    "test_apps/sdkconfig.defaults": "b3f9660085595b907f7411e205468220c2dfb867de4de5d7fb3cbb406651dcab",
+    "test_apps/main/CMakeLists.txt": "4657689f30e62f1fca69e15973f75ab31d10f07667998c9161913148b75b4f11",
+    "test_apps/main/test_main.h": "02500d791142e6fcebf9adf6971bdce48551ee60173bf513f43f9193c1dfdf32",
+    "test_apps/main/test_iot_eth.c": "9f30091670cb9b75632996c76b0987396012e5f410757ce745dae4e729a7ba5f"
+  },
+  "local_changes": [
+    "Discover components only through the selected board; use explicit native dependency graph and pinned version macros instead of cmake_utilities."
+  ]
+}

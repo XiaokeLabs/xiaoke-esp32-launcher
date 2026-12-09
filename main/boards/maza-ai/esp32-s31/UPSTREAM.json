@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "display/epd_display/epd_display_2_9.cc": "0643436c423e80db8dcd6223b8abc9b723e403ed838c1eead42d431bacdff7a8",
+    "display/epd_display/epd_display.cc": "8de1379f0191125243913015ced12b4167b1dc38ba8d4e300e94c344b47981f2",
+    "boards/maza-ai/esp32-s31/config.h": "89281d24f80455895fe5edefc36659fc1684c59678acbf1f03da5e5478e727db",
+    "boards/maza-ai/esp32-s31/maza_ai_esp32_s31.cc": "521a847bc592356bd083feec2800e4ce6a57d0eac5583f041bbd8380af15bede"
+  },
+  "local_changes": [
+    "Base-only SPI3 transport with shared electronic-paper driver; no LVGL, audio or chat",
+    "bounded BUSY wait, native frame cursor, identical-frame cache",
+    "landscape rotation and bounded native waveforms"
+  ]
+}

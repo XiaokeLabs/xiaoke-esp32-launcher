@@ -1,0 +1,146 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "magiclick/2p5",
+  "variants": [
+    "magiclick-2p5"
+  ],
+  "target": "esp32s3",
+  "display": "gc9107-or-st7735",
+  "display_config": {
+    "type": "magiclick-2p5",
+    "width": 128,
+    "height": 128,
+    "mosi": 16,
+    "sclk": 15,
+    "cs": 14,
+    "dc": 18,
+    "reset": 17,
+    "backlight": 13,
+    "spi_mode": 0,
+    "clock_hz": 20000000,
+    "offset_x": 2,
+    "offset_y": 3,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": true,
+    "action": 21,
+    "up": 0,
+    "down": 47
+  },
+  "power_outputs": [
+    [
+      40,
+      false
+    ],
+    [
+      4,
+      false
+    ],
+    [
+      39,
+      true
+    ]
+  ],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9107-or-st7735",
+    "width": 128,
+    "height": 128,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 21,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      [
+        40,
+        false
+      ],
+      [
+        4,
+        false
+      ],
+      [
+        39,
+        true
+      ]
+    ],
+    "power_verified": false
+  },
+  "hardware_detection": {
+    "gpio": 3,
+    "adc_unit": 1,
+    "adc_channel": 2,
+    "samples": 10,
+    "bit_width": 12,
+    "attenuation_db": 12,
+    "gc9107": "int(mean_raw * 3300 / 4095) < 100",
+    "fallback": "st7735",
+    "gc9107_config": {
+      "offset_x": 0,
+      "offset_y": 0,
+      "mirror_x": false,
+      "mirror_y": false,
+      "invert": false,
+      "bgr": false
+    }
+  },
+  "voice": {
+    "profiles": {
+      "magiclick-2p5": {
+        "codec": "Es8311",
+        "sda": 5,
+        "scl": 6,
+        "mclk": 8,
+        "bclk": 9,
+        "ws": 11,
+        "dout": 12,
+        "din": 10,
+        "pa": 4,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

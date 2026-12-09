@@ -1,0 +1,12 @@
+{
+  "source": "https://github.com/espressif/esp-bsp/tree/master/components/lcd_touch/esp_lcd_touch_gt911",
+  "version": "1.2.1",
+  "origin": "pinned local upstream component cache",
+  "modifications": "GT911 address-selection GPIO errors use the constructor cleanup path instead of leaking the allocated touch object",
+  "sha256": {
+    "CMakeLists.txt": "c1916f3bfc71badab403a7796fc68103a7c122461b7301d64378a1a0b58470d8",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "esp_lcd_touch_gt911.c": "88df5ff1d707006f44ea11a78caa64fdf8fb51c20fe3fb7d64da200ca2a7a9db",
+    "include/esp_lcd_touch_gt911.h": "889d18140db01722510b3c1c3c0ffeb323b50fa1e3fb186588630c6e7da5caba"
+  }
+}

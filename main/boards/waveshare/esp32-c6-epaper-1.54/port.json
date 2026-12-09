@@ -1,0 +1,126 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-c6-epaper-1.54",
+  "variants": [
+    "esp32-c6-epaper-1.54"
+  ],
+  "target": "esp32c6",
+  "display": "ssd1681",
+  "display_config": {
+    "type": "esp32-c6-epaper-1.54",
+    "width": 200,
+    "height": 200,
+    "clock_hz": 40000000,
+    "mosi": 5,
+    "clock": 6,
+    "cs": 7,
+    "dc": 15,
+    "reset": 11,
+    "busy": 10
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "none",
+    "source": "pinned exact build override and upstream Kconfig PSRAM defaults"
+  },
+  "screen": {
+    "driver": "ssd1681",
+    "width": 200,
+    "height": 200,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": false,
+    "physical_width": 200,
+    "physical_height": 200,
+    "monochrome": true
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 9,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "expander": "TCA9554 @0x20",
+    "audio_enabled": false,
+    "flash_revision": "1.54"
+  },
+  "power_outputs": [],
+  "refresh": {
+    "mode": "full-frame cache with native partial waveform",
+    "unchanged_frames_skipped": true,
+    "periodic_full_after_partial_updates": 12,
+    "busy_timeout_ms": 10000
+  },
+  "voice": {
+    "profiles": {
+      "esp32-c6-epaper-1.54": {
+        "codec": "Es8311",
+        "sda": 18,
+        "scl": 8,
+        "mclk": 19,
+        "bclk": 21,
+        "ws": 22,
+        "dout": 23,
+        "din": 20,
+        "pa": -1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "esp32-c6-epaper-1.54": [
+        [
+          18,
+          8,
+          32,
+          1,
+          2,
+          2,
+          0,
+          false
+        ],
+        [
+          18,
+          8,
+          32,
+          1,
+          8,
+          8,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

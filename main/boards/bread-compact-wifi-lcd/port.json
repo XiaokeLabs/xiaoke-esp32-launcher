@@ -1,0 +1,68 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "bread-compact-wifi-lcd",
+  "variants": [
+    "bread-compact-wifi-lcd"
+  ],
+  "target": "esp32s3",
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 320,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "bread-compact-wifi-lcd": {
+      "width": 240,
+      "height": 320
+    }
+  },
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream ESP32-S3 defaults"
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-c6-touch-amoled-1.43",
+  "variants": [
+    "esp32-c6-touch-amoled-1.43"
+  ],
+  "target": "esp32c6",
+  "display": "sh8601",
+  "display_config": {
+    "type": "esp32-c6-touch-amoled-1.43",
+    "width": 466,
+    "height": 466,
+    "mosi": 4,
+    "sclk": 11,
+    "cs": 10,
+    "dc": -1,
+    "reset": 3,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 6,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "apply_inversion": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 9,
+    "up": -1,
+    "down": -1,
+    "back": 2,
+    "vendor_config": "__vendor",
+    "quad_mode": true,
+    "data1": 5,
+    "data2": 6,
+    "data3": 7,
+    "apply_orientation": false
+  },
+  "touch": {
+    "sda": 18,
+    "scl": 8,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 466,
+    "y_max": 466,
+    "address": 56,
+    "command_bits": 8,
+    "clock_hz": 300000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "none",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "sh8601",
+    "width": 466,
+    "height": 466,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 9,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-c6-touch-amoled-1.43": {
+        "codec": "Es8311",
+        "sda": 18,
+        "scl": 8,
+        "mclk": 19,
+        "bclk": 21,
+        "ws": 22,
+        "dout": 23,
+        "din": 20,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

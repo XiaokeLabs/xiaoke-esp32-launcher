@@ -1,0 +1,3788 @@
+{
+  "schema_version": 1,
+  "source_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "boards": {
+    "bread-compact-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-wifi/config.h",
+          "sha256": "d75a03b0da3c56659a77ae5d087d815ee5f718903a88f944cabca978535944a0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-wifi-128x64": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-wifi/config.h",
+          "sha256": "d75a03b0da3c56659a77ae5d087d815ee5f718903a88f944cabca978535944a0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-wifi-lcd": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-wifi-lcd/config.h",
+          "sha256": "e7e491b1468b6cff68ed15919f5d13df0c028b047e6f64185ca6bce07cd37c10"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-esp32-lcd": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-esp32-lcd/config.h",
+          "sha256": "8a531047815130a83d128f189313c97f34d134d27ff7ae1596a364752dccae28"
+        }
+      ],
+      "back_direction": -1,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "bread-compact-wifi-s3cam": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-wifi-s3cam/config.h",
+          "sha256": "ef09c393e8745893c822c74c5776baf250e98cbcdb882f988aeea1aef1677e80"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "chd-esp32s3-eye": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/chd/chd-esp32s3-eye/config.h",
+          "sha256": "32d11b453a46467f6f4eaa612a934a264cf678cdf9a24963689080fe40d266a9"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "chd-esp32s3-box": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/chd/chd-esp32s3-box/config.h",
+          "sha256": "1500c7c6dae73a4ac62806c6d102ff15aaf2b1fab673938862a67931ad92a310"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": true,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "du-chatx": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/du-chatx/config.h",
+          "sha256": "cbfc5bac81ed067903a90600b39b123c092d6bded2983998c9e208628f093371"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-sparkbot": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp-sparkbot/config.h",
+          "sha256": "2047ac5480043e762bbfc4ba0ac6c4ebb9e75ff29e41b030b504abed891ebeb0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-box": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-box/config.h",
+          "sha256": "c940f8e48ed29cb864aae6a3f7667f1627bc740add193b900d313e042ae6cba6"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-box-3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-box-3/config.h",
+          "sha256": "faa255bdcf3a34cee4ecb92bae78ddb713043df42f673ce637120eae362e70c6"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-box-lite": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-box-lite/config.h",
+          "sha256": "8fc388ac34cf7fc3bc8c10db0e0c69f0c6baf11b3e36981a29f51682ace157d4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "freenove-esp32s3-display-2.8-lcd": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/freenove-esp32s3-display-2.8-lcd/config.h",
+          "sha256": "18e0be205b8ead6a6c5c3259da4e6bd49a6ffacbbfe13ffb90c8936e254cd88e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "genjutech-s3-1.54tft": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/genjutech-s3-1.54tft/config.h",
+          "sha256": "bbcf0fd13c11817245ea05460b17d50395e29b9353368fc1d1a112cddb2be6f8"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "kevin-sp-v4-dev": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/kevin/sp-v4-dev/config.h",
+          "sha256": "9c1dde4013d598b3f8eb765b8eafe93c6554cfedaaef39c3340fefa7dfa5616d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "labplus-ledong-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/labplus/ledong-v2/config.h",
+          "sha256": "73923f7f3f33257c293abaaccf0b6ad1dac1a9836236e782f72fa5a6a1d56674"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "labplus-mpython-v3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/labplus/mpython-v3/config.h",
+          "sha256": "2f75c601846a737daf4caadb48d92996c5522f88eb218f6590a753b33c8b2121"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lc-s3-wifi-1.54tft": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lc-s3-wifi-1.54tft/config.h",
+          "sha256": "f122d97890478a571d8f43f91c3344b16c31c32dc6a5a1e9d8f7212527fd7ee4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "eda-tv-pro": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lceda-course-examples/eda-tv-pro/config.h",
+          "sha256": "b2520f257ff4cd3871028abbd5ff271341a378ad641155353f20aa0b40dbc478"
+        }
+      ],
+      "back_direction": -1,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "lichuang-c3-dev": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lckfb/szpi-esp32c3/config.h",
+          "sha256": "c63fcd389c40a4c1be3a938caa06d1584674a506d97573972a24b13c9432562f"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lichuang-dev": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lckfb/szpi-esp32s3/config.h",
+          "sha256": "43b4a8c58df9b4285176eca0a259940e39ea1d726f37eea5ef6654685bc0d4ca"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "minsi-k08-dual": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/minsi-k08-dual/config.h",
+          "sha256": "38822bed4c0ad4e67815e6b1f1101429b3656fdcb0bf40afc1dbcebfcee1eeb6"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "mixgo-nova": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/mixgo-nova/config.h",
+          "sha256": "ae58c7ea372be56cab34833ce11d79b19a8a703cf831e85aa5cc53a199a86478"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-abs-2.0": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-abs-2.0/config.h",
+          "sha256": "deabdff761af2f81facf97bb40c4bc4b3e41948860a510e1fcccad669c67f434"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-1.54tft-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-1.54tft-ml307/config.h",
+          "sha256": "e871e3c05913ef80839a0909cc1c8ea5e5fd3e4eea19ca5317b096ae893483ad"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-1.54tft-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-1.54tft-wifi/config.h",
+          "sha256": "5a66e95eda07f58706c85ba7d9e3dc2f08f2253c7d4d9c11435065fdeab8080c"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-metal-1.54-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-metal-1.54-wifi/config.h",
+          "sha256": "753d6e41e285fcd2fe7b80e4df0eaca00d1aeb7dbdd7d27bb0efd840d6834dca"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "nulllab-ai-vox-v3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nulllab-ai-vox-v3/config.h",
+          "sha256": "cbc707ab295fe01768ed3ce7c97ab396fa9d850dbef4f56b3698592252c06c03"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "quandong-s3-dev": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/quandong/esp32-s3-spi-2.8/config.h",
+          "sha256": "141d7239c9d62ac4694bf852030a63e4fde9e09af7bef83d82568c73a28bd241"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "rymcu-bigsmart": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/rymcu/bigsmart/config.h",
+          "sha256": "2bc440e395518adc0653952b066feb2d56a74c3a0b2337f2159fd562f4eaa45f"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "sp-esp32-s3-1.54-muma": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/spotpear/sp-esp32-s3-1.54-muma/config.h",
+          "sha256": "42bbcce565487eab41b96576956ba5f923b4a0c281ecd21ac7eb9a36dd96adaa"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "surfer-c3-1.14tft": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/surfer-c3-1.14tft/config.h",
+          "sha256": "e3d181460dbd74467e43b5eb8d2c178d2d8fbcef0e2d4c4b2b2410ad98d6bd46"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c5-touch-lcd-1.69": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c5-touch-lcd-1.69/config.h",
+          "sha256": "29bee074a38cfa74f9d6331a3bf301a1cc791a7ffc47836b8ae71509d0aaa934"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-lcd-0.85": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-lcd-0.85/config.h",
+          "sha256": "a75cdb43eecf8778b1b21ce17460743957d7067b67d9c2bf6246a4450d229025"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-lcd-1.69": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-lcd-1.69/config.h",
+          "sha256": "8876a0b229f892e74c1f00814ba09a7b55ded4be8beafc2df7abd1da8332ec08"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-lcd-1.54": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-lcd-1.54/config.h",
+          "sha256": "a2562475a299f9db4149d59d111754a1ab4a166b5cc2fa19b4f4a56be7681e46"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-lcd-1.83": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-lcd-1.83/config.h",
+          "sha256": "974041476470c02c88bb212661e5643385a864366af4fc26c5ed7939b7d3bea4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.83": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-1.83/config.h",
+          "sha256": "85dbcf25f870118c4b53655a0d137fb8a052d12dedc1f762a727d24a47eb425c"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-3.5/config.h",
+          "sha256": "9ae93b1ec768759a63a20b754da8fa43cb6bb7a4af73f95b6eb17f0cc354c6c1"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-touch-lcd-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-touch-lcd-3.5/config.h",
+          "sha256": "275a802a8f79f88f8a8cc46c7e693254212b06a699c2373322b73a3632548f2c"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-cgc": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/wdmomo/esp32-cgc/config.h",
+          "sha256": "3ab3dfdcd17d46e537ee91a544871d32de7952cbb66eb27da25327f540878699"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-cgc-144": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/wdmomo/esp32-cgc-144/config.h",
+          "sha256": "7f12c3c317245550542dd99fd0b8b4023d8d97657a4f83c1543149cd0af844eb"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "zhengchen-1.54tft-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/zhengchen/1.54tft-ml307/config.h",
+          "sha256": "ca555f7b1e9c56837a0551fb940b18c09f86bd832fe583091a812b41175f60e9"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "zhengchen-1.54tft-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/zhengchen/1.54tft-wifi/config.h",
+          "sha256": "18c389c1e49a3c5cc894c13d21cf59105d36195865ce4039de8513865411ad68"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-cardputer": {
+      "labels": {
+        "confirm": "Enter",
+        "previous": "",
+        "next": "",
+        "back": "Delete",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/cardputer/config.h",
+          "sha256": "5cae07744d750a60566b5e565d03347fd58233be5898f416d1bd84a493f65ef4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "m5stack-cardputer-adv": {
+      "labels": {
+        "confirm": "Enter",
+        "previous": "",
+        "next": "",
+        "back": "Delete",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/cardputer-adv/config.h",
+          "sha256": "66df7a70a74f9f8353fe1058d2245b63592059c86bd1c5a6bae1bd802931b14e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "bread-compact-esp32": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-esp32/config.h",
+          "sha256": "b2b9a6dc3aeff71eba7221884e7bbdd204bf94add680c55213a87b1b4c2cc30a"
+        }
+      ],
+      "back_direction": -1,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "bread-compact-esp32-128x32": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-esp32/config.h",
+          "sha256": "b2b9a6dc3aeff71eba7221884e7bbdd204bf94add680c55213a87b1b4c2cc30a"
+        }
+      ],
+      "back_direction": -1,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "bread-compact-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-ml307/config.h",
+          "sha256": "c0ab6d0cc93d354b477e1f3ad2113706e1f5b9425e1f661261ca00619dde64aa"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-ml307-128x64": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-ml307/config.h",
+          "sha256": "c0ab6d0cc93d354b477e1f3ad2113706e1f5b9425e1f661261ca00619dde64aa"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "hu-087": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "kevin-box-2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/kevin/box-2/config.h",
+          "sha256": "f1924861651646535d5ce6938705175aeb6b551c4af2c414a524c9e5c61bf4d4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "eda-robot-pro": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lceda-course-examples/eda-robot-pro/config.h",
+          "sha256": "8e2493e9973f15309faeeb582c7319e74f62abff15ebd9db209a01e607b602d8"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-0.96oled-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-0.96oled-wifi/config.h",
+          "sha256": "1f4b76e5e2de8c25e720862d8ed53e3c51f3e7e0080176acbda5f07099441965"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-0.96oled-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-0.96oled-ml307/config.h",
+          "sha256": "0a0dc7d39011464da4317d0b429744ea2e012515756dc4709fa7d1bf428b9d2f"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xmini-c3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xmini/c3/config.h",
+          "sha256": "7066f33c996269bf724d317cb5c2d4dc203a3bce0b1a567f3ca237aaf4694fc2"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xmini-c3-v3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xmini/c3-v3/config.h",
+          "sha256": "b088358e9c1779a9d6be9f152bb978335f6de8c1b8406cc113731e2fbc37ca01"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "movecall-cuican-esp32s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/movecall/cuican-esp32s3/config.h",
+          "sha256": "e60afdfdae116a14ee8e912307d479e0294629bd28cb634b8ce504df12748b22"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "movecall-moji-esp32s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/movecall/moji-esp32s3/config.h",
+          "sha256": "dbe5f296a9764a5b1c2a5170828b5816eb8c09f706db14cfca4058e0a1d3fc66"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "electron-bot": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/electron-bot/config.h",
+          "sha256": "9df8aa8fdb37f61c882b864d0c9dc7bcec22e95a25cb7f2af4324a01cad4c81e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "sp-esp32-s3-1.28-box": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/spotpear/sp-esp32-s3-1.28-box/config.h",
+          "sha256": "2b6ee3fe0ad708029fe689cadacf88bcaea1916fff7c0189958fbb168e87f92d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "magiclick-c3-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/magiclick/c3-v2/config.h",
+          "sha256": "4f49ab319cf0e0ec84e822158bbe59d900e6143e2c997354440a866cea6f6b13"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-lcd-0.85": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.54": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-hi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp-hi/config.h",
+          "sha256": "8860d8139d6fde0c331bbea23ac4256ac9f373e4d808a17542ac45282cbddf33"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-sensairshuttle": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp-sensairshuttle/config.h",
+          "sha256": "cb5c7e87dd65e96971e122aed224f548f1ed0919ae1acd181ec3ee3cd3d6fd38"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/alientek/atk-dnesp32s3/config.h",
+          "sha256": "bf276d183a032b6a13c2f91b6bbf04d820577954d84c40c6f263a317d408ea88"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atoms3-echo-base": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/atoms3-echo-base/config.h",
+          "sha256": "470c687431cd23df0fb8ed37d08f57a4eaf4e8befa010424e998c8ed5939299f"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atoms3r-echo-base": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/atoms3r-echo-base/config.h",
+          "sha256": "206b03d60a0f8637f80b28808ebbdb690c7f26b812ff1a3bc5a82272332082c2"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atoms3r-echo-pyramid": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/atoms3r-echo-pyramid/config.h",
+          "sha256": "d5a664be44abbcf685acc8fbffe9d43421b6784ed9e278e75858cd87a3c9a7ee"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lilygo-t-cameraplus-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lilygo/t-cameraplus-s3/config.h",
+          "sha256": "baaddfdb54102507019d1af7c7c11e653f48639c50c71f6e9d95277b78805253"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lilygo-t-cameraplus-s3-v1.2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lilygo/t-cameraplus-s3/config.h",
+          "sha256": "baaddfdb54102507019d1af7c7c11e653f48639c50c71f6e9d95277b78805253"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "zhengchen-cam": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/zhengchen/cam/config.h",
+          "sha256": "c1fc6835d4c5f4cf1a84778db80433900b1f494e6a1d7b5d1112c96f71a15c2d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "zhengchen-cam-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/zhengchen/cam-ml307/config.h",
+          "sha256": "e6b873cf4c6cf772e8cce87aa8e15224c93267a05f98b47e1b1e941f229d4e23"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-stick-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/stick-s3/config.h",
+          "sha256": "f070fbad8b6d4539dd431129b7ad73dfc5984f1da5daee7b68d616c74d6dac6d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "yunliao-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/yunliao-s3/config.h",
+          "sha256": "a65db42b61dedf9019b4cb63d786de7e310238943050b98ebc3ff8f552c4f383"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-nt26": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/bread-compact-nt26/config.h",
+          "sha256": "1086ee4a54c64364aa37268513a78f4c144102ca244ccffe6d8864895bf9e292"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "magiclick-2p4": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "magiclick-c3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/magiclick/c3/config.h",
+          "sha256": "1363be7cc53270b3c4fc549dc2c747b03f400ef30b496495e0806c9002e6b596"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-0.85tft-wifi": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-0.85tft-wifi/config.h",
+          "sha256": "9df79e302db8417626f3f36091ae1c29b06afcfa6e4104be214915998ac208f0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "xingzhi-cube-0.85tft-ml307": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/nologo/xingzhi-cube-0.85tft-ml307/config.h",
+          "sha256": "f77cfd44c2c9aca8e36885b0db0a746d56b41ff127a106e40759aa873bb4783d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "aipi-lite": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xorigin/aipi-lite/config.h",
+          "sha256": "503a5c606e4bfb66c230cced818d362050690671d53272ed014f6ae4f34b0cd7"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": true,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-spi-4.0": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/quandong/esp32-s3-spi-4.0/config.h",
+          "sha256": "d6d7311b3519edf82a0d1ace467b6df6ecc58532a8702bd5a56a4a1a825e3f22"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-1.43": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-1.43/config.h",
+          "sha256": "f4fb2bf8060b74d8c593b9797a72aa7b588ec9a5a6fb9a2bf00abe1650e71824"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-1.8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-1.8/config.h",
+          "sha256": "50552b2284de6e029f81be34660760dee23da258d66ae613ecbde8f406b5c038"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.8/config.h",
+          "sha256": "447664cf69fd096a17c92f29f358eac5e9d448bb807ee0080c25aade53745228"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-2.06": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-2.06/config.h",
+          "sha256": "87c7f163d952e16078c87ce134175cf2fdc63e1d7deec8ac80a7fcf88fb99d1a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-1.32": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "PWR",
+        "back": "",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-1.32/config.h",
+          "sha256": "075a64f10279572796e18ceb781290a389b2d10b02f6a471b91edea8a567c7f4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": true,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.32": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "PWR",
+        "back": "",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.32/config.h",
+          "sha256": "f3f41bd9ed2c354e93a8b757dbd20d17a2ac0949cda3604f27275301a4a9b345"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": true,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.43c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.43c/config.h",
+          "sha256": "1dee6d4ac5b8fe223003bcec72321306b7910110d4dc47b5ea519194bc341826"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-2.06": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-2.06/config.h",
+          "sha256": "e319908598e3be761439cef1257b63fbcac8968e3a3985af8b2b85ef2d80d061"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-2.16": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-2.16/config.h",
+          "sha256": "0acee8d9eca6892ef8fe8d80df93ac0c5be14646e6dc5db65bd1dc5f84851eef"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3-box0": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "movecall-moji2-esp32c5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/movecall/moji2-esp32c5/config.h",
+          "sha256": "2a46b43f1eadd4c7674a1b504053b44b5bf4792d8c5cd03397ecb0544d5397a3"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-cam-1.83": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-cam/config.h",
+          "sha256": "f4237d2ecd39a8bc768d990b184d23b0a4a79eb395bf9a779e17f770ab1ad87a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-cam-2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-cam/config.h",
+          "sha256": "f4237d2ecd39a8bc768d990b184d23b0a4a79eb395bf9a779e17f770ab1ad87a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-cam-2.8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-cam/config.h",
+          "sha256": "f4237d2ecd39a8bc768d990b184d23b0a4a79eb395bf9a779e17f770ab1ad87a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-cam-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-cam/config.h",
+          "sha256": "f4237d2ecd39a8bc768d990b184d23b0a4a79eb395bf9a779e17f770ab1ad87a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-amoled-1.8-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-amoled-1.8-v2/config.h",
+          "sha256": "50552b2284de6e029f81be34660760dee23da258d66ae613ecbde8f406b5c038"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.75": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.75/config.h",
+          "sha256": "2b27dc9dc14340e86f14e3025bc8a4927d2dde38f59b0582592df446e01b6245"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.75c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.75/config.h",
+          "sha256": "2b27dc9dc14340e86f14e3025bc8a4927d2dde38f59b0582592df446e01b6245"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-1.8-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-1.8-v2/config.h",
+          "sha256": "1057788383e213ddcec2d4438f0e37b50dbfd0ffa4e200a4cc1dcb4f924a95b8"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-amoled-2.16": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-amoled-2.16/config.h",
+          "sha256": "6533cf0e0c0dd63b807105c86f07f6011fab3a0c02a0f22ea8029492f389017e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lcdwiki-es3c35p": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lcdwiki-es3c35p/config.h",
+          "sha256": "d3d0aac066c5a9b2d112c903196bb79abbeb374cac5db48d0f50a2ef01415e54"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-qspi-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/quandong/esp32-s3-qspi-3.5/config.h",
+          "sha256": "51bfac20ef2186e6769bd228d24d0cf8ca45c7336370d6b20d211a1ddcefea9e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "guition-jc4827w543": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/guition/jc4827w543/config.h",
+          "sha256": "e7b4a03c3c1d5dd139ba81d59b4943abed533f6cc4352ec559aa7a2d7ab4f2c7"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "guition-jc4827w543-ext-amp": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/guition/jc4827w543/config.h",
+          "sha256": "e7b4a03c3c1d5dd139ba81d59b4943abed533f6cc4352ec559aa7a2d7ab4f2c7"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "jiuchuan-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/jiuchuan-s3/config.h",
+          "sha256": "a2494c14042d946c9bdb90f83e7188ce51610610839b792ab0e29f42b3553b6c"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lilygo-t-circle-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lilygo/t-circle-s3/config.h",
+          "sha256": "07d33d2743ddd2f6b921d97ad5f949ce5dafb963082d57422c4a5c7c4e7254f4"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lilygo-t-circle-s3-v11": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lilygo/t-circle-s3-v11/config.h",
+          "sha256": "23f4a472b0776cee1603865a7358436e2242a5a865f2de0f58e4a896e8fa6ab6"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c5-touch-lcd-2.8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c5-touch-lcd-2.8/config.h",
+          "sha256": "5d18343e09ede945a9b7a1a8a9c77c9f69b0d48c596b1f77bb6a43c69bc00db0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-touch-lcd-2.8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-touch-lcd-2.8/config.h",
+          "sha256": "f9962f1a843bddb2ecbeee5dda19b49d323f1f4eb91e4f053a53a771c02bfc84"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.46": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-1.46/config.h",
+          "sha256": "83ad4f6eb475a4d07c15401df575f01bec075a43b62254bb963910de84ea502f"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.85": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-1.85/config.h",
+          "sha256": "90b4b97be5e743dcaefc988a8e854ff02ca0da16206b69cdd29f1cd28a898a6a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.85b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-1.85b/config.h",
+          "sha256": "81bee5f8154f9ffad0345076f0f73953c9a3891f49e66c71660a66d0898b0c9d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-1.85c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-1.85c/config.h",
+          "sha256": "36cf251d19b0673b457cb3aa2138f59ab14c7b3e038ee1573b15526277e69644"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-3.49": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-3.49/config.h",
+          "sha256": "d668dabe72358b39ef15063782341dec83198d20e693215351200ad7b3d67d0d"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-3.49-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-3.49-v2/config.h",
+          "sha256": "d74a6d6ffdddfee98b83fd4352375253f6ef39929cdba28f9466e1aba2841e42"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "cyber-vocat-v2.0": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/cyberai/cyber-vocat-v2.0/config.h",
+          "sha256": "c0134cc9e8362dca97cfda024d7874a98386909eb9496f35592cbc96a788d16b"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3-box": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/alientek/atk-dnesp32s3-box/config.h",
+          "sha256": "b8b496c19f32d06ec1c0ba783e62cb548f9075793cd4d3a8a3d1dc3aa966c5cd"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3-box2-wifi": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3-box2-4g": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "chd-esp32s3-box-lcd35": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/chd/chd-esp32s3-box/config.h",
+          "sha256": "1500c7c6dae73a4ac62806c6d102ff15aaf2b1fab673938862a67931ad92a310"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": true,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "wk-esp32s3-dev": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/wk-esp32s3-dev/config.h",
+          "sha256": "ecc84f7ecc0050223ac8119975b50c07923ee9d53fd6d5a48eea02e4d291be7e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "otto-robot": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/otto-robot/config.h",
+          "sha256": "a29bb3181c06b729201fd7820fd82521f6bc39fd3b569da7d073d479426135ab"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-core-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/core-s3/config.h",
+          "sha256": "8c5fa4778c1c6cdb568329e408b350215120d70047a1036f8130fd1abb17c294"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "stackchan": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/stackchan/config.h",
+          "sha256": "7df83115faaff88c8b293dd7a367281fc1fad12e1370db7d2f2c0d7c324e2e47"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "magiclick-2p5": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "taiji-pi-s3": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": false
+    },
+    "taiji-pi-s3-pdm": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": false
+    },
+    "ai-passport": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-4.3c": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-4.3c/config.h",
+          "sha256": "4329e34b01f8b23a206aa8d8e34b549e04b5477578d859e4c639dd8bb760743e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": false
+    },
+    "esp32-s3-touch-lcd-7c": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-7c/config.h",
+          "sha256": "eca73f5d7563f33dac571fef8078aa018cce144975c45134a08c7ba6e4264669"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": false
+    },
+    "esp-s3-lcd-ev-board-1p4": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-lcd-ev-board/config.h",
+          "sha256": "15b00bdfe10aa4f6c1db71c511f2b4b1584770e8a2ecd32464fce773719891ca"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-s3-lcd-ev-board-1p5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-lcd-ev-board/config.h",
+          "sha256": "15b00bdfe10aa4f6c1db71c511f2b4b1584770e8a2ecd32464fce773719891ca"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-s3-lcd-ev-board-2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-lcd-ev-board-2/config.h",
+          "sha256": "8b1e15ee8ce2adae2cbba592f0f8e43a8d404e864723aff1766cd49619caab50"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-4b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-4b/config.h",
+          "sha256": "91bda5feb5b8d262678aaa44db29653e1c15bedb455720a7b2fb3d4894efb2f7"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "df-k10": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/dfrobot/df-k10/config.h",
+          "sha256": "f16e38569c43d057660ba54c039d92a7245b3c771c48345fd2b745bfec971d17"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "kevin-yuying-313lcd": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/kevin/yuying-313lcd/config.h",
+          "sha256": "135f4356b6050254464c3d650e66f817d0ba5462d1b61c6ef80baa843468c4d1"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "cyber-vocat-v2.1": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": false
+    },
+    "esp32-s3-audio-board": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-audio-board/config.h",
+          "sha256": "ca48ec52964ee3611d414af14e9889a5b179a13c94a093e163c2f7dd0487fdb7"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-stopwatch": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32s3-korvo2-v3": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-korvo-2-v3.0/config.h",
+          "sha256": "350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "esp32-c5-touch-lcd-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c5-touch-lcd-3.5/config.h",
+          "sha256": "82245acaa7b37b7610d96d784e78c37877bf6821c27bd58f49d18f2e8952b1dd"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-touch-lcd-3.5b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-touch-lcd-3.5b/config.h",
+          "sha256": "410e921ad12e01644b8c92d631b12f33f18dead781ba7b294b070d03558deb44"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "lilygo-t-display-s3-pro-mvsrlora": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/lilygo/t-display-s3-pro-mvsrlora/config.h",
+          "sha256": "58bb2225a4034935cdce39ab06b754c600487a76918d7a20e0ced3e81561db9e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "atk-dnesp32s3-box3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/alientek/atk-dnesp32s3-box3/config.h",
+          "sha256": "fae591f23e4aed0523d36ae05093c37565bb88bc7d6120a45dc2d47e0a74b292"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-rlcd-4.2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-rlcd-4.2/config.h",
+          "sha256": "9f6a4c19c1a51a5e472d4c532547687bff2e1515190160bf9fdb126c957698ab"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-epaper-1.54-v1": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-epaper-1.54/config.h",
+          "sha256": "a6cfeb809fb523bbc6869a3813aac0dac0ef7dcd7d10de54de4be1bfbc197804"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-epaper-1.54-v2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-epaper-1.54/config.h",
+          "sha256": "a6cfeb809fb523bbc6869a3813aac0dac0ef7dcd7d10de54de4be1bfbc197804"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-c6-epaper-1.54": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-c6-epaper-1.54/config.h",
+          "sha256": "170ccc6d189a44b3bf47e8b0dbc17bea21d22e3bf6e59d34e574bf882ef92e1e"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "maza-ai-esp32-s3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/maza-ai/esp32-s3/config.h",
+          "sha256": "19b26bc1684f49d4bba3717c8ac0e6a856788e17a355a4f4ea239a29564675a5"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-epaper-3.97": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-s3-epaper-3.97/config.h",
+          "sha256": "358aca67dd909c67c5cfd75235954cb61e81a4e0c3dcfdafb103d0bc0f25bc77"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "sensecap-watcher": {
+      "labels": {
+        "confirm": "knob",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/sensecap-watcher/config.h",
+          "sha256": "1fe09c92684439f5ef6c6898219c306a6e7d37391db8f2b658aba2150fec6684"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "zectrix-s3-epaper-4.2": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/zectrix/zectrix-s3-epaper-4.2/config.h",
+          "sha256": "db7ea2984e9a7acb026273dbecd1f7c7fd3c2b6b462318ffdfe2fef928fd25af"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-function-ev-board": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-p4-function-ev-board/config.h",
+          "sha256": "c9904adf6e1b411293f80f3ec65153e094692b42e1a518017c565c353a2886cf"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-function-ev-board": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-p4-function-ev-board/config.h",
+          "sha256": "c9904adf6e1b411293f80f3ec65153e094692b42e1a518017c565c353a2886cf"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd-3.5/config.h",
+          "sha256": "7a76a152e91ce4f8a68f192e69429fef808432abd4d4154509893dd9020d2913"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-3.5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd-3.5/config.h",
+          "sha256": "7a76a152e91ce4f8a68f192e69429fef808432abd4d4154509893dd9020d2913"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-nano-10.1-a": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-nano/config.h",
+          "sha256": "b3d319c3b9550e29b0eb042e353d5b6fec5b5ab914b205993805ac290cfce414"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-nano-10.1-a": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-nano/config.h",
+          "sha256": "b3d319c3b9550e29b0eb042e353d5b6fec5b5ab914b205993805ac290cfce414"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-7b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-7b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-3.4c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-3.4c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-4c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-4c": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-8": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-10.1": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-10.1": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-4b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-4b": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-4.3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-4.3": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4-wifi6-touch-lcd-7": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-p4x-wifi6-touch-lcd-7": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/waveshare/esp32-p4-wifi6-touch-lcd/config.h",
+          "sha256": "acaa3dcf4b3be1673b9e85ce9d34c40be48ad28969cc6cf30881aa430dd8718a"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-corep4x": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/corep4/config.h",
+          "sha256": "4c1173abdfd14d30c01b04a11de8091e26c012c6200e4af4ec73916e25f924b0"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-tab5": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/tab5/config.h",
+          "sha256": "88141245d63193da63e94a0bf332e45e532efb6310ea3953463c727fb56a8169"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "m5stack-tab5-p4x": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/m5stack/tab5/config.h",
+          "sha256": "88141245d63193da63e94a0bf332e45e532efb6310ea3953463c727fb56a8169"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-vocat": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp-vocat/config.h",
+          "sha256": "ba174908e5d9d31a7d3f00304dd9d991f71bacaee7327161a68ee60a83b70440"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-vocat-v1.0": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp-vocat/config.h",
+          "sha256": "ba174908e5d9d31a7d3f00304dd9d991f71bacaee7327161a68ee60a83b70440"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32s3-korvo2-v3-rndis": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s3-korvo-2-v3.0-rndis/config.h",
+          "sha256": "350471ee917d64460cdbcf1698d6861113bd43c9d17a0fc3cbffa83864f42df2"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": true,
+      "voice_button": true
+    },
+    "xmini-c3-4g": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xmini/c3-4g/config.h",
+          "sha256": "61bf081f8ea8357e25a980a0a454f64627d7fdf3a31e77067f9a3e3464569892"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s3-rgb-matrix": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "maza-ai-esp32-s31": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/maza-ai/esp32-s31/config.h",
+          "sha256": "89281d24f80455895fe5edefc36659fc1684c59678acbf1f03da5e5478e727db"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp32-s31-korvo-1": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/espressif/esp32-s31-korvo-1/config.h",
+          "sha256": "63b709d991bfb7b7fb4912408747dafe65836d924d1cdd1a975b7de0c0127386"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "esp-mosaico": {
+      "labels": {
+        "confirm": "",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": ""
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-wifi-lcd-st7735-80x160": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xiaoke/bread-compact-st7735/config.h",
+          "sha256": "97ce1c845bee4a5a226ab4891dff07655fea4da3787bc00702bf4dfe5189ed15"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-wifi-lcd-st7735-80x160-3key": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "BOOT",
+        "exit": "BOOT",
+        "fallback": "BOOT",
+        "reset": "RST"
+      },
+      "physical_sources": [
+        {
+          "source": "main/boards/xiaoke/bread-compact-st7735-3key/config.h",
+          "sha256": "2b73e37dd4ba1c56c96073cf480ce967a58995b6f559c9990908542eb8dbb090"
+        }
+      ],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    },
+    "bread-compact-wifi-s3cam-st7789-240x240-4key": {
+      "labels": {
+        "confirm": "BOOT",
+        "previous": "",
+        "next": "",
+        "back": "",
+        "exit": "",
+        "fallback": "",
+        "reset": "RST"
+      },
+      "physical_sources": [],
+      "back_direction": 0,
+      "selection_back": false,
+      "dedicated_back": false,
+      "voice_button": true
+    }
+  }
+}

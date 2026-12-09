@@ -1,0 +1,31 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": [
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-3.5/esp32-c5-touch-lcd-3.5.cc",
+      "sha256": "976eb6dedfe24131a45c2ce807afa79b785109ba837683b807a5fe28111b7b13"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-3.5/config.h",
+      "sha256": "82245acaa7b37b7610d96d784e78c37877bf6821c27bd58f49d18f2e8952b1dd"
+    },
+    {
+      "path": "main/boards/waveshare/esp32-c5-touch-lcd-3.5/config.json",
+      "sha256": "6ce23d4c08a6c9e0e782f6392982899ba66f563957284474ae934675db47f81d"
+    }
+  ],
+  "register_references": [
+    {
+      "package": "cube32esp/xpowerslib",
+      "path": "XPowersAXP2101.hpp",
+      "sha256": "f3b39e8057fc304a31ad2d88f8516546096c6daf5bffcba63a82cc2d2b529584"
+    },
+    {
+      "package": "cube32esp/xpowerslib",
+      "path": "REG/AXP2101Constants.h",
+      "sha256": "70d5acaf148d776f2e22b9d6dbf423829e1bb50ec84bae829e5c7cb65dfafc72"
+    }
+  ],
+  "license": "MIT for Xiaozhi command sequence; register mappings translated from XPowersLib MIT",
+  "local_changes": "board-local Base power subset; no audio/camera drivers; generic ST7796 panel operations"
+}

@@ -1,0 +1,10 @@
+{
+  "format": "canonical-huffman-12bit-rows-v1",
+  "glyphs": 21296,
+  "group_glyphs": 64,
+  "original_bytes": 383328,
+  "encoded_bytes": 304943,
+  "original_sha256": "a4ac5821649c7fdad41f2fd3c0c7669590ad15666f559704e02bad9bf929e73c",
+  "packed_sha256": "6200393bfd4ad80d01a7b8c2eef90c656ef106026088ab96794b0d1ad813853c",
+  "all_glyphs_retained": true
+}

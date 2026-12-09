@@ -1,0 +1,3 @@
+# AtomS3 无 PSRAM；8MB Flash 由 catalog/build_board.py 覆盖。
+CONFIG_SPIRAM=n
+CONFIG_SPIRAM_USE_MALLOC=n

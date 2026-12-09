@@ -1,0 +1,11 @@
+{
+  "version": "1.0.4",
+  "source": "https://github.com/waveshareteam/Waveshare-ESP32-components/tree/43e6e696bbf0cf8671a97fcfe02c4c720e4e4d27/display/touch/esp_lcd_touch_cst9217",
+  "origin": "pinned Xiaozhi dependency cache",
+  "modifications": "Local CMake selects only SPI runtime and IDF 6 split dependencies; package version macros fixed at build time.",
+  "files": {
+    "esp_lcd_touch_cst9217.c": "79aa1ffbf7fff8a76a573f3588f51204d3ffe075e5a777b7f7ec5f4e4e357c26",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_touch_cst9217.h": "f4ef7b65b59d935ccc0f33600621d9f39ed4157606409bfdd0c42f3415d8cb44"
+  }
+}

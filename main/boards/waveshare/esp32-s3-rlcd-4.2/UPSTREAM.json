@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": {
+    "custom_lcd_display.cc": "b3efbffce6983317eff2f2042f0fe2fb85cf831b8cf4e5b4646fab3611ed1a15",
+    "config.h": "9f6a4c19c1a51a5e472d4c532547687bff2e1515190160bf9fdb126c957698ab"
+  },
+  "license": "MIT",
+  "command_count": 27,
+  "local_changes": [
+    "Base-only native SPI and single-button navigation",
+    "compute packed indices without 360KB lookup tables",
+    "15KB bounded DMA buffer with synchronous ownership",
+    "no audio/ADC/chat/LVGL business"
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "m5stack/stackchan",
+  "variants": [
+    "stackchan"
+  ],
+  "target": "esp32s3",
+  "display": "ili9342",
+  "display_config": {
+    "type": "stackchan",
+    "width": 320,
+    "height": 240,
+    "mosi": 37,
+    "sclk": 36,
+    "cs": 3,
+    "dc": 35,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 2,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "quad",
+    "source": "upstream exact variant CONFIG_SPIRAM_MODE_QUAD"
+  },
+  "screen": {
+    "driver": "ili9342",
+    "width": 320,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "controller": "AXP2101@0x34 + AW9523@0x58",
+    "amplifier_reset_asserted": true
+  },
+  "touch_config": {
+    "sda": 12,
+    "scl": 11,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 320,
+    "y_max": 240,
+    "address": 56,
+    "command_bits": 8,
+    "clock_hz": 100000,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "voice": {
+    "profiles": {
+      "stackchan": {
+        "codec": "Aw88298",
+        "sda": 12,
+        "scl": 11,
+        "pa": -1,
+        "mclk": 0,
+        "bclk": 34,
+        "ws": 33,
+        "dout": 13,
+        "din": 14,
+        "address": 108,
+        "input_address": 128,
+        "input_codec": "Es7210",
+        "input_slots": 4,
+        "mic_selected": 7,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "stackchan": [
+        [
+          12,
+          11,
+          88,
+          2,
+          4,
+          4,
+          0,
+          false
+        ]
+      ]
+    }
+  }
+}

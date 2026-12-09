@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "name": "XiaoKe Pixel regional language assets",
+  "license": "SIL Open Font License 1.1",
+  "sources": {
+    "sc": {
+      "source_sha256": "1ee89e1669362dee13851129c0a8a791a87521eb4148e5efbf5d26596738e25b",
+      "source_git_blob": "3cb93369ffe313d6f90a9a4901ecc19bb0389184",
+      "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/SimplifiedChinese/SourceHanSansSC-Normal.otf"
+    },
+    "tc": {
+      "source_sha256": "e4edd5c9299e355fec5b3072de898dda4fda754eaadb7a2a4a2f079cffb8c5a5",
+      "source_git_blob": "84124e75cefbae3c460012f2a45e4a8c08789d5f",
+      "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/TraditionalChinese/SourceHanSansTC-Normal.otf"
+    },
+    "ko": {
+      "source_sha256": "49931cb7455d41c05e393bdaba03d084fae01173206c7a3d5e1d73602f283d1a",
+      "source_git_blob": "b1e3545f4d0d2b53fb983ca0e104a5ed60aea741",
+      "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/Korean/SourceHanSansK-Normal.otf"
+    }
+  },
+  "body": {
+    "latin": {
+      "source": "sc",
+      "ranges": [
+        [
+          160,
+          259
+        ],
+        [
+          272,
+          275
+        ],
+        [
+          282,
+          283
+        ],
+        [
+          296,
+          299
+        ],
+        [
+          323,
+          324
+        ],
+        [
+          327,
+          328
+        ],
+        [
+          332,
+          335
+        ],
+        [
+          338,
+          339
+        ],
+        [
+          360,
+          365
+        ],
+        [
+          402,
+          402
+        ],
+        [
+          416,
+          417
+        ],
+        [
+          431,
+          432
+        ],
+        [
+          461,
+          476
+        ],
+        [
+          504,
+          505
+        ]
+      ],
+      "glyphs": 149,
+      "bitmap_bytes": 2682,
+      "bitmap_sha256": "3e44e6342c88942a630eb7082729903a818734aea3b163d3c4d5b4ac8a893669",
+      "source_cmap_coverage_verified": true
+    },
+    "ru": {
+      "source": "sc",
+      "ranges": [
+        [
+          1025,
+          1025
+        ],
+        [
+          1040,
+          1103
+        ],
+        [
+          1105,
+          1105
+        ]
+      ],
+      "glyphs": 66,
+      "bitmap_bytes": 1188,
+      "bitmap_sha256": "95dc6560e5baeb060afa5e713083810fccac2d6e0d885a241524964acceaadd7",
+      "source_cmap_coverage_verified": true
+    },
+    "ko": {
+      "source": "ko",
+      "ranges": [
+        [
+          4352,
+          4607
+        ],
+        [
+          12593,
+          12686
+        ],
+        [
+          44032,
+          55203
+        ]
+      ],
+      "glyphs": 11522,
+      "bitmap_bytes": 207396,
+      "bitmap_sha256": "b568efe0c6eaaafbc9de563c28fefd62d8f92fb1c0dddeb78042937d9b28a170",
+      "source_cmap_coverage_verified": true
+    },
+    "zh_TW": {
+      "source": "tc",
+      "ranges": [
+        [
+          12288,
+          12351
+        ],
+        [
+          12549,
+          12591
+        ],
+        [
+          12704,
+          12731
+        ],
+        [
+          19968,
+          40943
+        ],
+        [
+          65281,
+          65376
+        ],
+        [
+          65504,
+          65510
+        ],
+        [
+          65512,
+          65518
+        ]
+      ],
+      "glyphs": 21221,
+      "bitmap_bytes": 381978,
+      "bitmap_sha256": "129a87b22008088186b674514f43c083fec26f8515585d3573e02332dcd93b47",
+      "source_cmap_coverage_verified": true
+    }
+  },
+  "generated_sha256": {
+    "language_assets12.hpp": "783172384ea7c1da822813d09f5abe2492ee1253e5924b3e3a54a4179ef68fc3",
+    "language_advances.hpp": "bd036184cbaec17b8c05f520e9326c12f0b383209106ac06044b9d63b307f369"
+  }
+}

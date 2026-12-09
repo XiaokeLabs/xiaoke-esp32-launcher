@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "cyberai/cyber-vocat-v2.0/cyber_vocat.cc": "d1745770b96e7d3d4c305ce51da64c5cee59fe72aa5b7c8b72f71ef60e5a9980",
+    "cyberai/cyber-vocat-v2.1/cyber_vocat.cc": "e210619d7e58859f9771ad3f6e8fb4d5902c7bbc01457d307d4f5c488c4a11b8"
+  },
+  "local_changes": [
+    "share identical initialization commands only, keep each revision wiring and power polarity separate"
+  ]
+}

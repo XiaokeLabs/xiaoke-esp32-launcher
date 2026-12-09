@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": {
+    "config.h": "63b709d991bfb7b7fb4912408747dafe65836d924d1cdd1a975b7de0c0127386",
+    "config.json": "3c7680331ebf806ce245f63c5361c2bbc53bbed3d23ca8a3c10984a5069a175e",
+    "esp32_s31_korvo_1.cc": "0a1954e0b1bd609f05e24935a647b62c9767e1cbb38f3ac075052a1f71166248",
+    "bsp_adc_calibration.h": "c86fde3e321b67c1877a850b89821044866985ce05e79e1850bbb13e5079f0ce",
+    "README.md": "6489030622e1efe7b4c600a223124ce749e0b2a236b71a0c2f8f526952f160cd",
+    "esp32_s31_adc_calibration.c": "b27db92151882710f94a5fc45448d845c63e85034b73d982b860a0dfa61bbfd2"
+  },
+  "local_changes": [
+    "Native Base RGB/touch implementation; audio and camera disabled; GPIO61 used for exit, ADC ladder left unconfigured"
+  ]
+}

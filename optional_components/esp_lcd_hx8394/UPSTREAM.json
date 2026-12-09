@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/waveshareteam/Waveshare-ESP32-components.git",
+  "commit": "23a6012d5e87d27399cf90fb851cab3689e29159",
+  "version": "2.1.0",
+  "license": "MIT",
+  "files": {
+    "esp_lcd_hx8394.c": "bd906d20ec796ca273417a9394c7da6a673f6672c99878c66f767bdab654e7b0",
+    "include/esp_lcd_hx8394.h": "cd663ad43ac3ba92ffeaa7d75bc88660b0a2daba919035ed725144742a37132f",
+    "license.txt": "a406579cd136771c705c521db86ca7d60a6f3de7c9b5460e6193a2df27861bde"
+  },
+  "local_changes": [
+    "IDF6 split GPIO dependencies and explicit version macros; P4-only discovery",
+    "Disable driver-owned legacy I2C initialization using its supported opt-out; board owns shared native I2C bus and display power sequence"
+  ]
+}

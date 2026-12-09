@@ -1,0 +1,118 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp32-s31-korvo-1",
+  "variants": [
+    "esp32-s31-korvo-1"
+  ],
+  "target": "esp32s31",
+  "display": "rgb565",
+  "display_config": {
+    "width": 800,
+    "height": 480,
+    "clock_hz": 16000000,
+    "hsync": 44,
+    "vsync": 45,
+    "de": 43,
+    "pclk": 40,
+    "data": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      33,
+      34,
+      35,
+      36
+    ],
+    "hsync_pulse_width": 4,
+    "hsync_back_porch": 8,
+    "hsync_front_porch": 8,
+    "vsync_pulse_width": 4,
+    "vsync_back_porch": 8,
+    "vsync_front_porch": 8,
+    "pclk_active_neg": true,
+    "bounce_rows": 8,
+    "framebuffers": 2,
+    "disp": 38
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "rgb565",
+    "width": 800,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 61,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "audio_enabled": false,
+    "pa_gpio": 7,
+    "power_verified": false
+  },
+  "touch": {
+    "driver": "gt1151",
+    "sda": 0,
+    "scl": 1,
+    "reset": -1,
+    "interrupt": -1,
+    "address": 20,
+    "width": 800,
+    "height": 480,
+    "swap_xy": false,
+    "mirror_x": false,
+    "mirror_y": false
+  },
+  "voice": {
+    "input": "push-to-talk: button hold or touch hold in voice view",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8389",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false
+  }
+}

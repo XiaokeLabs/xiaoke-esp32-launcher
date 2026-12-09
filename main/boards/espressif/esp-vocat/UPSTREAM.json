@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "ba174908e5d9d31a7d3f00304dd9d991f71bacaee7327161a68ee60a83b70440",
+    "config.json": "db978be6e8f5b60e25702f7f175ff1e99606d7161b2c382c581a8bea43e7a45d",
+    "esp_vocat.cc": "dd961c0abd6622bb1c8a224b72849d36f7da0ca4b551a1b6c12c123ce15a3e4e"
+  },
+  "local_changes": [
+    "Base-only QSPI/CST816s/BOOT input and power; no audio/camera/chat",
+    "Persist physical PCB revision in xiaoke_hw/esp_vocat_rev so independent App/Base binaries do not share RTC offsets",
+    "Use exact GPIO3 active-low / GPIO47 active-high reset; keep gated I2C rail on for PCB1.2"
+  ]
+}

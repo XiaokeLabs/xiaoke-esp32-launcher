@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "sources": {
+    "config.h": "fae591f23e4aed0523d36ae05093c37565bb88bc7d6120a45dc2d47e0a74b292",
+    "atk_dnesp32s3_box3.cc": "f3fc192ea8b5936ca5fe4d85a80b51cb90b0640c24d5a091346698cede6137e2"
+  },
+  "register_reference": {
+    "package": "espressif/esp_io_expander_tca95xx_16bit",
+    "file": "esp_io_expander_tca95xx_16bit.c",
+    "sha256": "3cf5857963860ab5e09aa3dcd0d8e355e28b9900c52c80f8f33b9f4ce1474156"
+  },
+  "license": "MIT; native expander protocol reference Apache-2.0",
+  "local_changes": [
+    "Base display and physical inputs only",
+    "preserve charging enable as input; leave PA/audio/camera off",
+    "external K1/K2 browsing with direct GPIO0 confirmation"
+  ]
+}

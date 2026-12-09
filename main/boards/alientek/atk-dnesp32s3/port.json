@@ -1,0 +1,108 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "alientek/atk-dnesp32s3",
+  "variants": [
+    "atk-dnesp32s3"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "atk-dnesp32s3",
+    "width": 320,
+    "height": 240,
+    "mosi": 11,
+    "sclk": 12,
+    "cs": 21,
+    "dc": 40,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 20000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": true,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct"
+  },
+  "input_review": "native physical controls",
+  "power_review": "XL9555 display reset bit 8 high, backlight bit 2 low; camera left off",
+  "screen": {
+    "driver": "st7789",
+    "width": 320,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "atk-dnesp32s3": {
+      "width": 320,
+      "height": 240
+    }
+  },
+  "voice": {
+    "profiles": {
+      "atk-dnesp32s3": {
+        "codec": "Es8388",
+        "sda": 41,
+        "scl": 42,
+        "mclk": 3,
+        "bclk": 46,
+        "ws": 9,
+        "dout": 10,
+        "din": 14,
+        "pa": -1,
+        "address": 32,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

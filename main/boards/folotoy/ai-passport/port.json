@@ -1,0 +1,117 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "folotoy/ai-passport",
+  "variants": [
+    "ai-passport"
+  ],
+  "target": "esp32c3",
+  "display": "st7789",
+  "display_config": {
+    "type": "ai-passport",
+    "width": 240,
+    "height": 320,
+    "mosi": 9,
+    "sclk": 8,
+    "cs": 1,
+    "dc": 20,
+    "reset": -1,
+    "backlight": 21,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": -1,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "none",
+    "source": "upstream exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 320,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "adc-three-key",
+    "exit_gpio": -1,
+    "exit_method": "adc-ok-hold-3s",
+    "navigation": [
+      "adc-keys"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "native_input": {
+    "type": "ADC1_CH0",
+    "gpio": 0,
+    "threshold_unit": "calibrated millivolts",
+    "up": "[0,150)",
+    "down": "[150,447)",
+    "ok": "[447,1900)",
+    "poll_ms": 10,
+    "debounce_ms": 30,
+    "confirm": "short release only",
+    "back_hold_ms": 700,
+    "settings_hold_ms": 3000,
+    "failure": "reset navigation"
+  },
+  "voice": {
+    "profiles": {
+      "ai-passport": {
+        "codec": "Es8311",
+        "sda": 10,
+        "scl": 7,
+        "mclk": 6,
+        "bclk": 5,
+        "ws": 3,
+        "dout": 2,
+        "din": 4,
+        "pa": -1,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,16 @@
+# The QIO bootloader avoids flash instruction fetch faults during octal PSRAM initialization.
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_MEMTEST=y
+
+# Release idle TLS buffers while voice and the package downloader share internal RAM.
+CONFIG_MBEDTLS_DYNAMIC_BUFFER=y
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_USJ_ENABLE_USB_SERIAL_JTAG=n
+
+# Keep assertion checks while fitting app artwork in the factory image.
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y

@@ -1,0 +1,113 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "nologo/xingzhi-cube-1.54tft-wifi",
+  "variants": [
+    "xingzhi-cube-1.54tft-wifi"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "xingzhi-cube-1.54tft-wifi",
+    "width": 240,
+    "height": 240,
+    "mosi": 10,
+    "sclk": 9,
+    "cs": 14,
+    "dc": 8,
+    "reset": 18,
+    "backlight": 13,
+    "spi_mode": 3,
+    "clock_hz": 80000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": 40,
+    "down": 39
+  },
+  "power_outputs": [
+    [
+      21,
+      1
+    ]
+  ],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 240,
+    "height": 240,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "three-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [
+      [
+        21,
+        1
+      ]
+    ],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "xingzhi-cube-1.54tft-wifi": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "codec": "I2sSimplex",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "bclk": 15,
+      "ws": 16,
+      "dout": 7,
+      "mic_bclk": 5,
+      "mic_ws": 4,
+      "din": 6
+    }
+  }
+}

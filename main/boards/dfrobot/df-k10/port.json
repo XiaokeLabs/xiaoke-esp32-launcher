@@ -1,0 +1,128 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "dfrobot/df-k10",
+  "variants": [
+    "df-k10"
+  ],
+  "target": "esp32s3",
+  "display": "ili9341",
+  "display_config": {
+    "type": "df-k10",
+    "width": 240,
+    "height": 320,
+    "mosi": 21,
+    "sclk": 12,
+    "cs": 14,
+    "dc": 13,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": -1,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults and exact variant overrides"
+  },
+  "screen": {
+    "driver": "ili9341",
+    "width": 240,
+    "height": 320,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "expander-two-key",
+    "exit_gpio": -1,
+    "exit_method": "expander-key-hold-3s",
+    "navigation": [
+      "expander-keys"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander": "TCA9555 @0x20",
+    "display_reset_backlight_bits": [
+      0,
+      1
+    ],
+    "reset_low_ms": 100,
+    "power_verified": false
+  },
+  "native_input": {
+    "type": "TCA9555",
+    "address": 32,
+    "sda": 47,
+    "scl": 48,
+    "input_bits": [
+      2,
+      12
+    ],
+    "active_low": true,
+    "next_bit": 2,
+    "ok_bit": 12,
+    "poll_ms": 10,
+    "debounce_ms": 30,
+    "confirm": "B short release only",
+    "back_hold_ms": 700,
+    "settings_hold_ms": 3000,
+    "failure": "reset navigation"
+  },
+  "voice": {
+    "profiles": {
+      "df-k10": {
+        "codec": "RawSpeaker",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 3,
+        "bclk": 0,
+        "ws": 38,
+        "dout": 45,
+        "din": 39,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7243e",
+        "input_address": 35,
+        "input_slots": 4,
+        "input_gain": 37.5
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp32-s3-korvo-2-v3.0",
+  "variants": [
+    "esp32s3-korvo2-v3"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "esp32s3-korvo2-v3",
+    "width": 280,
+    "height": 240,
+    "mosi": 0,
+    "sclk": 1,
+    "cs": 46,
+    "dc": 2,
+    "reset": -1,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 60000000,
+    "offset_x": 20,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": true,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": -1,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 280,
+    "height": 240,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "adc-six-key",
+    "exit_gpio": -1,
+    "exit_method": "adc-set-hold-3s",
+    "navigation": [
+      "adc-keys"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "expander_addresses": [
+      32,
+      56
+    ],
+    "i2c_sda": 17,
+    "i2c_scl": 18,
+    "reset_bits": [
+      0,
+      1,
+      2
+    ],
+    "reset_high_low_high_ms": 300,
+    "lcd_cs_bit": 3,
+    "lcd_cs_level": 0,
+    "amplifier_gpio": 48,
+    "amplifier_enabled": false,
+    "power_verified": false
+  },
+  "native_input": {
+    "type": "ADC1_CH4",
+    "gpio": 5,
+    "threshold_unit": "calibrated millivolts",
+    "rec": "[2310,2510]",
+    "mute": "[1880,2080]",
+    "play": "[1550,1750]",
+    "set": "[1015,1215]",
+    "down": "[720,920]",
+    "up": "[280,480]",
+    "poll_ms": 10,
+    "debounce_ms": 30,
+    "confirm": "REC or PLAY",
+    "back": "SET",
+    "settings_hold_ms": 3000,
+    "failure": "reset navigation"
+  },
+  "voice": {
+    "profiles": {
+      "esp32s3-korvo2-v3": {
+        "codec": "Es8311",
+        "sda": 17,
+        "scl": 18,
+        "mclk": 16,
+        "bclk": 9,
+        "ws": 45,
+        "dout": 8,
+        "din": 10,
+        "pa": 48,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

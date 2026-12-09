@@ -1,0 +1,108 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "mixgo-nova",
+  "variants": [
+    "mixgo-nova"
+  ],
+  "target": "esp32s3",
+  "display": "st7789",
+  "display_config": {
+    "type": "mixgo-nova",
+    "width": 128,
+    "height": 160,
+    "mosi": 40,
+    "sclk": 41,
+    "cs": 45,
+    "dc": 18,
+    "reset": -1,
+    "backlight": 14,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 2,
+    "offset_y": 1,
+    "mirror_x": true,
+    "mirror_y": true,
+    "swap_xy": false,
+    "invert": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "quad",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "st7789",
+    "width": 128,
+    "height": 160,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "mixgo-nova": {
+      "width": 128,
+      "height": 160
+    }
+  },
+  "voice": {
+    "profiles": {
+      "mixgo-nova": {
+        "codec": "Es8374",
+        "sda": 37,
+        "scl": 36,
+        "mclk": 35,
+        "bclk": 34,
+        "ws": 47,
+        "dout": 48,
+        "din": 33,
+        "pa": -1,
+        "address": 32,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

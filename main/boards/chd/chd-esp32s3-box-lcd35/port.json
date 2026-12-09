@@ -1,0 +1,130 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "chd/chd-esp32s3-box",
+  "variants": [
+    "chd-esp32s3-box-lcd35"
+  ],
+  "target": "esp32s3",
+  "display": "st7796",
+  "display_config": {
+    "type": "chd-esp32s3-box",
+    "width": 480,
+    "height": 320,
+    "mosi": 6,
+    "sclk": 7,
+    "cs": 5,
+    "dc": 4,
+    "reset": -1,
+    "backlight": 47,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": true,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 1,
+    "up": -1,
+    "down": -1,
+    "back": 0
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults"
+  },
+  "screen": {
+    "driver": "st7796",
+    "width": 480,
+    "height": 320,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "touch-and-buttons",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "chd-esp32s3-box-lcd35": {
+      "width": 480,
+      "height": 320
+    }
+  },
+  "voice": {
+    "profiles": {
+      "chd-esp32s3-box-lcd35": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 18,
+        "mclk": 2,
+        "bclk": 17,
+        "ws": 45,
+        "dout": 15,
+        "din": 16,
+        "pa": 46,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  },
+  "touch": {
+    "drivers": [
+      "ft5x06",
+      "gt911"
+    ],
+    "sda": 8,
+    "scl": 18,
+    "reset": -1,
+    "interrupt": -1,
+    "x_max": 480,
+    "y_max": 320,
+    "clock_hz": 400000,
+    "optional": true
+  },
+  "touch_source": {
+    "repository": "https://github.com/78/xiaozhi-esp32",
+    "commit": "aaf1eb7798cabee87a0c6a0649aabf4d17e9e383",
+    "note": "Native upstream controller selection and landscape transforms; hardware verification pending."
+  }
+}

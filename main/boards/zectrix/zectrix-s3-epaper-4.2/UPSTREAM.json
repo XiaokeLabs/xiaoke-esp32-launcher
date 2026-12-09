@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "config.h": "db7ea2984e9a7acb026273dbecd1f7c7fd3c2b6b462318ffdfe2fef928fd25af",
+    "custom_lcd_display.cc": "15dfba7f29ef9da3615daf2f4165d17ecbff04a0ec6eba010b783ba9cf7d10c1",
+    "board_power_bsp.cc": "167879b15513cb7104af0c90c89b501a47a99842953ba0c9f86f928f94ad290d"
+  },
+  "local_changes": [
+    "Base-only SPI2 native full refresh and temperature compensation",
+    "IDF half-duplex 3-wire replaces repeated bus remove/recreate for reads",
+    "one 100-byte line conversion buffer, identical-frame cache and 30s BUSY deadline",
+    "does not run App-specific RTC/NFC/sleep/audio/charging/LED tasks"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": "2.1.1",
+  "source": "https://github.com/espressif/esp-iot-solution/tree/2d289eb1f14431e345b345c3fd6fc299a555d770/components/display/lcd/esp_lcd_axs15231b",
+  "modifications": [
+    "IDF 6 split GPIO dependency and version macros",
+    "Propagate SPI parameter transfer errors",
+    "Bounded single-contact touch parsing, release/error state reset and raw coordinate validation"
+  ],
+  "original_files": {
+    "esp_lcd_axs15231b_mipi.c": "876817568d79357debff3ac056acd37d59d3fa93d9b3587a2f6e65dc2ea2d1bd",
+    "esp_lcd_axs15231b.c": "471e524ce9a67ad1d9e1e0fe3d9f48b7362f87ce9273751078f8a1ba5f2a3771",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_axs15231b.h": "f179aa971f927b5f3fb98394785b0ef5eacb1a9f1e6dc5f60d42b43787d1d8f5",
+    "priv_include/esp_lcd_axs15231b_interface.h": "495003d93070505e99ea50eab402ef639b05f8186059197a0289752d6b9a50ce"
+  }
+}

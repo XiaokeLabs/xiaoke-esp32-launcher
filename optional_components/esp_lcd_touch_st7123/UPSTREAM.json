@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "version": "1.0.2",
+  "license": "Apache-2.0",
+  "files": {
+    "esp_lcd_touch_st7123.c": "fa86a73fcde7088f82741e40d4395058bee4f1d6deadd581e766ed9d0d38482e",
+    "include/esp_lcd_touch_st7123.h": "c3d6d2e1794aa68b96a097ac23ec95a31a2e0f099676bd869df7238e24c6016f",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "local_changes": [
+    "IDF6 split GPIO dependency; P4-only optional component",
+    "Reject touch counts above the actual ten-entry stack buffer before receiving the report"
+  ]
+}

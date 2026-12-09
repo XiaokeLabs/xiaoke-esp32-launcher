@@ -1,0 +1,167 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "m5stack/tab5",
+  "variants": [
+    "m5stack-tab5",
+    "m5stack-tab5-p4x"
+  ],
+  "target": "esp32p4",
+  "display": "ili9881c-st712x",
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "hex"
+  },
+  "screen": {
+    "driver": "ili9881c-st712x",
+    "width": 720,
+    "height": 1280,
+    "physical_width": 720,
+    "physical_height": 1280,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "detected_panels": [
+      "ili9881c",
+      "st7121",
+      "st7123"
+    ]
+  },
+  "controls": {
+    "kind": "touch-and-button",
+    "exit_gpio": 0,
+    "navigation": [
+      "touch",
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "esp-hosted-sdio",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true,
+    "coprocessor": "esp32c6",
+    "config_owner": "base",
+    "connection_recreated_by_app": true,
+    "prerequisite": "onboard ESP32-C6 must run compatible ESP-Hosted firmware"
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "power_verified": false,
+    "audio_enabled": false
+  },
+  "command_io": {
+    "transport": "native-dsi",
+    "owned_by": "DsiBoard"
+  },
+  "i2c": {
+    "port": 1,
+    "sda": 31,
+    "scl": 32
+  },
+  "hosted_sdio": {
+    "cmd": 13,
+    "clk": 12,
+    "d0": 11,
+    "d1": 10,
+    "d2": 9,
+    "d3": 8,
+    "reset": 15,
+    "reset_active_high": true
+  },
+  "touch": {
+    "drivers": [
+      "gt911",
+      "st7123"
+    ],
+    "addresses": [
+      20,
+      85
+    ],
+    "interrupt": 23,
+    "x_max": 720,
+    "y_max": 1280,
+    "clock_hz": 100000
+  },
+  "voice": {
+    "profiles": {
+      "m5stack-tab5": {
+        "codec": "Es8388",
+        "sda": 31,
+        "scl": 32,
+        "mclk": 30,
+        "bclk": 27,
+        "ws": 29,
+        "dout": 26,
+        "din": 28,
+        "pa": -1,
+        "address": 32,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      },
+      "m5stack-tab5-p4x": {
+        "codec": "Es8388",
+        "sda": 31,
+        "scl": 32,
+        "mclk": 30,
+        "bclk": 27,
+        "ws": 29,
+        "dout": 26,
+        "din": 28,
+        "pa": -1,
+        "address": 32,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_slot": 0,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "m5stack-tab5": [
+        [
+          31,
+          32,
+          67,
+          5,
+          2,
+          2,
+          0,
+          true
+        ]
+      ],
+      "m5stack-tab5-p4x": [
+        [
+          31,
+          32,
+          67,
+          5,
+          2,
+          2,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

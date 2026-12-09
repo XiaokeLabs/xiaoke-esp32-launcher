@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/espressif/esp-iot-solution",
+  "commit": "cc06c1c383ba78f913596a176a4513c07657ede5",
+  "version": "2.0.2",
+  "license": "Apache-2.0",
+  "files": {
+    "esp_lcd_jd9365.c": "42b11f9292bfec83e82639ff242fa6109fe17874faf939c6ae11bbcaa93df0d5",
+    "include/esp_lcd_jd9365.h": "0e65286742f018f8e86a9bf5e65ce3882e9b0b0b84b3e81466401386e3aa5311",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "local_changes": [
+    "IDF6 split GPIO dependency and explicit version macros; P4-only discovery"
+  ]
+}

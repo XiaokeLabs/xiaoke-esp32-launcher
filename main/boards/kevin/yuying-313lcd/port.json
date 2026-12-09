@@ -1,0 +1,135 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "kevin/yuying-313lcd",
+  "variants": [
+    "kevin-yuying-313lcd"
+  ],
+  "target": "esp32s3",
+  "display": "gc9503",
+  "display_config": {
+    "width": 376,
+    "height": 960,
+    "clock_hz": 16000000,
+    "hsync": 6,
+    "vsync": 5,
+    "de": 15,
+    "pclk": 7,
+    "data": [
+      47,
+      21,
+      14,
+      13,
+      12,
+      11,
+      10,
+      9,
+      46,
+      3,
+      20,
+      19,
+      8,
+      18,
+      17,
+      16
+    ],
+    "hsync_pulse_width": 8,
+    "hsync_back_porch": 30,
+    "hsync_front_porch": 30,
+    "vsync_pulse_width": 8,
+    "vsync_back_porch": 16,
+    "vsync_front_porch": 16,
+    "pclk_active_neg": false,
+    "bounce_rows": 10,
+    "framebuffers": 2
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "pinned upstream target defaults and exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9503",
+    "width": 960,
+    "height": 376,
+    "orientation": "transposed",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "backlight_gpio": 4,
+    "backlight_active_low": false,
+    "amplifier_gpio": 45,
+    "amplifier_enabled": false,
+    "power_verified": false
+  },
+  "command_io": {
+    "cs_gpio": 48,
+    "clock_gpio": 17,
+    "data_gpio": 16,
+    "clock_mode": 0,
+    "dc_command": 0,
+    "dc_parameter": 1,
+    "glass_bits_per_pixel": 16,
+    "initialization_commands": 36,
+    "source": "kevin/yuying-313lcd/esp_lcd_gc9503.c",
+    "release_before_rgb": true
+  },
+  "framebuffer_transform": {
+    "swap_xy": true,
+    "mirror_x": true,
+    "mirror_y": false,
+    "implementation": "CPU copy to inactive physical framebuffer"
+  },
+  "voice": {
+    "profiles": {
+      "kevin-yuying-313lcd": {
+        "codec": "Es8311",
+        "sda": 1,
+        "scl": 2,
+        "mclk": 42,
+        "bclk": 41,
+        "ws": 39,
+        "dout": 38,
+        "din": 40,
+        "pa": 45,
+        "address": 48,
+        "i2c_port": 0,
+        "use_mclk": true,
+        "pa_inverted": false
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

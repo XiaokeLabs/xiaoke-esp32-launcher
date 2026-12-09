@@ -1,0 +1,5 @@
+# Base hardware memory profile; no chat/audio options.
+CONFIG_SPIRAM=n
+CONFIG_SPIRAM_USE_MALLOC=n
+
+CONFIG_CODEC_DATA_ADC_SUPPORT=y

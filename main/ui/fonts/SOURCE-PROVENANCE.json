@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "upstream": "https://github.com/adobe-fonts/source-han-sans",
+  "tag": "2.004R",
+  "source_path": "OTF/SimplifiedChinese/SourceHanSansSC-Normal.otf",
+  "source_url": "https://github.com/adobe-fonts/source-han-sans/blob/2.004R/OTF/SimplifiedChinese/SourceHanSansSC-Normal.otf",
+  "official_metadata_url": "https://api.github.com/repos/adobe-fonts/source-han-sans/contents/OTF/SimplifiedChinese/SourceHanSansSC-Normal.otf?ref=2.004R",
+  "source_bytes": 16414944,
+  "source_sha256": "1ee89e1669362dee13851129c0a8a791a87521eb4148e5efbf5d26596738e25b",
+  "source_git_blob": "3cb93369ffe313d6f90a9a4901ecc19bb0389184",
+  "official_git_blob_verified": true,
+  "license": "SIL Open Font License 1.1",
+  "license_file": "LICENSE.txt",
+  "generation_commands": [
+    "python3 scripts/generate_base_font.py /path/to/SourceHanSansSC-Normal.otf --license /path/to/OFL.txt",
+    "python3 scripts/generate_ui_supplement.py /path/to/SourceHanSansSC-Normal.otf",
+    "python3 scripts/generate_heading_font.py /path/to/SourceHanSansSC-Normal.otf",
+    "python3 scripts/compress_base_font.py"
+  ],
+  "validation": {
+    "date": "2026-11-13",
+    "result": "Retained glyph and metric artifacts listed below matched the original byte-for-byte regeneration.",
+    "files": {
+      "COMPACT.json": "79362ecc5714a7b937397624cbf45aa80f384d5b03afecbb4767a4c1980c9a18",
+      "LICENSE.txt": "f55c2d43dd905011515f5e46ba78d180027e314ef8ccaaf53a9e88fe316767cd",
+      "SUPPLEMENT.json": "5914d0c1f5024c3ffcfea7a538566ab0f096713ce9fbcdd9edce48b63c8c1bae",
+      "cjk12.hpp": "7a43e1622176bb34d33995eb523401131a65ee7d2475b66f7cdcbe1538108d8f",
+      "cjk12_compact_data.hpp": "da8b5fb8d6314ccbf325149af14b90b922245e2337a629cb4f882990019451c7",
+      "heading_advances.hpp": "ba0418e6a3acfcdfa27165f8287b709d3f320eec807991d5b966f43868a965bc",
+      "ui_supplement.hpp": "13b0b0917f81a65749ca5f0dcf7d50c07b81e3bc549a1a742bb88bed81d6511a"
+    }
+  }
+}

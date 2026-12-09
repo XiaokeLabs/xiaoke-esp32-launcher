@@ -1,0 +1,16 @@
+{
+  "source_sha256": "1ee89e1669362dee13851129c0a8a791a87521eb4148e5efbf5d26596738e25b",
+  "ranges": [
+    [
+      8208,
+      8231
+    ],
+    [
+      12352,
+      12543
+    ]
+  ],
+  "bitmap_bytes": 3888,
+  "bitmap_sha256": "f01a9a4c349d6035ddcb7547e0b041ef516277809b63bba90cad6724c460fafe",
+  "license": "SIL Open Font License 1.1"
+}

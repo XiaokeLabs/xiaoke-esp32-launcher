@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "variants": [
+    {
+      "name": "bread-compact-wifi-lcd-st7735-80x160",
+      "display_name": "小壳版 ESP32-S3 160×80 单键屏 · XiaoKe 160×80 Single-Button",
+      "board": "xiaoke/bread-compact-st7735",
+      "type": "bread-compact-wifi-lcd-st7735-80x160",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-lcd-st7735-80x160",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735",
+      "parent_upstream_variant": "bread-compact-wifi-lcd",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-lcd-st7735-80x160",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-lcd-st7735-80x160",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735=y"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bread-compact-wifi-lcd-st7735-80x160-3key",
+      "display_name": "小壳版 ESP32-S3 160×80 三键屏 · XiaoKe 160×80 Three-Button",
+      "board": "xiaoke/bread-compact-st7735-3key",
+      "type": "bread-compact-wifi-lcd-st7735-80x160-3key",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-lcd-st7735-80x160-3key",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY",
+      "parent_upstream_variant": "bread-compact-wifi-lcd",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-lcd-st7735-80x160-3key",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-lcd-st7735-80x160-3key",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY=y"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "display_name": "小壳版 ESP32-S3 240×240 四键方屏 · XiaoKe 240×240 Four-Button",
+      "board": "xiaoke/bread-s3cam-st7789-240-4key",
+      "type": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "target": "esp32s3",
+      "full_name": "xiaoke_bread-compact-wifi-s3cam-st7789-240x240-4key",
+      "config": "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY",
+      "parent_upstream_variant": "bread-compact-wifi-s3cam",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "xiaoke",
+        "type": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "bread-compact-wifi-s3cam-st7789-240x240-4key",
+            "sdkconfig_append": [
+              "CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY=y"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "esp-vocat-v1.0",
+      "display_name": "小壳版 ESP-VoCat V1.0 · XiaoKe ESP-VoCat V1.0",
+      "board": "espressif/esp-vocat",
+      "type": "esp-vocat",
+      "target": "esp32s3",
+      "full_name": "espressif-esp-vocat-v1.0",
+      "config": "CONFIG_BOARD_TYPE_ESP_VOCAT",
+      "parent_upstream_variant": "esp-vocat",
+      "source_kind": "local_user_hardware",
+      "hardware_verified": false,
+      "native_config": {
+        "manufacturer": "espressif",
+        "type": "esp-vocat",
+        "target": "esp32s3",
+        "builds": [
+          {
+            "name": "esp-vocat-v1.0",
+            "sdkconfig_append": [
+              "CONFIG_USE_EMOTE_MESSAGE_STYLE=y",
+              "CONFIG_MMAP_FILE_NAME_LENGTH=32",
+              "CONFIG_FLASH_EXPRESSION_ASSETS=y",
+              "CONFIG_ESPTOOLPY_OCT_FLASH=y",
+              "CONFIG_ESPTOOLPY_FLASHMODE_OPI=y",
+              "CONFIG_ESPTOOLPY_FLASH_SAMPLE_MODE_DTR=y",
+              "CONFIG_ESPTOOLPY_FLASHFREQ_80M=y",
+              "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# XiaoKe Launcher
+
+English · [简体中文](README.zh-CN.md)
+
+XiaoKe Launcher is an open-source ESP32 launcher. Install and update firmware, and switch between builds on one board. Register the device with [XiaoKe Hub](https://xiaoke.click/) to browse and install firmware for its exact board.
+
+## Sources and acknowledgments
+
+- **Xiaozhi ESP32 (`78/xiaozhi-esp32`)**. Thanks to the Xiaozhi contributors for publishing their board implementations. XiaoKe Launcher incorporates board pin configurations, display initialization parameters, selected drivers, and device registration digit recordings from this project. The source revision and license details are in [NOTICE](NOTICE). [Xiaozhi ESP32](https://github.com/78/xiaozhi-esp32)
+- **`bmorcelli/Launcher`**. Thanks to bmorcelli and the Launcher contributors. We consulted this project while researching ESP32 firmware switching, online firmware catalogs, and software encryption of saved Wi-Fi passwords. [Launcher](https://github.com/bmorcelli/Launcher)
+
+## Install and use
+
+1. Open the [web flasher](https://xiaoke.click/tools/web-flasher/) and select the exact device model, launcher, language, and theme.
+2. Connect the board over USB and flash the full image. Full flashing erases existing firmware and settings.
+3. Join the device's setup hotspot and open `http://192.168.4.1/` to set up Wi-Fi. Enter the device registration code in **My devices** on XiaoKe Hub.
+4. Browse and install firmware from the device. For on-device controls and local installation, see the [user guide](https://xiaoke.click/docs/).
+
+## Build from source
+
+Install and activate the ESP-IDF revision in [the SDK lock](contracts/sdk-lock.json). Use the board code shown by `--list`.
+
+```sh
+python3 scripts/build_board.py --list
+python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --release-version 1.3.3
+./host_test/run.sh
+python3 scripts/validate_base_board_matrix.py
+```
+
+Use `--list-combinations` to see board, language, and theme combinations. `factory/full.bin` is for initial flashing and recovery. `base.bin` is the OTA image. For Hub publication, use the launcher code associated with your release and follow the [publishing guide](https://xiaoke.click/docs/develop.html#base-files).
+
+## Develop
+
+- [Board controls](docs/device-ui/index.en.md)
+- [Board porting](docs/board-porting.zh-CN.md)
+- [Firmware installation protocol](docs/install-protocol.zh-CN.md)
+- [Contributing](CONTRIBUTING.md)
+
+The launcher is licensed under the [MIT License](LICENSE). See [NOTICE](NOTICE) for third-party components and assets.

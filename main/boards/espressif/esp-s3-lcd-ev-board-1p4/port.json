@@ -1,0 +1,144 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "espressif/esp32-s3-lcd-ev-board",
+  "variants": [
+    "esp-s3-lcd-ev-board-1p4"
+  ],
+  "target": "esp32s3",
+  "display": "gc9503",
+  "display_config": {
+    "width": 480,
+    "height": 480,
+    "clock_hz": 16000000,
+    "hsync": 46,
+    "vsync": 3,
+    "de": 17,
+    "pclk": 9,
+    "data": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      21,
+      47,
+      48,
+      45,
+      38,
+      39,
+      40,
+      41,
+      42,
+      2,
+      1
+    ],
+    "hsync_pulse_width": 10,
+    "hsync_back_porch": 10,
+    "hsync_front_porch": 20,
+    "vsync_pulse_width": 10,
+    "vsync_back_porch": 10,
+    "vsync_front_porch": 10,
+    "pclk_active_neg": false,
+    "bounce_rows": 10,
+    "framebuffers": 2
+  },
+  "power_outputs": [],
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9503",
+    "width": 480,
+    "height": 480,
+    "orientation": "native",
+    "orientation_verified": false,
+    "safe_inset_px": 0
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "backlight_gpio": 19,
+    "expander": "TCA9554 @0x20",
+    "amplifier": "bit0 disabled",
+    "power_verified": false
+  },
+  "command_io": {
+    "sda": 8,
+    "scl": 18,
+    "cs_bit": 1,
+    "clock_bit": 2,
+    "data_bit": 3,
+    "clock_mode": 0,
+    "dc_command": 0,
+    "dc_parameter": 1,
+    "glass_bits_per_pixel": 18,
+    "initialization_commands": 43,
+    "source": "espressif/esp32-s3-lcd-ev-board/esp_lcd_gc9503.c"
+  },
+  "voice": {
+    "profiles": {
+      "esp-s3-lcd-ev-board-1p4": {
+        "codec": "Es8311",
+        "sda": 8,
+        "scl": 18,
+        "mclk": 5,
+        "bclk": 16,
+        "ws": 7,
+        "dout": 6,
+        "din": 15,
+        "pa": -1,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 130,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false,
+    "power_switches": {
+      "esp-s3-lcd-ev-board-1p4": [
+        [
+          8,
+          18,
+          32,
+          1,
+          1,
+          1,
+          0,
+          true
+        ]
+      ]
+    }
+  }
+}

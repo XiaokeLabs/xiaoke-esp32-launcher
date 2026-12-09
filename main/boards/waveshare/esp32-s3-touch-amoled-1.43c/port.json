@@ -1,0 +1,129 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "waveshare/esp32-s3-touch-amoled-1.43c",
+  "variants": [
+    "esp32-s3-touch-amoled-1.43c"
+  ],
+  "target": "esp32s3",
+  "display": "sh8601",
+  "display_config": {
+    "type": "esp32-s3-touch-amoled-1.43c",
+    "width": 466,
+    "height": 466,
+    "mosi": 9,
+    "sclk": 14,
+    "cs": 15,
+    "dc": -1,
+    "reset": 13,
+    "backlight": -1,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 8,
+    "offset_y": 0,
+    "mirror_x": false,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": false,
+    "apply_inversion": false,
+    "bgr": false,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1,
+    "back": -1,
+    "vendor_config": "__vendor",
+    "quad_mode": true,
+    "data1": 10,
+    "data2": 11,
+    "data3": 12,
+    "apply_orientation": false
+  },
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 8,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "sh8601",
+    "width": 466,
+    "height": 466,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "touch": {
+    "driver": "cst820",
+    "sda": 47,
+    "scl": 48,
+    "reset": 16,
+    "interrupt": 17,
+    "x_max": 466,
+    "y_max": 466,
+    "address": 21,
+    "command_bits": 8,
+    "clock_hz": 400000,
+    "swap_xy": false,
+    "mirror_x": true,
+    "mirror_y": true,
+    "source": "https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.43C/tree/8cea11ddae6167dd591d1f5465fd7b615080360f/examples/arduino/examples/06_LVGL_V9_Test"
+  },
+  "power_outputs": [],
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons",
+      "touch"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "voice": {
+    "profiles": {
+      "esp32-s3-touch-amoled-1.43c": {
+        "codec": "Es8311",
+        "sda": 47,
+        "scl": 48,
+        "mclk": 38,
+        "bclk": 39,
+        "ws": 40,
+        "dout": 41,
+        "din": 42,
+        "pa": 46,
+        "address": 48,
+        "input_codec": "Es7210",
+        "input_address": 128,
+        "input_slots": 4,
+        "input_gain": 30
+      }
+    },
+    "source": "pinned native constructor and exact build config",
+    "hardware_verified": false
+  }
+}

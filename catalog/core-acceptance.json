@@ -1,0 +1,1383 @@
+{
+  "branches": [
+    {
+      "id": "P0-01",
+      "title": "基座启动",
+      "positive": "冷启动读取已提交注册表并进入小壳，离线可选本机应用。",
+      "negative": "NVS 或动态布局无效时显示对应恢复或存储提示。",
+      "boundary": "连续复位三次核对版本、尺寸和渲染初始化。清空测试注册表后仍可配网。",
+      "host_tests": [
+        "test_main_core_update",
+        "test_registry_storage"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Startup",
+        "Startup apps",
+        "Storage unavailable"
+      ]
+    },
+    {
+      "id": "P0-02",
+      "title": "上下键与页面",
+      "positive": "上下短按选项，六页常驻页长按直接切页。240×240 面包板在按下时反馈、短按松手移动焦点。",
+      "negative": "一页模式不切换常驻页，六页模式的一次长按只触发切页。RST 和只读行无执行动作。",
+      "boundary": "首项、末项、单行列表、按住阈值前后及屏幕刷新期间完整按压分别验证。",
+      "host_tests": [
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "XIAOKE"
+      ]
+    },
+    {
+      "id": "P0-03",
+      "title": "主、副 BOOT 单击",
+      "positive": "GPIO0 与 GPIO14 分别执行当前动作，一次按压对应一次执行。",
+      "negative": "短按抖动、重复边沿或目标已失效时无第二次执行。",
+      "boundary": "在去抖与双击等待阈值的前后各测，瞬时交换两个键。",
+      "host_tests": [
+        "test_input_gestures"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "P0-04",
+      "title": "主、副 BOOT 双击",
+      "positive": "两个键分别双击返回上级并恢复来源焦点。",
+      "negative": "第一次按下看到旧目标，后台更新后不执行新目标。",
+      "boundary": "两键交替、重叠、第二击刚过阈值时逐次核对动作数。",
+      "host_tests": [
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Register device back focus"
+      ]
+    },
+    {
+      "id": "P0-05",
+      "title": "主、副 BOOT 长按",
+      "positive": "各键长按开关连续语音。",
+      "negative": "松键不结束对话，不触发单击；语音不可用时提示。",
+      "boundary": "长按前后临界、另一个 BOOT 被按住、语音响应中切换焦点。",
+      "host_tests": [
+        "test_input_gestures",
+        "test_voice"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Voice unavailable"
+      ]
+    },
+    {
+      "id": "P0-06",
+      "title": "本机打开与返回",
+      "positive": "联网或断网均能直接启动已提交的本机 App，退出回正确 Core。",
+      "negative": "缺失、签名或板型不符、不可启动的安装项不切换分区。",
+      "boundary": "无应用、唯一应用、多应用、系统项与同名 App 相邻时验证。",
+      "host_tests": [
+        "test_app_launch_gate",
+        "test_app_contract",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Return from app",
+        "Local app launch failed"
+      ]
+    },
+    {
+      "id": "P0-07",
+      "title": "一页平铺",
+      "positive": "小壳应用后依次可达版本、网络、剩余空间、登记、可用动作和返回。",
+      "negative": "禁用所有六页入口，失效任务和网络字段不冒充可操作项。",
+      "boundary": "空表、开机网络未就绪、登录前、掉线后的布局及焦点。",
+      "host_tests": [
+        "test_board_profile",
+        "test_terminal_ui"
+      ],
+      "external": [],
+      "scenes": [
+        "XIAOKE",
+        "My apps empty"
+      ]
+    },
+    {
+      "id": "P0-08",
+      "title": "Wi-Fi 自动连接",
+      "positive": "自动连接已保存网络。无记录、启动连接超时或使用板型原配网手势时自动打开手机热点。",
+      "negative": "密码错误、AP 无响应、运行中断网进入恢复，保留本机应用。",
+      "boundary": "原板配网手势与关联完成并发时只开启一次配网。重连发生在安装任务中时，后台空闲后检查登记一次。",
+      "host_tests": [
+        "test_wifi_reconnect",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "My apps offline",
+        "Network recovery",
+        "CONNECTING"
+      ]
+    },
+    {
+      "id": "P0-09",
+      "title": "手机配网",
+      "positive": "启动热点，手机保存正确网络，退出并继续登记。",
+      "negative": "错误密码、连接超时、保存失败由手机表单继续重试。",
+      "boundary": "Wi-Fi 列表为空、长或同名 SSID。设备收起提示后，手机仍能在同一热点提交。",
+      "host_tests": [
+        "test_wifi_reconnect",
+        "test_terminal_ui",
+        "test_wifi_portal"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "WIFI SETUP",
+        "Wi-Fi failed",
+        "Wi-Fi save failed",
+        "Wi-Fi connected"
+      ]
+    },
+    {
+      "id": "P0-10",
+      "title": "配网与任务竞态",
+      "positive": "有任务时等待安全点后打开配网页。",
+      "negative": "等待中返回取消开页，不误取消安装。",
+      "boundary": "任务恰在返回或保存瞬间完成，焦点和保存结果各只更新一次。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_install_lifecycle"
+      ],
+      "external": [],
+      "scenes": [
+        "Wi-Fi setup queued"
+      ]
+    },
+    {
+      "id": "P0-11",
+      "title": "登记码及复查",
+      "positive": "联网后自动显示有效码，社区提交后自动检测并回来源。",
+      "negative": "过期自动取码、请求失败自动重试，断线保留本机功能。",
+      "boundary": "前导零，有效码在等待期间继续显示，返回后晚到结果不夺焦点。",
+      "host_tests": [
+        "test_registration_stream",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Register device",
+        "Registration checking",
+        "Registration checking with code",
+        "Registration unavailable",
+        "Registration offline"
+      ]
+    },
+    {
+      "id": "P0-12",
+      "title": "解登记与换绑",
+      "positive": "下一次实际请求验证当前归属，变更后重建云端上下文。",
+      "negative": "服务错误或断网不误清绑定，凭 MAC 不绕过 proof。",
+      "boundary": "旧任务已接受时切换身份，本地仍可取消，任务不自动归新用户。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_http_download",
+        "test_install_receipts",
+        "test_install_lifecycle",
+        "test_registration_stream",
+        "test_uninstall_lifecycle",
+        "test_voice"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Installation binding changed",
+        "Device information unregistered"
+      ]
+    },
+    {
+      "id": "P0-13",
+      "title": "时钟与 HTTPS",
+      "positive": "时钟同步后按信任链和域名验证 Hub。",
+      "negative": "错证书、错时钟、错误日期不放行写操作。",
+      "boundary": "仅时钟未设置时接受有界日期，连线断续时最后一次成功有效。",
+      "host_tests": [
+        "test_network_clock",
+        "test_voice_boundaries"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "P0-17",
+      "title": "上次应用与倒计时",
+      "positive": "已成功打开过 App 时，冷启动和从 App 返回均选中该 App。首屏显示 15 秒提示，无操作时到点直接打开。",
+      "negative": "任意新按键取消自动打开并执行对应业务行为。无有效启动记录时选中首个可启动项。待安装及配网流程优先。",
+      "boundary": "退出键压住跨重启时从稳定释放起计时。核对 15 秒、临近结束和取消后画面，应用位置序号保持。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_st7789_240_acceptance"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Startup auto-open 15",
+        "Startup auto-open 5",
+        "Startup auto-open cancelled"
+      ]
+    },
+    {
+      "id": "I-01",
+      "title": "LAN IP／PIN",
+      "positive": "联网显示局域网地址和六位 PIN，网页会话校验成功。",
+      "negative": "错 PIN、过期、异源、会话重放、断网收回访问。",
+      "boundary": "前导零、最大 IPv4 文本、重连后新 PIN 与旧连接交错。",
+      "host_tests": [
+        "test_lan_install"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "LAN install address and PIN",
+        "LAN install without local apps",
+        "LAN system address and PIN"
+      ]
+    },
+    {
+      "id": "I-02",
+      "title": "LAN 安装流",
+      "positive": "同一精确板型安装包的分片按序交接，网页和设备显示进度，重启后恢复任务页。完整提交后回小壳并选中新应用。",
+      "negative": "错序、重复、有缺口、会话失效或签名不符时拒绝。",
+      "boundary": "第一块、最后块、并发提交、会话过期前后、取消，以及主动返回后后台完成。",
+      "host_tests": [
+        "test_lan_install",
+        "test_install_lifecycle",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "I-03",
+      "title": "精确目标和授权",
+      "positive": "对当前绑定验证 ID、版本、摘要、板型、授权及容量。",
+      "negative": "无权、下架、同芯片异板、错误摘要时不写。",
+      "boundary": "选中后版本、权限、包内容、剩余空间变化时重新验证。",
+      "host_tests": [
+        "test_app_contract",
+        "test_app_launch_gate",
+        "test_http_download",
+        "test_install_lifecycle",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Package checksum mismatch",
+        "Package verification failed"
+      ]
+    },
+    {
+      "id": "I-04",
+      "title": "一个接受任务",
+      "positive": "系统信息页默认选中「查看安装任务」，状态与入口分开；可查看同一任务的当前进度。",
+      "negative": "接受后新 App、新版本或新摘要不会静默替换它。",
+      "boundary": "返回、语音结束、用户重复按确认与后台完成同时发生。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_install_lifecycle"
+      ],
+      "external": [],
+      "scenes": [
+        "Current installation entry",
+        "Current installation active entry",
+        "Local apps with installation"
+      ]
+    },
+    {
+      "id": "I-05",
+      "title": "下载、续传和校验",
+      "positive": "收全后核对摘要和包布局，再进入存储准备。",
+      "negative": "区分传输中断、摘要不符、校验失败。拒绝错误 Range、重定向或跨域传权。",
+      "boundary": "零字节、最后字节断开、超长数据、分片重试和进度 0／100%。按键与语音分别发起安装，核对已接受任务能进入下载并从 0% 推进。",
+      "host_tests": [
+        "test_http_download",
+        "test_install_lifecycle"
+      ],
+      "external": [
+        "board",
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Installing",
+        "Installing with Wi-Fi sharing",
+        "Download",
+        "Verify package",
+        "Installation paused",
+        "Installation retry offline",
+        "Installation retry needs registration"
+      ]
+    },
+    {
+      "id": "I-06",
+      "title": "空间与清理",
+      "positive": "容量够时分配真实固件和资源，容量不够可去清理再明确重试。",
+      "negative": "取消、清理失败、无可清理应用和容量仍不足时保留原任务。",
+      "boundary": "刚好够、少一个扇区、有容量但不连续、槽位满和选择最后应用。",
+      "host_tests": [
+        "test_install_geometry",
+        "test_dynamic_layout",
+        "test_list_layout",
+        "test_terminal_ui"
+      ],
+      "external": [],
+      "scenes": [
+        "Installation needs space",
+        "Choose apps to remove",
+        "No app to remove",
+        "Cleanup removal failed",
+        "Prepare storage"
+      ]
+    },
+    {
+      "id": "I-07",
+      "title": "进程写入与回读",
+      "positive": "写入程序和资源后校验，有限范围更新清单与分区。",
+      "negative": "写入、擦除、读取和校验失败，不授予启动状态。",
+      "boundary": "最新可用区边界、未对齐保护区、断电切在每个事务步骤。",
+      "host_tests": [
+        "test_partition_table_write",
+        "test_install_lifecycle"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Install app",
+        "Install resources"
+      ]
+    },
+    {
+      "id": "I-08",
+      "title": "内部重启与恢复",
+      "positive": "符合恢复标记时继续同一任务。计划重启前正在查看的任务恢复到任务页。取消阶段仅恢复清理。",
+      "negative": "普通复位、换绑、失败恢复不擅自安装别的包。",
+      "boundary": "在重启标记写入前后掉电，检查阶段、身份与实际已提交状态。",
+      "host_tests": [
+        "test_install_lifecycle",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Installation restart during cancellation",
+        "Waiting to resume installation"
+      ]
+    },
+    {
+      "id": "I-09",
+      "title": "取消与写入竞态",
+      "positive": "请求取消后等待写入停止再清理，可以返回且不重复取消。",
+      "negative": "取消失败给出重试，已提交的结果不能被晚到取消擦除。",
+      "boundary": "写前、写中、提交后、取消清理中复位逐项测试。",
+      "host_tests": [
+        "test_install_lifecycle",
+        "test_uninstall_lifecycle",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Cancelling installation",
+        "Installation cancelled",
+        "Installation cancellation failed"
+      ]
+    },
+    {
+      "id": "I-10",
+      "title": "装完的反馈",
+      "positive": "完整提交后，任务页回小壳并选中新 App；用户已离开时保留当前页。",
+      "negative": "失败页面不显示打开，安装成功不自动启动。",
+      "boundary": "完成与返回、取消、切网络、打开其它 App 同时发生。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_app_launch_gate"
+      ],
+      "external": [],
+      "scenes": [
+        "Installed"
+      ]
+    },
+    {
+      "id": "I-11",
+      "title": "App 更新",
+      "positive": "有余量时保留旧版，原地更新前显式确认。",
+      "negative": "同版/降级、误取消、失败写入不被识别成完整新包。",
+      "boundary": "刚好缺保留空间、确认后空间变化、旧版可恢复与不可恢复各测。",
+      "host_tests": [
+        "test_release_version",
+        "test_install_lifecycle"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Replace app in place"
+      ]
+    },
+    {
+      "id": "I-12",
+      "title": "卸载确认",
+      "positive": "默认保留，确认后立即在状态区显示「请稍候」，再释放该 App 的固件、资源和记录。分块擦除期间保持界面可用。",
+      "negative": "拒绝语音直接卸载，不删除另一个 App 或被共享资源。",
+      "boundary": "同名不同 ID、擦除后重试、失败回来源焦点、空数组和末项。",
+      "host_tests": [
+        "test_uninstall_lifecycle",
+        "test_registry_storage",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Application removed",
+        "Remove",
+        "Remove confirm focus",
+        "Remove busy",
+        "Remove failed"
+      ]
+    },
+    {
+      "id": "I-13",
+      "title": "安装回执",
+      "positive": "本地提交后按当前设备绑定投递并去重。",
+      "negative": "错绑定、失败响应、网络故障不把回执归给他人。",
+      "boundary": "队列满、重复投递、已提交但晚取消、重启继续发一次。",
+      "host_tests": [
+        "test_install_lifecycle",
+        "test_install_receipts",
+        "test_uninstall_lifecycle"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "I-14",
+      "title": "自动基座更新",
+      "positive": "空闲检测新版本，验证暂存镜像，启动暂存，复制并验证非运行 factory，回收暂存。",
+      "negative": "正在安装或语音、签名不符、拒绝降级、错误工厂目标时不覆盖。",
+      "boundary": "预检、标记、复制、回读、回收阶段分别断电后恢复，原生 App 仍回最新 Core。",
+      "host_tests": [
+        "test_core_update",
+        "test_main_core_update",
+        "test_release_version",
+        "test_st7789_240_acceptance",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Core update in progress",
+        "Core update local verification",
+        "Core update preparing",
+        "Core update verifying",
+        "Core update writing",
+        "Core update power notice",
+        "Core update apps kept",
+        "Core update pairing kept",
+        "Core update paused"
+      ]
+    },
+    {
+      "id": "I-15",
+      "title": "完整 USB 恢复",
+      "positive": "精确板型完整镜像可从 0 恢复损坏的分区表。",
+      "negative": "错摘要、错板与未确认的破坏性恢复不写入。",
+      "boundary": "备份后模拟坏表或擦除池，只用实验板与隔离身份；恢复后配网与重新登记。",
+      "host_tests": [
+        "test_factory_full_restore",
+        "test_partition_table_write"
+      ],
+      "external": [
+        "disposable-board"
+      ],
+      "scenes": [
+        "Storage unavailable"
+      ]
+    },
+    {
+      "id": "V-01",
+      "title": "连续对话",
+      "positive": "无唤醒词完成听、思考、播报，结束后继续听。",
+      "negative": "音频、权限、网络不可用时提示并可返回。",
+      "boundary": "30 秒空闲临界前后、播报被打断、断线重连不交叉音频会话。实机听取下载和写入期间的播报，确认无明显卡顿。各语言核对从长按开始的状态文案。",
+      "host_tests": [
+        "test_voice",
+        "test_voice_audio",
+        "test_voice_codecs",
+        "test_i18n_locales"
+      ],
+      "external": [
+        "board",
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Voice connecting",
+        "Voice listening",
+        "Voice thinking",
+        "Voice speaking",
+        "Voice ended on home",
+        "Voice ended on market",
+        "Voice ended on system",
+        "Voice ended on detail",
+        "Voice unavailable"
+      ]
+    },
+    {
+      "id": "V-02",
+      "title": "搜索和排行",
+      "positive": "可继承或显式改变条件，查询/排行播报临时结果，换批和追问保持上下文。",
+      "negative": "询问不触发安装。无匹配结果、故障或无权条目不暴露旧结果。",
+      "boundary": "首末批、总数变动、重复条件、重新找和离开后清旧序号。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_voice"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "VOICE SEARCH",
+        "Voice search empty"
+      ]
+    },
+    {
+      "id": "V-03",
+      "title": "序号和确认",
+      "positive": "只对刚完整播报的序号和明确命令，校验 ID、版本、摘要后接受安装。",
+      "negative": "中断播报、旧序号、缺确认、不同视图、错摘要与语音卸载都拒绝。",
+      "boundary": "同名不同 ID、换批时复用序号、断线重连、接受前对象被下架。",
+      "host_tests": [
+        "test_voice",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "V-04",
+      "title": "跨业务入口",
+      "positive": "语音返回、打开已安装 App、收藏/取消收藏走同一业务校验。",
+      "negative": "一页模式拒绝切换到独立市场栏目，离线写操作不显示成功。",
+      "boundary": "对话结束、临时结果取消和详情返回保留或清除正确来源；已接受安装继续。",
+      "host_tests": [
+        "test_voice",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "V-05",
+      "title": "连接占用与数据",
+      "positive": "Wi-Fi 和单 AT 通道都按协议读写，语音优先使用现有 AT 通道。",
+      "negative": "短写、越界、会话断开和 TLS 验证失败不能被当成功。",
+      "boundary": "对话活跃时排队目录请求，通道释放再取数，确保不会暗断语音。",
+      "host_tests": [
+        "test_voice_boundaries",
+        "test_terminal_ui",
+        "test_ml307_protocol"
+      ],
+      "external": [
+        "board",
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Mobile network"
+      ]
+    },
+    {
+      "id": "P0-14",
+      "title": "Cardputer ADV 板载配网",
+      "positive": "用 W 扫描或 S 打开已保存列表，选择网络，输入或复用密码，成功后 Enter 结束配网。",
+      "negative": "取消不提交，错误密码可重试，密码只显示掩码，保存失败不结束配网。",
+      "boundary": "空列表、32 字节 SSID、64 字节密码、Del 删除保存项、选中列表末项。",
+      "host_tests": [
+        "test_upstream_provisioning",
+        "test_list_layout",
+        "test_wifi_portal"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "WIFI SETUP",
+        "Wi-Fi failed",
+        "Wi-Fi save failed",
+        "Wi-Fi connected"
+      ]
+    },
+    {
+      "id": "P0-15",
+      "title": "登记码逐位播报",
+      "positive": "有播放能力的设备进入登记页时依次播报有效码。",
+      "negative": "后台响应、空码、无效码、退出、离线或完成登记不继续播报。",
+      "boundary": "保留前导零，重复响应不重播，已显示的码到期后替换，有声播放使用固件所选语言。",
+      "host_tests": [
+        "test_upstream_provisioning",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Register device",
+        "Registration checking with code",
+        "Registration offline"
+      ]
+    },
+    {
+      "id": "P0-16",
+      "title": "Korvo‑2 V3 启动配网",
+      "positive": "关联中从 GPIO5 ADC 读数识别 BOOT 单击，进入配网。",
+      "negative": "普通运行及 RNDIS 变体不使用该配网入口，SET 不当作 BOOT。",
+      "boundary": "0 与 100 mV 均命中，超出窗口、含 ADC 无效样本的按键组合不触发。",
+      "host_tests": [
+        "test_korvo_adc",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "CONNECTING",
+        "WIFI SETUP"
+      ]
+    },
+    {
+      "id": "M-01",
+      "title": "直接切页与系统页",
+      "positive": "常驻页按方向直接切页，六页首尾循环。小壳向上到系统信息。",
+      "negative": "一页模式和临时流程保留页内操作。一次长按只切一页。六个常驻页无返回项，返回手势留在当前页。",
+      "boundary": "触控或 ADC 失效到原规定回退模式，系统返回保留原业务页。",
+      "host_tests": [
+        "test_board_profile",
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Next resident page",
+        "Previous resident page",
+        "System information",
+        "Device information offline",
+        "Device information unregistered"
+      ]
+    },
+    {
+      "id": "M-02",
+      "title": "我的",
+      "positive": "查看收藏及用户可用私有应用并集，去重。",
+      "negative": "未获授权、其它板型及下架项不返回。",
+      "boundary": "私有应用取消收藏仍能访问，公开应用仅由收藏进入时移出列表。",
+      "host_tests": [
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Mine"
+      ]
+    },
+    {
+      "id": "M-03",
+      "title": "最新",
+      "positive": "以最新发布版本时间取序。",
+      "negative": "未发布、无权限、非精确板型不进入结果。",
+      "boundary": "同发布时间和跨批新发布，按服务端游标取得不重不漏范围。",
+      "host_tests": [
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Latest"
+      ]
+    },
+    {
+      "id": "M-04",
+      "title": "社区精选",
+      "positive": "仅显示有效的公开运营精选。",
+      "negative": "私有精选、撤回精选与未发布版本无设备入口。",
+      "boundary": "运营撤回或替换时清理对应缓存并保留当前位置。",
+      "host_tests": [
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Community picks"
+      ]
+    },
+    {
+      "id": "M-05",
+      "title": "下载榜",
+      "positive": "依服务端累计下载顺序展示。",
+      "negative": "下载失败和无授权应用不能虚增榜单。",
+      "boundary": "并列名次、零下载、跨批排名变化计数正确。",
+      "host_tests": [
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "Downloads"
+      ]
+    },
+    {
+      "id": "M-10",
+      "title": "批次缓存和焦点",
+      "positive": "默认在当前批次和两份相邻轻缓存导航，跨批取数保留目标。",
+      "negative": "请求失败留住位置，无手动下一页菜单。",
+      "boundary": "首尾、空批次、未知总量、批次变化、按键待判定时目标被替换。",
+      "host_tests": [
+        "test_terminal_ui"
+      ],
+      "external": [],
+      "scenes": [
+        "Market offline",
+        "Market loading",
+        "Market loading with apps",
+        "Market unavailable",
+        "Market empty"
+      ]
+    },
+    {
+      "id": "M-11",
+      "title": "详情、阅读和收藏",
+      "positive": "在支持板打开应用详情、完整阅读及收藏，已安装状态与动作相符。",
+      "negative": "返回/取消保留来源，服务失败不显示成功，一页模式无独立市场详情入口。",
+      "boundary": "省略摘要、同名 App、长多语、缓存过期、未知版本、返回边界。",
+      "host_tests": [
+        "test_terminal_ui",
+        "test_registration_stream",
+        "test_list_layout"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": [
+        "App",
+        "App overview",
+        "App remove focus",
+        "App saved",
+        "Save failed",
+        "FULL SUMMARY",
+        "App available to install",
+        "App installed offline",
+        "App without summary",
+        "App launch failed"
+      ]
+    },
+    {
+      "id": "R-01",
+      "title": "发布身份、语言与主题",
+      "positive": "正确板型、语言和主题生成唯一身份并带许可。",
+      "negative": "错板、错误语言、单色主题错误、坏签名及缺许可失败。",
+      "boundary": "最紧分区、长 ABI 元数据、10 语回退覆盖、冷启动依赖锁定。",
+      "host_tests": [
+        "test_app_contract",
+        "test_build_fingerprint",
+        "test_build_ui_matrix",
+        "test_ui_licenses",
+        "test_language_fonts"
+      ],
+      "external": [
+        "firmware-matrix"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-01",
+      "title": "单 BOOT 循环导航",
+      "positive": "单击只移焦点，双击执行当下动作，长按只开关连续语音。",
+      "negative": "禁止点击第一下执行、RST 导航及小屏切换常驻页。",
+      "boundary": "单项、空列表、末项返回首项及双击／长按阈值前后。",
+      "host_tests": [
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-02",
+      "title": "BOOT 加选择键",
+      "positive": "选择键短按换项，BOOT 单击执行、双击返回。",
+      "negative": "详情、阅读或一页模式长按选择保持页内操作。",
+      "boundary": "六页常驻页长按达到阈值时只切一页，连续六次回到起始页。",
+      "host_tests": [
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-03",
+      "title": "方向键、BOOT 副键和独立返回",
+      "positive": "方向键浏览，主副键同义，独立返回短按返回。",
+      "negative": "无独立返回板不显示该提示，两个 BOOT 的输入不合并成误操作。",
+      "boundary": "两键重叠、浏览首末项、长按方向键直接切换一页。",
+      "host_tests": [
+        "test_button_names",
+        "test_input_gestures",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-04",
+      "title": "旋钮与键盘",
+      "positive": "顺逆转或键盘方向选项，确认及返回遵循对应板型。",
+      "negative": "未绑定键和复位键不触发业务，旋钮抖动不产生额外命令。",
+      "boundary": "快速连续转动，停在首末项，进入阅读和临时流程后再返回。",
+      "host_tests": [
+        "test_board_profile",
+        "test_button_names",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-05",
+      "title": "触屏与混合输入",
+      "positive": "点选实际控件，纵滑浏览，常驻页横滑切页，临时页右滑返回。",
+      "negative": "触点移出、滑动、被覆盖区域及过期目标不会执行底下的按钮。",
+      "boundary": "命中矩形四边，滑动阈值，实体按键与触控交错，圆屏安全区。",
+      "host_tests": [
+        "test_core_acceptance",
+        "test_terminal_ui",
+        "test_list_layout",
+        "test_board_profile"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-06",
+      "title": "输入失效回退",
+      "positive": "esp-box-lite ADC 回退到单 BOOT，Watcher 触控失效时使用旋钮。",
+      "negative": "失效输入或一页模式不会保留栏目和独立市场。",
+      "boundary": "相同尺寸下比较正常与回退的第一页、结果返回和最后焦点。",
+      "host_tests": [
+        "test_board_profile",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "N-07",
+      "title": "蜂窝及其它网络接入",
+      "positive": "蜂窝比分支显示实际 Modem 状态，Hosted 或 RNDIS 走各自链路。",
+      "negative": "专用蜂窝页不进入 Wi-Fi 板，掉线 MUX、坏帧和 DNS 不回报在线。",
+      "boundary": "串口速率切换、短包、超时、传输缓冲刚好填满、链路恢复。",
+      "host_tests": [
+        "test_ml307_protocol",
+        "test_ml307_baud",
+        "test_hosted_protocol",
+        "test_rndis_receive"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": [
+        "Mobile network"
+      ]
+    },
+    {
+      "id": "V-06",
+      "title": "播报上下文与临时结果生命周期",
+      "positive": "保存当前来源页和焦点，完整播报后编号只指向该批确切结果。",
+      "negative": "续聊恢复时旧摘要、目标变化、未播完和匿名请求均拒绝。",
+      "boundary": "最新批在确认前被替换、滚动读详情时断线、重连后恢复合法来源。",
+      "host_tests": [
+        "test_voice",
+        "test_voice_boundaries",
+        "test_terminal_ui"
+      ],
+      "external": [
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "R-02",
+      "title": "面板和帧缓冲",
+      "positive": "正确方向与可视区显示原生帧，彩色、索引色和单色输出受检。",
+      "negative": "错误区域、缺像素、非法单色值、缺字、无字墨和裁切均拒绝。",
+      "boundary": "四边最后一个物理像素、转向、非整条末行、圆屏弦宽与电子纸刷新。",
+      "host_tests": [
+        "test_framebuffer_transform",
+        "test_sequential_spi",
+        "test_packed_spi",
+        "test_ssd1681"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "R-03",
+      "title": "卡片素材、文字和动态读区",
+      "positive": "标签、标题和正文显示实字形，缓存可读，已知进度唯一且可读。",
+      "negative": "区分无设备图标与图标暂时取不到，单个图标失败时仍展示其余图标。不显示失效进度、不可达控件和越屏文字。",
+      "boundary": "长混排、空摘要、滚动第一／末帧、0／100%、同排基线、尺寸临界。清单外标题字首次联网取得原字号字形，离线重启后仍用同一字号。慢图标补取后保留原列表位置。",
+      "host_tests": [
+        "test_card_artwork",
+        "test_language_fonts",
+        "test_title_glyph_cache",
+        "test_footer_marquee",
+        "test_i18n_fitting"
+      ],
+      "external": [
+        "board",
+        "isolated-hub"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "H-01",
+      "title": "锁定上游精确板型与硬件字段",
+      "positive": "相同提交和精确构建名对齐目录、目标、面板、已解析的 GPIO 和配置选项。",
+      "negative": "替换提交、构建目标、板型或明确参数时必须报出具体板型与字段。",
+      "boundary": "处理 GPIO_NUM_NC、条件分支、别名和运行时探测，无法静态确认的值单列。",
+      "host_tests": [
+        "test_design_baselines",
+        "test_board_profile",
+        "test_contracts"
+      ],
+      "external": [
+        "upstream-review",
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "H-02",
+      "title": "本地变体和真实接线",
+      "positive": "单列 ST7735、ST7789 接线与 EchoEar 扩容变体，校验各自父板和有效配置。",
+      "negative": "另一变体的分辨率、GPIO、Flash 或 PSRAM 不能替代当前实板。",
+      "boundary": "主副 BOOT、运行时输入回退、16 MB 与 32 MB OPI 分别走查。",
+      "host_tests": [
+        "test_design_baselines",
+        "test_board_profile",
+        "test_button_names"
+      ],
+      "external": [
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "A-01",
+      "title": "参考稿语义色、字号和状态反馈",
+      "positive": "浅深色对应卡片、焦点和进度使用批准的颜色，字号在三档内。",
+      "negative": "拒绝错色、无角色高亮、四档字号和偏离中心的进度环。",
+      "boundary": "RGB565 量化、单色区分、0% 与 100% 以及奇数宽度的 1 px 对齐。",
+      "host_tests": [
+        "test_design_baselines",
+        "test_language_fonts",
+        "test_mono_card_contrast"
+      ],
+      "external": [
+        "design-review",
+        "board"
+      ],
+      "scenes": []
+    },
+    {
+      "id": "A-02",
+      "title": "逐元素对照与规格内调整",
+      "positive": "相同场景和焦点比较控件的尺寸、位置、字形和状态。由明确规格解释返回动作变化。",
+      "negative": "错焦点、缺控件或额外可比差异均保留，缺参考的状态保持待核对。",
+      "boundary": "240×240 安装页两种焦点、按钮胶囊、空列表、圆屏和实机对照。",
+      "host_tests": [
+        "test_design_baselines",
+        "test_st7789_240_acceptance",
+        "test_ui_licenses"
+      ],
+      "external": [
+        "design-review",
+        "board"
+      ],
+      "scenes": []
+    }
+  ],
+  "scene_policies": {
+    "task_status": [
+      "Core update in progress",
+      "Core update local verification",
+      "Core update verifying",
+      "Waiting to resume installation",
+      "Installing",
+      "Installing with Wi-Fi sharing",
+      "Download",
+      "Verify package",
+      "Prepare storage",
+      "Install app",
+      "Install resources",
+      "Cancelling installation",
+      "Installation paused",
+      "Package verification failed",
+      "Package checksum mismatch",
+      "Installation needs space",
+      "Installation cancellation failed",
+      "Installation binding changed",
+      "Installation restart during cancellation",
+      "Installation retry offline",
+      "Installation retry needs registration",
+      "Installed",
+      "Remove busy"
+    ],
+    "compact_core_progress": [
+      "Core update preparing",
+      "Core update verifying",
+      "Core update writing"
+    ],
+    "compact_core_update": [
+      "Core update power notice",
+      "Core update apps kept",
+      "Core update pairing kept"
+    ],
+    "required": [
+      "Application removed",
+      "Cancelling installation",
+      "Choose apps to remove",
+      "Cleanup removal failed",
+      "Core update in progress",
+      "Core update paused",
+      "Current installation entry",
+      "Current installation active entry",
+      "Download",
+      "Install app",
+      "Install resources",
+      "Installation binding changed",
+      "Installation cancellation failed",
+      "Installation cancelled",
+      "Installation needs space",
+      "Installation paused",
+      "Installation restart during cancellation",
+      "Installation retry needs registration",
+      "Installation retry offline",
+      "Installed",
+      "Installing",
+      "Installing with Wi-Fi sharing",
+      "Local app launch failed",
+      "My apps empty",
+      "My apps offline",
+      "Network recovery",
+      "No app to remove",
+      "Package checksum mismatch",
+      "Package verification failed",
+      "Prepare storage",
+      "Register device",
+      "Register device back focus",
+      "Registration checking",
+      "Registration checking with code",
+      "Registration offline",
+      "Registration unavailable",
+      "Remove",
+      "Remove busy",
+      "Remove confirm focus",
+      "Remove failed",
+      "Replace app in place",
+      "Return from app",
+      "Startup",
+      "Startup apps",
+      "Storage unavailable",
+      "Verify package",
+      "Voice connecting",
+      "Voice listening",
+      "Voice speaking",
+      "Voice thinking",
+      "Voice unavailable",
+      "XIAOKE"
+    ],
+    "six_page_only": [
+      "Mine",
+      "Latest",
+      "Community picks",
+      "Downloads",
+      "System information",
+      "Device information unregistered",
+      "Device information offline",
+      "Market offline",
+      "Market loading",
+      "Market loading with apps",
+      "Market unavailable",
+      "Market empty",
+      "VOICE SEARCH",
+      "Voice search empty",
+      "Next resident page",
+      "Previous resident page",
+      "App",
+      "App overview",
+      "App remove focus",
+      "App saved",
+      "Save failed",
+      "FULL SUMMARY",
+      "App available to install",
+      "App installed offline",
+      "App without summary",
+      "App launch failed",
+      "LAN system address and PIN"
+    ],
+    "required_actions": {
+      "Core update preparing": ["Cancel installation", "Back"],
+      "Core update verifying": ["Cancel installation", "Back"],
+      "Core update writing": ["Cancel installation", "Back"],
+      "Core update power notice": ["Cancel installation", "Back"],
+      "Core update apps kept": ["Cancel installation", "Back"],
+      "Core update pairing kept": ["Cancel installation", "Back"],
+      "Installing": [
+        "Cancel installation"
+      ],
+      "Download": [
+        "Cancel installation"
+      ],
+      "Verify package": [
+        "Cancel installation"
+      ],
+      "Prepare storage": [
+        "Cancel installation"
+      ],
+      "Install app": [
+        "Cancel installation"
+      ],
+      "Install resources": [
+        "Cancel installation"
+      ],
+      "Installation binding changed": [
+        "Cancel installation"
+      ],
+      "Installation restart during cancellation": [
+        "Cancel installation"
+      ],
+      "Installed": [
+        "Open"
+      ],
+      "Remove": [
+        "Keep app",
+        "Confirm remove"
+      ],
+      "Remove confirm focus": [
+        "Keep app",
+        "Confirm remove"
+      ]
+    },
+    "forbidden_actions": {
+      "Installing": [
+        "Open",
+        "Retry download"
+      ],
+      "Download": [
+        "Open",
+        "Retry download"
+      ],
+      "Verify package": [
+        "Open",
+        "Retry download"
+      ],
+      "Prepare storage": [
+        "Open",
+        "Retry download"
+      ],
+      "Install app": [
+        "Open",
+        "Retry download"
+      ],
+      "Install resources": [
+        "Open",
+        "Retry download"
+      ],
+      "Cancelling installation": [
+        "Open",
+        "Retry download",
+        "Cancel installation"
+      ],
+      "Installed": [
+        "Cancel installation",
+        "Retry download"
+      ],
+      "Installation binding changed": [
+        "Open",
+        "Retry download"
+      ],
+      "Installation restart during cancellation": [
+        "Open",
+        "Retry download"
+      ],
+      "Installation retry offline": [
+        "Open",
+        "Retry download"
+      ],
+      "Installation retry needs registration": [
+        "Open",
+        "Retry download"
+      ],
+      "Register device": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Registration checking": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Registration checking with code": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Registration offline": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Registration unavailable": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "System information": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Device information unregistered": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
+      "Device information offline": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"]
+    },
+    "mobile_only": [
+      "Mobile network"
+    ],
+    "wifi_required": [
+      "WIFI SETUP",
+      "CONNECTING",
+      "Wi-Fi failed",
+      "Wi-Fi save failed",
+      "Wi-Fi connected",
+      "Wi-Fi setup queued"
+    ],
+    "wifi_only": [
+      "WIFI SETUP",
+      "CONNECTING",
+      "Wi-Fi failed",
+      "Wi-Fi save failed",
+      "Wi-Fi connected",
+      "LAN install address and PIN",
+      "LAN install without local apps",
+      "LAN system address and PIN",
+      "Wi-Fi setup queued"
+    ],
+    "six_page_required": [
+      "Voice ended on home",
+      "Voice ended on market",
+      "Voice ended on system",
+      "Voice ended on detail",
+      "Mine",
+      "Latest",
+      "Community picks",
+      "Downloads",
+      "System information",
+      "Device information unregistered",
+      "Device information offline",
+      "Market offline",
+      "Market loading",
+      "Market loading with apps",
+      "Market unavailable",
+      "Market empty",
+      "VOICE SEARCH",
+      "Voice search empty",
+      "Next resident page",
+      "Previous resident page",
+      "App",
+      "App overview",
+      "App remove focus",
+      "App saved",
+      "Save failed",
+      "FULL SUMMARY",
+      "App available to install",
+      "App installed offline",
+      "App without summary",
+      "App launch failed"
+    ],
+    "one_page_required": [
+      "Local apps with installation"
+    ],
+    "focused_transfer": [
+      "Download",
+      "Verify package",
+      "Prepare storage",
+      "Install app",
+      "Install resources"
+    ],
+    "progress": {
+      "Core update in progress": null,
+      "Core update preparing": 0,
+      "Core update verifying": 42,
+      "Core update writing": 100,
+      "Core update power notice": null,
+      "Core update apps kept": null,
+      "Core update pairing kept": null,
+      "Download": 42,
+      "Verify package": 100,
+      "Prepare storage": 0,
+      "Install app": 68,
+      "Install resources": 66,
+      "Installed": null,
+      "Cancelling installation": null,
+      "Installation paused": null,
+      "Package verification failed": null,
+      "Package checksum mismatch": null
+    }
+  }
+}

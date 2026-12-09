@@ -1,0 +1,942 @@
+{
+  "en": [
+    [
+      0,
+      "Start → installed Apps are ready"
+    ],
+    [
+      1,
+      "Connect automatically; first setup uses the phone portal"
+    ],
+    [
+      1,
+      "Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device"
+    ],
+    [
+      1,
+      "Offline → open installed Apps; online features wait"
+    ],
+    [
+      0,
+      "Columns, in order"
+    ],
+    [
+      1,
+      "XiaoKe — installed Apps; available offline"
+    ],
+    [
+      1,
+      "Mine — saved and private Apps, without duplicates"
+    ],
+    [
+      1,
+      "Latest — most recently released"
+    ],
+    [
+      1,
+      "Community picks — selected by the community team"
+    ],
+    [
+      1,
+      "Downloads — all-time downloads"
+    ],
+    [
+      1,
+      "Device information — version, network, space and registration"
+    ],
+    [
+      0,
+      "Browse — previous/next App, batches load automatically; top right shows position/total"
+    ],
+    [
+      1,
+      "Choose → open if installed, otherwise install; read the full description"
+    ],
+    [
+      1,
+      "Install/update → confirm the exact App; only one active installation"
+    ],
+    [
+      2,
+      "Progress → cancel, retry or open after completion; Back does not cancel"
+    ],
+    [
+      2,
+      "Not enough space → choose an installed App, confirm removal, retry"
+    ],
+    [
+      0,
+      "Conversation works from every Core view"
+    ],
+    [
+      1,
+      "Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it"
+    ],
+    [
+      1,
+      "From any page, search installed apps and the accessible market together by name. Narrow the search when asked."
+    ],
+    [
+      1,
+      "Results are temporary; details preserve them; switching column or leaving results clears the search"
+    ],
+    [
+      1,
+      "Save/unsave only by voice or touch; show success only after the server confirms"
+    ],
+    [
+      0,
+      "Base updates automatically while idle; recover by USB on the website"
+    ],
+    [
+      0,
+      "App → return to XiaoKe"
+    ]
+  ],
+  "zh-CN": [
+    [
+      0,
+      "启动：已安装应用立即可用"
+    ],
+    [
+      1,
+      "自动联网；首次用手机配网"
+    ],
+    [
+      1,
+      "联网后自动登记。在社区“我的设备 → 添加设备”输入设备显示的登记码"
+    ],
+    [
+      1,
+      "离线：打开已安装应用；在线栏目等待联网"
+    ],
+    [
+      0,
+      "栏目顺序"
+    ],
+    [
+      1,
+      "小壳：已安装应用，离线可用"
+    ],
+    [
+      1,
+      "我的：收藏与私有应用，合并去重"
+    ],
+    [
+      1,
+      "最新：按发布时间排序"
+    ],
+    [
+      1,
+      "社区精选：社区运营团队选出的应用"
+    ],
+    [
+      1,
+      "下载榜：累计下载量"
+    ],
+    [
+      1,
+      "系统信息：版本、网络、空间、登记状态"
+    ],
+    [
+      0,
+      "浏览：上一个／下一个应用，自动分批加载；右上角显示当前序号／总数"
+    ],
+    [
+      1,
+      "选择应用：已安装则打开；未安装则安装；可读完整介绍"
+    ],
+    [
+      1,
+      "安装或更新：确认具体应用；同时只进行一个安装"
+    ],
+    [
+      2,
+      "安装进度：取消、重试、完成后打开；返回不取消安装"
+    ],
+    [
+      2,
+      "空间不足：选择已安装应用，确认移除，再重试"
+    ],
+    [
+      0,
+      "基座的所有页面都可对话"
+    ],
+    [
+      1,
+      "长按开始或结束；松开后继续多轮对话；静默30秒自动结束"
+    ],
+    [
+      1,
+      "在任意页面按名称同时查本机和可访问市场，按用户指定条件筛选"
+    ],
+    [
+      1,
+      "结果临时显示；查看详情后保留；切栏或退出结果后清除搜索"
+    ],
+    [
+      1,
+      "收藏／取消收藏：仅语音或触屏；服务器确认后才显示成功"
+    ],
+    [
+      0,
+      "空闲时自动更新基座；无法启动时在网站用USB恢复"
+    ],
+    [
+      0,
+      "应用：返回小壳"
+    ]
+  ],
+  "zh-TW": [
+    [
+      0,
+      "啟動：已安裝應用立即可用"
+    ],
+    [
+      1,
+      "自動連線；首次用手機設定"
+    ],
+    [
+      1,
+      "連線後自動登記。在社群「我的裝置 → 新增裝置」輸入裝置顯示的登記碼"
+    ],
+    [
+      1,
+      "離線：開啟已安裝應用；線上欄目等待連線"
+    ],
+    [
+      0,
+      "欄目順序"
+    ],
+    [
+      1,
+      "小殼：已安裝應用，離線可用"
+    ],
+    [
+      1,
+      "我的：收藏與私人應用，合併去重"
+    ],
+    [
+      1,
+      "最新：依發佈時間排序"
+    ],
+    [
+      1,
+      "社群精選：社群營運團隊選出的應用"
+    ],
+    [
+      1,
+      "下載榜：累計下載量"
+    ],
+    [
+      1,
+      "系統資訊：版本、網路、空間、登記狀態"
+    ],
+    [
+      0,
+      "瀏覽：上一個／下一個應用，自動分批載入；右上角顯示目前序號／總數"
+    ],
+    [
+      1,
+      "選擇應用：已安裝則開啟；未安裝則安裝；可讀完整介紹"
+    ],
+    [
+      1,
+      "安裝或更新：確認具體應用；同時只進行一個安裝"
+    ],
+    [
+      2,
+      "安裝進度：取消、重試、完成後開啟；返回不取消安裝"
+    ],
+    [
+      2,
+      "空間不足：選擇已安裝應用，確認移除，再重試"
+    ],
+    [
+      0,
+      "基座所有頁面都可對話"
+    ],
+    [
+      1,
+      "長按開始或結束；放開後繼續多輪對話；靜默30秒自動結束"
+    ],
+    [
+      1,
+      "預設依目前欄目查找；明確要求才更換範圍；限本人社群權限與本裝置"
+    ],
+    [
+      1,
+      "結果暫時顯示；查看詳情後保留；切欄或退出結果後清除搜尋"
+    ],
+    [
+      1,
+      "收藏／取消收藏：僅語音或觸控；伺服器確認後才顯示成功"
+    ],
+    [
+      0,
+      "閒置時自動更新基座；無法啟動時在網站用USB還原"
+    ],
+    [
+      0,
+      "應用：返回小殼"
+    ]
+  ],
+  "ja": [
+    [
+      0,
+      "起動：インストール済みアプリはすぐ使用可能"
+    ],
+    [
+      1,
+      "自動接続。初回はスマートフォンで設定"
+    ],
+    [
+      1,
+      "接続後に登録が自動で始まる。コミュニティ→マイデバイス→追加で表示されたコードを入力"
+    ],
+    [
+      1,
+      "オフライン：既存アプリを開く。オンライン機能は接続待ち"
+    ],
+    [
+      0,
+      "画面の順序"
+    ],
+    [
+      1,
+      "XiaoKe：インストール済み。オフラインでも使用可能"
+    ],
+    [
+      1,
+      "マイ：保存済みと非公開アプリ。重複なし"
+    ],
+    [
+      1,
+      "最新：公開日時順"
+    ],
+    [
+      1,
+      "コミュニティのおすすめ：運営チームが選んだアプリ"
+    ],
+    [
+      1,
+      "ダウンロード：累計"
+    ],
+    [
+      1,
+      "機器情報：バージョン、接続、容量、登録"
+    ],
+    [
+      0,
+      "一覧：前後のアプリへ、自動で続きを読み込み。右上は現在位置／総数"
+    ],
+    [
+      1,
+      "選ぶ：インストール済みなら開く。未導入ならインストール。説明全文も表示"
+    ],
+    [
+      1,
+      "インストール・更新：対象を確認。同時に1件"
+    ],
+    [
+      2,
+      "進捗：中止、再試行、完了後に開く。戻っても中止しません"
+    ],
+    [
+      2,
+      "容量不足：既存アプリの削除を確認し、再試行"
+    ],
+    [
+      0,
+      "基座のどの画面でも会話可能"
+    ],
+    [
+      1,
+      "長押しで開始・終了。離しても会話継続。無言30秒で終了"
+    ],
+    [
+      1,
+      "現在の画面が検索範囲。別の範囲は明示。利用権限と機種は常に適用"
+    ],
+    [
+      1,
+      "検索結果は一時表示。詳細では保持。画面変更や結果から戻ると検索解除"
+    ],
+    [
+      1,
+      "保存・解除は音声かタッチのみ。サーバー確認後に成功表示"
+    ],
+    [
+      0,
+      "待機中に自動更新。起動できなければサイトからUSB復旧"
+    ],
+    [
+      0,
+      "アプリからXiaoKeに戻る"
+    ]
+  ],
+  "ko": [
+    [
+      0,
+      "시작: 설치된 앱을 바로 사용"
+    ],
+    [
+      1,
+      "자동 연결, 처음에는 휴대폰으로 설정"
+    ],
+    [
+      1,
+      "연결 후 자동으로 등록 시작. 커뮤니티 → 내 기기 → 추가에 표시된 코드 입력"
+    ],
+    [
+      1,
+      "오프라인: 설치된 앱 사용, 온라인 기능은 연결 대기"
+    ],
+    [
+      0,
+      "화면 순서"
+    ],
+    [
+      1,
+      "XiaoKe: 설치된 앱, 오프라인 사용 가능"
+    ],
+    [
+      1,
+      "내 앱: 즐겨찾기와 비공개 앱, 중복 제외"
+    ],
+    [
+      1,
+      "최신: 게시일순"
+    ],
+    [
+      1,
+      "커뮤니티 추천: 운영진이 선정한 앱"
+    ],
+    [
+      1,
+      "다운로드: 누적"
+    ],
+    [
+      1,
+      "기기 정보: 버전, 네트워크, 공간, 등록"
+    ],
+    [
+      0,
+      "탐색: 이전/다음 앱, 다음 묶음 자동 로드. 오른쪽 위는 현재 순서/전체 수"
+    ],
+    [
+      1,
+      "설치된 앱은 열기, 없으면 설치. 전체 설명 보기"
+    ],
+    [
+      1,
+      "앱을 확인한 뒤 설치/업데이트, 한 번에 하나"
+    ],
+    [
+      2,
+      "진행: 취소, 재시도, 완료 후 열기. 뒤로 가도 설치 유지"
+    ],
+    [
+      2,
+      "공간 부족: 기존 앱 제거 확인 후 재시도"
+    ],
+    [
+      0,
+      "모든 기본 화면에서 대화"
+    ],
+    [
+      1,
+      "길게 눌러 시작/종료, 놓아도 대화 계속. 30초 무음 시 종료"
+    ],
+    [
+      1,
+      "현재 화면에서 검색, 다른 범위는 명시. 계정 권한과 기기 호환 범위 유지"
+    ],
+    [
+      1,
+      "임시 검색 결과: 상세 보기에서는 유지, 화면 전환이나 결과 종료 시 해제"
+    ],
+    [
+      1,
+      "즐겨찾기는 음성/터치만 지원. 서버 확인 후 성공 표시"
+    ],
+    [
+      0,
+      "대기 중 자동 업데이트, 부팅 불가 시 웹에서 USB 복구"
+    ],
+    [
+      0,
+      "앱에서 XiaoKe로 돌아가기"
+    ]
+  ],
+  "de": [
+    [
+      0,
+      "Start: installierte Apps sofort nutzbar"
+    ],
+    [
+      1,
+      "Automatisch verbinden; erstmalig per Handy einrichten"
+    ],
+    [
+      1,
+      "Online: Die Registrierung startet automatisch. Angezeigten Code unter Community → Meine Geräte → Hinzufügen eingeben"
+    ],
+    [
+      1,
+      "Offline: installierte Apps öffnen; Onlinefunktionen warten"
+    ],
+    [
+      0,
+      "Reihenfolge der Ansichten"
+    ],
+    [
+      1,
+      "XiaoKe: installierte Apps, auch offline"
+    ],
+    [
+      1,
+      "Meine: Favoriten und private Apps, ohne Duplikate"
+    ],
+    [
+      1,
+      "Neueste: nach Veröffentlichung"
+    ],
+    [
+      1,
+      "Community-Empfehlungen: vom Team ausgewählt"
+    ],
+    [
+      1,
+      "Downloads: insgesamt"
+    ],
+    [
+      1,
+      "Geräteinfo: Version, Netz, Speicher, Registrierung"
+    ],
+    [
+      0,
+      "Blättern: vorige/nächste App, automatisch nachladen; rechts oben Position/Gesamtzahl"
+    ],
+    [
+      1,
+      "Auswählen: öffnen oder installieren; vollständige Beschreibung lesen"
+    ],
+    [
+      1,
+      "Installation/Update: konkrete App bestätigen; ein Auftrag gleichzeitig"
+    ],
+    [
+      2,
+      "Fortschritt: abbrechen, wiederholen, nach Abschluss öffnen. Zurück bricht nicht ab"
+    ],
+    [
+      2,
+      "Speicher voll: installierte App auswählen, Entfernen bestätigen, erneut versuchen"
+    ],
+    [
+      0,
+      "Gespräch in jeder Basisansicht"
+    ],
+    [
+      1,
+      "Halten startet/beendet; Loslassen setzt Gespräch fort. Ende nach 30 Sekunden Stille"
+    ],
+    [
+      1,
+      "Suche in aktueller Ansicht; anderen Bereich ausdrücklich nennen. Kontorechte und Gerät gelten immer"
+    ],
+    [
+      1,
+      "Ergebnisse vorübergehend; Details behalten sie. Ansicht wechseln oder Ergebnisse verlassen löscht Suche"
+    ],
+    [
+      1,
+      "Favoriten nur per Sprache oder Touch; Erfolg erst nach Serverbestätigung"
+    ],
+    [
+      0,
+      "Automatisches Update im Leerlauf; USB-Wiederherstellung auf der Website"
+    ],
+    [
+      0,
+      "Aus der App zu XiaoKe zurück"
+    ]
+  ],
+  "fr": [
+    [
+      0,
+      "Démarrer : applications installées disponibles"
+    ],
+    [
+      1,
+      "Connexion automatique ; première configuration par téléphone"
+    ],
+    [
+      1,
+      "En ligne, l’inscription démarre automatiquement. Saisir le code affiché dans Communauté → Mes appareils → Ajouter"
+    ],
+    [
+      1,
+      "Hors ligne : ouvrir les applications installées ; fonctions en ligne en attente"
+    ],
+    [
+      0,
+      "Ordre des vues"
+    ],
+    [
+      1,
+      "XiaoKe : applications installées, même hors ligne"
+    ],
+    [
+      1,
+      "Mes applications : favoris et privées, sans doublon"
+    ],
+    [
+      1,
+      "Nouveautés : date de publication"
+    ],
+    [
+      1,
+      "Sélection de la communauté : choisie par l’équipe"
+    ],
+    [
+      1,
+      "Téléchargements : cumul"
+    ],
+    [
+      1,
+      "Appareil : version, réseau, espace, inscription"
+    ],
+    [
+      0,
+      "Parcourir : application précédente/suivante, chargement automatique ; en haut à droite position/total"
+    ],
+    [
+      1,
+      "Choisir : ouvrir ou installer ; lire la description complète"
+    ],
+    [
+      1,
+      "Installation/mise à jour : confirmer l’application ; une installation à la fois"
+    ],
+    [
+      2,
+      "Progression : annuler, réessayer, ouvrir après réussite. Retour n’annule pas"
+    ],
+    [
+      2,
+      "Espace insuffisant : confirmer la suppression d’une application puis réessayer"
+    ],
+    [
+      0,
+      "Conversation dans toutes les vues de la base"
+    ],
+    [
+      1,
+      "Maintenir pour démarrer/terminer ; relâcher garde la conversation. Fin après 30 s de silence"
+    ],
+    [
+      1,
+      "Recherche dans la vue actuelle ; autre périmètre sur demande explicite. Droits du compte et appareil toujours respectés"
+    ],
+    [
+      1,
+      "Résultats temporaires ; conservés dans les détails ; effacés en quittant ou changeant de vue"
+    ],
+    [
+      1,
+      "Favoris par voix ou toucher uniquement ; réussite après confirmation du serveur"
+    ],
+    [
+      0,
+      "Mise à jour automatique au repos ; récupération USB sur le site"
+    ],
+    [
+      0,
+      "Revenir de l’application à XiaoKe"
+    ]
+  ],
+  "es": [
+    [
+      0,
+      "Inicio: aplicaciones instaladas disponibles"
+    ],
+    [
+      1,
+      "Conexión automática; primera configuración con el móvil"
+    ],
+    [
+      1,
+      "En línea, el registro empieza automáticamente. Introduce el código mostrado en Comunidad → Mis dispositivos → Añadir"
+    ],
+    [
+      1,
+      "Sin conexión: abrir aplicaciones instaladas; funciones en línea en espera"
+    ],
+    [
+      0,
+      "Orden de vistas"
+    ],
+    [
+      1,
+      "XiaoKe: aplicaciones instaladas, también sin conexión"
+    ],
+    [
+      1,
+      "Mis aplicaciones: favoritas y privadas, sin duplicados"
+    ],
+    [
+      1,
+      "Novedades: fecha de publicación"
+    ],
+    [
+      1,
+      "Selección de la comunidad: elegida por el equipo"
+    ],
+    [
+      1,
+      "Descargas: acumuladas"
+    ],
+    [
+      1,
+      "Dispositivo: versión, red, espacio, registro"
+    ],
+    [
+      0,
+      "Explorar: aplicación anterior/siguiente, carga automática; arriba a la derecha posición/total"
+    ],
+    [
+      1,
+      "Elegir: abrir o instalar; leer descripción completa"
+    ],
+    [
+      1,
+      "Instalar/actualizar: confirmar la aplicación; una instalación a la vez"
+    ],
+    [
+      2,
+      "Progreso: cancelar, reintentar, abrir al terminar. Volver no cancela"
+    ],
+    [
+      2,
+      "Sin espacio: confirmar eliminación de una aplicación y reintentar"
+    ],
+    [
+      0,
+      "Conversación desde cualquier vista de la base"
+    ],
+    [
+      1,
+      "Mantener para iniciar/terminar; soltar mantiene la conversación. Fin tras 30 s de silencio"
+    ],
+    [
+      1,
+      "Buscar en la vista actual; pedir otro ámbito explícitamente. Siempre se respetan permisos y dispositivo"
+    ],
+    [
+      1,
+      "Resultados temporales; se conservan en detalles; cambiar de vista o salir borra la búsqueda"
+    ],
+    [
+      1,
+      "Favoritos solo por voz o toque; éxito tras confirmar el servidor"
+    ],
+    [
+      0,
+      "Actualización automática en reposo; recuperación USB en la web"
+    ],
+    [
+      0,
+      "Volver de la aplicación a XiaoKe"
+    ]
+  ],
+  "pt-BR": [
+    [
+      0,
+      "Início: aplicativos instalados disponíveis"
+    ],
+    [
+      1,
+      "Conexão automática; primeira configuração pelo celular"
+    ],
+    [
+      1,
+      "Online, o registro começa automaticamente. Digite o código exibido em Comunidade → Meus dispositivos → Adicionar"
+    ],
+    [
+      1,
+      "Offline: abrir aplicativos instalados; funções online aguardam"
+    ],
+    [
+      0,
+      "Ordem das telas"
+    ],
+    [
+      1,
+      "XiaoKe: aplicativos instalados, também offline"
+    ],
+    [
+      1,
+      "Meus: favoritos e privados, sem duplicatas"
+    ],
+    [
+      1,
+      "Novidades: data de publicação"
+    ],
+    [
+      1,
+      "Seleção da comunidade: escolhida pela equipe"
+    ],
+    [
+      1,
+      "Downloads: acumulados"
+    ],
+    [
+      1,
+      "Dispositivo: versão, rede, espaço, registro"
+    ],
+    [
+      0,
+      "Explorar: aplicativo anterior/próximo, carregamento automático; no alto à direita posição/total"
+    ],
+    [
+      1,
+      "Escolher: abrir ou instalar; ler descrição completa"
+    ],
+    [
+      1,
+      "Instalar/atualizar: confirmar aplicativo; uma instalação por vez"
+    ],
+    [
+      2,
+      "Progresso: cancelar, repetir, abrir ao concluir. Voltar não cancela"
+    ],
+    [
+      2,
+      "Sem espaço: confirmar remoção de aplicativo e tentar novamente"
+    ],
+    [
+      0,
+      "Conversa em todas as telas da base"
+    ],
+    [
+      1,
+      "Segurar inicia/encerra; soltar mantém conversa. Fim após 30 s de silêncio"
+    ],
+    [
+      1,
+      "Busca na tela atual; outro escopo deve ser explícito. Permissões e dispositivo sempre respeitados"
+    ],
+    [
+      1,
+      "Resultados temporários; detalhes preservam; mudar tela ou sair limpa busca"
+    ],
+    [
+      1,
+      "Favoritos só por voz ou toque; sucesso após confirmação do servidor"
+    ],
+    [
+      0,
+      "Atualização automática em repouso; recuperação USB no site"
+    ],
+    [
+      0,
+      "Voltar do aplicativo para XiaoKe"
+    ]
+  ],
+  "ru": [
+    [
+      0,
+      "Запуск: установленные приложения доступны сразу"
+    ],
+    [
+      1,
+      "Автоподключение; первая настройка с телефона"
+    ],
+    [
+      1,
+      "В сети регистрация начинается автоматически. Введите показанный код в разделе Сообщество → Мои устройства → Добавить"
+    ],
+    [
+      1,
+      "Без сети: открывать установленные приложения; сетевые функции ждут"
+    ],
+    [
+      0,
+      "Порядок экранов"
+    ],
+    [
+      1,
+      "XiaoKe: установленные приложения, доступны без сети"
+    ],
+    [
+      1,
+      "Мои: избранные и личные приложения, без повторов"
+    ],
+    [
+      1,
+      "Новинки: по дате публикации"
+    ],
+    [
+      1,
+      "Подборка сообщества: приложения, выбранные командой"
+    ],
+    [
+      1,
+      "Загрузки: за всё время"
+    ],
+    [
+      1,
+      "Устройство: версия, сеть, место, регистрация"
+    ],
+    [
+      0,
+      "Просмотр: предыдущее/следующее приложение, автозагрузка; справа вверху позиция/всего"
+    ],
+    [
+      1,
+      "Выбор: открыть или установить; прочитать полное описание"
+    ],
+    [
+      1,
+      "Установка/обновление: подтвердить приложение; одна установка одновременно"
+    ],
+    [
+      2,
+      "Ход: отмена, повтор, открытие после завершения. Назад не отменяет"
+    ],
+    [
+      2,
+      "Мало места: подтвердить удаление приложения и повторить"
+    ],
+    [
+      0,
+      "Разговор на любом экране базы"
+    ],
+    [
+      1,
+      "Удержание начинает/завершает разговор; отпускание не завершает. Конец после 30 с тишины"
+    ],
+    [
+      1,
+      "Поиск в текущем разделе; другой диапазон задаётся явно. Права и совместимость всегда соблюдаются"
+    ],
+    [
+      1,
+      "Временные результаты сохраняются в деталях; уход или смена раздела сбрасывает поиск"
+    ],
+    [
+      1,
+      "Избранное только голосом или касанием; успех после подтверждения сервера"
+    ],
+    [
+      0,
+      "Автообновление в покое; USB-восстановление на сайте"
+    ],
+    [
+      0,
+      "Вернуться из приложения в XiaoKe"
+    ]
+  ]
+}

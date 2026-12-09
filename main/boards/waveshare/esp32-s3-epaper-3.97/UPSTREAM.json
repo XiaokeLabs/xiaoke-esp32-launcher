@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "license": "MIT",
+  "sources": {
+    "boards/waveshare/esp32-s3-epaper-3.97/custom_lcd_display.cc": "25ba0b969e3ed2844eb92e2c1a05f39ac9fc716d7028b180d64320bc2ab1d925",
+    "boards/waveshare/esp32-s3-epaper-3.97/config.h": "358aca67dd909c67c5cfd75235954cb61e81a4e0c3dcfdafb103d0bc0f25bc77",
+    "boards/waveshare/esp32-s3-epaper-3.97/waveshare-s3-epaper-3.97.cc": "c6ec390e8dd25a468d71cd9aad0b7638eeec912ed8c9a4cd49aa4f91a9ccbebb"
+  },
+  "local_changes": [
+    "Base-only SPI2 transport; no LVGL, audio, chat or charging policy",
+    "bounded BUSY wait, native frame cursor, identical-frame cache",
+    "native full refresh only; partial-window helper not inherited"
+  ]
+}

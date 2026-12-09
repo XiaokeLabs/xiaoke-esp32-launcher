@@ -1,0 +1,1177 @@
+{
+  "version": 1,
+  "policy": "Frozen per exact board; 8MiB+ measured Core plus 128KiB, smallest 1.5/1.75/2MiB tier; 4MiB reviewed 64KiB-aligned compact boundary",
+  "variants": {
+    "bread-compact-esp32": {
+      "flash_mb": 4,
+      "factory_size": 1441792,
+      "measured_baseline_bytes": 1401296,
+      "growth_reserve": 0
+    },
+    "bread-compact-esp32-128x32": {
+      "flash_mb": 4,
+      "factory_size": 1441792,
+      "measured_baseline_bytes": 1401312,
+      "growth_reserve": 0
+    },
+    "bread-compact-esp32-lcd": {
+      "flash_mb": 4,
+      "factory_size": 1507328,
+      "measured_baseline_bytes": 1451296,
+      "growth_reserve": 0
+    },
+    "esp32-cgc": {
+      "flash_mb": 4,
+      "factory_size": 1441792,
+      "measured_baseline_bytes": 1427808,
+      "growth_reserve": 0
+    },
+    "esp32-cgc-144": {
+      "flash_mb": 4,
+      "factory_size": 1441792,
+      "measured_baseline_bytes": 1427808,
+      "growth_reserve": 0
+    },
+    "esp32-touch-lcd-3.5": {
+      "flash_mb": 4,
+      "factory_size": 1507328,
+      "measured_baseline_bytes": 1447888,
+      "growth_reserve": 0
+    },
+    "ai-passport": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1606096,
+      "growth_reserve": 131072
+    },
+    "esp-hi": {
+      "flash_mb": 4,
+      "factory_size": 1572864,
+      "measured_baseline_bytes": 1520032,
+      "growth_reserve": 0
+    },
+    "lichuang-c3-dev": {
+      "flash_mb": 8,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1601312,
+      "growth_reserve": 131072
+    },
+    "magiclick-c3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1601616,
+      "growth_reserve": 131072
+    },
+    "magiclick-c3-v2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1604976,
+      "growth_reserve": 131072
+    },
+    "surfer-c3-1.14tft": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1601280,
+      "growth_reserve": 131072
+    },
+    "xmini-c3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1572832,
+      "growth_reserve": 131072
+    },
+    "xmini-c3-4g": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1595760,
+      "growth_reserve": 131072
+    },
+    "xmini-c3-v3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1572832,
+      "growth_reserve": 131072
+    },
+    "esp-sensairshuttle": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1732256,
+      "growth_reserve": 131072
+    },
+    "esp32-c5-touch-lcd-1.69": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1710000,
+      "growth_reserve": 131072
+    },
+    "esp32-c5-touch-lcd-2.8": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1712992,
+      "growth_reserve": 131072
+    },
+    "esp32-c5-touch-lcd-3.5": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1712496,
+      "growth_reserve": 131072
+    },
+    "movecall-moji2-esp32c5": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1707584,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-epaper-1.54": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1721200,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-lcd-0.85": {
+      "flash_mb": 8,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1728336,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-lcd-1.69": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1728320,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-1.32": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1729232,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-1.43": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1704688,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-1.8": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1704928,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-1.8-v2": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1706624,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-2.06": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1730192,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-amoled-2.16": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1704944,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-lcd-1.54": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1738368,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-lcd-1.83": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1738928,
+      "growth_reserve": 131072
+    },
+    "esp32-c6-touch-lcd-2.8": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1706560,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-function-ev-board": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1560992,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-nano-10.1-a": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1569312,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-10.1": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1568800,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-3.4c": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1568736,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-3.5": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1589968,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-4.3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1563712,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-4b": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1577392,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-4c": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1568736,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-5": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1577760,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-7": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1761504,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-7b": {
+      "flash_mb": 32,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1560800,
+      "growth_reserve": 131072
+    },
+    "esp32-p4-wifi6-touch-lcd-8": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1760720,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-function-ev-board": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555760,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-nano-10.1-a": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1564064,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-10.1": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1755168,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-3.4c": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1563520,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-3.5": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1584096,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-4.3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1558480,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-4b": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1757072,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-4c": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1563520,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-5": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1572208,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-7": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1755184,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-7b": {
+      "flash_mb": 32,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555440,
+      "growth_reserve": 131072
+    },
+    "esp32-p4x-wifi6-touch-lcd-8": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1563040,
+      "growth_reserve": 131072
+    },
+    "m5stack-corep4x": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1550256,
+      "growth_reserve": 131072
+    },
+    "m5stack-tab5": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1579808,
+      "growth_reserve": 131072
+    },
+    "m5stack-tab5-p4x": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1704000,
+      "growth_reserve": 131072
+    },
+    "aipi-lite": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542752,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543792,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3-box": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1526432,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3-box0": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3-box2-4g": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1528640,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3-box2-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1528592,
+      "growth_reserve": 131072
+    },
+    "atk-dnesp32s3-box3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544672,
+      "growth_reserve": 131072
+    },
+    "atoms3-echo-base": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1533696,
+      "growth_reserve": 131072
+    },
+    "atoms3r-echo-base": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542496,
+      "growth_reserve": 131072
+    },
+    "atoms3r-echo-pyramid": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543552,
+      "growth_reserve": 131072
+    },
+    "bread-compact-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1538592,
+      "growth_reserve": 131072
+    },
+    "bread-compact-ml307-128x64": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1538624,
+      "growth_reserve": 131072
+    },
+    "bread-compact-nt26": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514208,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514192,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-128x64": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514224,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-lcd": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542720,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-s3cam": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "chd-esp32s3-box": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542752,
+      "growth_reserve": 131072
+    },
+    "chd-esp32s3-box-lcd35": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542768,
+      "growth_reserve": 131072
+    },
+    "chd-esp32s3-eye": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542720,
+      "growth_reserve": 131072
+    },
+    "cyber-vocat-v2.0": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1559008,
+      "growth_reserve": 131072
+    },
+    "cyber-vocat-v2.1": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1561216,
+      "growth_reserve": 131072
+    },
+    "df-k10": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1547168,
+      "growth_reserve": 131072
+    },
+    "du-chatx": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "eda-robot-pro": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514192,
+      "growth_reserve": 131072
+    },
+    "eda-tv-pro": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542720,
+      "growth_reserve": 131072
+    },
+    "electron-bot": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543760,
+      "growth_reserve": 131072
+    },
+    "esp-box": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543344,
+      "growth_reserve": 131072
+    },
+    "esp-box-3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543344,
+      "growth_reserve": 131072
+    },
+    "esp-box-lite": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1704800,
+      "growth_reserve": 131072
+    },
+    "esp-s3-lcd-ev-board-1p4": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1536144,
+      "growth_reserve": 131072
+    },
+    "esp-s3-lcd-ev-board-1p5": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1768160,
+      "growth_reserve": 131072
+    },
+    "esp-s3-lcd-ev-board-2": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1536144,
+      "growth_reserve": 131072
+    },
+    "esp-sparkbot": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542720,
+      "growth_reserve": 131072
+    },
+    "esp-vocat": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1560368,
+      "growth_reserve": 131072
+    },
+    "esp-vocat-v1.0": {
+      "compact_diagnostics": true,
+      "flash_mb": 32,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1560368,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-audio-board": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1546240,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-cam-1.83": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544192,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-cam-2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544192,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-cam-2.8": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544192,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-cam-3.5": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544928,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-epaper-1.54-v1": {
+      "flash_mb": 4,
+      "factory_size": 1441792,
+      "measured_baseline_bytes": 1431824,
+      "growth_reserve": 0
+    },
+    "esp32-s3-epaper-1.54-v2": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1535312,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-epaper-3.97": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1535424,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-lcd-0.85": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542768,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-qspi-3.5": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1567472,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-rgb-matrix": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1524752,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-rlcd-4.2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1534032,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-spi-4.0": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1552736,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.32": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543648,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.43c": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543664,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.75": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555424,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.75c": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555440,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.8": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1553520,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-1.8-v2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555056,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-2.06": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1553328,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-amoled-2.16": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555440,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.46": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1705136,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.54": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1551664,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.83": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1552160,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.85": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1716528,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.85b": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1554256,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-1.85c": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1552096,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-3.49": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555056,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-3.49-v2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555008,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-3.5": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1554672,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-3.5b": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1555968,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-4.3c": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1767680,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-4b": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1540736,
+      "growth_reserve": 131072
+    },
+    "esp32-s3-touch-lcd-7c": {
+      "flash_mb": 32,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1540240,
+      "growth_reserve": 131072
+    },
+    "esp32s3-korvo2-v3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1556976,
+      "growth_reserve": 131072
+    },
+    "esp32s3-korvo2-v3-rndis": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1716448,
+      "growth_reserve": 131072
+    },
+    "freenove-esp32s3-display-2.8-lcd": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1552608,
+      "growth_reserve": 131072
+    },
+    "genjutech-s3-1.54tft": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "guition-jc4827w543": {
+      "flash_mb": 4,
+      "factory_size": 1507328,
+      "measured_baseline_bytes": 1451968,
+      "growth_reserve": 0
+    },
+    "guition-jc4827w543-ext-amp": {
+      "flash_mb": 4,
+      "factory_size": 1507328,
+      "measured_baseline_bytes": 1451984,
+      "growth_reserve": 0
+    },
+    "hu-087": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514432,
+      "growth_reserve": 131072
+    },
+    "jiuchuan-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1545184,
+      "growth_reserve": 131072
+    },
+    "kevin-box-2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514464,
+      "growth_reserve": 131072
+    },
+    "kevin-sp-v4-dev": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "kevin-yuying-313lcd": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1535216,
+      "growth_reserve": 131072
+    },
+    "labplus-ledong-v2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "labplus-mpython-v3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "lc-s3-wifi-1.54tft": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542704,
+      "growth_reserve": 131072
+    },
+    "lcdwiki-es3c35p": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1567456,
+      "growth_reserve": 131072
+    },
+    "lichuang-dev": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1552512,
+      "growth_reserve": 131072
+    },
+    "lilygo-t-cameraplus-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1548496,
+      "growth_reserve": 131072
+    },
+    "lilygo-t-cameraplus-s3-v1.2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1548512,
+      "growth_reserve": 131072
+    },
+    "lilygo-t-circle-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1561024,
+      "growth_reserve": 131072
+    },
+    "lilygo-t-circle-s3-v11": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1561024,
+      "growth_reserve": 131072
+    },
+    "lilygo-t-display-s3-pro-mvsrlora": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1549936,
+      "growth_reserve": 131072
+    },
+    "m5stack-cardputer": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1534224,
+      "growth_reserve": 131072
+    },
+    "m5stack-cardputer-adv": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1534704,
+      "growth_reserve": 131072
+    },
+    "m5stack-core-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1549952,
+      "growth_reserve": 131072
+    },
+    "m5stack-stick-s3": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544752,
+      "growth_reserve": 131072
+    },
+    "m5stack-stopwatch": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1809552,
+      "growth_reserve": 131072
+    },
+    "magiclick-2p4": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543152,
+      "growth_reserve": 131072
+    },
+    "magiclick-2p5": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1553376,
+      "growth_reserve": 131072
+    },
+    "maza-ai-esp32-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1535024,
+      "growth_reserve": 131072
+    },
+    "minsi-k08-dual": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "mixgo-nova": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1539152,
+      "growth_reserve": 131072
+    },
+    "movecall-cuican-esp32s3": {
+      "flash_mb": 8,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543728,
+      "growth_reserve": 131072
+    },
+    "movecall-moji-esp32s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543728,
+      "growth_reserve": 131072
+    },
+    "nulllab-ai-vox-v3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "otto-robot": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542992,
+      "growth_reserve": 131072
+    },
+    "quandong-s3-dev": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543344,
+      "growth_reserve": 131072
+    },
+    "rymcu-bigsmart": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1554080,
+      "growth_reserve": 131072
+    },
+    "sensecap-watcher": {
+      "compact_diagnostics": true,
+      "flash_mb": 32,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1560608,
+      "growth_reserve": 131072
+    },
+    "sp-esp32-s3-1.28-box": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1552688,
+      "growth_reserve": 131072
+    },
+    "sp-esp32-s3-1.54-muma": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1551648,
+      "growth_reserve": 131072
+    },
+    "stackchan": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1549952,
+      "growth_reserve": 131072
+    },
+    "taiji-pi-s3": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1559536,
+      "growth_reserve": 131072
+    },
+    "taiji-pi-s3-pdm": {
+      "compact_diagnostics": true,
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1559008,
+      "growth_reserve": 131072
+    },
+    "wk-esp32s3-dev": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514192,
+      "growth_reserve": 131072
+    },
+    "xingzhi-abs-2.0": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542752,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-0.85tft-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1567488,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-0.85tft-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1544080,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-0.96oled-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1538864,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-0.96oled-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1514480,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-1.54tft-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1566160,
+      "growth_reserve": 131072
+    },
+    "xingzhi-cube-1.54tft-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "xingzhi-metal-1.54-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1551632,
+      "growth_reserve": 131072
+    },
+    "yunliao-s3": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542784,
+      "growth_reserve": 131072
+    },
+    "zectrix-s3-epaper-4.2": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1535360,
+      "growth_reserve": 131072
+    },
+    "zhengchen-1.54tft-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1566144,
+      "growth_reserve": 131072
+    },
+    "zhengchen-1.54tft-wifi": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1542736,
+      "growth_reserve": 131072
+    },
+    "zhengchen-cam": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1543616,
+      "growth_reserve": 131072
+    },
+    "zhengchen-cam-ml307": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1567088,
+      "growth_reserve": 131072
+    },
+    "esp-mosaico": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1711248,
+      "growth_reserve": 131072
+    },
+    "esp32-s31-korvo-1": {
+      "flash_mb": 16,
+      "factory_size": 2097152,
+      "measured_baseline_bytes": 1608160,
+      "growth_reserve": 131072
+    },
+    "maza-ai-esp32-s31": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1605200,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-lcd-st7735-80x160": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1546656,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-lcd-st7735-80x160-3key": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1546656,
+      "growth_reserve": 131072
+    },
+    "bread-compact-wifi-s3cam-st7789-240x240-4key": {
+      "flash_mb": 16,
+      "factory_size": 1835008,
+      "measured_baseline_bytes": 1631904,
+      "growth_reserve": 131072
+    }
+  }
+}

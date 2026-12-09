@@ -1,0 +1,2 @@
+# Keep assertion checks active and omit their strings to fit the factory reserve.
+CONFIG_COMPILER_OPTIMIZATION_ASSERTIONS_SILENT=y

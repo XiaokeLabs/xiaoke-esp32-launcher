@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/78/xiaozhi-esp32",
+  "commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source": "main/boards/espressif/esp32-s3-lcd-ev-board/esp_lcd_gc9503.c",
+  "source_sha256": "ee49492b30297ae1824b3b12b5992985f8de32e3cc3967dc006cece7dcdb6d02",
+  "license": "Apache-2.0",
+  "local_changes": [
+    "retain only 43 active default panel initialization commands as standard C++ constants",
+    "share exact byte-identical initialization across EV Board 1.4, 1.5 and 2",
+    "replace dynamic driver wrapper with bounded startup-only TCA9554 command transfer"
+  ]
+}

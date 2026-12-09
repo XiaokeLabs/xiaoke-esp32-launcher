@@ -1,0 +1,14 @@
+{
+  "version": "1.4.0",
+  "source": "https://github.com/espressif/esp-bsp/tree/fd0098aaa277c5b35cc54779ee7bfbda72e8db1e/components/lcd/esp_lcd_st7796",
+  "origin": "pinned Xiaozhi dependency cache, including its IDF 6 API compatibility changes",
+  "modifications": "local CMake uses IDF 6 split driver dependencies; no package-manager or runtime download; compile native MIPI dispatch implementation on P4 only",
+  "files": {
+    "esp_lcd_st7796_mipi.c": "844bd3958fa078a9fadbd9ffe12a766296f4f895f4ac0ff19aa62bfc0b96f44f",
+    "esp_lcd_st7796.c": "03c742b629f27d38a94cd3aa8a157195b9a9f8cc57618d30e96ecc3545b07b98",
+    "esp_lcd_st7796_general.c": "dc67f5511567c20ca48ef1190a680504efb2653dfc14ad8312e9d7288cb6a440",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_st7796.h": "cb101fc7a576bb6620a756fbd6964b6e8d124a5ac6c4834e6e4b6754b5c3c357",
+    "priv_include/esp_lcd_st7796_interface.h": "3dcf1fc8902350f3d7e172cfb956431047121a011f0e35f86fd22437a675a66b"
+  }
+}

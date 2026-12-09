@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/espressif/esp-bsp.git",
+  "commit": "67f41a169401d1f23e827188dd08fb351cb0febe",
+  "version": "1.1.0",
+  "license": "Apache-2.0",
+  "files": {
+    "esp_lcd_ili9881c.c": "0c29958889f8b68e1f361fcb75fa63c1c8174ea9c34fcc437b7cf8bd3f1874e8",
+    "include/esp_lcd_ili9881c.h": "95d039c9b29bbb7a1fa6f7d8bd1aa803649ea64d170a0225949fcd56b0e2b75c",
+    "license.txt": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "local_changes": [
+    "IDF6 split GPIO dependencies and explicit version macros; P4-only discovery"
+  ]
+}

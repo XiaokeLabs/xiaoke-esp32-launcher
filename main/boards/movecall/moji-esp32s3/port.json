@@ -1,0 +1,108 @@
+{
+  "upstream_commit": "a78ca19d5bc9a12ee0853b9f509530276d36aa03",
+  "source_board": "movecall/moji-esp32s3",
+  "variants": [
+    "movecall-moji-esp32s3"
+  ],
+  "target": "esp32s3",
+  "display": "gc9a01",
+  "display_config": {
+    "type": "movecall-moji-esp32s3",
+    "width": 240,
+    "height": 240,
+    "mosi": 17,
+    "sclk": 16,
+    "cs": 15,
+    "dc": 7,
+    "reset": 18,
+    "backlight": 3,
+    "spi_mode": 0,
+    "clock_hz": 40000000,
+    "offset_x": 0,
+    "offset_y": 0,
+    "mirror_x": true,
+    "mirror_y": false,
+    "swap_xy": false,
+    "invert": true,
+    "bgr": true,
+    "backlight_active_low": false,
+    "action": 0,
+    "up": -1,
+    "down": -1
+  },
+  "round": true,
+  "touch": null,
+  "hardware_verified": false,
+  "memory": {
+    "flash_mb": 16,
+    "psram": "oct",
+    "source": "upstream target defaults plus exact variant overrides"
+  },
+  "screen": {
+    "driver": "gc9a01",
+    "width": 240,
+    "height": 240,
+    "orientation": "board-defined",
+    "orientation_verified": false,
+    "safe_inset_px": 0,
+    "round": true
+  },
+  "controls": {
+    "kind": "single-button-gesture",
+    "exit_gpio": 0,
+    "navigation": [
+      "buttons"
+    ],
+    "long_press_ms": 3000,
+    "input_verified": false
+  },
+  "network": {
+    "transport": "wifi",
+    "handoff": "xiaoke_net/nvs",
+    "app_access": "read_only",
+    "credentials_persisted_by_base": true
+  },
+  "base_ui_flow": [
+    "store",
+    "installed_apps",
+    "browse_filter_sort",
+    "app_detail",
+    "download_install",
+    "remove_app",
+    "network_setup",
+    "account_pairing",
+    "base_update",
+    "factory_recovery",
+    "app_exit"
+  ],
+  "power": {
+    "startup": "board_adapter",
+    "outputs": [],
+    "power_verified": false
+  },
+  "screen_variants": {
+    "movecall-moji-esp32s3": {
+      "width": 240,
+      "height": 240
+    }
+  },
+  "voice": {
+    "input": "push-to-talk: button hold or touch hold in voice view",
+    "sample_rate": 16000,
+    "format": "pcm_s16le",
+    "codec": "Es8311",
+    "wake_word": false,
+    "vad": false,
+    "hardware_verified": false,
+    "pins": {
+      "sda": 5,
+      "scl": 4,
+      "mclk": 6,
+      "bclk": 14,
+      "ws": 12,
+      "dout": 11,
+      "din": 13,
+      "pa": 9
+    }
+  }
+}

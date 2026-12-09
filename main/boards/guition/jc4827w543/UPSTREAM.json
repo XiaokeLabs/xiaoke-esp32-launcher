@@ -1,0 +1,8 @@
+{
+  "source": "https://github.com/78/xiaozhi-esp32/tree/a78ca19d5bc9a12ee0853b9f509530276d36aa03/main/boards/guition/jc4827w543",
+  "license": "MIT",
+  "files": {
+    "esp_lcd_nv3041a.c": "fe32bb0e24d1b02cf7e08d25ac8189fb4005b73ff7cbae5f9245ed145f6463ea",
+    "esp_lcd_nv3041a.h": "6a0d6de2d421020092e0047b922ec68d718b9951cbc8f2d4e9ee7cce1ce92b47"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/espressif/esp-bsp/tree/master/components/lcd_touch/esp_lcd_touch",
+  "version": "1.2.1",
+  "origin": "pinned local upstream component cache",
+  "modifications": [
+    "CMake uses ESP-IDF 6 driver component names; no component manager required"
+  ],
+  "sha256": {
+    "CMakeLists.txt": "ec6c2bfe87d3b9212efb414e5425d6380c2fd36876bf422780df65f29575a1c2",
+    "Kconfig": "a26e92b112c7b917e7e7b1382ef70e21db404c3d5dddbcd2dadcfe07db7e2bb6",
+    "esp_lcd_touch.c": "c3e34cc316b7b69a80c1141672b92de8ad1b1317f4e829503126e08ba26bc782",
+    "license.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "include/esp_lcd_touch.h": "4633fa0a66560356f23b7decc3fa392ebc40e07d59eafbbe0d87d0a8bc14193d"
+  }
+}

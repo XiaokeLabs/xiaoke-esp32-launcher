@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "reference": "apple-system.html?v=2b8ec3cb3b11",
+  "palette": {
+    "light": {
+      "bg": "#F2F2F7",
+      "fg": "#000000",
+      "muted": "#505056",
+      "card": "#FFFFFF",
+      "sel": "#AAC8FB",
+      "selfg": "#113F8B",
+      "accent": "#005FCB",
+      "primary": "#1E6EF4",
+      "primaryfg": "#FFFFFF",
+      "error": "#C51B2A",
+      "success": "#1F713B",
+      "warning": "#8A5200",
+      "danger_fill": "#E9152D",
+      "dangerfg": "#FFFFFF",
+      "destructive_surface": "#F8B9C0",
+      "confirmation_surface": "#F9C2C8",
+      "destructive_text": "#800C19",
+      "line": "#C6C6C8",
+      "secondary": "#D8D8DC",
+      "secondaryfg": "#1C1C1E",
+      "icon_bg": "#1E6EF4",
+      "icon_fg": "#FFFFFF"
+    },
+    "dark": {
+      "bg": "#000000",
+      "fg": "#FFFFFF",
+      "muted": "#AEAEB2",
+      "card": "#1C1C1E",
+      "sel": "#2C2C2E",
+      "selfg": "#5CB8FF",
+      "accent": "#5CB8FF",
+      "primary": "#1E6EF4",
+      "primaryfg": "#FFFFFF",
+      "error": "#FF6165",
+      "success": "#60D68B",
+      "warning": "#FFC56C",
+      "danger_fill": "#E9152D",
+      "dangerfg": "#FFFFFF",
+      "destructive_surface": "#1C1C1E",
+      "confirmation_surface": "#1C1C1E",
+      "destructive_text": "#FF6165",
+      "line": "#38383A",
+      "secondary": "#2C2C2E",
+      "secondaryfg": "#F2F2F7",
+      "icon_bg": "#1E6EF4",
+      "icon_fg": "#FFFFFF"
+    }
+  },
+  "max_text_sizes": 3,
+  "display_rule_source": {
+    "spec": "docs/device-ui/requirements.zh-CN.md#5-ios-视觉和素材许可",
+    "buttons": "https://developer.apple.com/design/human-interface-guidelines/buttons",
+    "color": "https://developer.apple.com/design/human-interface-guidelines/color#System-colors",
+    "contrast": "https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision",
+    "tinted_button": "https://developer.apple.com/documentation/uikit/uibutton/configuration-swift.struct/tinted()",
+    "progress": "https://developer.apple.com/design/human-interface-guidelines/progress-indicators"
+  },
+  "install_reference": {
+    "light": {
+      "profile": "240x240-keys",
+      "source_manifest_sha256": "5758d0cca06a50c1ae1cf476cbfd762c9756464b1db81550a5162b320aef5493",
+      "frames": [
+        {
+          "scene": "Download focus 0",
+          "file": "apple-system/light/proposed/240x240-keys/31-download--01.png",
+          "progress": 42,
+          "controls": [
+            {
+              "label": "取消安装",
+              "source_label": "取消安装",
+              "box": [
+                8,
+                204,
+                118,
+                236
+              ],
+              "font": 12,
+              "focused": true,
+              "fill": "#1E6EF4"
+            },
+            {
+              "label": "返回",
+              "source_label": "已安装",
+              "box": [
+                122,
+                204,
+                232,
+                236
+              ],
+              "font": 12,
+              "focused": false,
+              "fill": "#E5E5EA"
+            }
+          ],
+          "text_sizes": [
+            12,
+            14,
+            18
+          ],
+          "spacing": [
+            4,
+            8,
+            12
+          ]
+        },
+        {
+          "scene": "Download focus 1",
+          "file": "apple-system/light/proposed/240x240-keys/31-download--02.png",
+          "progress": 42,
+          "controls": [
+            {
+              "label": "取消安装",
+              "source_label": "取消安装",
+              "box": [
+                8,
+                204,
+                118,
+                236
+              ],
+              "font": 12,
+              "focused": false,
+              "fill": "#E5E5EA"
+            },
+            {
+              "label": "返回",
+              "source_label": "已安装",
+              "box": [
+                122,
+                204,
+                232,
+                236
+              ],
+              "font": 12,
+              "focused": true,
+              "fill": "#1E6EF4"
+            }
+          ],
+          "text_sizes": [
+            12,
+            14,
+            18
+          ],
+          "spacing": [
+            4,
+            8,
+            12
+          ]
+        }
+      ]
+    },
+    "dark": {
+      "profile": "240x240-keys",
+      "source_manifest_sha256": "d812db7ebd968ec019d4123e4728647a957cdb561e61a4732bb3d1d1a7ef0c9a",
+      "frames": [
+        {
+          "scene": "Download focus 0",
+          "file": "apple-system/dark/proposed/240x240-keys/31-download--01.png",
+          "progress": 42,
+          "controls": [
+            {
+              "label": "取消安装",
+              "source_label": "取消安装",
+              "box": [
+                8,
+                204,
+                118,
+                236
+              ],
+              "font": 12,
+              "focused": true,
+              "fill": "#1E6EF4"
+            },
+            {
+              "label": "返回",
+              "source_label": "已安装",
+              "box": [
+                122,
+                204,
+                232,
+                236
+              ],
+              "font": 12,
+              "focused": false,
+              "fill": "#2C2C2E"
+            }
+          ],
+          "text_sizes": [
+            12,
+            14,
+            18
+          ],
+          "spacing": [
+            4,
+            8,
+            12
+          ]
+        },
+        {
+          "scene": "Download focus 1",
+          "file": "apple-system/dark/proposed/240x240-keys/31-download--02.png",
+          "progress": 42,
+          "controls": [
+            {
+              "label": "取消安装",
+              "source_label": "取消安装",
+              "box": [
+                8,
+                204,
+                118,
+                236
+              ],
+              "font": 12,
+              "focused": false,
+              "fill": "#2C2C2E"
+            },
+            {
+              "label": "返回",
+              "source_label": "已安装",
+              "box": [
+                122,
+                204,
+                232,
+                236
+              ],
+              "font": 12,
+              "focused": true,
+              "fill": "#1E6EF4"
+            }
+          ],
+          "text_sizes": [
+            12,
+            14,
+            18
+          ],
+          "spacing": [
+            4,
+            8,
+            12
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "xiaoke-wifi-portal-host-tests",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "python3 build.py && node browser.mjs" },
+  "devDependencies": { "@playwright/test": "^1.49.0" }
+}

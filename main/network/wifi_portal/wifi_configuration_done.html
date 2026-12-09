@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>WiFi Configuration</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        :root {
+            --bg-body: #f2f2f7;
+            --surface: #ffffff;
+            --border: rgb(60 60 67 / 16%);
+            --text: #1c1c1e;
+            --text-muted: #565660;
+            --success: #16a34a;
+            --shadow: 0 10px 30px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-body: #000;
+                --surface: #1c1c1e;
+                --border: rgb(235 235 245 / 15%);
+                --text: #f5f5f7;
+                --text-muted: #b4b4bc;
+                --success: #4ade80;
+                --shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
+            }
+        }
+
+        * { box-sizing: border-box; }
+        html, body { height: 100%; }
+        body {
+            margin: 0;
+            font-family: system-ui, sans-serif;
+            color: var(--text);
+            background-color: var(--bg-body);
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding: 16px;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 14px 16px;
+            max-width: 360px;
+            width: 100%;
+        }
+
+        .checkmark {
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 12px;
+        }
+        .checkmark__circle {
+            stroke-dasharray: 166;
+            stroke-dashoffset: 166;
+            stroke: var(--success);
+            fill: none;
+            animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+        }
+        .checkmark__check {
+            transform-origin: 50% 50%;
+            stroke-dasharray: 48;
+            stroke-dashoffset: 48;
+            stroke: var(--success);
+            animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+        }
+
+        @keyframes stroke {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .message {
+            text-align: center;
+        }
+        .message .primary {
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+        .message .secondary {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <svg class="checkmark" viewBox="0 0 52 52">
+                <circle class="checkmark__circle" cx="26" cy="26" r="25" stroke-width="2"/>
+                <path class="checkmark__check" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+            </svg>
+
+            <div class="message">
+                <p class="primary" id="message">Configuration successful!</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        window.addEventListener('load', function() {
+            const params = new URLSearchParams(window.location.search);
+            const successMessages = {"ar-SA": "تم التكوين بنجاح!", "bg-BG": "Конфигурацията е успешна!", "ca-ES": "Configuració completada correctament!", "cs-CZ": "Konfigurace byla úspěšná!", "da-DK": "Konfigurationen lykkedes!", "de-DE": "Konfiguration erfolgreich!", "el-GR": "Η διαμόρφωση ολοκληρώθηκε με επιτυχία!", "en-US": "Configuration successful!", "es-ES": "¡Configuración exitosa!", "fa-IR": "پیکربندی با موفقیت انجام شد!", "fi-FI": "Määritys onnistui!", "fil-PH": "Matagumpay ang configuration!", "fr-FR": "Configuration réussie !", "he-IL": "ההגדרה הושלמה בהצלחה!", "hi-IN": "कॉन्फ़िगरेशन सफल!", "hr-HR": "Konfiguracija uspješna!", "hu-HU": "Sikeres konfiguráció!", "id-ID": "Konfigurasi berhasil!", "it-IT": "Configurazione riuscita!", "ja-JP": "設定が完了しました！", "ko-KR": "설정이 완료되었습니다!", "ms-MY": "Konfigurasi berjaya!", "nb-NO": "Konfigurasjonen var vellykket!", "nl-NL": "Configuratie gelukt!", "pl-PL": "Konfiguracja zakończona sukcesem!", "pt-PT": "Configuração bem-sucedida!", "ro-RO": "Configurare reușită!", "ru-RU": "Настройка успешно завершена!", "sk-SK": "Konfigurácia bola úspešná!", "sl-SI": "Konfiguracija uspešna!", "sr-RS": "Конфигурација је успешна!", "sv-SE": "Konfigurationen lyckades!", "th-TH": "กำหนดค่าสำเร็จ!", "tr-TR": "Yapılandırma başarılı!", "uk-UA": "Налаштування успішно завершено!", "vi-VN": "Cấu hình thành công!", "zh-CN": "配置成功！", "zh-TW": "設定成功！"};
+            const requested = (params.get('lang') || 'en-US').replace(/_/g, '-');
+            const tag = requested.toLowerCase();
+            const lang = /^zh(?:-|$)/.test(tag) ? (/(?:hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN') :
+                Object.keys(successMessages).find(code => code.toLowerCase() === tag) ||
+                Object.keys(successMessages).find(code => code.split('-')[0] === tag.split('-')[0]) || 'en-US';
+            const message = params.get('message') || successMessages[lang];
+            document.documentElement.lang = lang;
+            document.documentElement.dir = /^(ar|fa|he)-/.test(lang) ? 'rtl' : 'ltr';
+            document.title = message;
+            document.getElementById('message').textContent = message;
+
+            // Send exit request after a short delay
+            setTimeout(function() {
+                fetch('/exit', {
+                    method: 'POST'
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('Exit config mode request sent');
+                    } else {
+                        console.error('Failed to send exit request');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                });
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

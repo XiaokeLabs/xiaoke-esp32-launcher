@@ -1,0 +1,853 @@
+{
+  "bread-compact-wifi": {
+    "directory": "bread-compact-wifi",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI",
+    "oled_height": 32
+  },
+  "bread-compact-wifi-128x64": {
+    "directory": "bread-compact-wifi",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI",
+    "oled_height": 64
+  },
+  "bread-compact-wifi-lcd": {
+    "directory": "bread-compact-wifi-lcd",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI_LCD",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "bread-compact-esp32-lcd": {
+    "directory": "bread-compact-esp32-lcd",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32_LCD",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "bread-compact-wifi-s3cam": {
+    "directory": "bread-compact-wifi-s3cam",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_WIFI_CAM",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "chd-esp32s3-eye": {
+    "directory": "chd/chd-esp32s3-eye",
+    "kconfig": "BOARD_TYPE_CHD_ESP32S3_EYE",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "chd-esp32s3-box": {
+    "directory": "chd/chd-esp32s3-box",
+    "kconfig": "BOARD_TYPE_CHD_ESP32S3_BOX",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "du-chatx": {
+    "directory": "du-chatx",
+    "kconfig": "BOARD_TYPE_DU_CHATX",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp-sparkbot": {
+    "directory": "espressif/esp-sparkbot",
+    "kconfig": "BOARD_TYPE_ESP_SPARKBOT",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp-box": {
+    "directory": "espressif/esp32-s3-box",
+    "kconfig": "BOARD_TYPE_ESP32_S3_BOX",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp-box-3": {
+    "directory": "espressif/esp32-s3-box-3",
+    "kconfig": "BOARD_TYPE_ESP32_S3_BOX_3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp-box-lite": {
+    "directory": "espressif/esp32-s3-box-lite",
+    "kconfig": "BOARD_TYPE_ESP32_S3_BOX_LITE",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "freenove-esp32s3-display-2.8-lcd": {
+    "directory": "freenove-esp32s3-display-2.8-lcd",
+    "kconfig": "BOARD_TYPE_Freenove_ESP32S3_DISPLAY_2_8_LCD",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "genjutech-s3-1.54tft": {
+    "directory": "genjutech-s3-1.54tft",
+    "kconfig": "BOARD_TYPE_GENJUTECH_S3_1_54TFT",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "kevin-sp-v4-dev": {
+    "directory": "kevin/sp-v4-dev",
+    "kconfig": "BOARD_TYPE_KEVIN_SP_V4_DEV",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "labplus-ledong-v2": {
+    "directory": "labplus/ledong-v2",
+    "kconfig": "BOARD_TYPE_LABPLUS_LEDONG_V2"
+  },
+  "labplus-mpython-v3": {
+    "directory": "labplus/mpython-v3",
+    "kconfig": "BOARD_TYPE_LABPLUS_MPYTHON_V3"
+  },
+  "lc-s3-wifi-1.54tft": {
+    "directory": "lc-s3-wifi-1.54tft",
+    "kconfig": "BOARD_TYPE_LC_S3_WIFI_1_54TFT",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "eda-tv-pro": {
+    "directory": "lceda-course-examples/eda-tv-pro",
+    "kconfig": "BOARD_TYPE_EDA_TV_PRO",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "lichuang-c3-dev": {
+    "directory": "lckfb/szpi-esp32c3",
+    "kconfig": "BOARD_TYPE_LICHUANG_DEV_C3"
+  },
+  "lichuang-dev": {
+    "directory": "lckfb/szpi-esp32s3",
+    "kconfig": "BOARD_TYPE_LICHUANG_DEV_S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "minsi-k08-dual": {
+    "directory": "minsi-k08-dual",
+    "kconfig": "BOARD_TYPE_MINSI_K08_DUAL",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "mixgo-nova": {
+    "directory": "mixgo-nova",
+    "kconfig": "BOARD_TYPE_MIXGO_NOVA",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xingzhi-abs-2.0": {
+    "directory": "nologo/xingzhi-abs-2.0",
+    "kconfig": "BOARD_TYPE_XINGZHI_ABS_2_0",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xingzhi-cube-1.54tft-ml307": {
+    "directory": "nologo/xingzhi-cube-1.54tft-ml307",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_1_54TFT_ML307",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xingzhi-cube-1.54tft-wifi": {
+    "directory": "nologo/xingzhi-cube-1.54tft-wifi",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_1_54TFT_WIFI",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xingzhi-metal-1.54-wifi": {
+    "directory": "nologo/xingzhi-metal-1.54-wifi",
+    "kconfig": "BOARD_TYPE_XINGZHI_METAL_1_54_WIFI",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "nulllab-ai-vox-v3": {
+    "directory": "nulllab-ai-vox-v3",
+    "kconfig": "BOARD_TYPE_AI_VOX3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "quandong-s3-dev": {
+    "directory": "quandong/esp32-s3-spi-2.8",
+    "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_2_8_LCD"
+  },
+  "rymcu-bigsmart": {
+    "directory": "rymcu/bigsmart",
+    "kconfig": "BOARD_TYPE_RYMCU_BIGSMART",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "sp-esp32-s3-1.54-muma": {
+    "directory": "spotpear/sp-esp32-s3-1.54-muma",
+    "kconfig": "BOARD_TYPE_SPOTPEAR_ESP32_S3_1_54_MUMA",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "surfer-c3-1.14tft": {
+    "directory": "surfer-c3-1.14tft",
+    "kconfig": "BOARD_TYPE_SURFER_C3_1_14TFT"
+  },
+  "esp32-c5-touch-lcd-1.69": {
+    "directory": "waveshare/esp32-c5-touch-lcd-1.69",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_1_69"
+  },
+  "esp32-c6-lcd-0.85": {
+    "directory": "waveshare/esp32-c6-lcd-0.85",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_0_85"
+  },
+  "esp32-c6-lcd-1.69": {
+    "directory": "waveshare/esp32-c6-lcd-1.69",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_LCD_1_69"
+  },
+  "esp32-c6-touch-lcd-1.54": {
+    "directory": "waveshare/esp32-c6-touch-lcd-1.54",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_54"
+  },
+  "esp32-c6-touch-lcd-1.83": {
+    "directory": "waveshare/esp32-c6-touch-lcd-1.83",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_1_83"
+  },
+  "esp32-s3-touch-lcd-1.83": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.83",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_83",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-s3-touch-lcd-3.5": {
+    "directory": "waveshare/esp32-s3-touch-lcd-3.5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-touch-lcd-3.5": {
+    "directory": "waveshare/esp32-touch-lcd-3.5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_TOUCH_LCD_3_5"
+  },
+  "esp32-cgc": {
+    "directory": "wdmomo/esp32-cgc",
+    "kconfig": "BOARD_TYPE_WDMOMO_CGC",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-cgc-144": {
+    "directory": "wdmomo/esp32-cgc-144",
+    "kconfig": "BOARD_TYPE_WDMOMO_CGC_144",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "zhengchen-1.54tft-ml307": {
+    "directory": "zhengchen/1.54tft-ml307",
+    "kconfig": "BOARD_TYPE_ZHENGCHEN_1_54TFT_ML307",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "zhengchen-1.54tft-wifi": {
+    "directory": "zhengchen/1.54tft-wifi",
+    "kconfig": "BOARD_TYPE_ZHENGCHEN_1_54TFT_WIFI",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "m5stack-cardputer": {
+    "directory": "m5stack/cardputer",
+    "kconfig": "BOARD_TYPE_M5STACK_CARDPUTER",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "m5stack-cardputer-adv": {
+    "directory": "m5stack/cardputer-adv",
+    "kconfig": "BOARD_TYPE_M5STACK_CARDPUTER_ADV",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "atoms3-echo-base": {
+    "directory": "m5stack/atoms3-echo-base",
+    "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3_ECHO_BASE",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "atoms3r-echo-base": {
+    "directory": "m5stack/atoms3r-echo-base",
+    "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_BASE",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "atoms3r-echo-pyramid": {
+    "directory": "m5stack/atoms3r-echo-pyramid",
+    "kconfig": "BOARD_TYPE_M5STACK_ATOM_S3R_ECHO_PYRAMID",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "bread-compact-esp32": {
+    "directory": "bread-compact-esp32",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32",
+    "oled_height": 64
+  },
+  "bread-compact-esp32-128x32": {
+    "directory": "bread-compact-esp32",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_ESP32",
+    "oled_height": 32
+  },
+  "bread-compact-ml307": {
+    "directory": "bread-compact-ml307",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_ML307",
+    "oled_height": 32
+  },
+  "bread-compact-ml307-128x64": {
+    "directory": "bread-compact-ml307",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_ML307",
+    "oled_height": 64
+  },
+  "hu-087": {
+    "directory": "hu-087",
+    "kconfig": "BOARD_TYPE_HU_087",
+    "oled_height": 64
+  },
+  "kevin-box-2": {
+    "directory": "kevin/box-2",
+    "kconfig": "BOARD_TYPE_KEVIN_BOX_2",
+    "oled_height": 64
+  },
+  "eda-robot-pro": {
+    "directory": "lceda-course-examples/eda-robot-pro",
+    "kconfig": "BOARD_TYPE_EDA_ROBOT_PRO",
+    "oled_height": 64
+  },
+  "xingzhi-cube-0.96oled-wifi": {
+    "directory": "nologo/xingzhi-cube-0.96oled-wifi",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_96OLED_WIFI",
+    "oled_height": 64
+  },
+  "xingzhi-cube-0.96oled-ml307": {
+    "directory": "nologo/xingzhi-cube-0.96oled-ml307",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_96OLED_ML307",
+    "oled_height": 64
+  },
+  "xmini-c3": {
+    "directory": "xmini/c3",
+    "kconfig": "BOARD_TYPE_XMINI_C3",
+    "oled_height": 64
+  },
+  "xmini-c3-v3": {
+    "directory": "xmini/c3-v3",
+    "kconfig": "BOARD_TYPE_XMINI_C3_V3",
+    "oled_height": 64
+  },
+  "movecall-cuican-esp32s3": {
+    "directory": "movecall/cuican-esp32s3",
+    "kconfig": "BOARD_TYPE_MOVECALL_CUICAN_ESP32S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "movecall-moji-esp32s3": {
+    "directory": "movecall/moji-esp32s3",
+    "kconfig": "BOARD_TYPE_MOVECALL_MOJI_ESP32S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "electron-bot": {
+    "directory": "electron-bot",
+    "kconfig": "BOARD_TYPE_ELECTRON_BOT",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "sp-esp32-s3-1.28-box": {
+    "directory": "spotpear/sp-esp32-s3-1.28-box",
+    "kconfig": "BOARD_TYPE_SPOTPEAR_ESP32_S3_1_28_BOX",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "magiclick-c3-v2": {
+    "directory": "magiclick/c3-v2",
+    "kconfig": "BOARD_TYPE_MAGICLICK_C3_V2"
+  },
+  "esp32-s3-lcd-0.85": {
+    "directory": "waveshare/esp32-s3-lcd-0.85",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_LCD_0_85",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-s3-touch-lcd-1.54": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.54",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_54",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp-hi": {
+    "directory": "espressif/esp-hi",
+    "kconfig": "BOARD_TYPE_ESP_HI"
+  },
+  "esp-sensairshuttle": {
+    "directory": "espressif/esp-sensairshuttle",
+    "kconfig": "BOARD_TYPE_ESP_SENSAIRSHUTTLE"
+  },
+  "atk-dnesp32s3": {
+    "directory": "alientek/atk-dnesp32s3",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3"
+  },
+  "lilygo-t-cameraplus-s3": {
+    "directory": "lilygo/lilygo-t-cameraplus-s3",
+    "kconfig": "BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "lilygo-t-cameraplus-s3-v1.2": {
+    "directory": "lilygo/lilygo-t-cameraplus-s3-v1.2",
+    "kconfig": "BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "zhengchen-cam": {
+    "directory": "zhengchen/cam",
+    "kconfig": "BOARD_TYPE_ZHENGCHEN_CAM",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "zhengchen-cam-ml307": {
+    "directory": "zhengchen/cam-ml307",
+    "kconfig": "BOARD_TYPE_ZHENGCHEN_CAM_ML307",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "m5stack-stick-s3": {
+    "directory": "m5stack/stick-s3",
+    "kconfig": "BOARD_TYPE_M5STACK_STICK_S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "yunliao-s3": {
+    "directory": "yunliao-s3",
+    "kconfig": "BOARD_TYPE_YUNLIAO_S3"
+  },
+  "bread-compact-nt26": {
+    "directory": "bread-compact-nt26",
+    "kconfig": "BOARD_TYPE_BREAD_COMPACT_NT26"
+  },
+  "magiclick-2p4": {
+    "directory": "magiclick/2p4",
+    "kconfig": "BOARD_TYPE_MAGICLICK_S3_2P4",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "magiclick-c3": {
+    "directory": "magiclick/c3",
+    "kconfig": "BOARD_TYPE_MAGICLICK_C3"
+  },
+  "xingzhi-cube-0.85tft-wifi": {
+    "directory": "nologo/xingzhi-cube-0.85tft-wifi",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_85TFT_WIFI",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xingzhi-cube-0.85tft-ml307": {
+    "directory": "nologo/xingzhi-cube-0.85tft-ml307",
+    "kconfig": "BOARD_TYPE_XINGZHI_CUBE_0_85TFT_ML307",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "aipi-lite": {
+    "directory": "xorigin/aipi-lite",
+    "kconfig": "BOARD_TYPE_XORIGIN_AIPI_LITE",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-s3-spi-4.0": {
+    "directory": "quandong/esp32-s3-spi-4.0",
+    "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_4_0_LCD"
+  },
+  "esp32-c6-touch-amoled-1.43": {
+    "directory": "waveshare/esp32-c6-touch-amoled-1.43",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_43"
+  },
+  "esp32-c6-touch-amoled-1.8": {
+    "directory": "waveshare/esp32-c6-touch-amoled-1.8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8"
+  },
+  "esp32-s3-touch-amoled-1.8": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8"
+  },
+  "esp32-s3-touch-amoled-2.06": {
+    "directory": "waveshare/esp32-s3-touch-amoled-2.06",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_06"
+  },
+  "esp32-c6-touch-amoled-1.32": {
+    "directory": "waveshare/esp32-c6-touch-amoled-1.32",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_32"
+  },
+  "esp32-s3-touch-amoled-1.32": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.32",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_32"
+  },
+  "esp32-s3-touch-amoled-1.43c": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.43c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_43C"
+  },
+  "esp32-c6-touch-amoled-2.06": {
+    "directory": "waveshare/esp32-c6-touch-amoled-2.06",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_06"
+  },
+  "esp32-c6-touch-amoled-2.16": {
+    "directory": "waveshare/esp32-c6-touch-amoled-2.16",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_2_16"
+  },
+  "atk-dnesp32s3-box0": {
+    "directory": "alientek/atk-dnesp32s3-box0",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX0"
+  },
+  "movecall-moji2-esp32c5": {
+    "directory": "movecall/moji2-esp32c5",
+    "kconfig": "BOARD_TYPE_MOVECALL_MOJI2_ESP32C5"
+  },
+  "esp32-s3-cam-1.83": {
+    "directory": "waveshare/esp32-s3-cam",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+  },
+  "esp32-s3-cam-2": {
+    "directory": "waveshare/esp32-s3-cam",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+  },
+  "esp32-s3-cam-2.8": {
+    "directory": "waveshare/esp32-s3-cam",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+  },
+  "esp32-s3-cam-3.5": {
+    "directory": "waveshare/esp32-s3-cam",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_CAM_XXXX"
+  },
+  "esp32-c6-touch-amoled-1.8-v2": {
+    "directory": "waveshare/esp32-c6-touch-amoled-1.8-v2",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_AMOLED_1_8_V2"
+  },
+  "esp32-s3-touch-amoled-1.75": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.75",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75"
+  },
+  "esp32-s3-touch-amoled-1.75c": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.75",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_75C"
+  },
+  "esp32-s3-touch-amoled-1.8-v2": {
+    "directory": "waveshare/esp32-s3-touch-amoled-1.8-v2",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_1_8_v2"
+  },
+  "esp32-s3-touch-amoled-2.16": {
+    "directory": "waveshare/esp32-s3-touch-amoled-2.16",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16"
+  },
+  "lcdwiki-es3c35p": {
+    "directory": "lcdwiki-es3c35p",
+    "kconfig": "BOARD_TYPE_LCDWIKI_ES3C35P"
+  },
+  "esp32-s3-qspi-3.5": {
+    "directory": "quandong/esp32-s3-qspi-3.5",
+    "kconfig": "BOARD_TYPE_QUANDONG_S3_DEV_3_5_LCD"
+  },
+  "guition-jc4827w543": {
+    "directory": "guition/jc4827w543",
+    "kconfig": "BOARD_TYPE_GUITION_JC4827W543"
+  },
+  "guition-jc4827w543-ext-amp": {
+    "directory": "guition/jc4827w543",
+    "kconfig": "BOARD_TYPE_GUITION_JC4827W543"
+  },
+  "jiuchuan-s3": {
+    "directory": "jiuchuan-s3",
+    "kconfig": "BOARD_TYPE_JIUCHUAN",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "lilygo-t-circle-s3": {
+    "directory": "lilygo/t-circle-s3",
+    "kconfig": "BOARD_TYPE_LILYGO_T_CIRCLE_S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "lilygo-t-circle-s3-v11": {
+    "directory": "lilygo/t-circle-s3-v11",
+    "kconfig": "BOARD_TYPE_LILYGO_T_CIRCLE_S3_V11",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-c5-touch-lcd-2.8": {
+    "directory": "waveshare/esp32-c5-touch-lcd-2.8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_2_8"
+  },
+  "esp32-c6-touch-lcd-2.8": {
+    "directory": "waveshare/esp32-c6-touch-lcd-2.8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_TOUCH_LCD_2_8"
+  },
+  "esp32-s3-touch-lcd-1.46": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.46",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_46"
+  },
+  "esp32-s3-touch-lcd-1.85": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.85",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85"
+  },
+  "esp32-s3-touch-lcd-1.85b": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.85b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85B"
+  },
+  "esp32-s3-touch-lcd-1.85c": {
+    "directory": "waveshare/esp32-s3-touch-lcd-1.85c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_1_85C"
+  },
+  "esp32-s3-touch-lcd-3.49": {
+    "directory": "waveshare/esp32-s3-touch-lcd-3.49",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-s3-touch-lcd-3.49-v2": {
+    "directory": "waveshare/esp32-s3-touch-lcd-3.49-v2",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_49_V2",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "cyber-vocat-v2.0": {
+    "directory": "cyberai/cyber-vocat-v2.0",
+    "kconfig": "BOARD_TYPE_CYBERAI_VOCAT_V2_0"
+  },
+  "atk-dnesp32s3-box": {
+    "directory": "alientek/atk-dnesp32s3-box",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX"
+  },
+  "atk-dnesp32s3-box2-wifi": {
+    "directory": "alientek/atk-dnesp32s3-box2-wifi",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX2_WIFI"
+  },
+  "atk-dnesp32s3-box2-4g": {
+    "directory": "alientek/atk-dnesp32s3-box2-4g",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX2_4G"
+  },
+  "chd-esp32s3-box-lcd35": {
+    "directory": "chd/chd-esp32s3-box-lcd35",
+    "kconfig": "BOARD_TYPE_CHD_ESP32S3_BOX",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "wk-esp32s3-dev": {
+    "directory": "wk-esp32s3-dev",
+    "kconfig": "BOARD_TYPE_WK_ESP32S3_DEV"
+  },
+  "otto-robot": {
+    "directory": "otto-robot",
+    "kconfig": "BOARD_TYPE_OTTO_ROBOT",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "m5stack-core-s3": {
+    "directory": "m5stack/core-s3",
+    "kconfig": "BOARD_TYPE_M5STACK_CORE_S3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "stackchan": {
+    "directory": "m5stack/stackchan",
+    "kconfig": "BOARD_TYPE_STACKCHAN",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "magiclick-2p5": {
+    "directory": "magiclick/2p5",
+    "kconfig": "BOARD_TYPE_MAGICLICK_S3_2P5",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "taiji-pi-s3": {
+    "directory": "taiji-pi-s3",
+    "kconfig": "BOARD_TYPE_TAIJI_PI_S3"
+  },
+  "taiji-pi-s3-pdm": {
+    "directory": "taiji-pi-s3",
+    "kconfig": "BOARD_TYPE_TAIJI_PI_S3"
+  },
+  "ai-passport": {
+    "directory": "folotoy/ai-passport",
+    "kconfig": "BOARD_TYPE_FOLOTOY_AI_PASSPORT"
+  },
+  "esp32-s3-touch-lcd-4.3c": {
+    "directory": "waveshare/esp32-s3-touch-lcd-4.3c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4_3C"
+  },
+  "esp32-s3-touch-lcd-7c": {
+    "directory": "waveshare/esp32-s3-touch-lcd-7c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_7C"
+  },
+  "esp-s3-lcd-ev-board-1p4": {
+    "directory": "espressif/esp-s3-lcd-ev-board-1p4",
+    "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD"
+  },
+  "esp-s3-lcd-ev-board-1p5": {
+    "directory": "espressif/esp-s3-lcd-ev-board-1p5",
+    "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD"
+  },
+  "esp-s3-lcd-ev-board-2": {
+    "directory": "espressif/esp-s3-lcd-ev-board-2",
+    "kconfig": "BOARD_TYPE_ESP32_S3_LCD_EV_BOARD_2"
+  },
+  "esp32-s3-touch-lcd-4b": {
+    "directory": "waveshare/esp32-s3-touch-lcd-4b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_4B"
+  },
+  "df-k10": {
+    "directory": "dfrobot/df-k10",
+    "kconfig": "BOARD_TYPE_DF_K10",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "kevin-yuying-313lcd": {
+    "directory": "kevin/yuying-313lcd",
+    "kconfig": "BOARD_TYPE_KEVIN_YUYING_313LCD"
+  },
+  "cyber-vocat-v2.1": {
+    "directory": "cyberai/cyber-vocat-v2.1",
+    "kconfig": "BOARD_TYPE_CYBERAI_VOCAT_V2_1"
+  },
+  "esp32-s3-audio-board": {
+    "directory": "waveshare/esp32-s3-audio-board",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_AUDIO_BOARD"
+  },
+  "m5stack-stopwatch": {
+    "directory": "m5stack/stopwatch",
+    "kconfig": "BOARD_TYPE_M5STACK_STOPWATCH"
+  },
+  "esp32s3-korvo2-v3": {
+    "directory": "espressif/esp32-s3-korvo-2-v3.0",
+    "kconfig": "BOARD_TYPE_ESP32_S3_KORVO_2_V3",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "esp32-c5-touch-lcd-3.5": {
+    "directory": "waveshare/esp32-c5-touch-lcd-3.5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C5_TOUCH_LCD_3_5"
+  },
+  "esp32-s3-touch-lcd-3.5b": {
+    "directory": "waveshare/esp32-s3-touch-lcd-3.5b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_LCD_3_5B"
+  },
+  "lilygo-t-display-s3-pro-mvsrlora": {
+    "directory": "lilygo/t-display-s3-pro-mvsrlora",
+    "kconfig": "BOARD_TYPE_LILYGO_T_DISPLAY_S3_PRO_MVSRLORA",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "atk-dnesp32s3-box3": {
+    "directory": "alientek/atk-dnesp32s3-box3",
+    "kconfig": "BOARD_TYPE_ATK_DNESP32S3_BOX3"
+  },
+  "esp32-s3-rlcd-4.2": {
+    "directory": "waveshare/esp32-s3-rlcd-4.2",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_RLCD_4_2"
+  },
+  "esp32-s3-epaper-1.54-v1": {
+    "directory": "waveshare/esp32-s3-epaper-1.54-v1",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v1"
+  },
+  "esp32-s3-epaper-1.54-v2": {
+    "directory": "waveshare/esp32-s3-epaper-1.54-v2",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_1_54_v2"
+  },
+  "esp32-c6-epaper-1.54": {
+    "directory": "waveshare/esp32-c6-epaper-1.54",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_C6_EPAPER_1_54"
+  },
+  "maza-ai-esp32-s3": {
+    "directory": "maza-ai/esp32-s3",
+    "kconfig": "BOARD_TYPE_MAZA_AI_ESP32_S3"
+  },
+  "esp32-s3-epaper-3.97": {
+    "directory": "waveshare/esp32-s3-epaper-3.97",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_ePaper_3_97"
+  },
+  "sensecap-watcher": {
+    "directory": "sensecap-watcher",
+    "kconfig": "BOARD_TYPE_SEEED_STUDIO_SENSECAP_WATCHER"
+  },
+  "zectrix-s3-epaper-4.2": {
+    "directory": "zectrix/zectrix-s3-epaper-4.2",
+    "kconfig": "BOARD_TYPE_ZECTRIX_S3_EPAPER_4_2"
+  },
+  "esp32-p4-function-ev-board": {
+    "directory": "espressif/esp32-p4-function-ev-board",
+    "kconfig": "BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD"
+  },
+  "esp32-p4x-function-ev-board": {
+    "directory": "espressif/esp32-p4-function-ev-board",
+    "kconfig": "BOARD_TYPE_ESP32_P4_FUNCTION_EV_BOARD"
+  },
+  "esp32-p4-wifi6-touch-lcd-3.5": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5"
+  },
+  "esp32-p4x-wifi6-touch-lcd-3.5": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_5"
+  },
+  "esp32-p4-nano-10.1-a": {
+    "directory": "waveshare/esp32-p4-nano",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_NANO"
+  },
+  "esp32-p4x-nano-10.1-a": {
+    "directory": "waveshare/esp32-p4-nano",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_NANO"
+  },
+  "esp32-p4-wifi6-touch-lcd-7b": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B"
+  },
+  "esp32-p4x-wifi6-touch-lcd-7b": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7B"
+  },
+  "esp32-p4-wifi6-touch-lcd-3.4c": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C"
+  },
+  "esp32-p4x-wifi6-touch-lcd-3.4c": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-3.4c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_3_4C"
+  },
+  "esp32-p4-wifi6-touch-lcd-4c": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C"
+  },
+  "esp32-p4x-wifi6-touch-lcd-4c": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4c",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4C"
+  },
+  "esp32-p4-wifi6-touch-lcd-8": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8"
+  },
+  "esp32-p4x-wifi6-touch-lcd-8": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-8",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_8"
+  },
+  "esp32-p4-wifi6-touch-lcd-10.1": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-10.1",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1"
+  },
+  "esp32-p4x-wifi6-touch-lcd-10.1": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-10.1",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_10_1"
+  },
+  "esp32-p4-wifi6-touch-lcd-4b": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B"
+  },
+  "esp32-p4x-wifi6-touch-lcd-4b": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4b",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4B"
+  },
+  "esp32-p4-wifi6-touch-lcd-4.3": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4.3",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3"
+  },
+  "esp32-p4x-wifi6-touch-lcd-4.3": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-4.3",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_4_3"
+  },
+  "esp32-p4-wifi6-touch-lcd-5": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5"
+  },
+  "esp32-p4x-wifi6-touch-lcd-5": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-5",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_5"
+  },
+  "esp32-p4-wifi6-touch-lcd-7": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7"
+  },
+  "esp32-p4x-wifi6-touch-lcd-7": {
+    "directory": "waveshare/esp32-p4-wifi6-touch-lcd-7",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_P4_WIFI6_TOUCH_LCD_7"
+  },
+  "m5stack-corep4x": {
+    "directory": "m5stack/corep4",
+    "kconfig": "BOARD_TYPE_M5STACK_CORE_P4"
+  },
+  "m5stack-tab5": {
+    "directory": "m5stack/tab5",
+    "kconfig": "BOARD_TYPE_M5STACK_CORE_TAB5"
+  },
+  "m5stack-tab5-p4x": {
+    "directory": "m5stack/tab5",
+    "kconfig": "BOARD_TYPE_M5STACK_CORE_TAB5"
+  },
+  "esp-vocat": {
+    "directory": "espressif/esp-vocat",
+    "kconfig": "BOARD_TYPE_ESP_VOCAT"
+  },
+  "esp-vocat-v1.0": {
+    "directory": "espressif/esp-vocat",
+    "kconfig": "BOARD_TYPE_ESP_VOCAT"
+  },
+  "esp32s3-korvo2-v3-rndis": {
+    "directory": "espressif/esp32-s3-korvo-2-v3.0-rndis",
+    "kconfig": "BOARD_TYPE_ESP32_S3_KORVO_2_V3_RNDIS",
+    "lcd_spi_host": "SPI3_HOST"
+  },
+  "xmini-c3-4g": {
+    "directory": "xmini/c3-4g",
+    "kconfig": "BOARD_TYPE_XMINI_C3_4G",
+    "oled_height": 64
+  },
+  "esp32-s3-rgb-matrix": {
+    "directory": "waveshare/esp32-s3-rgb-matrix",
+    "kconfig": "BOARD_TYPE_WAVESHARE_ESP32_S3_RGB_MATRIX"
+  },
+  "maza-ai-esp32-s31": {
+    "directory": "maza-ai/esp32-s31",
+    "kconfig": "BOARD_TYPE_MAZA_AI_ESP32_S31"
+  },
+  "esp32-s31-korvo-1": {
+    "directory": "espressif/esp32-s31-korvo-1",
+    "kconfig": "BOARD_TYPE_ESP32_S31_KORVO_1"
+  },
+  "esp-mosaico": {
+    "directory": "espressif/esp-mosaico",
+    "kconfig": "BOARD_TYPE_ESP_MOSAICO"
+  },
+  "bread-compact-wifi-lcd-st7735-80x160": {
+    "directory": "xiaoke/bread-compact-st7735",
+    "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7735"
+  },
+  "bread-compact-wifi-lcd-st7735-80x160-3key": {
+    "directory": "xiaoke/bread-compact-st7735-3key",
+    "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY"
+  },
+  "bread-compact-wifi-s3cam-st7789-240x240-4key": {
+    "directory": "xiaoke/bread-s3cam-st7789-240-4key",
+    "kconfig": "BOARD_TYPE_XIAOKE_BREAD_ST7789_240_4KEY"
+  }
+}
