@@ -8,9 +8,9 @@
 #include "spi_board.hpp"
 #include "startup_boot.hpp"
 #include <optional>
-namespace {
-const SpiBoardConfig kConfig{
-    .type = "esp32s3-korvo2-v3",
+inline SpiBoardConfig KorvoSpiConfig(const char *type) {
+  return {
+    .type = type,
     .width = 280,
     .height = 240,
     .mosi = 0,
@@ -32,12 +32,12 @@ const SpiBoardConfig kConfig{
     .action = -1,
     .up = -1,
     .down = -1,
-};
+  };
 }
 class KorvoDisplayBoard : public SpiBoard {
 public:
   explicit KorvoDisplayBoard(const char *type, bool wifi_boot = false)
-      : SpiBoard(Config(type), esp_lcd_new_panel_st7789), wifi_boot_(wifi_boot) {}
+      : SpiBoard(KorvoSpiConfig(type), esp_lcd_new_panel_st7789), wifi_boot_(wifi_boot) {}
   const char *NavigationHint() const override {
     return "VOL scroll / PLAY open / SET back";
   }
@@ -82,11 +82,6 @@ protected:
   }
 
 private:
-  static SpiBoardConfig Config(const char *type) {
-    auto c = kConfig;
-    c.type = type;
-    return c;
-  }
   void Poll() {
     const int64_t now = esp_timer_get_time();
     if (now - polled_ < 10000)

@@ -69,7 +69,7 @@ int main() {
 }
 ''')
             subprocess.run([compiler, '-std=c++17', '-Wall', '-Wextra', '-Werror',
-                            '-I'+str(path), '-I'+str(ROOT/'main/boards/espressif/korvo-common'),
+                            '-I'+str(path), '-I'+str(ROOT/'main/boards/espressif/esp32-s3-korvo-2-v3.0'),
                             '-I'+str(ROOT/'main/boards/common'), '-I'+str(ROOT/'main/ui'),
                             str(path/'test.cc'), '-o', str(path/'test')], check=True)
             subprocess.run([str(path/'test')], check=True)

@@ -285,22 +285,16 @@ def usage(variant):
         previous = following = 1
     if kind == 'expander-two-key':
         following = 1
-        if variant == 'df-k10':
-            for labels in localized.values():
-                labels.update(key='B', next='A', back='B')
     if selection_back:
         following = 1
         selection_labels = dict(zip(LANGS, ['selection button', '选择键', '選擇鍵', '選択キー', '선택 버튼', 'Auswahltaste', 'touche de sélection', 'botón de selección', 'botão de seleção', 'кнопка выбора']))
         for code, labels in localized.items():
             labels['next'] = physical.get('next') or selection_labels[code]
     back_direction = binding.get('back_direction', 0)
-    if variant == 'esp-box-lite':
-        dedicated_back = False
-        for labels in localized.values():
-            labels.update(key='BOOT', back='BOOT')
-    if variant == 'esp32-s3-rgb-matrix':
-        for labels in localized.values():
-            labels.update(key='BOOT', back='BOOT', exit='BOOT')
+    dedicated_back = controls.get('dedicated_back', dedicated_back)
+    for labels in localized.values():
+        for role, label in controls.get('control_labels', {}).items():
+            labels['key' if role == 'confirm' else role] = label
     if back_direction:
         dedicated_back = False
         previous = following = 1

@@ -1,6 +1,6 @@
 #include "voice/audio.hpp"
 #include <cstring>
-#include "../korvo-common/korvo_board.hpp"
+#include "korvo_board.hpp"
 class HardwareBoard final : public KorvoDisplayBoard {
 public:
   bool VoiceAudioProfile(VoiceAudioConfig &c) const override {

@@ -93,8 +93,7 @@ inline bool has_independent_back(const Board &board) {
   if (const auto *value = std::getenv("XIAOKE_PREVIEW_DEDICATED_BACK"))
     dedicated = *value == '1';
 #endif
-  return dedicated && !back_direction() &&
-         !single_primary_key(board) && strcmp(board.name(), "esp-box-lite");
+  return dedicated && !back_direction() && !single_primary_key(board);
 }
 inline bool swaps_primary_key(const Board &board) {
   return !single_primary_key(board) &&

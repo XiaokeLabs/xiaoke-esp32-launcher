@@ -239,7 +239,7 @@
       ],
       "back_direction": 0,
       "selection_back": false,
-      "dedicated_back": true,
+      "dedicated_back": false,
       "voice_button": true
     },
     "freenove-esp32s3-display-2.8-lcd": {

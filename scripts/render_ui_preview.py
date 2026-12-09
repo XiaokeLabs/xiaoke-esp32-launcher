@@ -49,7 +49,7 @@ def profiles():
                   'keyboard' if 'keyboard' in kind else
                   'two-key' if kind in {'two-button', 'ok-and-back-buttons', 'expander-two-key'} else
                   'touch-only' if kind in {'touch-only', 'touch', 'touch-and-head-sensor'} else
-                  'boot-alias' if 'primary_alias_gpio' in controls or name == 'esp-box-lite' else
+                  'boot-alias' if 'primary_alias_gpio' in controls or controls.get('input_fallback') == 'single-key' else
                   'return-key' if flags['dedicated_back'] and not flags['back_direction'] else
                   'direction-keys')
         hint = ('Click: next; double-click: open; hold: return' if one_key else
@@ -68,14 +68,13 @@ def profiles():
             env['XIAOKE_PREVIEW_SCREEN_CLASS'] = class_override
         if not controls.get('physical_column_gesture', True):
             env['XIAOKE_PREVIEW_NO_PHYSICAL_COLUMN'] = '1'
-        if name == 'df-k10':
-            env.update(XIAOKE_PREVIEW_PRIMARY='B', XIAOKE_PREVIEW_NEXT='A')
-        elif name in {'esp32-s3-rgb-matrix', 'esp-box-lite'}:
-            env['XIAOKE_PREVIEW_PRIMARY'] = 'BOOT'
-            if name == 'esp-box-lite':
-                env['XIAOKE_PREVIEW_BOARD'] = name
+        panel_labels = controls.get('control_labels', {})
+        if 'confirm' in panel_labels:
+            env['XIAOKE_PREVIEW_PRIMARY'] = panel_labels['confirm']
+        if 'next' in panel_labels:
+            env['XIAOKE_PREVIEW_NEXT'] = panel_labels['next']
         boards.setdefault(key, []).append({
-            'id': name, 'display': screen, 'controls': kind, 'input': inputs,
+            'id': name, 'input_fallback': controls.get('input_fallback'), 'display': screen, 'controls': kind, 'input': inputs,
             'page_mode': page_mode(w, h, key[2], one_key, class_override),
             'screen_class': screen_class(w, h, class_override),
             'physical_labels': labels, 'network': port['network']['transport'],
@@ -348,7 +347,8 @@ def verify_acceptance_inventory(report, cases, profile_filter, locales):
     actual = Counter(board['id'] for entry in report for board in entry['boards'])
     if actual != expected:
         raise RuntimeError(f'acceptance inventory mismatch: missing {expected - actual}, extra {actual - expected}')
-    expected_fallbacks = set(expected) & {'esp-box-lite', 'sensecap-watcher'}
+    expected_fallbacks = {b['id'] for boards in cases.values() for b in boards
+                          if b['id'] in expected and b.get('input_fallback')}
     if {entry['runtime_fallback'] for entry in report if entry['runtime_fallback']} != expected_fallbacks:
         raise RuntimeError('acceptance inventory is missing required input fallback cases')
     for entry in report:
@@ -527,16 +527,16 @@ def main():
                         for board in variants:
                             fallback_board = board['id']
                             fallback_env = dict(fixture_env)
-                            if fallback_board == 'esp-box-lite':
+                            if board.get('input_fallback') == 'single-key':
                                 fallback_key = key
                                 fallback_env['XIAOKE_PREVIEW_NAVIGATION'] = 'Click: next; double-click: open; hold: return'
-                            elif fallback_board == 'sensecap-watcher':
+                            elif board.get('input_fallback') == 'no-pointer':
                                 fallback_key = (*key[:2], False, *key[3:])
                             else:
                                 continue
                             fallback = f'{name}-{fallback_board}-fallback'
-                            if fallback_board == 'esp-box-lite':
-                                fallback = f'{name}-esp-box-lite-single-key'
+                            if board.get('input_fallback') == 'single-key':
+                                fallback = f'{name}-{fallback_board}-single-key'
                             pending.append(pool.submit(capture_profile, executables, scratch / fallback,
                                                        output, fallback_key, fallback, [], locales, args.scene,
                                                        not args.no_sheets, args.elements or args.trace_only,

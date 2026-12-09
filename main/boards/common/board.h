@@ -1,5 +1,8 @@
 #pragma once
 
+#ifdef ESP_PLATFORM
+#include "sdkconfig.h"
+#endif
 #include <stdint.h>
 
 struct ManifestApp;
@@ -46,6 +49,11 @@ public:
     // 圆角矩形面板的物理裁切安全边距；圆屏仍使用内接矩形。
     virtual int DisplaySafeInset() const { return 0; }
     virtual bool VoiceAudioProfile(VoiceAudioConfig &) const { return false; }
+#ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
+    virtual void LabPollInput() {}
+    virtual bool LabPulseDirectionKey(int, int) { return false; }
+    virtual bool LabSetPanelScanTiming(bool) { return false; }
+#endif
     virtual bool HasPointer() const { return false; }
     virtual bool HasPhysicalColumnGesture() const { return true; }
     // 返回 false 表示本次采样失败，不等同于松手，防止 I2C 错误触发误安装。

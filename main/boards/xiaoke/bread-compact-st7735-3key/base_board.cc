@@ -47,16 +47,31 @@ esp_err_t create_panel(esp_lcd_panel_io_handle_t io,
 constexpr auto create_panel = xiaoke_st7735::CreatePanel;
 #endif
 }
-#ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
-bool set_lab_st7735_scan_timing(bool faster) {
-  static const uint8_t original_scan[] = {0x05, 0x3a, 0x3a};
-  return lab_panel_io && esp_lcd_panel_io_tx_param(
-      lab_panel_io, 0xb1, faster ? xiaoke_st7735::kNormalScan : original_scan,
-      sizeof(original_scan)) == ESP_OK;
-}
-#endif
+
 class BreadSt7735 final : public SpiBoard {
 public:
+#ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
+  bool LabSetPanelScanTiming(bool faster) override {
+    static const uint8_t original_scan[] = {0x05, 0x3a, 0x3a};
+    return lab_panel_io && esp_lcd_panel_io_tx_param(
+        lab_panel_io, 0xb1, faster ? xiaoke_st7735::kNormalScan : original_scan,
+        sizeof(original_scan)) == ESP_OK;
+  }
+  bool LabPulseDirectionKey(int key, int hold_ms) override {
+    const auto pin = static_cast<gpio_num_t>(key == 0 ? BOARD_BTN_UP_GPIO : BOARD_BTN_DOWN_GPIO);
+    if (test_direction_pin_ != GPIO_NUM_NC || !gpio_get_level(pin) ||
+        gpio_set_level(pin, 0) != ESP_OK || gpio_set_direction(pin, GPIO_MODE_INPUT_OUTPUT_OD) != ESP_OK)
+      return false;
+    test_direction_pin_ = pin;
+    test_direction_release_ = esp_timer_get_time() + hold_ms * 1000;
+    return true;
+  }
+  void LabPollInput() override {
+    if (test_direction_pin_ != GPIO_NUM_NC && esp_timer_get_time() >= test_direction_release_ &&
+        gpio_set_direction(test_direction_pin_, GPIO_MODE_INPUT) == ESP_OK)
+      test_direction_pin_ = GPIO_NUM_NC;
+  }
+#endif
   BreadSt7735() : SpiBoard(kConfig, create_panel) {}
   bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
     portENTER_CRITICAL(&primary_lock_);
@@ -115,6 +130,10 @@ protected:
   }
 
 private:
+#ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
+  gpio_num_t test_direction_pin_ = GPIO_NUM_NC;
+  int64_t test_direction_release_ = 0;
+#endif
   portMUX_TYPE primary_lock_ = portMUX_INITIALIZER_UNLOCKED;
   PrimaryButtonSampler primary_input_;
   esp_timer_handle_t primary_timer_ = nullptr;

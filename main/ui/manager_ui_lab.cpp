@@ -22,29 +22,6 @@
 #include "driver/usb_serial_jtag_vfs.h"
 #endif
 
-#ifdef CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY
-#include "board_config.h"
-#include "driver/gpio.h"
-#include "esp_timer.h"
-
-bool set_lab_st7735_scan_timing(bool faster);
-
-namespace {
-gpio_num_t test_direction_pin = GPIO_NUM_NC;
-int64_t test_direction_release = 0;
-
-bool start_direction_pulse(int key, int hold_ms) {
-  const auto pin = static_cast<gpio_num_t>(key == 0 ? BOARD_BTN_UP_GPIO : BOARD_BTN_DOWN_GPIO);
-  if (test_direction_pin != GPIO_NUM_NC || !gpio_get_level(pin) ||
-      gpio_set_level(pin, 0) != ESP_OK || gpio_set_direction(pin, GPIO_MODE_INPUT_OUTPUT_OD) != ESP_OK)
-    return false;
-  test_direction_pin = pin;
-  test_direction_release = esp_timer_get_time() + hold_ms * 1000;
-  return true;
-}
-}
-#endif
-
 bool ManagerUI::lab_begin_transfer_frame(int header_end, int footer_start) {
   if (scroll_ != 0)
     return false;
@@ -67,12 +44,7 @@ void ManagerUI::lab_finish_transfer_frame() {
 
 void ManagerUI::lab_poll() {
   static const uint32_t boot_session = esp_random();
-#ifdef CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY
-  if (test_direction_pin != GPIO_NUM_NC && esp_timer_get_time() >= test_direction_release) {
-    if (gpio_set_direction(test_direction_pin, GPIO_MODE_INPUT) == ESP_OK)
-      test_direction_pin = GPIO_NUM_NC;
-  }
-#endif
+  Board::GetInstance().LabPollInput();
   static bool initialized = false;
   static char line[512]{};
   static size_t used = 0;
@@ -134,16 +106,14 @@ void ManagerUI::lab_poll() {
       valid = settimeofday(&unset, nullptr) == 0;
       if (valid)
         hub_clock::synchronized = false;
-#ifdef CONFIG_BOARD_TYPE_XIAOKE_BREAD_ST7735_3KEY
     } else if (!strcmp(command, "test_direction_gpio")) {
       const auto *hold = cJSON_GetObjectItemCaseSensitive(request, "hold_ms");
       valid = cJSON_IsNumber(number) && (number->valuedouble == 0 || number->valuedouble == 1) &&
               cJSON_IsNumber(hold) && (hold->valuedouble == 350 || hold->valuedouble == 1000) &&
-              start_direction_pulse(number->valueint, hold->valueint);
+              Board::GetInstance().LabPulseDirectionKey(number->valueint, hold->valueint);
     } else if (!strcmp(command, "test_panel_scan")) {
       valid = cJSON_IsNumber(number) && (number->valuedouble == 0 || number->valuedouble == 1) &&
-              set_lab_st7735_scan_timing(number->valueint == 1);
-#endif
+              Board::GetInstance().LabSetPanelScanTiming(number->valueint == 1);
     } else if (!strcmp(command, "refresh"))
       refresh_list();
     else if (!strcmp(command, "page_up"))

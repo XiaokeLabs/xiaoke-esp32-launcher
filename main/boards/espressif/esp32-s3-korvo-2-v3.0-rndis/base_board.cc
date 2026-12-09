@@ -1,7 +1,7 @@
 #include "voice/audio.hpp"
 #include <cstring>
 // 与 Wi-Fi 版共享全部显示/ADC 六键实现，网络使用原生 USB RNDIS/DHCP。
-#include "../korvo-common/korvo_board.hpp"
+#include "../esp32-s3-korvo-2-v3.0/korvo_board.hpp"
 #include "network_clock.h"
 #include "rndis_network.hpp"
 class HardwareBoard final : public KorvoDisplayBoard {

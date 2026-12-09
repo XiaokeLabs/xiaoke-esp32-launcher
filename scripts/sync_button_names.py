@@ -56,9 +56,11 @@ def main():
         back_direction=0
         if len(physical_inputs)==3 and back>=0 and back!=action and ((pin('up')>=0)!=(pin('down')>=0)):
             back_direction=-1 if pin('up')<0 else 1
+        dedicated_back = (back >= 0 and back != action and controls['kind'] != 'ok-and-back-buttons'
+                          or controls['kind'] in ('keyboard-and-button', 'adc-six-key', 'adc-keypad-and-button'))
         rows[name] = dict(labels=labels, physical_sources=evidence,back_direction=back_direction,
                           selection_back=controls['kind']=='ok-and-back-buttons',
-                          dedicated_back=(back >= 0 and back != action and controls['kind']!='ok-and-back-buttons') or controls['kind'] in ('keyboard-and-button','adc-six-key','adc-keypad-and-button'),
+                          dedicated_back=controls.get('dedicated_back', dedicated_back),
                           voice_button=action >= 0 or back >= 0 or controls['kind'] not in ('touch-only', 'touch', 'touch-and-head-sensor'))
     output = ROOT/'catalog/button-names.json'
     output.write_text(json.dumps(dict(schema_version=1, source_commit=native['upstream_commit'], boards=rows), indent=2)+'\n')
