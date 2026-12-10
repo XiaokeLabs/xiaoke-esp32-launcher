@@ -37,7 +37,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                            void *context = nullptr,
                            const std::atomic<bool> *cancel = nullptr,
                            bool replace = false, const InstallTask *task = nullptr,
-                           bool *app_committed = nullptr);
+                           bool *app_committed = nullptr, const CardIcon *install_icon = nullptr);
 using LocalInstallRead = bool (*)(uint32_t offset, uint8_t *data, size_t size, void *context);
 bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalInstallRead read,
                             InstallProgress progress, void *context, const CardIcon *icon = nullptr);

@@ -9,12 +9,13 @@ class RegistryStorageTest(unittest.TestCase):
             (p/'nvs.h').write_text(r'''#pragma once
 #include <cstddef>
 using nvs_handle_t=int;
-constexpr int ESP_OK=0,ESP_ERR_NO_MEM=1,ESP_ERR_NVS_NOT_FOUND=2,NVS_READONLY=0,NVS_READWRITE=1;
+constexpr int ESP_OK=0,ESP_ERR_NO_MEM=1,ESP_ERR_NVS_NOT_FOUND=2,NVS_READONLY=0,NVS_READWRITE=1,NVS_READWRITE_PURGE=2;
 using esp_err_t=int;
 int nvs_open(const char*,int,nvs_handle_t*);
 int nvs_get_blob(nvs_handle_t,const char*,void*,size_t*);
 int nvs_set_blob(nvs_handle_t,const char*,const void*,size_t);
 int nvs_erase_key(nvs_handle_t,const char*);
+int nvs_purge_all(nvs_handle_t);
 int nvs_commit(nvs_handle_t);
 void nvs_close(nvs_handle_t);
 constexpr int ESP_ERR_NVS_NOT_ENOUGH_SPACE = 4357;
@@ -43,7 +44,7 @@ const esp_partition_t*esp_partition_find_first(int,int,const char*);
 using Bytes=std::vector<unsigned char>;
 std::map<std::string,Bytes> durable,pending;
 size_t write_budget=512,last_write=0;
-int commits=0,fail_commit=0,open_error=0,erase_error=0,write_error=0,erases=0;
+int commits=0,fail_commit=0,open_error=0,erase_error=0,purge_error=0,write_error=0,erases=0;
 esp_partition_t factory{0x20000,0x1c0000,0},app{0x1e0000,0x240000,16};
 const esp_partition_t*esp_partition_find_first(int,int subtype,const char*){return subtype==0?&factory:&app;}
 int nvs_open(const char*ns,int,nvs_handle_t*h){*h=!strcmp(ns,"xiaoke_apps")?1:!strcmp(ns,"xk_card_icons")?3:2;return open_error;}
@@ -51,13 +52,14 @@ std::string key(nvs_handle_t h,const char*k){return h==1?k:std::string(h==3?"ico
 int nvs_get_blob(nvs_handle_t h,const char*k,void*out,size_t*size){auto it=durable.find(key(h,k));if(it==durable.end())return ESP_ERR_NVS_NOT_FOUND;if(*size<it->second.size())return 3;*size=it->second.size();memcpy(out,it->second.data(),*size);return 0;}
 int nvs_set_blob(nvs_handle_t h,const char*k,const void*in,size_t size){last_write=size;if(write_error)return write_error;if(size>write_budget)return 4357;auto*b=(const unsigned char*)in;pending[key(h,k)]=Bytes(b,b+size);return 0;}
 int nvs_erase_key(nvs_handle_t h,const char*k){++erases;if(erase_error)return erase_error;if(!durable.count(key(h,k)))return ESP_ERR_NVS_NOT_FOUND;pending[key(h,k)]={};return 0;}
+int nvs_purge_all(nvs_handle_t){return purge_error;}
 int nvs_commit(nvs_handle_t){if(++commits==fail_commit){pending.clear();return 7;}for(auto&[k,v]:pending){if(v.empty())durable.erase(k);else durable[k]=v;}pending.clear();return 0;}
 void nvs_close(nvs_handle_t){pending.clear();}
 unsigned device_card_icon_side(){return 16;}
 AppRegistry initial(){AppRegistry r;r.count=1;auto&a=r.apps[0];a.valid=1;a.subtype=16;a.address=app.address;a.size=app.size;strcpy(a.id,"xiaozhi");strcpy(a.name,"Xiaozhi");strcpy(a.label,"app");strcpy(a.version,"2.5.3");return r;}
 void reset(){
   durable.clear();pending.clear();write_budget=512;last_write=0;
-  commits=fail_commit=open_error=erase_error=write_error=erases=0;
+  commits=fail_commit=open_error=erase_error=purge_error=write_error=erases=0;
   Bytes encoded(sizeof(AppRegistry));
   const size_t size=registry_storage::encode(initial(),encoded.data(),encoded.size());
   assert(size>0);encoded.resize(size);durable["registry_v2"]=encoded;
@@ -135,7 +137,33 @@ void card_icon_states_survive_reopen() {
   app_registry_icon(updated, stored);
   assert(stored.state == CardIcon::Unspecified);
 }
+void removal_retries_display_cleanup() {
+  reset();
+  durable["app-info/app"] = {1};
+  durable["icon/app"] = {2};
+  durable["icon/other"] = {3};
+  erase_error = 7;
+  AppRegistry registry;
+  assert(!app_registry_remove("xiaozhi"));
+  assert(app_registry_load(&registry) && registry.count == 1);
+  assert(durable.count("app-info/app") && durable.count("icon/app"));
+  erase_error = 0;
+  purge_error = 7;
+  assert(!app_registry_remove("xiaozhi"));
+  assert(app_registry_load(&registry) && registry.count == 1);
+  assert(durable.count("app-info/app") && durable.count("icon/app"));
+  purge_error = 0;
+  fail_commit = commits + 2;
+  assert(!app_registry_remove("xiaozhi"));
+  assert(app_registry_load(&registry) && registry.count == 1);
+  assert(!durable.count("app-info/app") && durable.count("icon/app"));
+  fail_commit = 0;
+  assert(app_registry_remove("xiaozhi"));
+  assert(app_registry_load(&registry) && registry.count == 0);
+  assert(!durable.count("app-info/app") && !durable.count("icon/app") && durable.count("icon/other"));
+}
 int main(){
+ removal_retries_display_cleanup();
  reset();AppRegistry r;assert(app_registry_load(&r)&&r.count==1&&r.version==XIAOKE_APP_REGISTRY_VERSION);assert(app_registry_save(r));assert(last_write==45);assert(erases==0);
  assert(app_registry_load(&r)&&r.count==1&&!strcmp(r.apps[0].name,"Xiaozhi"));
  for(int failure:{1,2}){

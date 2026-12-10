@@ -87,31 +87,34 @@ uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
            ? 2 * bank_bytes() : 0;
 }
 
-bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,
-          const CardIcon *icon, bool repair) {
-    const uint32_t space = required_space(app, icon);
+static bool save_record(const esp_partition_t *p, const char *id, const char *version,
+                        const char *description, const char *publisher, uint32_t image_size,
+                        const uint8_t *nonce, const CardIcon *icon, bool repair) {
+    const uint32_t space = (description[0] || publisher[0] ||
+                            (icon && icon->state != CardIcon::Unspecified)) ? 2 * bank_bytes() : 0;
     if (!space) return !repair;
     if (!nonce || std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; })) return false;
     if (!p || p->type != ESP_PARTITION_TYPE_APP || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
         p->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
-        !app.app_image_size || app.app_image_size > p->size) return false;
+        (!image_size && !repair) || image_size > p->size) return false;
     esp_image_metadata_t image{};
     const esp_partition_pos_t position{p->address, p->size};
     if (esp_image_verify(ESP_IMAGE_VERIFY_SILENT, &position, &image) != ESP_OK ||
-        !image.image_len || image.image_len > app.app_image_size) return false;
+        !image.image_len || (image_size && image.image_len > image_size)) return false;
+    if (!image_size) image_size = image.image_len;
     const auto *storage = display_storage(p);
-    if (storage->size < space || (storage == p && app.app_image_size > p->size - space)) return false;
+    if (storage->size < space || (storage == p && image_size > p->size - space)) return false;
     p = storage;
     Record old;
-    bool found = newest(p, app.id, app.version, nonce, old);
+    bool found = newest(p, id, version, nonce, old);
     Header h{};
     h.tag = magic;
     h.sequence = found ? old.h.sequence : 1;
     memcpy(h.install_id, nonce, 16);
-    snprintf(h.id, sizeof(h.id), "%s", app.id);
-    snprintf(h.version, sizeof(h.version), "%s", app.version);
-    snprintf(h.description, sizeof(h.description), "%s", app.description[0] ? app.description : old.h.description);
-    snprintf(h.publisher, sizeof(h.publisher), "%s", app.publisher[0] ? app.publisher : old.h.publisher);
+    snprintf(h.id, sizeof(h.id), "%s", id);
+    snprintf(h.version, sizeof(h.version), "%s", version);
+    snprintf(h.description, sizeof(h.description), "%s", description[0] ? description : old.h.description);
+    snprintf(h.publisher, sizeof(h.publisher), "%s", publisher[0] ? publisher : old.h.publisher);
     h.icon_state = icon && icon->state != CardIcon::Unspecified ? uint32_t(icon->state) : old.h.icon_state;
     const uint8_t *pixels = nullptr;
     size_t bytes = 0;
@@ -136,11 +139,11 @@ bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce
             Header prior;
             if (esp_partition_read(p, at, &prior, sizeof(prior)) != ESP_OK) return false;
             if (prior.tag == magic && prior.header_crc == checksum(prior) &&
-                !memcmp(prior.install_id, nonce, 16) && !strncmp(prior.id, app.id, sizeof(prior.id)) &&
-                !strncmp(prior.version, app.version, sizeof(prior.version))) return true;
+                !memcmp(prior.install_id, nonce, 16) && !strncmp(prior.id, id, sizeof(prior.id)) &&
+                !strncmp(prior.version, version, sizeof(prior.version))) return true;
             uint8_t buffer[128];
             for (uint32_t n = 0; n < bank; n += sizeof(buffer)) {
-                if (esp_partition_read(p, at + n, buffer, sizeof(buffer)) != ESP_OK ||
+                if (esp_partition_read_raw(p, at + n, buffer, sizeof(buffer)) != ESP_OK ||
                     !std::all_of(buffer, buffer + sizeof(buffer), [](uint8_t value) { return value == 0xff; })) return false;
             }
             return true;
@@ -156,7 +159,22 @@ bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce
         esp_partition_write(p, offset, header, sizeof(header)) != ESP_OK ||
         (bytes && esp_partition_write(p, offset + header_bytes, pixels, bytes) != ESP_OK)) return false;
     Record check;
-    return read_record(p, offset, app.id, app.version, nonce, check) && check.h.sequence == h.sequence;
+    return read_record(p, offset, id, version, nonce, check) && check.h.sequence == h.sequence;
+}
+
+bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,
+          const CardIcon *icon, bool repair) {
+    return save_record(p, app.id, app.version, app.description, app.publisher,
+                       app.app_image_size, nonce, icon, repair);
+}
+
+bool save_icon(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,
+               const CardIcon &icon) {
+    return save_record(p, app.id, app.version, "", "", app.app_image_size, nonce, &icon, true);
+}
+
+bool save_icon(const InstalledAppRecord &app, const CardIcon &icon) {
+    return save_record(installed_partition(app), app.id, app.version, "", "", 0, app.install_id, &icon, true);
 }
 
 bool summary(const InstalledAppRecord &app, char *out, size_t size, char *publisher, size_t publisher_size) {

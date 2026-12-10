@@ -17,7 +17,7 @@ class CoreUpdateTests(unittest.TestCase):
         end=source.index('    PendingLayout pending{};',start)
         # Execute the real policy before the first queue/download/layout
         # operation; schema and later writes are covered by their own gates.
-        prefix=source[start:end]+'    (void)progress; (void)context; (void)replace; return true;\n}\n'
+        prefix=source[start:end]+'    (void)progress; (void)context; (void)replace; (void)install_icon; return true;\n}\n'
         with tempfile.TemporaryDirectory() as temporary:
             folder=Path(temporary)
             program=r'''
@@ -91,11 +91,12 @@ int esp_partition_copy(const esp_partition_t*,uint32_t,const esp_partition_t*,ui
 #pragma once
 #include "esp_partition.h"
 using nvs_handle_t=int;
-constexpr int NVS_READONLY=0,NVS_READWRITE=1;
+constexpr int NVS_READONLY=0,NVS_READWRITE=1,NVS_READWRITE_PURGE=2;
 int nvs_open(const char*,int,nvs_handle_t*);
 int nvs_get_blob(nvs_handle_t,const char*,void*,size_t*);
 int nvs_set_blob(nvs_handle_t,const char*,const void*,size_t);
 int nvs_erase_key(nvs_handle_t,const char*);
+inline int nvs_purge_all(nvs_handle_t){return ESP_OK;}
 int nvs_commit(nvs_handle_t);
 void nvs_close(nvs_handle_t);
 constexpr int ESP_ERR_NVS_NOT_ENOUGH_SPACE = 4357;

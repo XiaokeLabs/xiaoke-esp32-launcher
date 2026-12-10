@@ -40,7 +40,7 @@ struct AppRegistry {
 bool app_registry_load(AppRegistry *registry);
 bool app_registry_save(const AppRegistry &registry);
 bool app_registry_remove(const char *app_id);
-void app_registry_forget_display(const char *label);
+bool app_registry_forget_display(const char *label);
 bool app_registry_upsert(const ManifestApp &manifest, const char *label,
                          uint8_t subtype, uint32_t address, uint32_t size,
                          const char *const *data_labels, size_t data_count,
