@@ -1295,6 +1295,18 @@ def compare_indirect_backlight(checks, upstream, macros=None):
                      reason='no dedicated MCU PWM GPIO', upstream_role=method, runtime_sources=[path])
 
 
+def compare_reviewed_backlight_defaults(checks, source, reviewed):
+    """Accept the inherited backlight default only for the reviewed source bytes."""
+    if not reviewed or any(path not in source or hashlib.sha256(source[path]).hexdigest() != digest
+                           for path, digest in reviewed.items()):
+        return
+    for check in checks:
+        if check['field'] == 'panel.backlight' and check['status'] == 'unresolved':
+            check.update(status='runtime-match' if check['core'] == -1 else 'runtime-different',
+                         reason='board inherits the null backlight implementation',
+                         runtime_sources=sorted(reviewed))
+
+
 def attach_active_panel_reset(checks, driver, sources):
     if not driver or not re.fullmatch(r'[a-z0-9_]+', driver):
         return
@@ -1781,6 +1793,7 @@ def audit(root, source, commit, vendors=None, *, comparison_commit=None):
         if rules.get('lvgl_orientation'):
             attach_lvgl_orientation(checks, source, board_code, macros, lvgl)
         compare_indirect_backlight(checks, board_code, macros)
+        compare_reviewed_backlight_defaults(checks, source, rules.get('inherited_backlight_sources'))
         if port.get('display') == 'st77916':
             attach_panel_initializers([check for check in checks if check['status'] == 'unresolved'],
                                       st77916_inversion(board_code, st77916_default))
