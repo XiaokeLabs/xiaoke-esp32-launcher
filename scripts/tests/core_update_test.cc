@@ -35,7 +35,30 @@ bool table_checksum_present=true;
 std::vector<esp_partition_info_t> table;
 constexpr uint32_t image_size=0x12340;
 bool AppManager::running_from_factory() const{return running==&factory;}
-bool AppManager::clear_install_request(){return !clear_request_fail;}
+PendingLayout install_layout{};
+bool handoff_unreadable=false, scratch_erased=false, scratch_erase_fail=false, stage_erase_fail=false;
+bool AppManager::load_pending_layout(PendingLayout* out, bool* absent) const {
+    *absent=!handoff_unreadable && !install_layout.address;
+    *out=install_layout;
+    return !handoff_unreadable && install_layout.address;
+}
+bool erase_package_cache(const PendingLayout& p) {
+    assert(p.address==stage.address && running==&factory);
+    scratch_erased=!scratch_erase_fail;
+    return scratch_erased;
+}
+bool erase_installed_partition(const esp_partition_info_t& entry) {
+    assert(running==&factory && boot==&factory && entry.pos.offset==stage.address && entry.pos.size==stage.size);
+    if (stage_erase_fail) return false;
+    auto& bytes=flash.at(stage.address);
+    std::fill(bytes.begin(),bytes.end(),0xff);
+    return true;
+}
+bool AppManager::clear_install_request(){
+    if (clear_request_fail) return false;
+    install_layout={};
+    return true;
+}
 int esp_flash_get_size(void*,uint32_t* size){*size=0x400000;return ESP_OK;}
 int esp_flash_read(void*,void* out,uint32_t address,size_t size){
     assert(address==partition_table::kOffset&&size==sizeof(partition_table::RawTable));
@@ -90,10 +113,18 @@ int esp_image_verify(int,const esp_partition_pos_t* p,esp_image_metadata_t* m){
     if(data.size()<image_size||(!std::equal(good.begin(),good.end(),data.begin())&&!std::equal(old.begin(),old.end(),data.begin())))return ESP_FAIL;
     m->image_len=image_size;return ESP_OK;
 }
+bool tail_erase_fail=false;
+int esp_partition_erase_range(const esp_partition_t* target,size_t at,size_t size){
+    assert(target==&factory && running==&stage && boot==&stage && at%4096==0 && at+size==factory.size);
+    if(tail_erase_fail)return ESP_FAIL;
+    auto& bytes=flash.at(target->address);
+    std::fill(bytes.begin()+at,bytes.end(),0xff);
+    return ESP_OK;
+}
 int esp_partition_copy(const esp_partition_t* destination,uint32_t,const esp_partition_t* source,uint32_t,size_t size){
     assert(destination==&factory&&source==&stage&&running==&stage&&boot==&stage);
     assert(size<=destination->size&&size<=source->size&&!(size&15));
-    ++copies;auto& output=flash.at(destination->address);std::fill(output.begin(),output.end(),0xff);
+    ++copies;auto& output=flash.at(destination->address);std::fill_n(output.begin(),(size+4095)/4096*4096,0xff);
     std::copy_n(flash.at(source->address).begin(),copy_fail?size/2:size,output.begin());
     if(copy_corrupt)output[image_size-1]^=1;
     return copy_fail?ESP_FAIL:ESP_OK;
@@ -113,6 +144,7 @@ void reset(){
     commit_fail=read_fail=boot_fail=copy_fail=false;stage_present=true;restarted=false;copies=boot_writes=0;
     copy_corrupt=final_boot_fail=false;
     crypto_init_fail=false;
+    install_layout={}; handoff_unreadable=scratch_erased=scratch_erase_fail=stage_erase_fail=false;
     stage.address=0x1a0000;stage.size=0x20000;factory.size=0x180000;
     good.assign(image_size,0xa5);std::memcpy(good.data(),&current,sizeof(current));
     auto previous=current;std::strcpy(previous.version,"1.0");old=good;std::memcpy(old.data(),&previous,sizeof(previous));
@@ -158,16 +190,32 @@ int main(){
     running=&factory;table_checksum_present=true;
     crypto_init_fail=true;assert(core_update_resume(nullptr)==CoreUpdateAction::Failed&&!copies);crypto_init_fail=false;
     assert(core_update_resume(nullptr)==CoreUpdateAction::Restart&&boot==&stage&&!copies);
-    running=boot;copy_fail=true;assert(core_update_resume(nullptr)==CoreUpdateAction::Failed);
+    running=boot;tail_erase_fail=true;flash[factory.address].back()=0x42;
+    assert(core_update_resume(nullptr)==CoreUpdateAction::Failed && core_update_active() && boot==&stage);
+    tail_erase_fail=false;copy_fail=true;assert(core_update_resume(nullptr)==CoreUpdateAction::Failed);
     assert(boot==&stage&&core_update_active()&&copies==1); // reset during partial factory copy
     copy_fail=false;assert(core_update_resume(nullptr)==CoreUpdateAction::Restart&&boot==&factory&&copies==2);
     assert(std::equal(good.begin(),good.end(),flash[factory.address].begin()));
+    assert(flash[factory.address].back()==0xff);
     running=boot;CoreUpdateRecord completed;
     assert(core_update_resume(&completed)==CoreUpdateAction::Reclaim&&completed.address==stage.address);
     AppManager manager;
     auto game=m;std::strcpy(game.id,"game");std::strcpy(game.version,"1.0");
     assert(app_registry_upsert(game,other.label,other.subtype,other.address,other.size,nullptr,0));
+    handoff_unreadable=true;
+    assert(!http_finish_core_update(&manager) && !scratch_erased && core_update_active());
+    handoff_unreadable=false;
+    strcpy(install_layout.app_label,stage.label);
+    install_layout.address=stage.address; install_layout.size=stage.size-4096;
+    assert(!http_finish_core_update(&manager) && !scratch_erased && table.size()==3);
+    install_layout.size=stage.size;
+    scratch_erase_fail=true;
+    assert(!http_finish_core_update(&manager) && !scratch_erased && table.size()==3);
+    scratch_erase_fail=false; stage_erase_fail=true;
+    assert(!http_finish_core_update(&manager) && scratch_erased && table.size()==3 && core_update_active());
+    stage_erase_fail=false;
     table_fail=true;assert(!http_finish_core_update(&manager)&&table.size()==3&&core_update_active());table_fail=false;
+    assert(std::all_of(flash[stage.address].begin(),flash[stage.address].end(),[](auto byte){return byte==0xff;}));
     clear_request_fail=true;assert(!http_finish_core_update(&manager)&&table.size()==2&&core_update_active());
     stage_present=false;assert(core_update_resume(nullptr)==CoreUpdateAction::Reclaim); // reset after table reclamation
     clear_request_fail=false;assert(http_finish_core_update(&manager)&&!core_update_active());

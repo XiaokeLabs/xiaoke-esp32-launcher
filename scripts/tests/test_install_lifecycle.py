@@ -18,7 +18,9 @@ class InstallLifecycleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             (path / "production_install.inc").write_text(
-                "\n".join((function(source, "static bool complete_app_install("),
+                "\n".join((function(source, "static bool erase_installed_partition("),
+                            function(source, "static bool erase_package_cache("),
+                            function(source, "static bool complete_app_install("),
                             function(source, "void http_recover_committed_install("),
                             function(source, "bool http_install_artifact(")))
             )

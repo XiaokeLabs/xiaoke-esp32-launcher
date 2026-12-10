@@ -13,11 +13,12 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def compile_layout_test(path):
     source = (ROOT / "main/network/http_client.cpp").read_text()
+    (path / "pending_layout.inc").write_text(function((ROOT / "main/app_manager/AppManager.hpp").read_text(), "struct PendingLayout") + ";")
     declarations = ["bool align_up(", "esp_partition_subtype_t data_subtype(",
                     "bool valid_table_geometry(", "bool protected_entry(",
                     "struct DynamicPlan", "bool same_label(", "bool dynamic_app(",
                     "bool normalize_ota_subtypes(", "bool plan_app_partitions(", "bool build_dynamic_table(",
-                    "bool http_uninstall_artifact("]
+                    "bool claimed_by_app(", "bool erase_installed_partition(", "bool http_uninstall_artifact("]
     functions = [function(source, signature) + (";" if signature.startswith("struct") else "")
                  for signature in declarations]
     (path / "production_layout.inc").write_text('#include "app_manager/AppDisplayPartition.hpp"\n' + "\n".join(functions))

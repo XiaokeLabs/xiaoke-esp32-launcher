@@ -21,12 +21,15 @@ std::vector<std::pair<uint32_t, uint32_t>> erased;
 unsigned reboot_count = 0;
 bool fail_registry_remove = false;
 
-struct PendingLayout {};
+#include "pending_layout.inc"
 struct AppManager {
     bool running_from_factory() const { return true; }
-    bool load_pending_layout(PendingLayout *) const { return false; }
+    bool load_pending_layout(PendingLayout *, bool *absent) const { *absent = true; return false; }
+    bool save_pending_layout(const PendingLayout &) { return true; }
+    bool clear_pending_layout() { return true; }
 };
 
+bool app_registry_forget_display(const char*) { return true; }
 bool core_update_active() { return false; }
 bool read_current_table(std::vector<esp_partition_info_t> *entries, uint32_t flash) {
     assert(flash == physical_flash);
@@ -57,7 +60,13 @@ int esp_ota_set_boot_partition(const esp_partition_t *partition) {
     return ESP_OK;
 }
 int esp_flash_erase_region(void *, uint32_t offset, uint32_t size) {
-    erased.emplace_back(offset, size);
+    // Coalesce adjacent erase blocks within a single partition.
+    const auto first = std::find_if(live.begin(),live.end(),[&](const auto& e){ return e.pos.offset == offset; });
+    if (first != live.end()) erased.emplace_back(offset, size);
+    else {
+        assert(!erased.empty() && erased.back().first + erased.back().second == offset);
+        erased.back().second += size;
+    }
     return ESP_OK;
 }
 void esp_restart() { ++reboot_count; }
@@ -384,6 +393,17 @@ int main(int argc, char **argv) {
     tight.install_partitions[1].partition_size=0x800000;
     install(tight);
     const auto before=live;
+    auto core=tight;
+    core.is_base=true;
+    core.install_partition_count=0;
+    core.app_image_size=0x20000;
+    DynamicPlan core_plan;
+    assert(build_dynamic_table(core,physical_flash,&core_plan,false,0));
+    assert(core_plan.replaced.empty() && core_plan.app.pos.offset!=registry.apps[0].address);
+    for (const auto& part:before)
+        assert(std::any_of(core_plan.entries.begin(),core_plan.entries.end(),[&](const auto& e) {
+            return part.pos.offset==e.pos.offset && part.pos.size==e.pos.size && !memcmp(part.label,e.label,sizeof(e.label));
+        }));
     DynamicPlan upgraded;
     assert(!plan_app_partitions(tight,physical_flash,&upgraded,false,16384,false));
     install_error=nullptr;

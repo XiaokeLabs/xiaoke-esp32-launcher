@@ -477,6 +477,9 @@ bool lan_install::queued() {
     if (esp_timer_get_time() - transfer.queued_at > kIdleTimeout) {
         transfer.phase = Phase::Failed;
         transfer.error = "busy";
+#if XIAOKE_CARD_ARTWORK
+        upload_icon = {};
+#endif
         return false;
     }
     return true;
@@ -515,10 +518,12 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
         finish("device");
         return false;
     }
-    if ((manager->take_pending_install(&pending, &task) &&
+    bool absent;
+    const bool staged = manager->load_pending_layout(&layout, &absent);
+    if ((!staged && !absent) || (manager->take_pending_install(&pending, &task) &&
          (strcmp(pending.bin_url, kLANInstallSource) || !matches(pending.id, pending.version, pending.sha256) ||
           task.phase == InstallPhase::Cancelling)) ||
-        (manager->load_pending_layout(&layout) && !matches(layout.app_id, layout.release_version, layout.artifact_sha256))) {
+        (staged && (layout.version == PendingLayout::Removing || !matches(layout.app_id, layout.release_version, layout.artifact_sha256)))) {
         finish("pending");
         return false;
     }
@@ -551,7 +556,7 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
     ProgressObserver observer{notify, context};
     const bool ok = local_install_artifact(app, manager, read_range, progress, &observer, art);
     if (!ok) {
-        if (!manager->load_pending_layout(&layout)) manager->clear_install_request();
+        http_cleanup_failed_install(app, manager, nullptr);
         const char *error = http_install_error();
         const char *status = "install";
         if (transfer.interrupted) status = "transfer";

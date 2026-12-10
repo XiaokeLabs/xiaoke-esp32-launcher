@@ -17,7 +17,9 @@
 
 
 struct PendingLayout {
-    uint32_t version = 3;
+    // Keep the v3 payload size so pre-existing staged installs can finish.
+    enum : uint32_t { Staged = 3, Downloading = 4, Removing = 5, Replacing = 6 };
+    uint32_t version = Staged;
     char app_id[64] = {};
     char release_version[32] = {};
     char artifact_sha256[65] = {};
@@ -30,13 +32,13 @@ struct PendingLayout {
     char data_labels[MANIFEST_MAX_INSTALL_PARTITIONS][16] = {};
     char previous_label[16] = {};
     uint8_t previous_data_count = 0;
-    bool write_started = false;
+    uint8_t write_started = 0;
     char previous_data_labels[MANIFEST_MAX_INSTALL_PARTITIONS][16] = {};
     uint32_t planned_table_crc = 0;
     uint32_t original_table_crc = 0;
     uint32_t cache_address = 0;
     uint32_t cache_size = 0;
-    bool cached_in_app_slot = false;
+    uint8_t cached_in_app_slot = 0;
     uint64_t install_user = 0;
     uint64_t install_device = 0;
     uint8_t receipt_nonce[32] = {};
@@ -54,7 +56,9 @@ public:
     bool take_pending_install(ManifestApp *app, InstallTask *task = nullptr);
     bool set_install_phase(InstallPhase phase);
     bool save_pending_layout(const PendingLayout &layout);
-    bool load_pending_layout(PendingLayout *layout) const;
+    bool load_pending_layout(PendingLayout *layout, bool *absent = nullptr) const;
+    bool clear_pending_layout();
+    bool cancellation_requested(bool *read_ok = nullptr) const;
     bool release_committed_manifest();
     bool clear_install_request(bool committed = false);
 

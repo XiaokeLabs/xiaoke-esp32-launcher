@@ -119,7 +119,7 @@ bool process(const PendingLayout *install, AppManager *committed_manager = nullp
   }
   if (!scope_for(user, device, scope)) return false;
   nvs_handle_t handle = 0;
-  if (nvs_open(kNamespace, NVS_READWRITE, &handle) != ESP_OK) return false;
+  if (nvs_open(kNamespace, NVS_READWRITE_PURGE, &handle) != ESP_OK) return false;
   auto close = [](nvs_handle_t *h) { nvs_close(*h); };
   std::unique_ptr<nvs_handle_t, decltype(close)> opened(&handle, close);
   std::unique_ptr<Queue> pending(new (std::nothrow) Queue{});

@@ -575,6 +575,7 @@ struct DynamicPlan {
     uint16_t preserved_nvs = 0;
     char previous_label[16] = {};
     std::vector<std::string> previous_data_labels;
+    std::vector<esp_partition_info_t> replaced;
     uint32_t unused_app_offset = 0;
 };
 
@@ -665,8 +666,8 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
 
     std::unique_ptr<AppRegistry> registry(new (std::nothrow) AppRegistry{});
     if (!registry || !app_registry_load(registry.get())) return false;
-    const InstalledAppRecord *old_record = app_registry_find(*registry, app.id);
-    if (!old_record && registry->count >= XIAOKE_MAX_INSTALLED_APPS) {
+    const InstalledAppRecord *old_record = app.is_base ? nullptr : app_registry_find(*registry, app.id);
+    if (!app.is_base && !old_record && registry->count >= XIAOKE_MAX_INSTALLED_APPS) {
         install_error = "App slots full. Remove one";
         return false;
     }
@@ -745,6 +746,7 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
             return nvs && nvs->pos.offset == entry.pos.offset;
         });
         if (fixed || !remove || keep || saved) retained.push_back(entry);
+        else if (old_record) plan->replaced.push_back(entry);
     }
     std::sort(retained.begin(), retained.end(), [](const auto &a, const auto &b) { return a.pos.offset < b.pos.offset; });
 
@@ -924,7 +926,10 @@ bool write_dynamic_table(const std::vector<esp_partition_info_t> &entries)
     }
     uint8_t digest[16] = {};
     size_t digest_size = 0;
-    if (psa_hash_finish(&md5_hash, digest, sizeof(digest), &digest_size) != PSA_SUCCESS || digest_size != sizeof(digest)) return false;
+    if (psa_hash_finish(&md5_hash, digest, sizeof(digest), &digest_size) != PSA_SUCCESS || digest_size != sizeof(digest)) {
+        psa_hash_abort(&md5_hash);
+        return false;
+    }
     memcpy(reinterpret_cast<uint8_t *>(md5) + ESP_PARTITION_MD5_OFFSET, digest, sizeof(digest));
     int count = 0;
     if (esp_partition_table_verify(table->data(), true, &count) != ESP_OK ||
@@ -1140,6 +1145,55 @@ static bool erase_installed_partition(const esp_partition_info_t &entry) {
     return true;
 }
 
+// Scratch is outside the published layout. Before the table switch, the
+// allocator may use part of the original unregistered placeholder as well.
+static bool erase_package_cache(const PendingLayout &pending, bool discard_split_slot = false) {
+    if (!pending.cache_size) return !pending.cached_in_app_slot;
+    const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
+    uint32_t flash = 0;
+    std::vector<esp_partition_info_t> current;
+    if (!factory || esp_flash_get_size(nullptr, &flash) != ESP_OK || !read_current_table(&current, flash)) return false;
+    const bool original = layout_crc(current) == pending.original_table_crc;
+    if (discard_split_slot && !original) return false;
+    const auto safe = [&](uint32_t start, uint32_t size) {
+        if (!size || (start % kSector) || (size % kSector) || start < factory->address + factory->size ||
+            start > flash || size > flash - start) return false;
+        for (const auto &entry : current) {
+            if (start >= entry.pos.offset + entry.pos.size || entry.pos.offset >= start + size) continue;
+            if (!discard_split_slot || !original || !dynamic_app(entry) || !same_label(entry, APP_PARTITION_NAME)) return false;
+            auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
+            if (!registry || !app_registry_load(registry.get())) return false;
+            for (size_t i = 0; i < registry->count; ++i)
+                if (same_label(entry, registry->apps[i].label) || registry->apps[i].address == entry.pos.offset) return false;
+        }
+        return true;
+    };
+    const bool split = discard_split_slot && pending.cached_in_app_slot;
+    if (!safe(pending.cache_address, pending.cache_size) ||
+        (split && (pending.size <= kSector || !safe(pending.address, pending.size)))) return false;
+    esp_partition_info_t range{};
+    range.pos = {pending.cache_address, pending.cache_size};
+    if (!erase_installed_partition(range)) return false;
+    if (!split) return true;
+    // The header sector is fetched into scratch, never into the future slot.
+    range.pos = {pending.address + kSector, pending.size - kSector};
+    return erase_installed_partition(range);
+}
+
+static bool claimed_by_app(const esp_partition_info_t &entry, const AppRegistry &registry,
+                           const InstalledAppRecord *except = nullptr) {
+    for (size_t i = 0; i < registry.count; ++i) {
+        const auto &app = registry.apps[i];
+        if (&app == except) continue;
+        if ((entry.pos.offset < uint64_t(app.address) + app.size &&
+             app.address < uint64_t(entry.pos.offset) + entry.pos.size) ||
+            same_label(entry, app.label) || app_display_partition::belongs_to(entry, app.address)) return true;
+        for (size_t j = 0; j < app.data_count; ++j)
+            if (same_label(entry, app.data_labels[j])) return true;
+    }
+    return false;
+}
+
 static bool remove_previous_layout(const PendingLayout &pending, bool &changed) {
     if (!pending.previous_label[0]) return true;
     uint32_t flash_size = 0;
@@ -1150,6 +1204,8 @@ static bool remove_previous_layout(const PendingLayout &pending, bool &changed) 
     const auto previous = std::find_if(current.begin(), current.end(), [&](const auto &entry) {
         return dynamic_app(entry) && same_label(entry, pending.previous_label);
     });
+    auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
+    if (!registry || !app_registry_load(registry.get())) return false;
     const uint32_t previous_address = previous == current.end() ? 0 : previous->pos.offset;
     const auto retired = [&](const auto &entry) {
         if (dynamic_app(entry) && same_label(entry, pending.previous_label)) return true;
@@ -1163,7 +1219,7 @@ static bool remove_previous_layout(const PendingLayout &pending, bool &changed) 
     const uint32_t pool_begin = factory->address + factory->size;
     if (std::any_of(current.begin(), current.end(), [&](const auto &entry) {
             return retired(entry) && (entry.pos.offset < pool_begin ||
-                                      same_label(entry, pending.app_label));
+                                      claimed_by_app(entry, *registry) || same_label(entry, pending.app_label));
         })) return false;
     for (const auto &entry : current)
         if (retired(entry) && !erase_installed_partition(entry)) return false;
@@ -1196,7 +1252,7 @@ static bool complete_app_install(AppManager *manager,
     bool table_changed = false;
     if (pending.previous_label[0] && strcmp(pending.previous_label, pending.app_label) &&
         !app_registry_forget_display(pending.previous_label)) return false;
-    if (!remove_previous_layout(pending, table_changed) ||
+    if (!erase_package_cache(pending) || !remove_previous_layout(pending, table_changed) ||
         esp_ota_set_boot_partition(factory) != ESP_OK) return false;
     if (!market_stage_install_receipt(pending, manager) || !manager->clear_install_request(true)) {
         install_error = "Cannot save request";
@@ -1204,7 +1260,8 @@ static bool complete_app_install(AppManager *manager,
     }
     if (!local_install_read && send_receipt && pending.install_user)
         market_retry_install_receipt();
-    restart = table_changed;
+    restart = table_changed || (pending.previous_label[0] &&
+              esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_ANY, pending.previous_label));
     if (restart && progress) progress("Installed / restart", 100, context);
     return true;
 }
@@ -1212,8 +1269,27 @@ static bool complete_app_install(AppManager *manager,
 void http_recover_committed_install(AppManager *manager) {
     if (!manager || !manager->running_from_factory() || core_update_active()) return;
     PendingLayout pending{};
-    if (!manager->load_pending_layout(&pending) || !app_install_committed(pending) ||
-        !partition_table::CurrentChecksummed()) return;
+    if (!partition_table::CurrentChecksummed()) return;
+    bool absent;
+    const bool staged = manager->load_pending_layout(&pending, &absent);
+    if (!staged && !absent) return;
+    if (staged && pending.version == PendingLayout::Removing) {
+        http_uninstall_artifact(pending.app_id, manager);
+        return;
+    }
+    bool phase_read;
+    const bool cancelling = manager->cancellation_requested(&phase_read);
+    if (!phase_read) return;
+    if (cancelling) {
+        http_cancel_install(manager);
+        return;
+    }
+    if (!staged) return;
+    if (pending.version == PendingLayout::Downloading) {
+        if (erase_package_cache(pending, true)) manager->clear_pending_layout();
+        return;
+    }
+    if (!app_install_committed(pending)) return;
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     if (!factory) return;
     bool restart = false;
@@ -1262,7 +1338,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     }
 
     PendingLayout pending{};
-    const bool staged = manager->load_pending_layout(&pending);
+    bool absent;
+    bool staged = manager->load_pending_layout(&pending, &absent);
+    if ((!staged && !absent) || (staged && pending.version == PendingLayout::Removing)) return false;
     if (staged && (strcmp(pending.app_id, app.id) || strcmp(pending.release_version, app.version) ||
                    strcasecmp(pending.artifact_sha256, app.sha256))) {
         install_error = "Finish or cancel pending install";
@@ -1271,6 +1349,10 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     if (staged && !core &&
         (task ? !task->belongs_to(pending.install_user, pending.install_device)
               : pending.install_user || pending.install_device)) return false;
+    if (staged && pending.version == PendingLayout::Downloading) {
+        if (!erase_package_cache(pending, true) || !manager->clear_pending_layout()) return false;
+        staged = false;
+    }
     if (staged && !core && recovery && app_install_committed(pending)) {
         if (app_committed) *app_committed = true;
         return complete_app_install(manager, pending, recovery, restart, progress, context);
@@ -1286,7 +1368,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         std::vector<esp_partition_info_t> current;
         if (!read_current_table(&current, flash_size)) return false;
         const auto current_crc = layout_crc(current);
-        needs_table = current_crc != pending.planned_table_crc;
+        needs_table = current_crc != pending.planned_table_crc || pending.version == PendingLayout::Replacing;
         if (needs_table && current_crc != pending.original_table_crc) return false;
         if (online) {
             if (pending.cached_in_app_slot) {
@@ -1333,37 +1415,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
             install_error = "Not enough space. Remove app";
             return false;
         }
-        if (const auto *error = verify_merged_sha256(app, progress, context, cache)) {
-            if (!install_cancelled()) install_error = error;
-            return false;
-        }
-    }
-
-    if (app.app_source_offset) {
-        std::unique_ptr<partition_table::RawTable> source_table(new (std::nothrow) partition_table::RawTable);
-        if (!source_table) return false;
-        if (!fetch_exact(app.bin_url, kPartitionTableOffset, sizeof(*source_table),
-                         reinterpret_cast<uint8_t *>(source_table->data()), cache)) {
-            ESP_LOGE(TAG, "could not fetch merged image source partition table");
-            return false;
-        }
-        if (!source_table_matches(*source_table, app)) {
-            ESP_LOGE(TAG, "merged image source partition table does not match install metadata");
-            install_error = kInstallVerificationFailed;
-            return false;
-        }
-    }
-    if (!online) {
-        if (const auto *error = verify_merged_sha256(app, progress, context, nullptr)) {
-            if (!install_cancelled()) {
-                install_error = error;
-                ESP_LOGE(TAG, "%s", error);
-            }
-            return false;
-        }
     }
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
-    if (!factory || !current_binding() || esp_ota_set_boot_partition(factory) != ESP_OK) return false;
+    if (!factory || !current_binding()) return false;
 
     /*
      * esp_ota_begin() 在 IDF 6.0.x 内部会调用 esp_partition_verify()，
@@ -1372,9 +1426,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
      * 重启后 IDF 重新加载分区表，第二次才使用真实 esp_partition_t 写镜像。
      * 用户确认的任务与动态布局分别持久化。
      */
-    if (needs_table) {
-        if (progress) progress("Prepare storage", 0, context);
-        if (install_cancelled() || !current_binding()) return false;
+    if (needs_table && !staged) {
         pending = PendingLayout{};
         if (online) {
             pending.cache_address = package.address;
@@ -1404,9 +1456,64 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         for (size_t i = 0; i < pending.previous_data_count; ++i)
             strncpy(pending.previous_data_labels[i], plan.previous_data_labels[i].c_str(),
                     sizeof(pending.previous_data_labels[i]) - 1);
+        if (online) {
+            pending.version = PendingLayout::Downloading;
+            if (!manager->save_pending_layout(pending)) return false;
+        }
+    }
+    const auto verify_source = [&]() -> bool {
+        if (online && !staged) {
+            if (const auto *error = verify_merged_sha256(app, progress, context, cache)) {
+                if (!install_cancelled()) install_error = error;
+                return false;
+            }
+        }
+
+        if (app.app_source_offset) {
+            std::unique_ptr<partition_table::RawTable> source_table(new (std::nothrow) partition_table::RawTable);
+            if (!source_table) return false;
+            if (!fetch_exact(app.bin_url, kPartitionTableOffset, sizeof(*source_table),
+                             reinterpret_cast<uint8_t *>(source_table->data()), cache)) {
+                ESP_LOGE(TAG, "could not fetch merged image source partition table");
+                return false;
+            }
+            if (!source_table_matches(*source_table, app)) {
+                ESP_LOGE(TAG, "merged image source partition table does not match install metadata");
+                install_error = kInstallVerificationFailed;
+                return false;
+            }
+        }
+        if (!online) {
+            if (const auto *error = verify_merged_sha256(app, progress, context, nullptr)) {
+                if (!install_cancelled()) {
+                    install_error = error;
+                    ESP_LOGE(TAG, "%s", error);
+                }
+                return false;
+            }
+        }
+        return true;
+    };
+    if (!verify_source() || !current_binding() || esp_ota_set_boot_partition(factory) != ESP_OK) {
+        if (pending.version == PendingLayout::Downloading && erase_package_cache(pending, true))
+            manager->clear_pending_layout();
+        return false;
+    }
+    if (needs_table) {
+        if (progress) progress("Prepare storage", 0, context);
+        if (install_cancelled() || !current_binding()) return false;
+        if (!plan.replaced.empty() && !app_registry_forget_display(pending.app_label)) return false;
+        pending.write_started = !plan.replaced.empty();
+        pending.version = pending.write_started ? PendingLayout::Replacing : PendingLayout::Staged;
         if (!manager->save_pending_layout(pending)) {
             install_error = "Cannot save download request";
             return false;
+        }
+        for (const auto &entry : plan.replaced)
+            if (!erase_installed_partition(entry)) return false;
+        if (pending.version == PendingLayout::Replacing) {
+            pending.version = PendingLayout::Staged;
+            if (!manager->save_pending_layout(pending)) return false;
         }
         if (!write_dynamic_table(plan.entries)) {
             ESP_LOGE(TAG, "writing generated partition table failed; recover with Web Serial full.bin");
@@ -1471,7 +1578,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                 !hash_matches(&writer.hash, source.sha256)) return false;
         }
         const bool share_settings = online && task && task->allows_sharing(settings_share_fields(app.nvs));
-        if ((!online || (!preserved && share_settings)) &&
+        if (!preserved && (!online || share_settings) &&
             nvs_partition && !strcmp(source.label, app.nvs.partition) &&
             !install_cancelled() && current_binding())
             app_nvs::seed(target, app.nvs, i18n_current_lang(), http_ui_theme(), share_settings);
@@ -1516,7 +1623,9 @@ bool http_cancel_install(AppManager *manager, bool *completed)
     if (!manager || !manager->running_from_factory()) return false;
     if (core_update_active()) return false;
     PendingLayout pending{};
-    if (!manager->load_pending_layout(&pending)) return manager->clear_install_request();
+    bool absent;
+    if (!manager->load_pending_layout(&pending, &absent)) return absent && manager->clear_install_request();
+    if (pending.version == PendingLayout::Removing) return false;
     auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
     if (!registry || !app_registry_load(registry.get())) return false;
     const auto *registered = app_registry_find(*registry, pending.app_id);
@@ -1534,32 +1643,62 @@ bool http_cancel_install(AppManager *manager, bool *completed)
     std::vector<esp_partition_info_t> current, next, discarded;
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     if (!factory || esp_flash_get_size(nullptr, &flash_size) != ESP_OK || !read_current_table(&current, flash_size)) return false;
-    if (planned_layout_pending(pending, current))
-        return manager->clear_install_request();
+    const bool original = layout_crc(current) == pending.original_table_crc;
+    if (pending.version == PendingLayout::Downloading || (planned_layout_pending(pending, current) && !pending.write_started))
+        return erase_package_cache(pending, true) && manager->clear_install_request();
+    if (!erase_package_cache(pending)) return false;
+    // An interrupted, confirmed in-place replacement can still have the old
+    // table after its first erase. In that case the registry owns the old ranges.
+    const auto *old = original && pending.write_started && registered && !pending.previous_label[0] ? registered : nullptr;
+    const auto *replaced = !pending.previous_label[0] && registered &&
+                           !strcmp(registered->label, pending.app_label) ? registered : nullptr;
     for (const auto &entry : current) {
-        bool remove = same_label(entry, pending.app_label);
-        if (remove && (!dynamic_app(entry) || entry.pos.offset != pending.address || entry.pos.size != pending.size)) return false;
-        remove = remove || app_display_partition::belongs_to(entry, pending.address);
-        for (size_t i = 0; i < pending.data_count; ++i) {
-            if (same_label(entry, pending.data_labels[i])) {
+        const uint32_t address = old ? old->address : pending.address;
+        bool remove = same_label(entry, old ? old->label : pending.app_label);
+        if (remove && (!dynamic_app(entry) || entry.pos.offset != address || entry.pos.size != (old ? old->size : pending.size))) return false;
+        remove = remove || app_display_partition::belongs_to(entry, address);
+        for (size_t i = 0; i < (old ? old->data_count : pending.data_count); ++i) {
+            if (same_label(entry, old ? old->data_labels[i] : pending.data_labels[i])) {
                 if (entry.type != ESP_PARTITION_TYPE_DATA) return false;
                 if (pending.previous_label[0] && (pending.preserved_nvs & (1u << i))) continue;
                 remove = true;
             }
         }
-        if (remove && entry.pos.offset < factory->address + factory->size) return false;
+        if (remove && (entry.pos.offset < factory->address + factory->size || claimed_by_app(entry, *registry, replaced))) return false;
         (remove ? discarded : next).push_back(entry);
     }
-    const bool remove_registration = !pending.previous_label[0] && registered &&
-                                     !strcmp(registered->label, pending.app_label);
     if (!normalize_ota_subtypes(&next) || esp_ota_set_boot_partition(factory) != ESP_OK) return false;
     for (const auto &entry : discarded)
         if (!erase_installed_partition(entry)) return false;
     if (!write_dynamic_table(next) ||
-        (remove_registration && !app_registry_remove(pending.app_id)) ||
+        (replaced && !app_registry_remove(pending.app_id)) ||
         !manager->clear_install_request()) return false;
     esp_restart();
     return true;
+}
+
+// Only an uncommitted transaction owned by this failed attempt may roll back.
+// Once a receipt or a factory promotion owns it, keep its recovery path intact.
+void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task) {
+    PendingLayout pending{};
+    if (!manager || core_update_active()) return;
+    bool absent;
+    if (!manager->load_pending_layout(&pending, &absent)) {
+        if (!absent) return;
+        auto queued = std::unique_ptr<ManifestApp>(new (std::nothrow) ManifestApp{});
+        InstallTask owner{};
+        if (queued && manager->take_pending_install(queued.get(), &owner) &&
+            (task ? task->belongs_to(owner.user, owner.device) : !owner.user && !owner.device) &&
+            !strcmp(queued->id, app.id) && !strcmp(queued->version, app.version) &&
+            !strcasecmp(queued->sha256, app.sha256) && manager->set_install_phase(InstallPhase::Cancelling))
+            manager->clear_install_request();
+        return;
+    }
+    if (pending.version == PendingLayout::Removing || strcmp(pending.app_id, app.id) ||
+        strcmp(pending.release_version, app.version) || strcasecmp(pending.artifact_sha256, app.sha256)) return;
+    if (!app.is_base && (task ? !task->belongs_to(pending.install_user, pending.install_device)
+                              : pending.install_user || pending.install_device)) return;
+    http_cancel_install(manager);
 }
 
 bool http_uninstall_artifact(const char *app_id, AppManager *manager)
@@ -1569,9 +1708,19 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
     auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
     if (!registry || !app_registry_load(registry.get())) return false;
     const auto *record = app_registry_find(*registry, app_id);
-    if (!record) return false;
     PendingLayout pending{};
-    if (manager->load_pending_layout(&pending)) return false;
+    bool absent;
+    const bool removing = manager->load_pending_layout(&pending, &absent);
+    if (removing) {
+        if (pending.version != PendingLayout::Removing || strcmp(pending.app_id, app_id)) return false;
+        if (!record) {
+            if (!manager->clear_pending_layout()) return false;
+            esp_restart();
+            return true;
+        }
+        if (strcmp(record->label, pending.app_label) || record->address != pending.address ||
+            record->size != pending.size || memcmp(record->install_id, pending.receipt_nonce, sizeof(record->install_id))) return false;
+    } else if (!absent || !record) return false;
 
     uint32_t flash_size = 0;
     std::vector<esp_partition_info_t> current;
@@ -1600,7 +1749,7 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
                 remove = true;
             }
         }
-        if (remove && entry.pos.offset < factory->address + factory->size) return false;
+        if (remove && (entry.pos.offset < factory->address + factory->size || claimed_by_app(entry, *registry, record))) return false;
     }
     if (found_app) {
         if (!normalize_ota_subtypes(&next)) return false;
@@ -1612,8 +1761,17 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
                    uint64_t(record->address) < uint64_t(entry.pos.offset) + entry.pos.size;
         })) return false;
     }
-    if (esp_ota_set_boot_partition(factory) != ESP_OK ||
-        !app_registry_forget_display(record->label)) return false;
+    if (esp_ota_set_boot_partition(factory) != ESP_OK) return false;
+    if (!removing) {
+        pending.version = PendingLayout::Removing;
+        memcpy(pending.app_id, record->id, sizeof(pending.app_id));
+        memcpy(pending.app_label, record->label, sizeof(pending.app_label));
+        memcpy(pending.receipt_nonce, record->install_id, sizeof(record->install_id));
+        pending.address = record->address;
+        pending.size = record->size;
+        if (!manager->save_pending_layout(pending)) return false;
+    }
+    if (!app_registry_forget_display(record->label)) return false;
     /* 先清空内容，再提交新表；期间启动目标仍是 factory。 */
     for (const auto &entry : current) {
         bool remove = same_label(entry, record->label);
@@ -1622,7 +1780,8 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
         if (remove && !erase_installed_partition(entry)) return false;
     }
     registry.reset();
-    if ((found_app && !write_dynamic_table(next)) || !app_registry_remove(app_id)) return false;
+    if ((found_app && !write_dynamic_table(next)) || !app_registry_remove(app_id) ||
+        !manager->clear_pending_layout()) return false;
     // 与安装相同：分区表由 IDF 在下一次启动重新加载，不能继续用旧缓存。
     esp_restart();
     return true;
@@ -1636,10 +1795,17 @@ bool http_finish_core_update(AppManager *manager)
     uint32_t flash_size = 0;
     std::vector<esp_partition_info_t> current, next;
     if (esp_flash_get_size(nullptr, &flash_size) != ESP_OK || !read_current_table(&current, flash_size)) return false;
-    AppRegistry registry;
-    if (!app_registry_load(&registry)) return false;
-    for (size_t i = 0; i < registry.count; ++i)
-        if (!strcmp(registry.apps[i].label, record.label)) return false;
+    auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
+    if (!registry || !app_registry_load(registry.get())) return false;
+    for (size_t i = 0; i < registry->count; ++i)
+        if (!strcmp(registry->apps[i].label, record.label)) return false;
+    PendingLayout pending{};
+    bool absent;
+    if (manager->load_pending_layout(&pending, &absent)) {
+        if (pending.version != PendingLayout::Staged || strcmp(pending.app_label, record.label) ||
+            pending.address != record.address || pending.size != record.partition_size ||
+            !erase_package_cache(pending)) return false;
+    } else if (!absent) return false;
     for (const auto &entry : current) {
         if (same_label(entry, record.label)) {
             if (!dynamic_app(entry) || entry.pos.offset != record.address || entry.pos.size != record.partition_size) return false;
@@ -1648,8 +1814,10 @@ bool http_finish_core_update(AppManager *manager)
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     // Repeating after a reset is safe even if the staging entry is already
     // gone. Clear the durable copy request last, only from verified factory.
-    return normalize_ota_subtypes(&next) && factory && esp_ota_set_boot_partition(factory) == ESP_OK &&
-           write_dynamic_table(next) &&
+    if (!normalize_ota_subtypes(&next) || !factory || esp_ota_set_boot_partition(factory) != ESP_OK) return false;
+    for (const auto &entry : current)
+        if (same_label(entry, record.label) && !erase_installed_partition(entry)) return false;
+    return (next.size() == current.size() || write_dynamic_table(next)) &&
            manager->clear_install_request() && core_update_clear();
 }
 

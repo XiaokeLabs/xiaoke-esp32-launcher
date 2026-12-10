@@ -23,6 +23,14 @@ void digest_to_hex(const uint8_t digest[32], char out[65]) {
 }
 bool terminated(const char *s, size_t n) { return s && memchr(s, 0, n) != nullptr; }
 
+// Removing an app must still be possible when the install journal barely fits.
+struct RemovalRecord {
+    uint32_t version = PendingLayout::Removing;
+    char id[sizeof(InstalledAppRecord::id)]{};
+    char label[sizeof(InstalledAppRecord::label)]{};
+    uint32_t address, size;
+    uint8_t install_id[sizeof(InstalledAppRecord::install_id)]{};
+};
 struct PendingInstall {
     ManifestApp app;
     InstallTask task;
@@ -100,12 +108,14 @@ bool AppManager::app_startable(const char *label) const {
     if (!p || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN || p->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX || !image_header_ok(p)) return false;
     PendingLayout pending{};
     // 更新中断时旧注册项仍可能存在，不能启动只有镜像头完整的半成品。
-    return !load_pending_layout(&pending) || strcmp(pending.app_label, label);
+    bool absent;
+    return load_pending_layout(&pending, &absent) ? strcmp(pending.app_label, label) != 0 : absent;
 }
 
 bool AppManager::switch_to_app(const char *label, const char *remember_id) {
     PendingLayout pending{};
-    if (!app_startable(label) || core_update_active() || load_pending_layout(&pending)) return false;
+    bool absent;
+    if (!app_startable(label) || core_update_active() || load_pending_layout(&pending, &absent) || !absent) return false;
     auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry);
     if (!running_from_factory() || !registry || !app_registry_load(registry.get())) return false;
     const InstalledAppRecord *record = nullptr;
@@ -115,7 +125,7 @@ bool AppManager::switch_to_app(const char *label, const char *remember_id) {
     const auto *factory = factory_partition();
     if (!record || !factory || esp_ota_set_boot_partition(factory) != ESP_OK) return false;
     nvs_handle_t remembered;
-    if (remember_id && remember_id[0] && nvs_open("xiaoke_ui", NVS_READWRITE, &remembered) == ESP_OK) {
+    if (remember_id && remember_id[0] && nvs_open("xiaoke_ui", NVS_READWRITE_PURGE, &remembered) == ESP_OK) {
         if (nvs_set_blob(remembered, "last_app_id", remember_id, strlen(remember_id) + 1) == ESP_OK)
             (void)nvs_commit(remembered);
         nvs_close(remembered);
@@ -133,10 +143,20 @@ bool AppManager::record_install(const ManifestApp &manifest, const char *label, 
 
 bool AppManager::queue_install(const ManifestApp &app, const InstallTask &task) {
     std::lock_guard<std::mutex> lock(install_phase_mutex_);
+    PendingLayout layout{};
+    bool absent;
+    if (load_pending_layout(&layout, &absent)) {
+        if (layout.version == PendingLayout::Removing || strcmp(layout.app_id, app.id) ||
+            strcmp(layout.release_version, app.version) || strcasecmp(layout.artifact_sha256, app.sha256) ||
+            (!app.is_base && (layout.install_user != task.user || layout.install_device != task.device))) return false;
+    } else if (!absent) return false;
+    bool phase_read;
+    const bool cancelling = cancellation_requested(&phase_read);
+    if (!phase_read || (cancelling && task.phase != InstallPhase::Cancelling)) return false;
     auto *record = new (std::nothrow) PendingInstall{app, task};
     if (!record) return false;
     nvs_handle_t h = 0;
-    auto err = nvs_open("xiaoke_handoff", NVS_READWRITE, &h);
+    auto err = nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h);
     if (err == ESP_OK) {
         err = nvs_cache::write_required(h, "pending_v3", record, sizeof(*record));
         if (err == ESP_OK) err = nvs_cache::with_cache_reclaim(
@@ -186,13 +206,30 @@ bool AppManager::take_pending_install(ManifestApp *app, InstallTask *task) {
         strspn(app->sha256, "0123456789abcdefABCDEF") == 64;
 }
 
+bool AppManager::cancellation_requested(bool *read_ok) const {
+    nvs_handle_t h;
+    const auto opened = nvs_open("xiaoke_handoff", NVS_READONLY, &h);
+    if (read_ok) *read_ok = opened == ESP_ERR_NVS_NOT_FOUND;
+    if (opened != ESP_OK) return false;
+    uint8_t phase;
+    const auto result = nvs_get_u8(h, "install_phase", &phase);
+    nvs_close(h);
+    if (read_ok) *read_ok = (result == ESP_OK && phase <= uint8_t(InstallPhase::ShareSettings)) ||
+                            result == ESP_ERR_NVS_NOT_FOUND;
+    return result == ESP_OK && phase == uint8_t(InstallPhase::Cancelling);
+}
+
 bool AppManager::set_install_phase(InstallPhase phase) {
     std::lock_guard<std::mutex> lock(install_phase_mutex_);
     nvs_handle_t h = 0;
-    if (nvs_open("xiaoke_handoff", NVS_READWRITE, &h) != ESP_OK) return false;
+    if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
     uint8_t current;
-    const bool cancelling = nvs_get_u8(h, "install_phase", &current) == ESP_OK &&
-                            current == uint8_t(InstallPhase::Cancelling);
+    const auto read = nvs_get_u8(h, "install_phase", &current);
+    if (read != ESP_OK && read != ESP_ERR_NVS_NOT_FOUND) {
+        nvs_close(h);
+        return false;
+    }
+    const bool cancelling = read == ESP_OK && current == uint8_t(InstallPhase::Cancelling);
     auto err = !cancelling || phase == InstallPhase::Cancelling
         ? nvs_cache::with_cache_reclaim([&] { return nvs_set_u8(h, "install_phase", uint8_t(phase)); }) : ESP_FAIL;
     if (err == ESP_OK) err = nvs_commit(h);
@@ -202,30 +239,64 @@ bool AppManager::set_install_phase(InstallPhase phase) {
 
 bool AppManager::save_pending_layout(const PendingLayout &layout)
 {
-    if (layout.version != 3 || !layout.app_id[0] || !layout.app_label[0] ||
+    if (!layout.app_id[0] || !layout.app_label[0]) return false;
+    if (layout.version != PendingLayout::Removing && (
+        (layout.version != PendingLayout::Staged && layout.version != PendingLayout::Downloading && layout.version != PendingLayout::Replacing) ||
         bool(layout.install_user) != bool(layout.install_device) ||
         !terminated(layout.release_version, sizeof(layout.release_version)) || !layout.release_version[0] ||
         !terminated(layout.artifact_sha256, sizeof(layout.artifact_sha256)) || strlen(layout.artifact_sha256) != 64 ||
-        layout.data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout.preserved_nvs >> layout.data_count)) return false;
+        layout.data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout.preserved_nvs >> layout.data_count))) return false;
     nvs_handle_t h = 0;
-    if (nvs_open("xiaoke_handoff", NVS_READWRITE, &h) != ESP_OK) return false;
-    esp_err_t err = nvs_cache::write_required(h, "layout_v3", &layout, sizeof(layout));
+    if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+    esp_err_t err;
+    if (layout.version == PendingLayout::Removing) {
+        RemovalRecord record{};
+        memcpy(record.id, layout.app_id, sizeof(record.id));
+        memcpy(record.label, layout.app_label, sizeof(record.label));
+        record.address = layout.address;
+        record.size = layout.size;
+        memcpy(record.install_id, layout.receipt_nonce, sizeof(record.install_id));
+        err = nvs_cache::write_required(h, "layout_v3", &record, sizeof(record));
+    } else {
+        err = nvs_cache::write_required(h, "layout_v3", &layout, sizeof(layout));
+    }
     if (err == ESP_OK) err = nvs_commit(h);
     nvs_close(h);
     return err == ESP_OK;
 }
 
-bool AppManager::load_pending_layout(PendingLayout *layout) const
+bool AppManager::load_pending_layout(PendingLayout *layout, bool *absent) const
 {
+    if (absent) *absent = false;
     if (!layout) return false;
     *layout = PendingLayout{};
     nvs_handle_t h = 0;
-    if (nvs_open("xiaoke_handoff", NVS_READONLY, &h) != ESP_OK) return false;
+    const esp_err_t opened = nvs_open("xiaoke_handoff", NVS_READONLY, &h);
+    if (opened != ESP_OK) {
+        if (absent) *absent = opened == ESP_ERR_NVS_NOT_FOUND;
+        return false;
+    }
     size_t size = sizeof(*layout);
     const esp_err_t err = nvs_get_blob(h, "layout_v3", layout, &size);
     nvs_close(h);
-    if (err != ESP_OK || size != sizeof(*layout) ||
-        layout->version != 3 || bool(layout->install_user) != bool(layout->install_device) ||
+    if (absent) *absent = err == ESP_ERR_NVS_NOT_FOUND;
+    if (err != ESP_OK) return false;
+    if (size == sizeof(RemovalRecord) && layout->version == PendingLayout::Removing) {
+        RemovalRecord record;
+        memcpy(&record, static_cast<const void *>(layout), sizeof(record));
+        if (!terminated(record.id, sizeof(record.id)) || !record.id[0] ||
+            !terminated(record.label, sizeof(record.label)) || !record.label[0] || !record.size) return false;
+        *layout = PendingLayout{};
+        layout->version = PendingLayout::Removing;
+        memcpy(layout->app_id, record.id, sizeof(record.id));
+        memcpy(layout->app_label, record.label, sizeof(record.label));
+        layout->address = record.address;
+        layout->size = record.size;
+        memcpy(layout->receipt_nonce, record.install_id, sizeof(record.install_id));
+        return true;
+    }
+    if (size != sizeof(*layout) || layout->cached_in_app_slot > 1 || layout->write_started > 1) return false;
+    if ((layout->version != PendingLayout::Staged && layout->version != PendingLayout::Downloading && layout->version != PendingLayout::Replacing) || bool(layout->install_user) != bool(layout->install_device) ||
         !terminated(layout->app_id, sizeof(layout->app_id)) || !layout->app_id[0] ||
         !terminated(layout->app_label, sizeof(layout->app_label)) || !layout->app_label[0] ||
         !terminated(layout->release_version, sizeof(layout->release_version)) || !layout->release_version[0] ||
@@ -242,13 +313,24 @@ bool AppManager::load_pending_layout(PendingLayout *layout) const
     return true;
 }
 
+bool AppManager::clear_pending_layout()
+{
+    nvs_handle_t h;
+    if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+    auto err = nvs_erase_key(h, "layout_v3");
+    if (err == ESP_ERR_NVS_NOT_FOUND) err = ESP_OK;
+    if (err == ESP_OK) err = nvs_commit(h);
+    nvs_close(h);
+    return err == ESP_OK;
+}
+
 bool AppManager::release_committed_manifest()
 {
     // Called after registry/partition commit. layout_v3 still owns everything
     // needed for offline receipt recovery if power fails before the next write.
     std::lock_guard<std::mutex> lock(install_phase_mutex_);
     nvs_handle_t h;
-    if (nvs_open("xiaoke_handoff", NVS_READWRITE, &h) != ESP_OK) return false;
+    if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
     auto err = nvs_erase_key(h, "pending_v3");
     if (err == ESP_OK) err = nvs_commit(h);
     nvs_close(h);
@@ -259,14 +341,15 @@ bool AppManager::clear_install_request(bool committed)
 {
     std::lock_guard<std::mutex> lock(install_phase_mutex_);
     nvs_handle_t h = 0;
-    if (nvs_open("xiaoke_handoff", NVS_READWRITE, &h) != ESP_OK) return false;
-    esp_err_t result = ESP_OK;
+    if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+    esp_err_t result = nvs_purge_all(h);
     // After commit, keep the layout (transaction ID and receipt) until every
     // other key is gone. Recovery can repeat this sequence after any reset.
     const char *keys[] = {committed ? "pending_v3" : "layout_v3",
                           committed ? "install_phase" : "pending_v3",
                           committed ? "layout_v3" : "install_phase"};
     for (const char *key : keys) {
+        if (result != ESP_OK) break;
         const esp_err_t err = nvs_erase_key(h, key);
         if (err != ESP_OK && err != ESP_ERR_NVS_NOT_FOUND) {
             result = err;

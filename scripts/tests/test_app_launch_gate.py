@@ -21,7 +21,7 @@ class AppLaunchGateTest(unittest.TestCase):
 #include "AppRegistry.hpp"
 #include <string>
 constexpr unsigned ESP_PARTITION_SUBTYPE_APP_OTA_MIN = 16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX = 32;
-constexpr int NVS_READWRITE = 1;
+constexpr int NVS_READWRITE_PURGE = 1;
 using nvs_handle_t = unsigned;
 constexpr esp_partition_t target{0, 16, 0x1e0000, 0x230000, "app_xiaozhi"};
 constexpr esp_partition_t peer{0, 17, 0x510000, 0x40000, "app_counter"};
@@ -39,7 +39,8 @@ struct AppManager {
       if (!strcmp(label, part->label)) return part;
     return nullptr;
   }
-  bool load_pending_layout(PendingLayout* pending) const {
+  bool load_pending_layout(PendingLayout* pending, bool* absent) const {
+    *absent = !state.pending;
     state.events.emplace_back("pending");
     if (!state.pending) return false;
     std::strcpy(pending->app_label, state.pending);
@@ -75,7 +76,7 @@ int esp_ota_set_boot_partition(const esp_partition_t* part) {
   return ESP_OK;
 }
 int nvs_open(const char* name, int mode, nvs_handle_t* handle) {
-  assert(!strcmp(name, "xiaoke_ui") && mode == NVS_READWRITE);
+  assert(!strcmp(name, "xiaoke_ui") && mode == NVS_READWRITE_PURGE);
   state.events.emplace_back("nvs-open");
   *handle = 1;
   return ESP_OK;

@@ -15,8 +15,8 @@ namespace {
 struct AppSummary {
   char id[64]{}, version[32]{}, text[128]{}, publisher[64]{};
 };
-#if XIAOKE_CARD_ARTWORK
 constexpr char kIconNamespace[] = "xk_card_icons";
+#if XIAOKE_CARD_ARTWORK
 struct CachedAppIcon {
   char id[64]{}, version[32]{};
   uint8_t pixels[CardIcon::bytes(112)];
@@ -148,9 +148,10 @@ bool app_registry_save(const AppRegistry &registry) {
   const size_t bytes = registry_storage::encode(registry, encoded.get(), sizeof(registry));
   if (!bytes) return false;
   nvs_handle_t handle = 0;
-  if (nvs_open(kNamespace, NVS_READWRITE, &handle) != ESP_OK)
+  if (nvs_open(kNamespace, NVS_READWRITE_PURGE, &handle) != ESP_OK)
     return false;
-  esp_err_t err = nvs_cache::write_required(handle, kKey, encoded.get(), bytes);
+  esp_err_t err = nvs_purge_all(handle);
+  if (err == ESP_OK) err = nvs_cache::write_required(handle, kKey, encoded.get(), bytes);
   if (err == ESP_OK)
     err = nvs_commit(handle);
   nvs_close(handle);
@@ -174,11 +175,7 @@ const InstalledAppRecord *app_registry_find(const AppRegistry &registry,
 }
 
 bool app_registry_forget_display(const char *label) {
-  const char *namespaces[] = {"xk_app_info",
-#if XIAOKE_CARD_ARTWORK
-                              kIconNamespace,
-#endif
-  };
+  const char *namespaces[] = {"xk_app_info", kIconNamespace};
   for (const char *name : namespaces) {
     nvs_handle_t h;
     auto result = nvs_open(name, NVS_READONLY, &h);
@@ -196,6 +193,26 @@ bool app_registry_forget_display(const char *label) {
   return true;
 }
 
+static bool forget_last_app(const char *id) {
+  nvs_handle_t h;
+  auto err = nvs_open("xiaoke_ui", NVS_READONLY, &h);
+  if (err == ESP_ERR_NVS_NOT_FOUND) return true;
+  if (err != ESP_OK) return false;
+  char remembered[sizeof(InstalledAppRecord::id)]{};
+  size_t size = sizeof(remembered);
+  err = nvs_get_blob(h, "last_app_id", remembered, &size);
+  nvs_close(h);
+  if (err != ESP_OK && err != ESP_ERR_NVS_NOT_FOUND) return false;
+  const bool selected = err == ESP_OK && size == strlen(id) + 1 && !memcmp(remembered, id, size);
+  if (nvs_open("xiaoke_ui", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+  err = nvs_purge_all(h);
+  if (err == ESP_OK && selected) err = nvs_erase_key(h, "last_app_id");
+  if (err == ESP_ERR_NVS_NOT_FOUND) err = ESP_OK;
+  if (err == ESP_OK) err = nvs_commit(h);
+  nvs_close(h);
+  return err == ESP_OK;
+}
+
 bool app_registry_remove(const char *app_id) {
   auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
   if (!registry || !app_registry_load(registry.get()))
@@ -209,7 +226,8 @@ bool app_registry_remove(const char *app_id) {
         registry->apps[j - 1] = registry->apps[j];
       registry->apps[registry->count - 1] = InstalledAppRecord{};
       --registry->count;
-      if (!app_registry_forget_display(removed_label) || !app_registry_save(*registry)) return false;
+      if (!app_registry_forget_display(removed_label) || !forget_last_app(app_id) ||
+          !app_registry_save(*registry)) return false;
       return true;
     }
   }
