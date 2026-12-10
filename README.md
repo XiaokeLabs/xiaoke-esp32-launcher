@@ -28,7 +28,7 @@ Install and activate the ESP-IDF revision in [the SDK lock](contracts/sdk-lock.j
 
 ```sh
 python3 scripts/build_board.py --list
-python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --release-version 1.3.40
+python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --release-version 1.3.41
 ./host_test/run.sh
 python3 scripts/validate_base_board_matrix.py
 ```
