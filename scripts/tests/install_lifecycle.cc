@@ -1,6 +1,7 @@
 #include "install_geometry_stubs.hpp"
 #include "pending_layout.inc"
 #include "http_client.h"
+#include "card_icon.hpp"
 #include "InstallPackageCache.hpp"
 #include "PoolAllocator.hpp"
 #include "AppRegistry.hpp"
@@ -37,6 +38,8 @@ struct State {
     bool is_base = false;
     bool cleanup_restarts = false;
     bool app_committed = false;
+    bool display_planned = false;
+    bool display_saved = false;
     unsigned boots = 0, boot_selections = 0, aborts = 0, receipts = 0, whole_package_reads = 0;
     std::atomic<bool> cancelled{false};
     PendingLayout pending;
@@ -166,8 +169,10 @@ struct DynamicPlan {
     uint32_t unused_app_offset = 0;
 };
 #include "cache_allocation.inc"
-bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool = false, uint32_t = 0) {
+bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool = false,
+                         uint32_t display_bytes = 0) {
     if (fails(Fault::Allocate)) return false;
+    state.display_planned |= display_bytes != 0;
     plan->previous_entries.resize(1);
     std::strcpy(reinterpret_cast<char *>(plan->previous_entries[0].label), "previous");
     plan->app.subtype = candidate.subtype;
@@ -310,7 +315,7 @@ bool stream(const char *, uint32_t offset, size_t size, bool (*writer)(const uin
 }
 #include "production_verify.inc"
 void esp_restart() { ++state.boots; }
-void app_registry_forget_display(const char*) {}
+bool app_registry_forget_display(const char*) { return true; }
 bool market_stage_install_receipt(const PendingLayout &pending, AppManager*) {
     assert(state.registered && state.pending.app_id[0] && state.queued);
     assert(pending.install_user == 1 && pending.install_device == 2 && pending.receipt_nonce[0] == 7);
@@ -342,10 +347,19 @@ static bool app_install_committed(const PendingLayout &) { return state.register
 static constexpr bool local_install_read = false;
 static constexpr CardIcon *local_install_icon = nullptr;
 namespace local_display {
-uint32_t required_space(const ManifestApp &, const CardIcon *) { assert(false); return 0; }
+uint32_t required_space(const ManifestApp &, const CardIcon *icon) {
+    assert(icon && icon->state != CardIcon::Unspecified);
+    return 8192;
+}
 bool save(const esp_partition_t *, const ManifestApp &, const uint8_t *, const CardIcon *, bool) {
     assert(false);
     return false;
+}
+bool save_icon(const esp_partition_t *partition, const ManifestApp &, const uint8_t *, const CardIcon &icon) {
+    assert(partition == &candidate && state.app_verified && !state.registered);
+    assert(icon.state != CardIcon::Unspecified);
+    state.display_saved = true;
+    return true;
 }
 }
 static bool remove_previous_layout(const PendingLayout &, bool &changed) {
@@ -389,6 +403,7 @@ void reset() {
     state.app_verified = state.resource_verified = false;
     state.receipt_pending = false;
     state.cleanup_restarts = state.app_committed = false;
+    state.display_planned = state.display_saved = false;
     binding_user = 1;
     state.boots = state.boot_selections = state.aborts = state.receipts = 0;
     state.whole_package_reads = 0;
@@ -398,14 +413,14 @@ void reset() {
     fixed[3].size = 0x1c0000;
 }
 
-bool install(AppManager &manager, const ManifestApp &app) {
+bool install(AppManager &manager, const ManifestApp &app, const CardIcon *icon = nullptr) {
     state.queued = true;
     state.is_base = app.is_base;
     const InstallTask task{1, 2};
     const unsigned boots = state.boots;
     bool restart = false;
     const bool result = http_install_artifact(app, &manager, restart, nullptr, nullptr, &state.cancelled, false, &task,
-                                              &state.app_committed);
+                                              &state.app_committed, icon);
     assert(state.boots == boots);
     assert(!restart || result);
     if (restart) esp_restart();
@@ -578,9 +593,13 @@ int main() {
         reset();
         AppManager manager;
         const auto app = release(true);
-        assert(install(manager, app) && state.boots == 1 && !state.app_committed);
+        CardIcon icon;
+        icon.state = CardIcon::Missing;
+        assert(install(manager, app, &icon) && state.boots == 1 && !state.app_committed);
+        assert(state.display_planned && !state.display_saved);
         state.cleanup_restarts = true;
-        assert(install(manager, app) && state.boots == 2 && state.app_committed);
+        assert(install(manager, app, &icon) && state.boots == 2 && state.app_committed);
+        assert(state.display_saved);
     }
     {
         PendingLayout pending{};

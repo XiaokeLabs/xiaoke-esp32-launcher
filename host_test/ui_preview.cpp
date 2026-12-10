@@ -296,7 +296,8 @@ void app_registry_icon(const InstalledAppRecord &app, CardIcon &out) { preview_a
 void app_registry_save_icon(const InstalledAppRecord &, const CardIcon &) {}
 #endif
 bool http_install_artifact(const ManifestApp &, AppManager *, bool &, InstallProgress, void *,
-                           const std::atomic<bool> *, bool, const InstallTask *) { return false; }
+                           const std::atomic<bool> *, bool, const InstallTask *, bool *,
+                           const CardIcon *) { return false; }
 bool http_uninstall_artifact(const char *, AppManager *) { return false; }
 bool http_cancel_install(AppManager *, bool *) { return false; }
 void http_recover_committed_install(AppManager *) {}

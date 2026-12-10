@@ -18,7 +18,8 @@ class UninstallLifecycleTest(unittest.TestCase):
         pending_layout = function(manager, "struct PendingLayout") + ";\n"
         production = "\n".join(function(source, name) for name in (
             "bool same_label(", "bool dynamic_app(", "bool normalize_ota_subtypes(",
-            "uint32_t layout_crc(", "bool planned_layout_pending(", "bool remove_previous_layout(",
+            "uint32_t layout_crc(", "bool planned_layout_pending(", "bool erase_installed_partition(",
+            "bool remove_previous_layout(",
             "static bool install_matches_registry(", "static bool complete_app_install(",
             "bool http_uninstall_artifact(", "bool http_cancel_install(",
         ))
@@ -34,7 +35,7 @@ class UninstallLifecycleTest(unittest.TestCase):
 #include <zlib.h>
 constexpr uint8_t ESP_PARTITION_SUBTYPE_APP_OTA_MIN = 16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX = 32;
 enum class Fault { None, RunningApp, CoreUpdate, RegistryRead, Pending, TableRead, BadLabel, BadSize,
-                   BadResource, BootSelection, EraseApp, TableWrite, RegistryRemove, RequestClear, PhaseWrite,
+                   BadResource, BootSelection, DisplayCleanup, EraseApp, TableWrite, RegistryRemove, RequestClear, PhaseWrite,
                    ReceiptWrite };
 struct State {
   Fault fault = Fault::None;
@@ -120,7 +121,10 @@ bool app_registry_remove(const char* id) {
   return true;
 }
 void esp_restart() { state.events.push_back("restart"); }
-void app_registry_forget_display(const char*) {}
+bool app_registry_forget_display(const char*) {
+  state.events.push_back("display");
+  return state.fault != Fault::DisplayCleanup;
+}
 bool market_stage_install_receipt(const PendingLayout&, AppManager*) {
   state.events.push_back("receipt");
   return state.fault != Fault::ReceiptWrite;
@@ -192,6 +196,7 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
   for (unsigned i = 0; i < resources; ++i)
     expected_erases.emplace_back(base + 0x30000 + i * 0x1000, 0x1000);
   if (fault == Fault::None || fault >= Fault::BootSelection) expected.push_back("factory");
+  if (fault == Fault::None || fault > Fault::BootSelection) expected.push_back("display");
   if (fault == Fault::EraseApp) expected.push_back("erase");
   if (fault == Fault::None || fault >= Fault::TableWrite) {
     for (size_t i = 0; i < expected_erases.size(); ++i) {
@@ -216,7 +221,8 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
   assert(state.registry.count == (result ? 1u : 2u));
   assert(app_registry_find(state.registry, "peer"));
 
-  if (fault == Fault::EraseApp || fault == Fault::TableWrite || fault == Fault::RegistryRemove) {
+  if (fault == Fault::DisplayCleanup || fault == Fault::EraseApp ||
+      fault == Fault::TableWrite || fault == Fault::RegistryRemove) {
     const auto peer = *app_registry_find(state.registry, "peer");
     if (!state.replacement.empty()) state.current = state.replacement;
     state.events.clear();
@@ -226,13 +232,46 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
     assert(state.registry.count == 1 && !app_registry_find(state.registry, "selected"));
     assert(same_record(app_registry_find(state.registry, "peer"), peer));
     if (fault == Fault::RegistryRemove) {
-      const std::vector<std::string> retry_events{"factory", "registry", "restart"};
+      const std::vector<std::string> retry_events{"factory", "display", "registry", "restart"};
       assert(state.events == retry_events && state.erased.empty());
     } else {
       assert(state.erased == expected_erases);
     }
     assert(state.replacement.size() == fixed.size() + 1 && same_label(state.replacement.back(), "app_peer"));
   }
+}
+static void uninstall_owned_display_partition() {
+  prepare(true, 1, Fault::None);
+  const auto installed = *app_registry_find(state.registry, "selected");
+  const auto peer = *app_registry_find(state.registry, "peer");
+  const auto owned = app_display_partition::label(installed.address);
+  const auto retained = app_display_partition::label(peer.address);
+  constexpr uint32_t owned_address = 0x400000, retained_address = 0x402000, size = 0x2000;
+  state.current.push_back(entry(owned.data(), 1, app_display_partition::subtype, owned_address, size));
+  state.current.push_back(entry(retained.data(), 1, app_display_partition::subtype, retained_address, size));
+  AppManager manager;
+  assert(http_uninstall_artifact("selected", &manager));
+  assert(state.erased.back() == std::make_pair(owned_address, size));
+  assert(std::none_of(state.replacement.begin(), state.replacement.end(),
+                      [&](const auto& part) { return same_label(part, owned.data()); }));
+  assert(std::any_of(state.replacement.begin(), state.replacement.end(),
+                     [&](const auto& part) { return same_label(part, retained.data()); }));
+
+  prepare(true, 1, Fault::EraseApp);
+  state.current.push_back(entry(owned.data(), 1, app_display_partition::subtype, owned_address, size));
+  state.current.push_back(entry(retained.data(), 1, app_display_partition::subtype, retained_address, size));
+  PendingLayout pending{};
+  std::strcpy(pending.previous_label, installed.label);
+  std::strcpy(pending.app_label, peer.label);
+  pending.previous_data_count = 1;
+  std::strcpy(pending.previous_data_labels[0], installed.data_labels[0]);
+  bool changed = false;
+  assert(!remove_previous_layout(pending, changed) && state.replacement.empty());
+  state.fault = Fault::None;
+  assert(remove_previous_layout(pending, changed) && changed);
+  assert(state.erased.back() == std::make_pair(owned_address, size));
+  assert(std::any_of(state.replacement.begin(), state.replacement.end(),
+                     [&](const auto& part) { return same_label(part, retained.data()); }));
 }
 static void cancel_before_staging(bool selected_first, unsigned resources, Fault fault) {
   prepare(selected_first, resources, fault);
@@ -294,31 +333,41 @@ static void cancel_after_staging(bool selected_first, unsigned resources, bool u
   const bool result = http_cancel_install(&manager, &completed);
   assert(!completed);
   assert(result == (fault == Fault::None || (!upgrade && fault == Fault::RegistryRemove)));
-  std::vector<std::string> sequence{"factory", "table"};
+  std::vector<std::string> sequence{"factory"};
+  for (unsigned i = 0; i < 3 + resources; ++i)
+    sequence.insert(sequence.end(), {"erase", "yield"});
+  const auto table = sequence.size();
+  sequence.push_back("table");
   if (upgrade) sequence.push_back("registry");
   sequence.insert(sequence.end(), {"clear", "restart"});
   size_t expected = 0;
   switch (fault) {
     case Fault::None: expected = sequence.size(); break;
     case Fault::BootSelection: expected = 1; break;
-    case Fault::TableWrite: expected = 2; break;
-    case Fault::RegistryRemove: expected = upgrade ? 3 : sequence.size(); break;
+    case Fault::TableWrite: expected = table + 1; break;
+    case Fault::RegistryRemove: expected = upgrade ? table + 2 : sequence.size(); break;
     case Fault::RequestClear: expected = sequence.size() - 1; break;
     default: break;
   }
   assert(state.events == std::vector<std::string>(sequence.begin(), sequence.begin() + expected));
-  assert(state.erased.empty() && state.queued == !result);
-  if (expected >= 3) verify_replacement();
+  assert(state.erased.size() == (expected > table ? 3 + resources : 0) && state.queued == !result);
+  if (expected > table && fault != Fault::TableWrite) verify_replacement();
   else assert(state.replacement.empty());
   assert(same_record(app_registry_find(state.registry, "peer"), peer));
-  assert(bool(app_registry_find(state.registry, "selected")) == (upgrade && expected < 4));
+  assert(bool(app_registry_find(state.registry, "selected")) == (upgrade && expected < table + 3));
 
   if (fault == Fault::TableWrite || (upgrade && fault == Fault::RegistryRemove) || fault == Fault::RequestClear) {
-    if (!state.replacement.empty()) state.current = state.replacement;
+    const bool table_changed = !state.replacement.empty();
+    if (table_changed) {
+      state.current = state.replacement;
+      sequence.erase(sequence.begin() + 1, sequence.begin() + table);
+    }
     state.events.clear();
+    state.erased.clear();
     state.fault = Fault::None;
     if (upgrade && fault == Fault::RequestClear) sequence.erase(sequence.begin() + 2);
-    assert(http_cancel_install(&manager, nullptr) && state.events == sequence && !state.queued && state.erased.empty());
+    assert(http_cancel_install(&manager, nullptr) && state.events == sequence && !state.queued);
+    assert(state.erased.size() == (table_changed ? 0 : 3 + resources));
     verify_replacement();
     assert(same_record(app_registry_find(state.registry, "peer"), peer));
     assert(!app_registry_find(state.registry, "selected"));
@@ -354,6 +403,7 @@ static void cancel_committed_install(Fault fault) {
   assert(same_record(app_registry_find(state.registry, "selected"), selected));
 }
 int main() {
+  uninstall_owned_display_partition();
   for (auto fault : {Fault::None, Fault::ReceiptWrite, Fault::RequestClear, Fault::PhaseWrite})
     cancel_committed_install(fault);
   for (bool selected_first : {false, true})
@@ -369,8 +419,7 @@ int main() {
                            Fault::RequestClear, Fault::PhaseWrite})
           cancel_after_staging(selected_first, resources, upgrade, fault);
     }
-  std::puts("78 uninstall order, resource ownership and I/O failure combinations passed");
-  std::puts("18 uninstall retries after erase, table write or registry failure passed");
+  std::puts("Uninstall ownership, display cleanup and I/O failure retries passed");
   std::puts("4 incomplete resource layouts rejected without changing flash or registry");
   std::puts("132 staged cancellation combinations, retries and committed preservation passed");
   std::puts("Committed cancellation preserves receipts across persistence and request-clear failures");

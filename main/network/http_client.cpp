@@ -1127,6 +1127,19 @@ static bool planned_layout_pending(const PendingLayout &pending,
            layout_crc(current) == pending.original_table_crc;
 }
 
+static bool erase_installed_partition(const esp_partition_info_t &entry) {
+    // Yield between flash blocks so the display and idle tasks can run.
+    constexpr uint32_t block_size = 0x10000;
+    const uint32_t end = entry.pos.offset + entry.pos.size;
+    for (uint32_t address = entry.pos.offset; address < end;) {
+        const uint32_t bytes = std::min(end - address, block_size - address % block_size);
+        if (esp_flash_erase_region(nullptr, address, bytes) != ESP_OK) return false;
+        address += bytes;
+        vTaskDelay(1);
+    }
+    return true;
+}
+
 static bool remove_previous_layout(const PendingLayout &pending, bool &changed) {
     if (!pending.previous_label[0]) return true;
     uint32_t flash_size = 0;
@@ -1138,7 +1151,7 @@ static bool remove_previous_layout(const PendingLayout &pending, bool &changed) 
         return dynamic_app(entry) && same_label(entry, pending.previous_label);
     });
     const uint32_t previous_address = previous == current.end() ? 0 : previous->pos.offset;
-    const auto past = std::remove_if(current.begin(), current.end(), [&](const auto &entry) {
+    const auto retired = [&](const auto &entry) {
         if (dynamic_app(entry) && same_label(entry, pending.previous_label)) return true;
         if (entry.pos.offset >= factory->address + factory->size &&
             app_display_partition::belongs_to(entry, previous_address)) return true;
@@ -1146,7 +1159,15 @@ static bool remove_previous_layout(const PendingLayout &pending, bool &changed) 
             for (size_t i = 0; i < pending.previous_data_count; ++i)
                 if (same_label(entry, pending.previous_data_labels[i])) return true;
         return false;
-    });
+    };
+    const uint32_t pool_begin = factory->address + factory->size;
+    if (std::any_of(current.begin(), current.end(), [&](const auto &entry) {
+            return retired(entry) && (entry.pos.offset < pool_begin ||
+                                      same_label(entry, pending.app_label));
+        })) return false;
+    for (const auto &entry : current)
+        if (retired(entry) && !erase_installed_partition(entry)) return false;
+    const auto past = std::remove_if(current.begin(), current.end(), retired);
     if (past == current.end()) return true;
     current.erase(past, current.end());
     changed = normalize_ota_subtypes(&current) && write_dynamic_table(current);
@@ -1173,10 +1194,10 @@ static bool complete_app_install(AppManager *manager,
                                  bool &restart, InstallProgress progress, void *context,
                                  bool send_receipt = true) {
     bool table_changed = false;
+    if (pending.previous_label[0] && strcmp(pending.previous_label, pending.app_label) &&
+        !app_registry_forget_display(pending.previous_label)) return false;
     if (!remove_previous_layout(pending, table_changed) ||
         esp_ota_set_boot_partition(factory) != ESP_OK) return false;
-    if (pending.previous_label[0] && strcmp(pending.previous_label, pending.app_label))
-        app_registry_forget_display(pending.previous_label);
     if (!market_stage_install_receipt(pending, manager) || !manager->clear_install_request(true)) {
         install_error = "Cannot save request";
         return false;
@@ -1205,7 +1226,7 @@ void http_recover_committed_install(AppManager *manager) {
 bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &restart,
                            InstallProgress progress,
                            void *context, const std::atomic<bool> *cancel, bool replace,
-                           const InstallTask *task, bool *app_committed)
+                           const InstallTask *task, bool *app_committed, const CardIcon *install_icon)
 {
     restart = false;
     if (app_committed) *app_committed = false;
@@ -1281,7 +1302,22 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                 package.size > flash_size - package.address) return false;
         } else if (pending.cache_size) return false;
     }
-    if (needs_table) {
+    bool cache_planned = false;
+    if (needs_table && online && !core && install_icon && recovery) {
+        // Reserve the same space even when the catalog icon is temporarily unavailable.
+        CardIcon slot;
+        slot.state = CardIcon::Missing;
+        DynamicPlan with_icon;
+        auto icon_package = package;
+        if (build_dynamic_table(app, flash_size, &with_icon, true, local_display::required_space(app, &slot)) &&
+            (staged ? layout_crc(with_icon.entries) == pending.planned_table_crc
+                    : find_install_cache(with_icon, recovery->address + recovery->size, flash_size, icon_package))) {
+            plan = std::move(with_icon);
+            package = icon_package;
+            cache_planned = !staged;
+        }
+    }
+    if (needs_table && plan.entries.empty()) {
         const uint32_t display_bytes = online ? 0 : local_display::required_space(app, local_install_icon);
         if (!build_dynamic_table(app, flash_size, &plan, true, display_bytes)) {
             if (!build_dynamic_table(app, flash_size, &plan, false, display_bytes)) return false;
@@ -1293,7 +1329,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         if (staged && layout_crc(plan.entries) != pending.planned_table_crc) return false;
     }
     if (online && !staged) {
-        if (!recovery || !find_install_cache(plan, recovery->address + recovery->size, flash_size, package)) {
+        if (!cache_planned && (!recovery || !find_install_cache(plan, recovery->address + recovery->size, flash_size, package))) {
             install_error = "Not enough space. Remove app";
             return false;
         }
@@ -1447,6 +1483,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         install_error = "Cannot save installed App details";
         return false;
     }
+    if (online && install_icon && install_icon->state != CardIcon::Unspecified)
+        (void)local_display::save_icon(target_app, app, pending.receipt_nonce, *install_icon);
     if (!manager->record_install(app, pending.app_label, pending.subtype,
                                   pending.address, pending.size, data_labels,
                                   static_cast<size_t>(app.install_partition_count), pending.receipt_nonce)) {
@@ -1493,7 +1531,7 @@ bool http_cancel_install(AppManager *manager, bool *completed)
     }
     if (!manager->set_install_phase(InstallPhase::Cancelling)) return false;
     uint32_t flash_size = 0;
-    std::vector<esp_partition_info_t> current, next;
+    std::vector<esp_partition_info_t> current, next, discarded;
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     if (!factory || esp_flash_get_size(nullptr, &flash_size) != ESP_OK || !read_current_table(&current, flash_size)) return false;
     if (planned_layout_pending(pending, current))
@@ -1510,12 +1548,14 @@ bool http_cancel_install(AppManager *manager, bool *completed)
             }
         }
         if (remove && entry.pos.offset < factory->address + factory->size) return false;
-        if (!remove) next.push_back(entry);
+        (remove ? discarded : next).push_back(entry);
     }
     const bool remove_registration = !pending.previous_label[0] && registered &&
                                      !strcmp(registered->label, pending.app_label);
-    if (!normalize_ota_subtypes(&next) || esp_ota_set_boot_partition(factory) != ESP_OK ||
-        !write_dynamic_table(next) ||
+    if (!normalize_ota_subtypes(&next) || esp_ota_set_boot_partition(factory) != ESP_OK) return false;
+    for (const auto &entry : discarded)
+        if (!erase_installed_partition(entry)) return false;
+    if (!write_dynamic_table(next) ||
         (remove_registration && !app_registry_remove(pending.app_id)) ||
         !manager->clear_install_request()) return false;
     esp_restart();
@@ -1572,22 +1612,14 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
                    uint64_t(record->address) < uint64_t(entry.pos.offset) + entry.pos.size;
         })) return false;
     }
-    if (esp_ota_set_boot_partition(factory) != ESP_OK) return false;
+    if (esp_ota_set_boot_partition(factory) != ESP_OK ||
+        !app_registry_forget_display(record->label)) return false;
     /* 先清空内容，再提交新表；期间启动目标仍是 factory。 */
     for (const auto &entry : current) {
         bool remove = same_label(entry, record->label);
         remove = remove || app_display_partition::belongs_to(entry, record->address);
         for (size_t i = 0; i < record->data_count; ++i) remove = remove || same_label(entry, record->data_labels[i]);
-        if (!remove) continue;
-        // Yield between flash blocks so the display and idle tasks can run.
-        constexpr uint32_t block_size = 0x10000;
-        const uint32_t end = entry.pos.offset + entry.pos.size;
-        for (uint32_t address = entry.pos.offset; address < end;) {
-            const uint32_t bytes = std::min(end - address, block_size - address % block_size);
-            if (esp_flash_erase_region(nullptr, address, bytes) != ESP_OK) return false;
-            address += bytes;
-            vTaskDelay(1);
-        }
+        if (remove && !erase_installed_partition(entry)) return false;
     }
     registry.reset();
     if ((found_app && !write_dynamic_table(next)) || !app_registry_remove(app_id)) return false;

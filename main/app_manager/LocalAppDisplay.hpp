@@ -5,10 +5,13 @@
 #include "esp_partition.h"
 
 namespace local_display {
-// Each installed image owns two sector-aligned records beyond its verified image.
+// Display records use the image's reserved tail or its own data partition.
 uint32_t required_space(const ManifestApp &app, const CardIcon *icon);
 bool save(const esp_partition_t *partition, const ManifestApp &app,
           const uint8_t *install_id, const CardIcon *icon, bool repair);
+bool save_icon(const esp_partition_t *partition, const ManifestApp &app,
+               const uint8_t *install_id, const CardIcon &icon);
+bool save_icon(const InstalledAppRecord &app, const CardIcon &icon);
 bool summary(const InstalledAppRecord &app, char *out, size_t size,
              char *publisher, size_t publisher_size);
 bool icon(const InstalledAppRecord &app, CardIcon &out);

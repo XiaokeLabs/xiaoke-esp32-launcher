@@ -217,7 +217,7 @@ inline uint8_t http_wifi_share_notice(const ManifestNVS &rule){return wifi_avail
 inline unsigned install_attempts = 0;
 inline uint8_t last_install_wifi_share = 0;
 inline bool install_commits=false,install_restarts=false;
-inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task,bool* committed){
+inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task,bool* committed,const CardIcon*){
  restart=install_restarts;
  if(committed)*committed=install_commits;
  ++install_attempts;last_install_wifi_share=task?task->settings_share:0;return install_ok;

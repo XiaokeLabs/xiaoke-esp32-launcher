@@ -173,7 +173,7 @@ const InstalledAppRecord *app_registry_find(const AppRegistry &registry,
   return nullptr;
 }
 
-void app_registry_forget_display(const char *label) {
+bool app_registry_forget_display(const char *label) {
   const char *namespaces[] = {"xk_app_info",
 #if XIAOKE_CARD_ARTWORK
                               kIconNamespace,
@@ -181,10 +181,19 @@ void app_registry_forget_display(const char *label) {
   };
   for (const char *name : namespaces) {
     nvs_handle_t h;
-    if (nvs_open(name, NVS_READWRITE, &h) != ESP_OK) continue;
-    if (nvs_erase_key(h, label) == ESP_OK) (void)nvs_commit(h);
+    auto result = nvs_open(name, NVS_READONLY, &h);
+    if (result == ESP_ERR_NVS_NOT_FOUND) continue;
+    if (result != ESP_OK) return false;
     nvs_close(h);
+    if (nvs_open(name, NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+    result = nvs_erase_key(h, label);
+    if (result == ESP_ERR_NVS_NOT_FOUND) result = ESP_OK;
+    if (result == ESP_OK) result = nvs_purge_all(h);
+    if (result == ESP_OK) result = nvs_commit(h);
+    nvs_close(h);
+    if (result != ESP_OK) return false;
   }
+  return true;
 }
 
 bool app_registry_remove(const char *app_id) {
@@ -200,8 +209,7 @@ bool app_registry_remove(const char *app_id) {
         registry->apps[j - 1] = registry->apps[j];
       registry->apps[registry->count - 1] = InstalledAppRecord{};
       --registry->count;
-      if (!app_registry_save(*registry)) return false;
-      app_registry_forget_display(removed_label);
+      if (!app_registry_forget_display(removed_label) || !app_registry_save(*registry)) return false;
       return true;
     }
   }
@@ -285,7 +293,7 @@ bool app_registry_save_summary(const InstalledAppRecord &app,
       value.text[start - 1] = 0;
   }
   nvs_handle_t handle;
-  if (nvs_open("xk_app_info", NVS_READWRITE, &handle) != ESP_OK)
+  if (nvs_open("xk_app_info", NVS_READWRITE_PURGE, &handle) != ESP_OK)
     return false;
   AppSummary current;
   size_t length = sizeof(current);
@@ -363,6 +371,7 @@ void app_registry_save_icon(const InstalledAppRecord &app, const CardIcon &icon)
   if (icon.state == CardIcon::Missing && previous.state == CardIcon::Missing) return;
   if (icon.state == CardIcon::Available && previous.state == CardIcon::Available &&
       icon.side == previous.side && !memcmp(icon.data.get(), previous.data.get(), CardIcon::bytes(icon.side))) return;
+  if (local_display::save_icon(app, icon)) return;
   std::unique_ptr<CachedAppIcon> cache(new (std::nothrow) CachedAppIcon);
   if (!cache) return;
   snprintf(cache->id, sizeof(cache->id), "%s", app.id);
@@ -373,7 +382,7 @@ void app_registry_save_icon(const InstalledAppRecord &app, const CardIcon &icon)
   if (bytes)
     memcpy(cache->pixels, icon.data.get(), bytes);
   nvs_handle_t handle;
-  if (nvs_open(kIconNamespace, NVS_READWRITE, &handle) != ESP_OK) return;
+  if (nvs_open(kIconNamespace, NVS_READWRITE_PURGE, &handle) != ESP_OK) return;
   const auto err = nvs_set_blob(handle, app.label, cache.get(), offsetof(CachedAppIcon, pixels) + bytes);
   if (err == ESP_OK) (void)nvs_commit(handle);
   nvs_close(handle);

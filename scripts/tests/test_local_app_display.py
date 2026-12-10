@@ -20,6 +20,7 @@ constexpr int ESP_PARTITION_SUBTYPE_APP_OTA_MIN=16, ESP_PARTITION_SUBTYPE_APP_OT
 struct esp_partition_t { uint32_t address, size; uint8_t type,subtype; };
 const esp_partition_t *esp_partition_find_first(int,int,const char*);
 int esp_partition_read(const esp_partition_t*,uint32_t,void*,size_t);
+int esp_partition_read_raw(const esp_partition_t*,uint32_t,void*,size_t);
 int esp_partition_write(const esp_partition_t*,uint32_t,const void*,size_t);
 int esp_partition_erase_range(const esp_partition_t*,uint32_t,size_t);
 ''')
@@ -63,6 +64,9 @@ std::vector<uint8_t> &storage(const esp_partition_t *p) {
 int esp_partition_read(const esp_partition_t* p,uint32_t offset,void*dest,size_t n) {
     auto &data=storage(p);
     assert(offset+n<=data.size());memcpy(dest,data.data()+offset,n);return 0;
+}
+int esp_partition_read_raw(const esp_partition_t* p,uint32_t offset,void*dest,size_t n) {
+    return esp_partition_read(p,offset,dest,n);
 }
 int esp_partition_write(const esp_partition_t* p,uint32_t offset,const void*src,size_t n) {
     auto &data=storage(p);
@@ -148,6 +152,14 @@ int main() {
         fail_write=-1;
         assert(local_display::save(&part,app,record.install_id,&icon,true));
         assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
+        assert(flash==existing_flash);
+        std::fill(companion_flash.begin(), companion_flash.end(), 255);
+        assert(local_display::save_icon(&part,app,record.install_id,icon));
+        assert(local_display::icon(record,stored) && !memcmp(stored.data.get(),icon.data.get(),bytes));
+        assert(!local_display::summary(record,text,sizeof(text),nullptr,0));
+        icon.data[0]++;
+        assert(local_display::save_icon(record,icon));
+        assert(local_display::icon(record,stored) && !memcmp(stored.data.get(),icon.data.get(),bytes));
         assert(flash==existing_flash);
         companion.size=0;
     }

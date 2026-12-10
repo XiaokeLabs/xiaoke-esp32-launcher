@@ -976,10 +976,11 @@ void ManagerUI::work() {
       xSemaphoreGive(worker_mutex_);
 #if XIAOKE_CARD_ARTWORK
       CardIcon icon;
-      ok = saved && !cancel_install_ && http_refresh_artifact(&reply_app_, &icon, &task);
+      CardIcon *const install_icon = &icon;
 #else
-      ok = saved && !cancel_install_ && http_refresh_artifact(&reply_app_, nullptr, &task);
+      CardIcon *const install_icon = nullptr;
 #endif
+      ok = saved && !cancel_install_ && http_refresh_artifact(&reply_app_, install_icon, &task);
       if (ok) {
         const auto requested_settings = settings_share_fields(reply_app_.nvs);
         if (task.settings_share != InstallTask::kShareChoiceRecorded &&
@@ -1005,7 +1006,7 @@ void ManagerUI::work() {
               [](const char *stage, unsigned percent, void *ctx) {
                 static_cast<ManagerUI *>(ctx)->progress(stage, percent);
               },
-              this, &cancel_install_, task.replace, &task, &app_committed);
+              this, &cancel_install_, task.replace, &task, &app_committed, install_icon);
           error = http_install_error();
 #if XIAOKE_CARD_ARTWORK
           if (ok && app_committed && icon.state != CardIcon::Unspecified) {
