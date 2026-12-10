@@ -50,7 +50,7 @@ endif()
 file(SHA256 "${XIAOKE_PARTITION_CSV}" XIAOKE_LAYOUT_ID)
 set(PARTITION_TABLE_CUSTOM_FILENAME "${XIAOKE_PARTITION_CSV}")
 if(NOT PROJECT_VER)
-    set(PROJECT_VER "1.3.3")
+    set(PROJECT_VER "1.3.39")
 endif()
 
 project(xiaoke_esp32_launcher)
