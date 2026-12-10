@@ -1,0 +1,12 @@
+{
+  "inherited_backlight_sources": {
+    "main/boards/common/board.cc": "a80c40d5dce00985ddcd5a2dec556c5eb9a9c916fb630ad6079507a82a93303e",
+    "main/boards/common/board.h": "040d58c7b308bcd1919c5e9f427a040105251974b96da3a97326b0e085cd9da3",
+    "main/boards/common/wifi_board.cc": "b970f44296a5ea90a22069824ce493bc1647ba776a49a5c0faf3c8f8d658bead",
+    "main/boards/common/wifi_board.h": "e92ad222d897e6bf1c1e7b52d80b7ef8b3b8a2648ee5f0e31fffba6939e3fbe9",
+    "main/boards/espressif/esp-sensairshuttle/adc_pdm_audio_codec.cc": "f2876e2580d1ef888225f81c02453c504ead9c433f3ac726fa0867540a050592",
+    "main/boards/espressif/esp-sensairshuttle/adc_pdm_audio_codec.h": "fae1ab605b79ba8957310facc93d069eee506c7bcd4f7dac3fdb104c66f5b6e7",
+    "main/boards/espressif/esp-sensairshuttle/config.h": "cb5c7e87dd65e96971e122aed224f548f1ed0919ae1acd181ec3ee3cd3d6fd38",
+    "main/boards/espressif/esp-sensairshuttle/esp-sensairshuttle.cc": "a5b6a2f5604d1f8879940c21bd6f9ba2d18b61d84f2d743fbf8cf606fad9336b"
+  }
+}

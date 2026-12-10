@@ -1,0 +1,14 @@
+{
+  "inherited_backlight_sources": {
+    "main/boards/common/board.cc": "a80c40d5dce00985ddcd5a2dec556c5eb9a9c916fb630ad6079507a82a93303e",
+    "main/boards/common/board.h": "040d58c7b308bcd1919c5e9f427a040105251974b96da3a97326b0e085cd9da3",
+    "main/boards/common/wifi_board.cc": "b970f44296a5ea90a22069824ce493bc1647ba776a49a5c0faf3c8f8d658bead",
+    "main/boards/common/wifi_board.h": "e92ad222d897e6bf1c1e7b52d80b7ef8b3b8a2648ee5f0e31fffba6939e3fbe9",
+    "main/boards/espressif/esp-hi/adc_pdm_audio_codec.cc": "6f5bb7f6dfe95b7ccc9a7f255f868a5c7aef9b8b9378a85580b2167722b2f40a",
+    "main/boards/espressif/esp-hi/adc_pdm_audio_codec.h": "fae1ab605b79ba8957310facc93d069eee506c7bcd4f7dac3fdb104c66f5b6e7",
+    "main/boards/espressif/esp-hi/config.h": "8860d8139d6fde0c331bbea23ac4256ac9f373e4d808a17542ac45282cbddf33",
+    "main/boards/espressif/esp-hi/emoji_display.cc": "d11eea1f62e54e9d4715ad0f43cce54ccd1f61a3a4950b890e224c7def0e6285",
+    "main/boards/espressif/esp-hi/emoji_display.h": "0dac654394db896c8989f67aec0bd2572885d1a0a2251fee79b26d627e27ff6c",
+    "main/boards/espressif/esp-hi/esp_hi.cc": "dc0092699e9d52dbce29ae8a3016dd641f0d5238aff44c7dba7b21b9bf805882"
+  }
+}
