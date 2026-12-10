@@ -35,6 +35,8 @@ struct State {
     bool resource_verified = false;
     bool receipt_pending = false;
     bool is_base = false;
+    bool cleanup_restarts = false;
+    bool app_committed = false;
     unsigned boots = 0, boot_selections = 0, aborts = 0, receipts = 0, whole_package_reads = 0;
     std::atomic<bool> cancelled{false};
     PendingLayout pending;
@@ -347,7 +349,7 @@ bool save(const esp_partition_t *, const ManifestApp &, const uint8_t *, const C
 }
 }
 static bool remove_previous_layout(const PendingLayout &, bool &changed) {
-    changed = false;
+    changed = state.cleanup_restarts;
     return true;
 }
 
@@ -386,6 +388,7 @@ void reset() {
     state.table_committed = state.queued = state.registered = false;
     state.app_verified = state.resource_verified = false;
     state.receipt_pending = false;
+    state.cleanup_restarts = state.app_committed = false;
     binding_user = 1;
     state.boots = state.boot_selections = state.aborts = state.receipts = 0;
     state.whole_package_reads = 0;
@@ -401,7 +404,8 @@ bool install(AppManager &manager, const ManifestApp &app) {
     const InstallTask task{1, 2};
     const unsigned boots = state.boots;
     bool restart = false;
-    const bool result = http_install_artifact(app, &manager, restart, nullptr, nullptr, &state.cancelled, false, &task);
+    const bool result = http_install_artifact(app, &manager, restart, nullptr, nullptr, &state.cancelled, false, &task,
+                                              &state.app_committed);
     assert(state.boots == boots);
     assert(!restart || result);
     if (restart) esp_restart();
@@ -570,6 +574,14 @@ int main() {
     }
     check_unchanged_layout_is_marked_before_write();
     check_committed_offline_recovery();
+    {
+        reset();
+        AppManager manager;
+        const auto app = release(true);
+        assert(install(manager, app) && state.boots == 1 && !state.app_committed);
+        state.cleanup_restarts = true;
+        assert(install(manager, app) && state.boots == 2 && state.app_committed);
+    }
     {
         PendingLayout pending{};
         InstalledAppRecord previous{};
