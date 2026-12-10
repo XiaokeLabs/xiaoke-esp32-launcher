@@ -1035,6 +1035,8 @@ void ManagerUI::work() {
       else if (!ok && (strstr(error, "space") || strstr(error, "slots") ||
                        strstr(error, "Resource conflict")))
         manager_->set_install_phase(InstallPhase::Space);
+      else if (!ok && matches && error[0])
+        http_cleanup_failed_install(request_, manager_, &task);
     } else if (job == Job::Cancel) {
       ok = http_cancel_install(manager_, &committed);
       error = "Cannot cancel. Retry later";

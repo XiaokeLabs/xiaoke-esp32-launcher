@@ -72,7 +72,7 @@ bool save(const CoreUpdateRecord &record) {
   if (!valid(record))
     return false;
   nvs_handle_t handle = 0;
-  if (nvs_open(kNamespace, NVS_READWRITE, &handle) != ESP_OK)
+  if (nvs_open(kNamespace, NVS_READWRITE_PURGE, &handle) != ESP_OK)
     return false;
   esp_err_t error = nvs_set_blob(handle, kKey, &record, sizeof(record));
   if (error == ESP_OK)
@@ -192,8 +192,12 @@ CoreUpdateAction core_update_resume(CoreUpdateRecord *completed) {
   if (running->subtype == ESP_PARTITION_SUBTYPE_APP_FACTORY)
     return CoreUpdateAction::Restart;
   const uint32_t copy_size = (record.image_size + 15u) & ~15u;
-  if (copy_size < record.image_size || copy_size > staging->size ||
-      copy_size > factory->size ||
+  const uint32_t sector = factory->erase_size;
+  if (!sector || copy_size < record.image_size || copy_size > staging->size ||
+      copy_size > factory->size) return CoreUpdateAction::Failed;
+  const uint32_t tail = copy_size + (sector - copy_size % sector) % sector;
+  if (tail < copy_size || tail > factory->size ||
+      (tail < factory->size && esp_partition_erase_range(factory, tail, factory->size - tail) != ESP_OK) ||
       esp_partition_copy(factory, 0, staging, 0, copy_size) != ESP_OK ||
       !image(factory, record) || esp_ota_set_boot_partition(factory) != ESP_OK)
     return CoreUpdateAction::Failed;
@@ -202,7 +206,7 @@ CoreUpdateAction core_update_resume(CoreUpdateRecord *completed) {
 
 bool core_update_clear() {
   nvs_handle_t handle = 0;
-  const esp_err_t opened = nvs_open(kNamespace, NVS_READWRITE, &handle);
+  const esp_err_t opened = nvs_open(kNamespace, NVS_READWRITE_PURGE, &handle);
   if (opened != ESP_OK)
     return false;
   esp_err_t error = nvs_erase_key(handle, kKey);

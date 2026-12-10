@@ -14,7 +14,7 @@ Online updates may consume existing headroom but must fit the actual factory bou
 4. Validate the image identity, version and source geometry. Commit the prepared update record and boot staging.
 5. Staging handles the update before display/audio/network initialization, validates the source, persists staging as the boot target and copies into inactive factory.
 6. Verify the entire factory image, identity, version and SHA before selecting it.
-7. New factory verifies itself, reclaims staging and clears handoff/update records. Apps still return to factory, now containing the new Core.
+7. The new factory verifies itself, erases the download cache and staging partition, then removes the staging entry and clears the update records. If cleanup is interrupted, it resumes from factory on the next boot.
 
 Staging is temporary, never a permanent second Core slot. Running staging cannot be reclaimed. Download-container source offsets describe package geometry, not a request to move the device boundary.
 

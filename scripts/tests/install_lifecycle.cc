@@ -11,6 +11,7 @@
 #include <memory>
 #include <string>
 
+constexpr char APP_PARTITION_NAME[] = "app";
 constexpr uint32_t kPartitionTableOffset = 0x8000;
 constexpr int PSA_SUCCESS = 0, PSA_ALG_SHA_256 = 1;
 constexpr const char *CONFIG_IDF_TARGET = "esp32s3";
@@ -85,7 +86,10 @@ bool manifest_validate_artifact(const ManifestApp *, uint32_t bytes, const char 
 class AppManager {
 public:
     bool running_from_factory() const { return true; }
-    bool load_pending_layout(PendingLayout *pending) const {
+    bool clear_pending_layout() { state.pending = {}; return true; }
+    bool cancellation_requested(bool* valid) const { *valid = true; return false; }
+    bool load_pending_layout(PendingLayout *pending, bool *absent = nullptr) const {
+        if (absent) *absent = !state.pending.app_id[0];
         *pending = state.pending;
         return pending->app_id[0] != 0;
     }
@@ -134,9 +138,29 @@ public:
 };
 
 std::vector<uint8_t> scratch(16u << 20);
+struct PowerCut {};
+int fail_after_cache_writes = -1, fail_after_erases = -1;
 uint8_t package_byte(uint32_t at) { return uint8_t((at * 17u) ^ (at >> 8)); }
+int esp_flash_erase_region(void *, uint32_t address, uint32_t size) {
+    assert(address >= fixed[3].address + fixed[3].size && address + size <= physical_flash);
+    if (fail_after_erases == 0) return 1;
+    if (fail_after_erases > 0) --fail_after_erases;
+    std::fill_n(scratch.begin() + address, size, 0xff);
+    return ESP_OK;
+}
+void vTaskDelay(unsigned) {}
+bool app_registry_load(AppRegistry*) { return true; }
+bool dynamic_app(const esp_partition_info_t &e) { return e.type == 0 && e.subtype >= 16 && e.subtype < 32; }
+bool same_label(const esp_partition_info_t &e, const char *label) {
+    return !strcmp(reinterpret_cast<const char*>(e.label), label);
+}
+bool http_uninstall_artifact(const char*, AppManager*) { assert(false); return false; }
+bool http_cancel_install(AppManager*, bool*) { assert(false); return false; }
 bool save_cache_sector(uint32_t address, const uint8_t *data, bool) {
+    assert(state.pending.version == PendingLayout::Downloading);
     assert(address % kSector == 0 && address + kSector <= physical_flash);
+    if (fail_after_cache_writes == 0) throw PowerCut{};
+    if (fail_after_cache_writes > 0) --fail_after_cache_writes;
     std::memcpy(scratch.data() + address, data, kSector);
     return true;
 }
@@ -166,6 +190,7 @@ struct DynamicPlan {
     std::vector<std::string> data_labels;
     char previous_label[16] = {};
     std::vector<std::string> previous_data_labels;
+    std::vector<esp_partition_info_t> replaced;
     uint32_t unused_app_offset = 0;
 };
 #include "cache_allocation.inc"
@@ -541,7 +566,44 @@ void check_resume(bool resources, Fault fault) {
     assert(state.boots == 1 && state.registered && state.receipts == 1 && !state.queued);
 }
 
+static void cache_power_cut(bool split) {
+    reset();
+    AppManager manager;
+    const auto app = release(true);
+    InstallPackageCache small(app, kPartitionTableOffset);
+    if (split) {
+        small.use_empty_slot(candidate.address);
+        physical_flash = resource.address + resource.size + small.size;
+    }
+    std::fill(scratch.begin(), scratch.end(), 0x5a);
+    fail_after_cache_writes = 4;
+    try { install(manager, app); assert(false); } catch (const PowerCut&) {}
+    const auto lease = state.pending;
+    assert(lease.version == PendingLayout::Downloading && lease.cached_in_app_slot == split && !state.table_committed);
+    fail_after_cache_writes = -1;
+    fail_after_erases = split ? 1 : 0;
+    http_recover_committed_install(&manager);
+    assert(state.pending.version == PendingLayout::Downloading && !state.table_committed);
+    fail_after_erases = -1;
+    http_recover_committed_install(&manager);
+    assert(!state.pending.app_id[0] && !state.registered && state.queued);
+    const auto blank = [](uint32_t at, uint32_t size) {
+        return std::all_of(scratch.begin()+at,scratch.begin()+at+size,[](auto b){return b==0xff;});
+    };
+    assert(blank(lease.cache_address,lease.cache_size));
+    assert(scratch[lease.cache_address - 1] == 0x5a && scratch[lease.cache_address + lease.cache_size] == 0x5a);
+    if (split) {
+        assert(scratch[candidate.address] == 0x5a && blank(candidate.address + kSector,candidate.size - kSector));
+        assert(scratch[resource.address] == 0x5a);
+    }
+    assert(install(manager, app));
+    assert(install(manager, app));
+    assert(blank(lease.cache_address,lease.cache_size) && state.receipts == 1);
+}
+
 int main() {
+    cache_power_cut(false);
+    cache_power_cut(true);
     unsigned failures = 0, cases = 0;
     for (bool use_app_slot : {false, true}) {
         reset();

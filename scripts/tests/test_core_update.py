@@ -82,9 +82,10 @@ using esp_err_t=int;
 constexpr int ESP_OK=0, ESP_ERR_NOT_FOUND=1, ESP_FAIL=2, ESP_ERR_NVS_NOT_FOUND=3;
 constexpr int ESP_PARTITION_TYPE_APP=0, ESP_PARTITION_SUBTYPE_APP_FACTORY=0;
 constexpr int ESP_PARTITION_SUBTYPE_ANY=255, ESP_PARTITION_SUBTYPE_APP_OTA_MIN=16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX=32;
-struct esp_partition_t {uint32_t address,size;uint8_t type,subtype;char label[17];};
+struct esp_partition_t {uint32_t address,size;uint8_t type,subtype;char label[17];uint32_t erase_size=4096;};
 const esp_partition_t* esp_partition_find_first(int,int,const char*);
 int esp_partition_read(const esp_partition_t*,size_t,void*,size_t);
+int esp_partition_erase_range(const esp_partition_t*,size_t,size_t);
 int esp_partition_copy(const esp_partition_t*,uint32_t,const esp_partition_t*,uint32_t,size_t);
 ''')
             (folder / 'nvs.h').write_text(r'''
@@ -142,6 +143,8 @@ int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*);
                 while depth:
                     depth += (http[end]=='{')-(http[end]=='}'); end+=1
                 return http[start:end]
+            from test_install_geometry import function as extract
+            (folder/'pending_layout.inc').write_text(extract((ROOT/'main/app_manager/AppManager.hpp').read_text(), 'struct PendingLayout')+';')
             (folder/'cleanup.cc').write_text('#include "core_update_cleanup.hpp"\n#include <cstring>\n'+
                 '\n'.join(function(s) for s in ['bool same_label(', 'bool dynamic_app(',
                     'bool normalize_ota_subtypes(', 'bool http_finish_core_update(']))

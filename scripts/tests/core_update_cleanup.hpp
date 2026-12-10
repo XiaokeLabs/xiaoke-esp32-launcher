@@ -4,6 +4,8 @@
 #include "esp_ota_ops.h"
 #include <cstdint>
 #include <vector>
+#include <memory>
+#include "pending_layout.inc"
 
 struct esp_partition_info_t {
     uint16_t magic;
@@ -16,8 +18,11 @@ class AppManager {
 public:
     bool running_from_factory() const;
     bool clear_install_request();
+    bool load_pending_layout(PendingLayout*, bool*) const;
 };
 int esp_flash_get_size(void*,uint32_t*);
 bool read_current_table(std::vector<esp_partition_info_t>*,uint32_t);
 bool write_dynamic_table(const std::vector<esp_partition_info_t>&);
+bool erase_package_cache(const PendingLayout&);
+bool erase_installed_partition(const esp_partition_info_t&);
 bool http_finish_core_update(AppManager*);

@@ -97,7 +97,10 @@ void coexistence_and_restart(int fault, bool remove_first) {
   assert(app_registry_summary(*other, summary, sizeof(summary)) && !strcmp(summary, release.description));
   const char* removed = remove_first ? "xiaozhi" : "counter";
   const char* retained = remove_first ? "counter" : "xiaozhi";
+  const char* remembered = remove_first ? removed : retained;
+  durable["app-info/last_app_id"] = Bytes(remembered, remembered + strlen(remembered) + 1);
   assert(app_registry_remove(removed));
+  assert(durable.count("app-info/last_app_id") == !remove_first);
   assert(app_registry_load(&after_restart) && after_restart.count == 1);
   assert(!app_registry_find(after_restart, removed) && app_registry_find(after_restart, retained));
   assert(durable["xiaoke_net/ssid"] == prior.at("xiaoke_net/ssid"));

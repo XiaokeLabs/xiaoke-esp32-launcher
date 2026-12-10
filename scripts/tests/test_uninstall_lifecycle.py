@@ -19,9 +19,10 @@ class UninstallLifecycleTest(unittest.TestCase):
         production = "\n".join(function(source, name) for name in (
             "bool same_label(", "bool dynamic_app(", "bool normalize_ota_subtypes(",
             "uint32_t layout_crc(", "bool planned_layout_pending(", "bool erase_installed_partition(",
-            "bool remove_previous_layout(",
-            "static bool install_matches_registry(", "static bool complete_app_install(",
+            "bool erase_package_cache(", "bool claimed_by_app(", "bool remove_previous_layout(",
+            "static bool install_matches_registry(", "static bool app_install_committed(", "static bool complete_app_install(",
             "bool http_uninstall_artifact(", "bool http_cancel_install(",
+            "void http_cleanup_failed_install(", "void http_recover_committed_install(",
         ))
         production = '#include "app_manager/AppDisplayPartition.hpp"\n' + production
         adapter = r'''
@@ -33,6 +34,7 @@ class UninstallLifecycleTest(unittest.TestCase):
 #include <string>
 #include <utility>
 #include <zlib.h>
+constexpr char APP_PARTITION_NAME[] = "app";
 constexpr uint8_t ESP_PARTITION_SUBTYPE_APP_OTA_MIN = 16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX = 32;
 enum class Fault { None, RunningApp, CoreUpdate, RegistryRead, Pending, TableRead, BadLabel, BadSize,
                    BadResource, BootSelection, DisplayCleanup, EraseApp, TableWrite, RegistryRemove, RequestClear, PhaseWrite,
@@ -41,7 +43,11 @@ struct State {
   Fault fault = Fault::None;
   AppRegistry registry;
   PendingLayout pending;
-  bool queued = false;
+  bool queued = false, cancelling = false;
+  ManifestApp manifest{};
+  InstallTask task{};
+  bool journal_read_error = false, journal_clear_error = false;
+  int erase_failure_after = -1;
   std::vector<esp_partition_info_t> current, replacement;
   std::vector<std::string> events;
   std::vector<std::pair<uint32_t, uint32_t>> erased;
@@ -53,11 +59,20 @@ constexpr bool local_install_read = false;
 class AppManager {
 public:
   bool running_from_factory() const { return state.fault != Fault::RunningApp; }
+  bool take_pending_install(ManifestApp* app, InstallTask* task) {
+    *app = state.manifest; *task = state.task; return state.queued;
+  }
+  bool cancellation_requested(bool* valid) const { *valid = true; return state.cancelling; }
   bool set_install_phase(InstallPhase phase) {
     assert(phase == InstallPhase::Cancelling);
-    return state.fault != Fault::PhaseWrite;
+    if (state.fault == Fault::PhaseWrite) return false;
+    state.cancelling = true; return true;
   }
-  bool load_pending_layout(PendingLayout* output) const {
+  bool clear_pending_layout() { if (state.journal_clear_error) return false; state.pending = {}; return true; }
+  bool save_pending_layout(const PendingLayout& pending) { state.pending = pending; return true; }
+  bool load_pending_layout(PendingLayout* output, bool* absent = nullptr) const {
+    if (state.journal_read_error) { if (absent) *absent = false; return false; }
+    if (absent) *absent = state.fault != Fault::Pending && !state.pending.app_id[0];
     *output = state.pending;
     return state.fault == Fault::Pending || state.pending.app_id[0];
   }
@@ -65,11 +80,13 @@ public:
     state.events.push_back("clear");
     if (state.fault == Fault::RequestClear) return false;
     state.pending = {};
-    state.queued = false;
+    state.queued = state.cancelling = false;
     return true;
   }
 };
 uint32_t esp_crc32_le(uint32_t seed, const uint8_t* data, size_t size) { return crc32(seed, data, size); }
+namespace partition_table { bool CurrentChecksummed(){ return true; } }
+#define ESP_LOGW(...) ((void)0)
 bool core_update_active() { return state.fault == Fault::CoreUpdate; }
 bool app_registry_load(AppRegistry* output) {
   *output = state.registry;
@@ -93,7 +110,8 @@ int esp_ota_set_boot_partition(const esp_partition_t* partition) {
 int esp_flash_erase_region(void*, uint32_t address, uint32_t size) {
   assert(address >= fixed[3].address + fixed[3].size);
   state.events.push_back("erase");
-  if (state.fault == Fault::EraseApp) return 1;
+  if (state.fault == Fault::EraseApp || state.erase_failure_after == 0) return 1;
+  if (state.erase_failure_after > 0) --state.erase_failure_after;
   state.erased.emplace_back(address, size);
   return ESP_OK;
 }
@@ -260,6 +278,7 @@ static void uninstall_owned_display_partition() {
   prepare(true, 1, Fault::EraseApp);
   state.current.push_back(entry(owned.data(), 1, app_display_partition::subtype, owned_address, size));
   state.current.push_back(entry(retained.data(), 1, app_display_partition::subtype, retained_address, size));
+  state.registry.apps[0] = peer; state.registry.count = 1;
   PendingLayout pending{};
   std::strcpy(pending.previous_label, installed.label);
   std::strcpy(pending.app_label, peer.label);
@@ -402,7 +421,69 @@ static void cancel_committed_install(Fault fault) {
   assert(state.replacement.empty() && state.erased.empty() && !state.queued);
   assert(same_record(app_registry_find(state.registry, "selected"), selected));
 }
+static void failed_attempt_recovery() {
+  prepare(true, 2, Fault::None);
+  AppManager manager;
+  const auto old = state.registry.apps[0];
+  auto& p = state.pending;
+  strcpy(p.app_id,old.id); strcpy(p.release_version,"2"); strcpy(p.app_label,"staged");
+  strcpy(p.artifact_sha256,"hash"); strcpy(p.previous_label,old.label);
+  p.install_user=1; p.install_device=2;
+  p.address=0x360000; p.size=0x20000;
+  p.data_count=1; p.preserved_nvs=1; strcpy(p.data_labels[0],old.data_labels[0]);
+  state.current.push_back(entry(p.app_label,0,18,p.address,p.size));
+  state.queued=true;
+  auto& manifest=state.manifest;
+  strcpy(manifest.id,old.id); strcpy(manifest.version,"2"); strcpy(manifest.sha256,"hash");
+  state.task=InstallTask{1,2};
+  const InstallTask foreign{2,2};
+  http_cleanup_failed_install(manifest,&manager,&foreign);
+  assert(state.erased.empty() && !state.cancelling && state.events.empty());
+  auto& peer=state.registry.apps[1];
+  peer.data_count=1; strcpy(peer.data_labels[0],"peer_storage");
+  state.current.push_back(entry("peer_storage",1,0x82,0x480000,0x1000));
+  strcpy(p.data_labels[0], "peer_storage"); p.preserved_nvs=0;
+  assert(!http_cancel_install(&manager) && state.erased.empty());
+  strcpy(p.data_labels[0],old.data_labels[0]); p.preserved_nvs=1;
+  state.erase_failure_after=1;
+  http_cleanup_failed_install(manifest,&manager,&state.task);
+  assert(state.erased.size()==1 && state.cancelling && state.queued && state.replacement.empty());
+  state.erase_failure_after=-1;
+  http_recover_committed_install(&manager);
+  assert(!state.queued && !state.cancelling && !state.pending.app_id[0] && state.registry.count==2);
+  assert(same_record(app_registry_find(state.registry,old.id),old));
+  for(const auto& range:state.erased) assert(range.first>=0x360000 && range.first+range.second<=0x380000);
+  for(unsigned i=0;i<old.data_count;++i)
+    assert(std::any_of(state.replacement.begin(),state.replacement.end(),[&](const auto& e){return same_label(e,old.data_labels[i]);}));
+  state.queued=true;
+  http_cleanup_failed_install(manifest,&manager,&foreign);
+  assert(state.queued);
+  http_cleanup_failed_install(manifest,&manager,&state.task);
+  assert(!state.queued);
+}
 int main() {
+  failed_attempt_recovery();
+  AppManager manager;
+  prepare(true, 1, Fault::None);
+  state.queued = true;
+  state.journal_read_error = true;
+  assert(!http_cancel_install(&manager) && !http_uninstall_artifact("selected", &manager));
+  assert(state.events.empty() && state.queued && state.registry.count == 2);
+  state.journal_read_error = false;
+  state.erase_failure_after = 1;
+  assert(!http_uninstall_artifact("selected", &manager) && state.pending.version == PendingLayout::Removing);
+  assert(state.erased.size() == 1 && state.registry.count == 2 && state.replacement.empty());
+  assert(!http_uninstall_artifact("peer", &manager) && !http_cancel_install(&manager));
+  state.erase_failure_after = -1;
+  state.journal_clear_error = true;
+  assert(!http_uninstall_artifact("selected", &manager) && state.pending.version == PendingLayout::Removing);
+  state.current = state.replacement;
+  state.journal_clear_error = false;
+  state.erased.clear();
+  state.cancelling = true; // A separate queued install can also be awaiting cancellation.
+  http_recover_committed_install(&manager);
+  assert(state.erased.empty() && !state.pending.app_id[0]);
+  assert(state.queued && app_registry_find(state.registry,"peer") && !app_registry_find(state.registry,"selected"));
   uninstall_owned_display_partition();
   for (auto fault : {Fault::None, Fault::ReceiptWrite, Fault::RequestClear, Fault::PhaseWrite})
     cancel_committed_install(fault);

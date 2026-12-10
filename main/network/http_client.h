@@ -44,7 +44,8 @@ bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalIn
 const char *http_install_error();
 bool http_uninstall_artifact(const char *app_id, AppManager *manager);
 bool http_cancel_install(AppManager *manager, bool *completed = nullptr);
-// Finish a previously committed local install before starting the network worker.
+void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task);
+// Resume local cleanup before starting the network worker.
 void http_recover_committed_install(AppManager *manager);
 // Called before the UI starts, only after the new factory has been verified.
 bool http_finish_core_update(AppManager *manager);

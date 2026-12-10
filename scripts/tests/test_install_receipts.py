@@ -22,7 +22,7 @@ class ReceiptTests(unittest.TestCase):
 inline std::vector<unsigned char> disk;
 inline std::string token="binding-one",last_body,last_auth;
 inline int calls=0,status=201,transport_result=0,read_error=0;inline bool connected=true,commit_ok=true,redirects=false;
-using esp_err_t=int;constexpr int ESP_OK=0,ESP_FAIL=-1,NVS_READWRITE=1,ESP_ERR_NVS_NOT_FOUND=2,ESP_ERR_NVS_INVALID_LENGTH=3;
+using esp_err_t=int;constexpr int ESP_OK=0,ESP_FAIL=-1,NVS_READWRITE=1,NVS_READWRITE_PURGE=2,ESP_ERR_NVS_NOT_FOUND=2,ESP_ERR_NVS_INVALID_LENGTH=3;
 using nvs_handle_t=int;
 constexpr int NVS_READONLY=0,ESP_ERR_NVS_NOT_ENOUGH_SPACE=4357;
 struct nvs_stats_t { size_t available_entries; };
