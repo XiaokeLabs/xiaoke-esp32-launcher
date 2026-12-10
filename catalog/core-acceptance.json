@@ -289,8 +289,8 @@
     {
       "id": "I-03",
       "title": "精确目标和授权",
-      "positive": "对当前绑定验证 ID、版本、摘要、板型、授权及容量。",
-      "negative": "无权、下架、同芯片异板、错误摘要时不写。",
+      "positive": "对当前绑定验证 ID、版本、摘要、板型、授权及容量。按用户选择共享固件请求的设置。",
+      "negative": "无权、下架、同芯片异板、错误摘要时不写。未获授权的设置不共享。",
       "boundary": "选中后版本、权限、包内容、剩余空间变化时重新验证。",
       "host_tests": [
         "test_app_contract",
@@ -304,7 +304,12 @@
       ],
       "scenes": [
         "Package checksum mismatch",
-        "Package verification failed"
+        "Package verification failed",
+        "Wi-Fi name sharing choice",
+        "Wi-Fi password sharing choice",
+        "Language sharing choice",
+        "Theme sharing choice",
+        "Settings sharing choice"
       ]
     },
     {
