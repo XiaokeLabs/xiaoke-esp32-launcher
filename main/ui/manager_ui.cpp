@@ -999,15 +999,16 @@ void ManagerUI::work() {
           ok = false;
           error = "";
         } else if (ok) {
+          bool app_committed = false;
           ok = http_install_artifact(
               reply_app_, manager_, restart,
               [](const char *stage, unsigned percent, void *ctx) {
                 static_cast<ManagerUI *>(ctx)->progress(stage, percent);
               },
-              this, &cancel_install_, task.replace, &task);
+              this, &cancel_install_, task.replace, &task, &app_committed);
           error = http_install_error();
 #if XIAOKE_CARD_ARTWORK
-          if (ok && !restart && icon.state != CardIcon::Unspecified) {
+          if (ok && app_committed && icon.state != CardIcon::Unspecified) {
             AppRegistry local;
             if (app_registry_load(&local)) {
               const auto *installed = app_registry_find(local, reply_app_.id);

@@ -177,9 +177,11 @@ inline unsigned lookup_failures=0;
 inline bool lookup_installed_catalog=false;
 #if XIAOKE_CARD_ARTWORK
 inline CardIcon lookup_icon;
+inline CardIcon install_icon;
+inline unsigned persisted_icon_count=0;
 inline unsigned lookup_icon_delay=0;
 inline void app_registry_icon(const InstalledAppRecord&,CardIcon& out){out={};}
-inline void app_registry_save_icon(const InstalledAppRecord&,const CardIcon&){}
+inline void app_registry_save_icon(const InstalledAppRecord&,const CardIcon&){++persisted_icon_count;}
 #endif
 inline void manifest_clear(ManifestIndex* value) {
  if(value){value->~ManifestIndex();::new (value) ManifestIndex{};}
@@ -200,8 +202,13 @@ inline bool http_check_ota(ManifestApp*){return false;}
 inline bool http_fetch_manifest(const char*url,ManifestIndex*){manifest_url=url;return false;}
 struct CardIcon;
 inline const ManifestApp *refresh_release = nullptr;
-inline bool http_refresh_artifact(ManifestApp *app,CardIcon * = nullptr,const InstallTask* = nullptr){
+inline bool http_refresh_artifact(ManifestApp *app,CardIcon *icon = nullptr,const InstallTask* = nullptr){
  if(refresh_release)*app=*refresh_release;
+#if XIAOKE_CARD_ARTWORK
+ if(icon)*icon=install_icon;
+#else
+ (void)icon;
+#endif
  return true;
 }
 inline const char*http_install_error(){return "Download failed";}
@@ -209,7 +216,10 @@ inline bool wifi_available=true;
 inline uint8_t http_wifi_share_notice(const ManifestNVS &rule){return wifi_available?wifi_share_fields(rule):0;}
 inline unsigned install_attempts = 0;
 inline uint8_t last_install_wifi_share = 0;
-inline bool http_install_artifact(const ManifestApp&,AppManager*,bool&,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task){
+inline bool install_commits=false,install_restarts=false;
+inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task,bool* committed){
+ restart=install_restarts;
+ if(committed)*committed=install_commits;
  ++install_attempts;last_install_wifi_share=task?task->settings_share:0;return install_ok;
 }
 inline bool http_cancel_install(AppManager*,bool* =nullptr){return true;}
@@ -490,6 +500,28 @@ int main(){
   wifi_available=true;
   board.connected=false;
  }
+#if XIAOKE_CARD_ARTWORK
+ {
+  auto &board=Board::GetInstance();board.connected=true;
+  install_ok=install_restarts=true;
+  install_icon.state=CardIcon::Missing;
+  for(bool committed:{false,true}) {
+   AppManager manager;
+   ManagerUI ui(&manager);ui.worker_mutex_=(void*)1;
+   ui.access_=terminal::Access::Registered;
+   ManifestApp release{};
+   strcpy(release.id,registry.apps[0].id);
+   strcpy(release.version,registry.apps[0].version);
+   install_commits=committed;
+   const auto before=persisted_icon_count;
+   ui.install(release);
+   try {ui.work();} catch(const Stop&) {}
+   assert(ui.reply_restart_&&persisted_icon_count==before+unsigned(committed));
+  }
+  install_ok=install_restarts=install_commits=false;
+  install_icon={};board.connected=false;
+ }
+#endif
  {
   auto &board=Board::GetInstance();board.connected=true;
   for(int scenario : {0,1,2,3}) {

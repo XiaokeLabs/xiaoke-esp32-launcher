@@ -1203,9 +1203,10 @@ void http_recover_committed_install(AppManager *manager) {
 bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &restart,
                            InstallProgress progress,
                            void *context, const std::atomic<bool> *cancel, bool replace,
-                           const InstallTask *task)
+                           const InstallTask *task, bool *app_committed)
 {
     restart = false;
+    if (app_committed) *app_committed = false;
     struct CancelScope { ~CancelScope() { install_cancel = nullptr; } } cancellation;
     install_cancel = cancel;
     install_error = kInstallDownloadFailed;
@@ -1247,8 +1248,10 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     if (staged && !core &&
         (task ? !task->belongs_to(pending.install_user, pending.install_device)
               : pending.install_user || pending.install_device)) return false;
-    if (staged && !core && recovery && app_install_committed(pending))
+    if (staged && !core && recovery && app_install_committed(pending)) {
+        if (app_committed) *app_committed = true;
         return complete_app_install(manager, pending, recovery, restart, progress, context);
+    }
 
     InstallPackageCache package(app, kPartitionTableOffset);
     package.encrypted = recovery && recovery->encrypted;
@@ -1448,6 +1451,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         ESP_LOGE(TAG, "installed image validation succeeded but registry could not be saved");
         return false;
     }
+    if (app_committed) *app_committed = true;
     return complete_app_install(manager, pending, factory, restart, progress, context);
 }
 

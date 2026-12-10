@@ -24,6 +24,7 @@ uint8_t http_wifi_share_notice(const ManifestNVS &rule);
 /*
  * 从一个 Launcher 合并镜像 URL 按 Range 安装 app 和 data。安装失败时不切换
  * OTA 指针；若动态分区表已经写入失败，界面提示使用 Web Serial full.bin。
+ * app_committed 表示本次固件已写入安装注册表，可与 restart 同时为真。
  */
 using InstallProgress = void (*)(const char *stage, unsigned percent,
                                  void *context);
@@ -35,7 +36,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                            InstallProgress progress = nullptr,
                            void *context = nullptr,
                            const std::atomic<bool> *cancel = nullptr,
-                           bool replace = false, const InstallTask *task = nullptr);
+                           bool replace = false, const InstallTask *task = nullptr,
+                           bool *app_committed = nullptr);
 using LocalInstallRead = bool (*)(uint32_t offset, uint8_t *data, size_t size, void *context);
 bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalInstallRead read,
                             InstallProgress progress, void *context, const CardIcon *icon = nullptr);
