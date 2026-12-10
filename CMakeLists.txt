@@ -50,7 +50,7 @@ endif()
 file(SHA256 "${XIAOKE_PARTITION_CSV}" XIAOKE_LAYOUT_ID)
 set(PARTITION_TABLE_CUSTOM_FILENAME "${XIAOKE_PARTITION_CSV}")
 if(NOT PROJECT_VER)
-    set(PROJECT_VER "1.3.40")
+    set(PROJECT_VER "1.3.41")
 endif()
 
 set(XIAOKE_OTA_IMAGE_IDENTITY "1" CACHE STRING "Launcher OTA image identity (1: transition, 2: launcher code)")
