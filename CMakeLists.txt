@@ -53,8 +53,15 @@ if(NOT PROJECT_VER)
     set(PROJECT_VER "1.3.40")
 endif()
 
-# Installed launchers use the ESP-IDF project name to verify updates.
-project(xiaoke_esp32_core)
+set(XIAOKE_OTA_IMAGE_IDENTITY "1" CACHE STRING "Launcher OTA image identity (1: transition, 2: launcher code)")
+if(XIAOKE_OTA_IMAGE_IDENTITY STREQUAL "1")
+    # The transition image must be accepted by the already-installed updater.
+    project(xiaoke_esp32_core)
+elseif(XIAOKE_OTA_IMAGE_IDENTITY STREQUAL "2")
+    project(xiaoke_esp32_launcher)
+else()
+    message(FATAL_ERROR "Invalid Launcher OTA image identity")
+endif()
 # Keep the existing factory reserve without discarding UI or language assets.
 if(CONFIG_ESPTOOLPY_FLASHSIZE_4MB OR CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TARGET_ESP32S31)
     get_target_property(xiaoke_link_options ${CMAKE_PROJECT_NAME}.elf LINK_OPTIONS)

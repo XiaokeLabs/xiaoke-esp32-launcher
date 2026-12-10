@@ -345,11 +345,16 @@ bool manifest_parse_ota(const char *json, size_t max_image_size, const char *boa
     const char *code = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "base_code"));
     const char *language = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "language"));
     const char *theme = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "theme"));
+    uint32_t identity = XIAOKE_OTA_LEGACY;
+    if (cJSON_GetObjectItemCaseSensitive(base, "ota_identity") &&
+        (!uint32_field(base, "ota_identity", &identity, true) ||
+         (identity != XIAOKE_OTA_LEGACY && identity != XIAOKE_OTA_LAUNCHER_CODE))) return false;
     if (!code || strcmp(code, profile->base_code) || !language || strcmp(language, profile->language) ||
         !theme || strcmp(theme, profile->theme) || !parse_app(base, board, out) ||
         strcmp(out->language, profile->language) || strcmp(out->theme, profile->theme) ||
         !release_version::parse(out->version).valid) return false;
     out->is_base = true;
+    out->ota_identity = identity;
     return manifest_validate_artifact(out, max_image_size, board, target, layout_id);
 }
 

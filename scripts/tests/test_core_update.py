@@ -121,11 +121,15 @@ void esp_restart();
             (folder / 'esp_image_format.h').write_text(r'''
 #pragma once
 #include "esp_partition.h"
+struct esp_image_header_t {uint8_t data[24];};
+struct esp_image_segment_header_t {uint8_t data[8];};
 struct esp_partition_pos_t {uint32_t offset,size;};
 struct esp_image_metadata_t {uint32_t image_len;};
 constexpr int ESP_IMAGE_VERIFY=0;
 int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*);
 ''')
+            (folder / 'sdkconfig.h').write_text('#define CONFIG_XIAOKE_BASE_CODE "test-launcher"\n'
+                                                '#define XIAOKE_OTA_IMAGE_IDENTITY 1\n')
             (folder / 'esp_flash.h').write_text('#pragma once\n#include <cstdint>\n#include <cstddef>\n'
                                                 'int esp_flash_read(void*,void*,uint32_t,size_t);\n')
             (folder / 'esp_flash_partitions.h').write_text('#pragma once\n#include "core_update_cleanup.hpp"\n'

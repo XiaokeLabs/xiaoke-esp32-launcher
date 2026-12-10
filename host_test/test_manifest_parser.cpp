@@ -252,7 +252,11 @@ int run_manifest_parser_tests() {
     auto check_ota = [&](const std::string &raw) {
         return manifest_parse_ota(raw.c_str(),16777216,board,target,layout,&profile,&candidate);
     };
-    EXPECT(&s, check_ota(update) && candidate.is_base && !strcmp(candidate.version, "2.5.3"));
+    EXPECT(&s, check_ota(update) && candidate.is_base && candidate.ota_identity == XIAOKE_OTA_LEGACY
+               && !strcmp(candidate.version, "2.5.3"));
+    const auto new_identity = replace(update, "\"id\":\"xiaoke-base\"", "\"id\":\"xiaoke-base\",\"ota_identity\":2");
+    EXPECT(&s, check_ota(new_identity) && candidate.ota_identity == XIAOKE_OTA_LAUNCHER_CODE);
+    EXPECT(&s, !check_ota(replace(new_identity, "\"ota_identity\":2", "\"ota_identity\":3")));
     const auto update_for_32m = replace(update, "\"id\":\"xiaoke-base\"",
                                         "\"id\":\"xiaoke-base\",\"min_flash_size\":33554432");
     EXPECT(&s, !check_ota(update_for_32m));

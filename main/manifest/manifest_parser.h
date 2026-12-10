@@ -15,6 +15,7 @@
 #define MANIFEST_MAX_LANGUAGES 16
 #define MANIFEST_MAX_THEMES 4
 #define MANIFEST_URL_LEN 512
+enum { XIAOKE_OTA_LEGACY = 1, XIAOKE_OTA_LAUNCHER_CODE = 2 };
 
 typedef struct {
     char type[8];
@@ -63,6 +64,8 @@ typedef struct ManifestApp {
     uint32_t app_image_size;
     uint32_t app_partition_size;
     char app_sha256[65];
+    // Reuse one byte of alignment padding in the persisted pending manifest.
+    uint8_t ota_identity;
     int install_partition_count;
     ManifestInstallPartition install_partitions[MANIFEST_MAX_INSTALL_PARTITIONS];
     ManifestNVS nvs;

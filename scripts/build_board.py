@@ -143,6 +143,8 @@ def main():
     parser.add_argument('--release-version', type=release_version,
                         help='Explicit image version; output is isolated from default release artifacts')
     parser.add_argument('--base-code', default='xiaoke-esp32-core', help='Hub base code shared by full and OTA images')
+    parser.add_argument('--ota-identity', choices=('transition', 'launcher-code'), default='transition',
+                        help='Build the legacy-compatible transition image or the launcher-code image')
     parser.add_argument('--hub-url', help='Trusted HTTPS Hub endpoint; isolated deployment output')
     parser.add_argument('--trust-ca', type=Path, help='Additional public test CA certificate, never a private key')
     parser.add_argument('--language', choices=tuple(LANGUAGE_SYMBOLS), default='en', help='Single compiled screen locale; also selects provisioning default')
@@ -188,6 +190,8 @@ def main():
         deployment = hashlib.sha256((args.hub_url+(ca_pem or '')+('lab' if args.lab_diagnostics else '')).encode()).hexdigest()[:12]
     if args.release_version:
         deployment = hashlib.sha256(((deployment or '')+'release:'+args.release_version).encode()).hexdigest()[:12]
+    if args.ota_identity == 'launcher-code':
+        deployment = hashlib.sha256(((deployment or '')+'ota-identity:2').encode()).hexdigest()[:12]
     # 上游清单用于小智 App；Base 只能从已经完成显示、输入和网络适配的
     # adapter catalog 选择；没有真实适配器就不能生成冒充可操作设备的镜像。
     catalog = json.loads((ROOT/'catalog/base-boards.json').read_text())
@@ -348,6 +352,7 @@ def main():
     command = [sys.executable, str(idf_path/'tools/idf.py'), '-B', str(output),
                f'-DIDF_TARGET={variant["target"]}', f'-DSDKCONFIG={output / "sdkconfig"}',
                f'-DPROJECT_VER={args.release_version or ""}',
+               f'-DXIAOKE_OTA_IMAGE_IDENTITY={2 if args.ota_identity == "launcher-code" else 1}',
                f'-DXIAOKE_UI_THEME={args.theme}',
                f'-DSDKCONFIG_DEFAULTS={ROOT / "sdkconfig.defaults"};{fragment}',
                f'-DXIAOKE_PARTITION_CSV={partitions}', f'-DXIAOKE_LAYOUT_ID={layout_id(csv)}',

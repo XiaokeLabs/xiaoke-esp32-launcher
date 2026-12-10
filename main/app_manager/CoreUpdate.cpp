@@ -6,10 +6,23 @@
 #include "esp_ota_ops.h"
 #include "nvs.h"
 #include "psa/crypto.h"
+#include "sdkconfig.h"
 #include <algorithm>
 #include <array>
 #include <cstring>
 #include <strings.h>
+
+struct LauncherImageIdentity {
+  char magic[8];
+  uint8_t version;
+  char code[65];
+};
+static constexpr char kIdentityMagic[] = "XKOTA001";
+#ifdef ESP_PLATFORM
+extern "C" __attribute__((section(".rodata_custom_desc"), used))
+const LauncherImageIdentity xiaoke_ota_image_identity = {
+    {'X', 'K', 'O', 'T', 'A', '0', '0', '1'}, XIAOKE_OTA_IMAGE_IDENTITY, CONFIG_XIAOKE_BASE_CODE};
+#endif
 
 namespace {
 constexpr char kNamespace[] = "xiaoke_core";
@@ -21,7 +34,8 @@ bool text(const char *s, size_t size) {
 }
 
 bool valid(const CoreUpdateRecord &r) {
-  if (r.version != 1 || !text(r.label, sizeof(r.label)) ||
+  if ((r.version != XIAOKE_OTA_LEGACY && r.version != XIAOKE_OTA_LAUNCHER_CODE) ||
+      !text(r.label, sizeof(r.label)) ||
       !text(r.release, sizeof(r.release)) ||
       !text(r.sha256, sizeof(r.sha256)) || strlen(r.sha256) != 64 ||
       !strcmp(r.label, "factory") || !r.image_size ||
@@ -72,12 +86,21 @@ bool image(const esp_partition_t *partition, const CoreUpdateRecord &record) {
   esp_image_metadata_t metadata{};
   if (!partition || record.image_size > partition->size ||
       esp_ota_get_partition_description(partition, &description) != ESP_OK ||
-      !text(description.project_name, sizeof(description.project_name)) ||
       !text(description.version, sizeof(description.version)) ||
-      strcmp(description.project_name,
-             esp_app_get_description()->project_name) ||
       strcmp(description.version, record.release))
     return false;
+  if (record.version == XIAOKE_OTA_LEGACY) {
+    if (!text(description.project_name, sizeof(description.project_name)) ||
+        strcmp(description.project_name, esp_app_get_description()->project_name)) return false;
+  } else {
+    constexpr size_t offset = sizeof(esp_image_header_t) + sizeof(esp_image_segment_header_t) + sizeof(esp_app_desc_t);
+    LauncherImageIdentity identity{};
+    if (record.image_size < offset + sizeof(identity) ||
+        esp_partition_read(partition, offset, &identity, sizeof(identity)) != ESP_OK ||
+        memcmp(identity.magic, kIdentityMagic, sizeof(identity.magic)) ||
+        identity.version != XIAOKE_OTA_LAUNCHER_CODE ||
+        !text(identity.code, sizeof(identity.code)) || strcmp(identity.code, CONFIG_XIAOKE_BASE_CODE)) return false;
+  }
   const esp_partition_pos_t position{partition->address, partition->size};
   char actual[65] = {};
   return esp_image_verify(ESP_IMAGE_VERIFY, &position, &metadata) == ESP_OK &&
@@ -113,6 +136,8 @@ bool core_update_prepare(const ManifestApp &manifest,
       !staging)
     return false;
   CoreUpdateRecord record;
+  record.version = manifest.ota_identity ? manifest.ota_identity : XIAOKE_OTA_LEGACY;
+  if (record.version == XIAOKE_OTA_LEGACY && XIAOKE_OTA_IMAGE_IDENTITY != XIAOKE_OTA_LEGACY) return false;
   record.address = staging->address;
   record.partition_size = staging->size;
   record.image_size = manifest.app_image_size;

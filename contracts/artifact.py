@@ -8,6 +8,17 @@ TYPES = {'app': 0, 'data': 1}
 SUBTYPES = {'factory': 0, 'ota_0': 0x10, 'ota': 0, 'phy': 1, 'nvs': 2, 'spiffs': 0x82}
 
 
+def launcher_image_identity(data, base_code):
+    offset = 24 + 8 + 256  # Image header, first segment header, ESP-IDF app descriptor.
+    if len(data) < offset + 74:
+        raise ValueError('Launcher image is missing its upgrade identity')
+    marker, identity, code = struct.unpack_from('<8sB65s', data, offset)
+    if (marker != b'XKOTA001' or identity not in (1, 2)
+            or b'\0' not in code or code.split(b'\0', 1)[0] != base_code.encode()):
+        raise ValueError('Launcher image identity differs from the selected launcher code')
+    return identity
+
+
 def validate_image(data, target, capacity, *, project_name=None):
     if len(data) < 288 or data[0] != 0xe9 or struct.unpack_from('<H', data, 12)[0] != CHIPS[target]:
         raise ValueError('Expected a raw application binary for the selected chip')
