@@ -8,7 +8,7 @@ TYPES = {'app': 0, 'data': 1}
 SUBTYPES = {'factory': 0, 'ota_0': 0x10, 'ota': 0, 'phy': 1, 'nvs': 2, 'spiffs': 0x82}
 
 
-def validate_image(data, target, capacity):
+def validate_image(data, target, capacity, *, project_name=None):
     if len(data) < 288 or data[0] != 0xe9 or struct.unpack_from('<H', data, 12)[0] != CHIPS[target]:
         raise ValueError('Expected a raw application binary for the selected chip')
     if len(data) > capacity:
@@ -16,6 +16,8 @@ def validate_image(data, target, capacity):
     if struct.unpack_from('<I', data, 32)[0] != 0xabcd5432:
         raise ValueError('Missing ESP-IDF app descriptor; merged flash images are forbidden')
     version = data[48:80].split(b'\0', 1)[0].decode('ascii')
+    if project_name is not None and data[80:112].split(b'\0', 1)[0] != project_name.encode('ascii'):
+        raise ValueError('Application project name differs from the installed update family')
     idf = data[144:176].split(b'\0', 1)[0].decode('ascii')
     if not version or not re.fullmatch(r'v6\.1(?:\.\d+)?(?:[-+].*)?', idf):
         raise ValueError(f'Invalid version or SDK outside IDF 6.1.x: {idf}')

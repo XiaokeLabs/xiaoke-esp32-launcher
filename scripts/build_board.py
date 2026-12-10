@@ -395,7 +395,7 @@ def main():
         names=['base-build.json','sdkconfig','board.defaults','hardware-profile.sha256','partitions.csv']
         if not args.configure_only:
             names += ['project_description.json','compile_commands.json','flasher_args.json',
-                      'xiaoke_esp32_launcher.bin','xiaoke_esp32_launcher.elf','xiaoke_esp32_launcher.map',
+                      description['app_bin'], description['app_elf'], description['project_name']+'.map',
                       'bootloader/bootloader.bin','partition_table/partition-table.bin']
         for filename in names:
             source=output/filename

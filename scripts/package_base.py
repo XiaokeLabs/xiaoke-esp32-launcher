@@ -18,6 +18,8 @@ from artifact import validate_image, validate_partition_table
 from layout import partition_csv, base_update_source_csv, layout_id, capacities
 from public_board_matrix import upstream_identities
 
+LAUNCHER_PROJECT_NAME = 'xiaoke_esp32_core'
+
 
 def package(build, variant, target, flash_mb, factory_size=None, app_size_alignment=0x10000, language='en', deployment=None, hub_url=None, *, theme='light', output_dir=None, core_kind='both'):
     if core_kind not in ('factory', 'ota', 'both'):
@@ -32,7 +34,8 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
     data = raw.read_bytes()
     subprocess.run([sys.executable, str(ROOT / 'scripts/generate_ascii_font.py'), '--check'], check=True)
     verify_embedded(data, ROOT)
-    version, idf = validate_image(data, target, capacities(flash_mb, factory_size)['factory'])
+    version, idf = validate_image(data, target, capacities(flash_mb, factory_size)['factory'],
+                                  project_name=LAUNCHER_PROJECT_NAME)
     if int(flash['app']['offset'], 0) != 0x20000:
         raise ValueError('Base factory flash offset differs from the install protocol')
 

@@ -93,8 +93,9 @@ def main():
    launched=time.time()
    code=subprocess.run(command,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT).returncode
    actual_directory=directory if worker is None else ROOT/'.cache/base-workers'/str(worker)/'build'
-   raw=actual_directory/'xiaoke_esp32_launcher.bin'
-   if code and args.provision_factory_tiers and v['flash_mb']>4 and raw.is_file() and raw.stat().st_mtime>=launched:
+   description=actual_directory/'project_description.json'
+   raw = actual_directory / json.loads(description.read_text())['app_bin'] if description.is_file() else None
+   if code and args.provision_factory_tiers and v['flash_mb']>4 and raw and raw.is_file() and raw.stat().st_mtime>=launched:
     from layout import recommended_factory_size
     from artifact import validate_image
     from app_contract import check_image_digest
