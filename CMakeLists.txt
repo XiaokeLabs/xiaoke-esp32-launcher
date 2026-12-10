@@ -50,10 +50,11 @@ endif()
 file(SHA256 "${XIAOKE_PARTITION_CSV}" XIAOKE_LAYOUT_ID)
 set(PARTITION_TABLE_CUSTOM_FILENAME "${XIAOKE_PARTITION_CSV}")
 if(NOT PROJECT_VER)
-    set(PROJECT_VER "1.3.39")
+    set(PROJECT_VER "1.3.40")
 endif()
 
-project(xiaoke_esp32_launcher)
+# Installed launchers use the ESP-IDF project name to verify updates.
+project(xiaoke_esp32_core)
 # Keep the existing factory reserve without discarding UI or language assets.
 if(CONFIG_ESPTOOLPY_FLASHSIZE_4MB OR CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TARGET_ESP32S31)
     get_target_property(xiaoke_link_options ${CMAKE_PROJECT_NAME}.elf LINK_OPTIONS)
