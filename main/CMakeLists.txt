@@ -405,6 +405,7 @@ if(NOT CMAKE_BUILD_EARLY_EXPANSION)
     set_source_files_properties("network/lan_install.cpp" "network/http_client.cpp" "ui/manager_ui.cpp"
         PROPERTIES COMPILE_OPTIONS "-Oz")
     target_link_options(${COMPONENT_LIB} INTERFACE "-Wl,--undefined=xiaoke_ui_license_notices")
+    target_link_options(${COMPONENT_LIB} INTERFACE "-Wl,--undefined=xiaoke_ota_image_identity")
 endif()
 
 # Propagate menuconfig OTA URL into C++ if present
@@ -414,6 +415,7 @@ endif()
 
 target_compile_definitions(${COMPONENT_LIB} PRIVATE
     XIAOKE_BOARD_NAME="${XIAOKE_BOARD_NAME}"
+    XIAOKE_OTA_IMAGE_IDENTITY=${XIAOKE_OTA_IMAGE_IDENTITY}
     XIAOKE_LAYOUT_ID="${XIAOKE_LAYOUT_ID}"
     XIAOKE_SINGLE_LANGUAGE=1
     XIAOKE_LANGUAGE_FONT_SELECTED=1

@@ -14,11 +14,11 @@ sys.path.insert(0, str(ROOT / 'contracts'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 from board_usage import usage
 from package_ui_licenses import verify_embedded, package_sidecars
-from artifact import validate_image, validate_partition_table
+from artifact import launcher_image_identity, validate_image, validate_partition_table
 from layout import partition_csv, base_update_source_csv, layout_id, capacities
 from public_board_matrix import upstream_identities
 
-LAUNCHER_PROJECT_NAME = 'xiaoke_esp32_core'
+TRANSITION_PROJECT_NAME = 'xiaoke_esp32_core'
 
 
 def package(build, variant, target, flash_mb, factory_size=None, app_size_alignment=0x10000, language='en', deployment=None, hub_url=None, *, theme='light', output_dir=None, core_kind='both'):
@@ -34,8 +34,14 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
     data = raw.read_bytes()
     subprocess.run([sys.executable, str(ROOT / 'scripts/generate_ascii_font.py'), '--check'], check=True)
     verify_embedded(data, ROOT)
+    config = (build / 'sdkconfig').read_text()
+    identity_setting = re.search(r'^CONFIG_XIAOKE_BASE_CODE=(.+)$', config, re.MULTILINE)
+    if not identity_setting:
+        raise ValueError('Build is missing the Hub base code')
+    base_code = json.loads(identity_setting.group(1))
+    ota_identity = launcher_image_identity(data, base_code)
     version, idf = validate_image(data, target, capacities(flash_mb, factory_size)['factory'],
-                                  project_name=LAUNCHER_PROJECT_NAME)
+                                 project_name=TRANSITION_PROJECT_NAME if ota_identity == 1 else None)
     if int(flash['app']['offset'], 0) != 0x20000:
         raise ValueError('Base factory flash offset differs from the install protocol')
 
@@ -54,11 +60,6 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
         if theme == 'dark': output = output / 'themes' / theme
         if deployment: output = output / 'deployments' / deployment
     output.mkdir(parents=True, exist_ok=True)
-    config = (build / 'sdkconfig').read_text()
-    identity_setting = re.search(r'^CONFIG_XIAOKE_BASE_CODE=(.+)$', config, re.MULTILINE)
-    if not identity_setting:
-        raise ValueError('Build is missing the Hub base code')
-    base_code = json.loads(identity_setting.group(1))
     factory = output / 'factory'
     identity = upstream_identities(ROOT).get(variant)
     board_metadata = ({'board_name': variant, 'board_type': identity['type'],
@@ -103,6 +104,7 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
             '/themes/dark' if theme == 'dark' else '')
         manifest = {
             **board_metadata, 'base_code':base_code,
+            'ota_identity': ota_identity,
             'schema_version': 2, 'language': language, 'languages': [language], 'theme': theme, 'themes': [theme], 'usage': usage(variant),
             'id': 'xiaoke-base', 'name': launcher_name, 'version': version,
             'supported_boards': [variant], 'target': target, 'layout_id': layout_id(source_csv),
@@ -149,6 +151,7 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
             raise ValueError('Recovery full.bin must cover the complete Flash')
         recovery = {
             **board_metadata, 'base_code':base_code,
+            'ota_identity': ota_identity,
             'schema_version': 2, 'language': language, 'languages': [language], 'theme': theme, 'themes': [theme], 'usage': usage(variant), 'id': 'xiaoke-recovery', 'name': f'{launcher_name} recovery',
             'version': version, 'supported_boards': [variant], 'target': target,
             'layout_id': layout_id(csv), 'size': len(full_data),

@@ -1002,6 +1002,7 @@ static bool fetch_manifest(const char *url, ManifestIndex *out, const char *body
     if (ota) {
         const ManifestCoreProfile profile{http_base_code(), i18n_current_lang(), http_ui_theme()};
         if (!manifest_parse_ota(json.get(), flash_size, board, CONFIG_IDF_TARGET, XIAOKE_LAYOUT_ID, &profile, ota)) return false;
+        if (ota->is_base && ota->ota_identity == XIAOKE_OTA_LEGACY && XIAOKE_OTA_IMAGE_IDENTITY != XIAOKE_OTA_LEGACY) return false;
     } else if (!manifest_parse(json.get(), flash_size, board, CONFIG_IDF_TARGET, XIAOKE_LAYOUT_ID, out)) {
         return false;
     }
@@ -1066,7 +1067,8 @@ bool http_check_ota(ManifestApp *ota, const InstallTask *task)
 {
     using query_value::encode;
     const std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
-        "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme());
+        "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme()) +
+        "&ota_identity=" + (XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY ? "1%2C2" : "2");
     return fetch_manifest(url.c_str(), nullptr, nullptr, task, ota);
 }
 

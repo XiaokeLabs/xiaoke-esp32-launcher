@@ -27,6 +27,9 @@ struct PendingInstall {
     ManifestApp app;
     InstallTask task;
 };
+static_assert(offsetof(ManifestApp, install_partition_count) ==
+              (offsetof(ManifestApp, app_sha256) + sizeof(ManifestApp::app_sha256) + alignof(int) - 1) / alignof(int) * alignof(int),
+              "Pending install layout must stay compatible with stored manifests");
 }
 
 AppManager::AppManager() { (void)psa_crypto_init(); }

@@ -126,6 +126,28 @@ void reset(){
 }
 int main(){
     assert(psa_crypto_init()==PSA_SUCCESS);
+    reset();
+    constexpr size_t identity_offset=sizeof(esp_image_header_t)+sizeof(esp_image_segment_header_t)+sizeof(esp_app_desc_t);
+    auto staged=current;
+    std::strcpy(staged.project_name,"renamed-launcher");
+    std::memcpy(good.data(),&staged,sizeof(staged));
+    auto set_identity=[&](const char* code) {
+        std::memcpy(good.data()+identity_offset,"XKOTA001",8);
+        good[identity_offset+8]=XIAOKE_OTA_LAUNCHER_CODE;
+        std::strcpy(reinterpret_cast<char*>(good.data()+identity_offset+9),code);
+        std::copy(good.begin(),good.end(),flash[stage.address].begin());
+        auto update=manifest();update.ota_identity=XIAOKE_OTA_LAUNCHER_CODE;return update;
+    };
+    auto other_code=set_identity("another-launcher");
+    assert(!core_update_prepare(other_code,&stage)&&!core_update_active());
+    auto new_identity=set_identity("test-launcher");
+    assert(core_update_prepare(new_identity,&stage)&&core_update_active());
+    assert(core_update_resume(nullptr)==CoreUpdateAction::Restart&&boot==&stage);
+    current=staged;running=boot;
+    assert(core_update_resume(nullptr)==CoreUpdateAction::Restart&&boot==&factory);
+    running=boot;CoreUpdateRecord migrated;
+    assert(core_update_resume(&migrated)==CoreUpdateAction::Reclaim&&migrated.version==XIAOKE_OTA_LAUNCHER_CODE);
+    std::strcpy(current.project_name,"xiaoke-base");
     reset();assert(core_update_resume(nullptr)==CoreUpdateAction::None);assert(!core_update_active());
     crypto_init_fail=true;assert(core_update_resume(nullptr)==CoreUpdateAction::None);crypto_init_fail=false;
     auto m=manifest();assert(core_update_prepare(m,&stage));assert(core_update_active());

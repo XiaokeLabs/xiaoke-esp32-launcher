@@ -38,6 +38,7 @@ class DownloadRequestTests(unittest.TestCase):
 #define MARKET_DEVICE_INDEX_URL PLATFORM_BASE_URL "/api/v1/device/index.json"
 #define CONFIG_IDF_TARGET "esp32s3"
 #define XIAOKE_LAYOUT_ID "test"
+#define XIAOKE_OTA_IMAGE_IDENTITY 1
 constexpr int ESP_OK=0, HTTP_METHOD_GET=0, HTTP_METHOD_POST=1, HTTP_EVENT_ON_HEADER=1;
 using esp_err_t=int;
 using InstallProgress=void(*)(const char*,unsigned,void*);
