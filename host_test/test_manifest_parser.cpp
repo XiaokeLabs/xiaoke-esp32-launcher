@@ -137,7 +137,10 @@ int run_manifest_parser_tests() {
     EXPECT(&s, parse_lan_icon(icon_field(encoded_icon)));
     EXPECT(&s, local_icon.state == CardIcon::Available && local_icon.side == 16 && local_icon.pixel(0, 0) == 0);
     EXPECT_STREQ(&s, local_app.bin_url, kLANInstallSource);
-    EXPECT(&s, !parse_lan_icon(icon_field("broken")));
+    EXPECT(&s, parse_lan_icon(icon_field("broken")));
+    EXPECT(&s, local_icon.state == CardIcon::Unspecified);
+    EXPECT(&s, !manifest_parse_local_app(icon_field("broken").c_str(), 16777216, board, target, layout,
+                                         &local_app, local_icon, 48, true));
     EXPECT(&s, local_icon.state == CardIcon::Unspecified);
     EXPECT(&s, parse_lan_icon(icon_field("")));
     EXPECT(&s, local_icon.state == CardIcon::Missing);

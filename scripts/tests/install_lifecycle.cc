@@ -49,7 +49,8 @@ struct State {
 State state;
 LocalInstallRead local_install_read = nullptr;
 void *local_install_context = nullptr;
-bool fail_display_write = false;
+bool fail_display_write = false, no_display_space = false;
+CardIcon staged_display;
 CardIcon persisted_display;
 std::string persisted_version;
 const std::atomic<bool> *install_cancel = nullptr;
@@ -193,7 +194,7 @@ struct DynamicPlan {
     uint16_t preserved_nvs = 0;
     std::vector<esp_partition_info_t> entries;
     std::vector<esp_partition_info_t> previous_entries;
-    esp_partition_info_t app{};
+    esp_partition_info_t app{}, display{};
     std::vector<std::string> data_labels;
     char previous_label[16] = {};
     std::vector<std::string> previous_data_labels;
@@ -204,12 +205,17 @@ struct DynamicPlan {
 bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool keep_previous = false,
                          uint32_t display_bytes = 0) {
     if (fails(Fault::Allocate) || (keep_previous && state.requires_replacement)) return false;
+    if (display_bytes && no_display_space && keep_previous) {
+        install_error = "Not enough space. Remove app";
+        return false;
+    }
     state.display_planned |= display_bytes != 0;
     plan->previous_entries.resize(1);
     std::strcpy(reinterpret_cast<char *>(plan->previous_entries[0].label), "previous");
     plan->app.subtype = candidate.subtype;
     plan->app.pos = {candidate.address, candidate.size};
     std::strcpy(reinterpret_cast<char *>(plan->app.label), candidate.label);
+    if (display_bytes) plan->display = plan->app;
     plan->entries.push_back(plan->app);
     if (app.install_partition_count) {
         plan->data_labels.emplace_back(resource.label);
@@ -381,12 +387,23 @@ namespace local_display {
 uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
     return icon || app.description[0] || app.publisher[0] ? 8192 : 0;
 }
+bool stage_icon(const esp_partition_t *storage, const ManifestApp &app, const uint8_t *nonce,
+                const CardIcon &icon) {
+    assert(state.table_committed && !state.registered && state.display_planned);
+    assert(storage->address == candidate.address && storage->size == candidate.size);
+    assert(!strcmp(storage->label, candidate.label) && !strcmp(app.id, state.pending.app_id));
+    assert(!memcmp(nonce, state.pending.receipt_nonce, 16));
+    if (fail_display_write) return false;
+    staged_display = icon;
+    return true;
+}
 bool save(const esp_partition_t *partition, const ManifestApp &app, const uint8_t *nonce,
           const CardIcon *icon, bool repair) {
     assert(partition == &candidate && state.app_verified && !state.registered && !repair);
     assert(!memcmp(nonce, state.pending.receipt_nonce, 16));
     if (fail_display_write) return false;
-    persisted_display = icon ? *icon : CardIcon{};
+    if (no_display_space) return false;
+    persisted_display = icon && icon->state == CardIcon::Available ? *icon : staged_display;
     persisted_version = app.version;
     state.display_saved = true;
     return true;
@@ -429,6 +446,8 @@ ManifestApp release(bool has_resource) {
 
 void reset() {
     state.fault = Fault::None;
+    staged_display = {};
+    fail_display_write = no_display_space = false;
     state.requires_replacement = false;
     state.table_committed = state.queued = state.registered = false;
     state.app_verified = state.resource_verified = false;
@@ -697,11 +716,38 @@ int main() {
             assert(!attempt(!upload) && !state.registered && persisted_version == previous);
             assert(state.pending.install_user == pending.install_user &&
                    !memcmp(state.pending.receipt_nonce, pending.receipt_nonce, sizeof(pending.receipt_nonce)));
-            fail_display_write = true;
-            assert(!attempt(upload) && !state.registered && persisted_version == previous);
-            fail_display_write = false;
+            assert(staged_display.data && staged_display.data[0] == step + 1);
+            icon = {}; // Restart lost RAM and the second lookup omitted the bitmap.
             assert(attempt(upload) && state.registered && persisted_version == app.version);
             assert(persisted_display.state == CardIcon::Available && persisted_display.data[0] == step + 1);
+        }
+    }
+    // Either failure to reserve display space or a failed write in either
+    // phase must not require replacement, suppress a receipt or strand a job.
+    for (bool upload : {false, true}) {
+        for (unsigned fault = 1; fault <= 7; ++fault) {
+            reset();
+            AppManager manager;
+            auto app = release(true);
+            strcpy(app.description, "summary");
+            CardIcon icon;
+            icon.state = CardIcon::Available;
+            icon.side = 48;
+            icon.data.reset(new uint8_t[CardIcon::bytes(48)]{});
+            no_display_space = fault & 1;
+            auto run = [&] {
+                if (!upload) return install(manager, app, &icon);
+                state.queued = true;
+                return local_install_artifact(app, &manager,
+                    [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, &icon);
+            };
+            fail_display_write = fault & 2;
+            assert(run() && state.table_committed && !state.registered);
+            assert(state.display_planned == !no_display_space);
+            assert(bool(staged_display.data) == (!no_display_space && !fail_display_write));
+            fail_display_write = fault & 4;
+            assert(run() && state.registered && state.app_verified && state.resource_verified);
+            assert(!state.queued && !state.pending.app_id[0] && state.receipts == unsigned(!upload));
         }
     }
     check_unchanged_layout_is_marked_before_write();

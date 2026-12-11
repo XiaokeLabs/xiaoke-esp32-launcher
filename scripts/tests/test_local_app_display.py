@@ -48,7 +48,7 @@ esp_partition_t part{0x220000,0x10000,0,16};
 uint32_t image_length = 30000;
 unsigned width;
 std::vector<uint8_t> flash(part.size);
-int writes = 0, fail_write = -1;
+int writes = 0, fail_write = -1, fail_read_offset = -1;
 unsigned device_card_icon_side() {return width;}
 esp_partition_t companion{0x320000,0,ESP_PARTITION_TYPE_DATA,0x40};
 std::vector<uint8_t> companion_flash;
@@ -63,6 +63,7 @@ std::vector<uint8_t> &storage(const esp_partition_t *p) {
 }
 int esp_partition_read(const esp_partition_t* p,uint32_t offset,void*dest,size_t n) {
     auto &data=storage(p);
+    if (int(offset) == fail_read_offset) {fail_read_offset = -1; return 1;}
     assert(offset+n<=data.size());memcpy(dest,data.data()+offset,n);return 0;
 }
 int esp_partition_read_raw(const esp_partition_t* p,uint32_t offset,void*dest,size_t n) {
@@ -102,6 +103,45 @@ int main() {
         memset(icon.data.get(),73,bytes);
         const auto space=local_display::required_space(app,&icon);
         assert(space>=2*4096 && space<=4*4096);
+        // Use the real storage implementation across both kinds of display
+        // area and all native sizes. No catalog or secondary NVS is involved.
+        for (bool separate : {false,true}) {
+            companion.size = separate ? space : 0;
+            companion_flash.assign(companion.size,255);
+            app.app_image_size = separate ? part.size : image_length;
+            const auto *area = separate ? &companion : &part;
+            CardIcon cached, omitted, missing;
+            missing.state = CardIcon::Missing;
+            assert(local_display::stage_icon(area,app,record.install_id,icon));
+            const int staged_writes = writes;
+            assert(local_display::save(&part,app,record.install_id,&omitted,false));
+            assert(local_display::save(&part,app,record.install_id,&missing,false));
+            assert(writes == staged_writes);
+            // Losing a single flash read must not hide the available staged copy
+            // behind a metadata-only record with the same sequence number.
+            fail_read_offset = int(area->size - space/2);
+            assert(local_display::save(&part,app,record.install_id,&omitted,false));
+            assert(fail_read_offset == -1);
+            assert(local_display::icon(record,cached) && cached.side == width &&
+                   !memcmp(cached.data.get(),icon.data.get(),bytes));
+            record.install_id[0]++;
+            assert(!local_display::icon(record,cached));
+            record.install_id[0]--;
+            assert(std::all_of(flash.begin(),flash.begin()+image_length,[](uint8_t v){return v==123;}));
+            if (separate) assert(!local_display::stage_icon(&part,app,record.install_id,icon));
+            auto &area_bytes = storage(area);
+            std::fill(area_bytes.end()-space,area_bytes.end(),255);
+            fail_write=writes+2;
+            assert(!local_display::stage_icon(area,app,record.install_id,icon));
+            assert(std::all_of(area_bytes.end()-space,area_bytes.end(),[](uint8_t v){return v==255;}));
+            assert(!local_display::icon(record,cached));
+            fail_write=-1;
+            assert(local_display::save(&part,app,record.install_id,&icon,false));
+            assert(local_display::icon(record,cached) && !memcmp(cached.data.get(),icon.data.get(),bytes));
+            std::fill(area_bytes.end()-space,area_bytes.end(),255);
+        }
+        app.app_image_size = image_length;
+        companion.size = 0;
         // Older installs can have non-erased alignment padding in both banks.
         std::fill(flash.end()-space,flash.end(),0x5a);
         const auto legacy=flash;

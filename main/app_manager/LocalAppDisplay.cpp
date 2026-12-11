@@ -74,7 +74,8 @@ bool newest(const esp_partition_t *p, const char *id, const char *version, const
     Record other;
     bool found = read_record(p, p->size - 2 * bank, id, version, nonce, out);
     if (read_record(p, p->size - bank, id, version, nonce, other) &&
-        (!found || other.h.sequence > out.h.sequence)) {
+        (!found || other.h.sequence > out.h.sequence ||
+         (other.h.sequence == out.h.sequence && other.pixels && !out.pixels))) {
         out = std::move(other);
         found = true;
     }
@@ -87,26 +88,18 @@ uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
            ? 2 * bank_bytes() : 0;
 }
 
-static bool save_record(const esp_partition_t *p, const char *id, const char *version,
-                        const char *description, const char *publisher, uint32_t image_size,
-                        const uint8_t *nonce, const CardIcon *icon, bool repair) {
-    const uint32_t space = (description[0] || publisher[0] ||
-                            (icon && icon->state != CardIcon::Unspecified)) ? 2 * bank_bytes() : 0;
-    if (!space) return !repair;
-    if (!nonce || std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; })) return false;
-    if (!p || p->type != ESP_PARTITION_TYPE_APP || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
-        p->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
-        (!image_size && !repair) || image_size > p->size) return false;
-    esp_image_metadata_t image{};
-    const esp_partition_pos_t position{p->address, p->size};
-    if (esp_image_verify(ESP_IMAGE_VERIFY_SILENT, &position, &image) != ESP_OK ||
-        !image.image_len || (image_size && image.image_len > image_size)) return false;
-    if (!image_size) image_size = image.image_len;
-    const auto *storage = display_storage(p);
-    if (storage->size < space || (storage == p && image_size > p->size - space)) return false;
-    p = storage;
+enum class RecordWrite { Stage, Install, Repair };
+
+static bool store_record(const esp_partition_t *p, const char *id, const char *version,
+                         const char *description, const char *publisher, const uint8_t *nonce,
+                         const CardIcon *icon, RecordWrite mode) {
+    const uint32_t space = 2 * bank_bytes();
     Record old;
     bool found = newest(p, id, version, nonce, old);
+    // A later lookup may omit artwork or report it missing. Keep the
+    // verified pixels already supplied for this exact installation.
+    if (found && mode == RecordWrite::Install && old.h.icon_state == CardIcon::Available &&
+        icon && icon->state != CardIcon::Available) icon = nullptr;
     Header h{};
     h.tag = magic;
     h.sequence = found ? old.h.sequence : 1;
@@ -131,8 +124,11 @@ static bool save_record(const esp_partition_t *p, const char *id, const char *ve
     if (found && !++h.sequence) return false;
     h.header_crc = checksum(h);
     const uint32_t bank = space / 2;
-    uint32_t offset = found && old.offset == p->size - space ? p->size - bank : p->size - space;
-    if (repair) {
+    // Put a provisional copy in the second bank. A failed read on resume
+    // must not cause a metadata-only write to overwrite that copy.
+    const bool second = found ? old.offset == p->size - space : mode == RecordWrite::Stage;
+    uint32_t offset = second ? p->size - bank : p->size - space;
+    if (mode == RecordWrite::Repair) {
         // A legacy image may own extra data beyond its verified executable.
         // Reuse only erased sectors or our own previous (possibly interrupted) record.
         const auto available = [&](uint32_t at) {
@@ -167,11 +163,51 @@ static bool save_record(const esp_partition_t *p, const char *id, const char *ve
     }
     alignas(16) uint8_t header[header_bytes]{};
     memcpy(header, &h, sizeof(h));
-    if (esp_partition_erase_range(p, offset, bank) != ESP_OK ||
-        esp_partition_write(p, offset, header, sizeof(header)) != ESP_OK ||
-        (bytes && esp_partition_write(p, offset + header_bytes, pixels, bytes) != ESP_OK)) return false;
+    if (esp_partition_erase_range(p, offset, bank) != ESP_OK) return false;
+    if (esp_partition_write(p, offset, header, sizeof(header)) != ESP_OK ||
+        (bytes && esp_partition_write(p, offset + header_bytes, pixels, bytes) != ESP_OK)) {
+        // Only this bank was selected for writing. Keep the other copy intact.
+        (void)esp_partition_erase_range(p, offset, bank);
+        return false;
+    }
     Record check;
     return read_record(p, offset, id, version, nonce, check) && check.h.sequence == h.sequence;
+}
+
+bool stage_icon(const esp_partition_t *storage, const ManifestApp &app,
+                const uint8_t *nonce, const CardIcon &icon) {
+    const uint32_t space = 2 * bank_bytes();
+    if (!storage || storage->size < space || !nonce || app.is_base || !app.app_image_size ||
+        std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; }) ||
+        icon.state != CardIcon::Available || !icon.data || !icon.side || icon.side != side()) return false;
+    if (storage->type == ESP_PARTITION_TYPE_APP) {
+        if (storage->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
+            storage->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
+            app.app_image_size > storage->size - space) return false;
+    } else if (storage->type != ESP_PARTITION_TYPE_DATA || storage->subtype != app_display_partition::subtype ||
+               storage->size != space) return false;
+    return store_record(storage, app.id, app.version, app.description, app.publisher, nonce, &icon, RecordWrite::Stage);
+}
+
+static bool save_record(const esp_partition_t *p, const char *id, const char *version,
+                        const char *description, const char *publisher, uint32_t image_size,
+                        const uint8_t *nonce, const CardIcon *icon, bool repair) {
+    const uint32_t space = (description[0] || publisher[0] ||
+                            (icon && icon->state != CardIcon::Unspecified)) ? 2 * bank_bytes() : 0;
+    if (!space) return !repair;
+    if (!nonce || std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; })) return false;
+    if (!p || p->type != ESP_PARTITION_TYPE_APP || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
+        p->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
+        (!image_size && !repair) || image_size > p->size) return false;
+    esp_image_metadata_t image{};
+    const esp_partition_pos_t position{p->address, p->size};
+    if (esp_image_verify(ESP_IMAGE_VERIFY_SILENT, &position, &image) != ESP_OK ||
+        !image.image_len || (image_size && image.image_len > image_size)) return false;
+    if (!image_size) image_size = image.image_len;
+    const auto *storage = display_storage(p);
+    if (storage->size < space || (storage == p && image_size > p->size - space)) return false;
+    return store_record(storage, id, version, description, publisher, nonce, icon,
+                        repair ? RecordWrite::Repair : RecordWrite::Install);
 }
 
 bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,

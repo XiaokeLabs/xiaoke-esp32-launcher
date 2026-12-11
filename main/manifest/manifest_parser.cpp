@@ -319,7 +319,8 @@ bool manifest_parse_local_app(const char *json, size_t max_image_size, const cha
 
 #if XIAOKE_CARD_ARTWORK
 bool manifest_parse_local_app(const char *json, size_t max_image_size, const char *board,
-                              const char *target, const char *layout_id, ManifestApp *out, CardIcon &icon, unsigned icon_side)
+                              const char *target, const char *layout_id, ManifestApp *out, CardIcon &icon, unsigned icon_side,
+                              bool display_only)
 {
     icon = {};
     if (!json) return false;
@@ -328,7 +329,9 @@ bool manifest_parse_local_app(const char *json, size_t max_image_size, const cha
     const auto *field = cJSON_GetObjectItemCaseSensitive(root.get(), "card_icon");
     if (!field || cJSON_IsNull(field)) return true;
     icon.parse(cJSON_GetStringValue(field), icon_side);
-    return icon.state != CardIcon::Unspecified;
+    // An invalid optional bitmap can be repaired later. A display-only
+    // request must still report that it could not apply the supplied icon.
+    return !display_only || icon.state != CardIcon::Unspecified;
 }
 #endif
 
