@@ -20,8 +20,9 @@ class LANInstallTests(unittest.TestCase):
             "bool match_host(",
             "esp_err_t reply(", "esp_err_t problem(", "bool receive(", "bool authorized(",
             "esp_err_t login(", "esp_err_t start(", "esp_err_t state(",
-            "esp_err_t chunk(", "bool read_range(", "void lan_install::stop(",
+            "esp_err_t chunk(", "bool read_range(", "void finish(", "void lan_install::stop(", "bool lan_install::run(",
         ))
+        header = (ROOT / 'main/app_manager/AppManager.hpp').read_text()
         stubs = r'''
 #include <arpa/inet.h>
 #include <sys/socket.h>
@@ -36,7 +37,8 @@ class LANInstallTests(unittest.TestCase):
 #include <mutex>
 #include <string>
 #include <thread>
-#include "manifest_parser.h"
+#include "http_client.h"
+#include "AppRegistry.hpp"
 
 #define __NOINIT_ATTR
 #define CONFIG_IDF_TARGET "esp32s3"
@@ -81,6 +83,10 @@ struct httpd_req_t {
     size_t position = 0;
     void (*after_receive)() = nullptr;
 };
+size_t httpd_req_get_hdr_value_len(httpd_req_t *req, const char *name) {
+    const auto it = req->headers.find(name);
+    return it == req->headers.end() ? 0 : it->second.size();
+}
 int httpd_req_get_hdr_value_str(httpd_req_t *req, const char *name, char *dest, size_t max) {
     const auto it = req->headers.find(name);
     if (it == req->headers.end() || it->second.size() >= max) return ESP_FAIL;
@@ -126,6 +132,57 @@ bool manifest_parse_local_app(const char *json, uint32_t, const char *, const ch
     return std::strcmp(json, "{}") == 0;
 }
 '''
+        stubs += function(header, 'struct PendingLayout') + ';\n'
+        stubs += r'''
+struct Part { uint32_t address, size; uint8_t subtype; };
+bool partition_image_digest(const Part*, size_t, char*) {return false;}
+bool app_registry_load(AppRegistry*) {return false;}
+const InstalledAppRecord* app_registry_find(const AppRegistry&,const char*) {return nullptr;}
+namespace local_display {
+bool save(const Part*,const ManifestApp&,const uint8_t*,const CardIcon*,bool) {return false;}
+}
+class AppManager {
+public:
+    bool queued=false, read_error=false, staged=false;
+    int writes=0, cancels=0, installs=0;
+    ManifestApp request{};
+    InstallTask owner{};
+    PendingLayout layout{};
+    bool running_from_factory() const {return true;}
+    bool load_pending_layout(PendingLayout* out,bool* absent) {
+        *absent=!staged && !read_error; *out=layout; return staged;
+    }
+    bool take_pending_install(ManifestApp* out, InstallTask* task, bool* absent) {
+        *absent=!queued && !read_error;
+        if (queued) {*out=request; *task=owner;}
+        return queued;
+    }
+    bool queue_install(const ManifestApp& app,const InstallTask& task) {
+        ++writes; queued=true; request=app; owner=task; return true;
+    }
+    bool set_install_phase(InstallPhase phase) {owner.phase=phase;return true;}
+    const Part* find_app_partition(const char*) {return nullptr;}
+};
+bool local_install_artifact(const ManifestApp&, AppManager* manager, LocalInstallRead,
+                            InstallProgress,void*,const CardIcon*,bool replace) {
+    ++manager->installs;
+    assert(replace==manager->owner.replace);
+    return replace;
+}
+const char* http_install_error() {return kInstallReplaceRequired;}
+const char* http_handle_failed_install(const ManifestApp&,AppManager* m,const InstallTask*,const char*) {
+    m->owner.phase=InstallPhase::Replace; return "replace";
+}
+bool http_cancel_install(AppManager* m,bool*) {
+    assert(m->owner.phase==InstallPhase::Cancelling);
+    ++m->cancels; m->queued=false; return true;
+}
+void vTaskDelay(int) {}
+void esp_restart() {assert(false);}
+namespace lan_install {bool run(AppManager*,ManifestApp&,InstallProgress,void*,bool&,const char*&);}
+'''
+        declarations += function(source, 'struct ProgressObserver') + ';\n'
+        declarations += function(source, 'void update_browser_progress(') + '\n' + function(source, 'void progress(')
         cases = r'''
 httpd_req_t request(std::string data = "", const char *id = "1") {
     httpd_req_t req;
@@ -213,6 +270,18 @@ void check_session_at_commit(const std::string &scenario) {
     test_now = 99000000;
     login_until = 100;
     auto req = request("{}");
+    if (scenario == "replace" || scenario == "cancel" || scenario == "unsupported" || scenario == "display-decision") {
+        req.headers["X-Xiaoke-Decision"] = scenario == "display-decision" ? "replace" : scenario;
+        if (scenario == "display-decision") req.uri = "/install/display";
+        start(&req);
+        if (scenario == "unsupported" || scenario == "display-decision") {
+            assert(req.status == "400 Bad Request" && transfer.phase == Phase::Idle);
+        } else {
+            assert(req.status == "202 Accepted" && transfer.phase == Phase::Queued);
+            assert(transfer.decision == (scenario == "cancel" ? ReplaceDecision::Cancel : ReplaceDecision::Confirm));
+        }
+        return;
+    }
     if (scenario == "display-only") req.uri = "/install/display";
     if (scenario == "still-valid" || scenario == "display-only") {
         req.after_receive = [] { test_now = 99999999; };
@@ -244,10 +313,43 @@ void check_session_at_commit(const std::string &scenario) {
         assert(!transfer.token[0] && transfer.queued_at == 0 && login_until == 100);
     }
 }
+void check_paused_request() {
+    sta_address=inet_addr("192.168.1.37");
+    strcpy(upload_manifest.bin_url,kLANInstallSource);
+    strcpy(upload_manifest.id,"test"); strcpy(upload_manifest.version,"1");
+    memset(upload_manifest.sha256,'a',64);
+    AppManager manager;
+    ManifestApp app{};
+    const char* error=nullptr;
+    bool cancelled=false;
+    const auto run=[&](ReplaceDecision decision) {
+        transfer=Transfer{}; transfer.phase=Phase::Queued; transfer.decision=decision;
+        return lan_install::run(&manager,app,nullptr,nullptr,cancelled,error);
+    };
+    const auto approve=ReplaceDecision::Confirm, cancel=ReplaceDecision::Cancel, normal=ReplaceDecision::None;
+    assert(!run(approve) && !manager.installs && !manager.writes);
+    manager.read_error=true;
+    assert(!run(normal) && !strcmp(transfer.error,"storage") && !manager.writes);
+    manager.read_error=false;
+    assert(!run(normal) && !strcmp(transfer.error,"replace") && manager.queued);
+    assert(!run(normal) && manager.installs==1 && manager.writes==1);
+    manager.owner.user=2; manager.owner.device=3;
+    assert(!run(approve) && !run(cancel) && !manager.cancels && manager.writes==1);
+    manager.owner.user=manager.owner.device=0;
+    manager.request.sha256[0]='c';
+    assert(!run(approve) && !run(cancel) && !manager.cancels && manager.writes==1);
+    manager.request.sha256[0]='A';
+    assert(run(cancel) && cancelled && !manager.queued && manager.cancels==1);
+    assert(!run(approve) && !manager.queued && manager.writes==1);
+    assert(!run(normal) && manager.queued);
+    assert(run(approve) && !cancelled && manager.owner.replace && manager.installs==3);
+    assert(run(normal) && manager.owner.replace && manager.installs==4);
+}
 int main(int argc, char **argv) {
     if (argc == 2) {
         const std::string scenario(argv[1]);
-        if (scenario == "pin-and-address") check_pin_and_ipv4_boundary();
+        if (scenario == "paused-request") check_paused_request();
+        else if (scenario == "pin-and-address") check_pin_and_ipv4_boundary();
         else if (scenario == "sequential-reads") check_sequential_reads();
         else check_session_at_commit(scenario);
         return 0;
@@ -393,11 +495,15 @@ int main(int argc, char **argv) {
         subprocess.run([
             shutil.which("c++"), "-std=c++17", "-pthread", "-Wall", "-Wextra", "-Werror",
             "-Wno-unused-const-variable", "-Wno-unused-variable", "-fsanitize=address,undefined",
-            "-I" + str(ROOT / "main/manifest"), str(path / "test.cc"), "-o", str(cls.executable),
+            "-I" + str(ROOT / "main/manifest"), "-I" + str(ROOT / "main/network"),
+            "-I" + str(ROOT / "main/app_manager"), str(path / "test.cc"), "-o", str(cls.executable),
         ], check=True)
 
     def run_case(self, *args):
         subprocess.run([str(self.executable), *args], check=True, timeout=10)
+
+    def test_paused_replacement_is_scoped_and_resumes(self):
+        self.run_case("paused-request")
 
     def test_origin_session_and_chunk_handoff(self):
         self.run_case()
@@ -412,6 +518,11 @@ int main(int argc, char **argv) {
             with self.subTest(scenario=scenario):
                 self.run_case(scenario)
 
+    def test_only_install_endpoint_accepts_explicit_replacement_decision(self):
+        for scenario in ("replace", "cancel", "unsupported", "display-decision"):
+            with self.subTest(scenario=scenario):
+                self.run_case(scenario)
+
     def test_concurrent_start_does_not_replace_queued_transfer(self):
         self.run_case("busy")
 
@@ -420,3 +531,40 @@ int main(int argc, char **argv) {
 
     def test_exact_size_final_fragment_and_disconnect_cancel(self):
         self.run_case("sequential-reads")
+
+    @unittest.skipUnless(shutil.which("node"), "Node.js is required for the upload page")
+    def test_browser_replacement_retry_and_decline(self):
+        source = (ROOT / "main/network/local_web/install.js").read_text()
+        begin = source.index("async function install(release)")
+        install = source[begin:source.index("for (const input of [binary, manifest])", begin)]
+        harness = r"""
+const assert = require('node:assert/strict');
+const Done = 8, Restart = 7, Failed = 10;
+const progress = {removeAttribute() {}}, localCatalogs = {en: {replace: '', space: '', cancelled: ''}};
+const setStatus = () => {}, reconnect = async () => {}, t = value => value, failure = code => ({code});
+let states, starts, confirmations, answer;
+const window = {confirm(message) {assert.equal(message, 'replace'); confirmations++; return answer;}};
+async function call(path, data) {
+    if (path === 'state') {assert.ok(states.length); return states.shift();}
+    assert.equal(path, 'start');
+    assert.equal(data.body, 'same-manifest');
+    starts.push(data.decision);
+}
+async function scenario(results, confirm, decisions, prompts, expectedError) {
+    states = results.map(value => typeof value === 'string' ? {phase: Failed, error: value} : {phase: value});
+    starts = []; confirmations = 0; answer = confirm;
+    const attempt = install({json: 'same-manifest'});
+    if (expectedError) await assert.rejects(attempt, e => e.code === expectedError);
+    else await attempt;
+    assert.deepEqual(starts, decisions);
+    assert.equal(confirmations, prompts);
+    assert.equal(states.length, 0);
+}
+(async () => {
+    await scenario(['replace', Restart, Done], true, [undefined, 'replace', undefined], 1);
+    await scenario(['replace', 'cancelled'], false, [undefined, 'cancel'], 1, 'cancelled');
+    await scenario(['space'], true, [undefined], 0, 'space');
+    await scenario(['replace', 'replace'], true, [undefined, 'replace'], 1, 'replace');
+})().catch(e => {console.error(e); process.exitCode = 1;});
+"""
+        subprocess.run([shutil.which("node"), "-e", install + harness], check=True, timeout=10)

@@ -227,7 +227,7 @@ inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,v
  if(committed)*committed=install_commits;
  ++install_attempts;last_install_wifi_share=task?task->settings_share:0;return install_ok;
 }
-inline void http_cleanup_failed_install(const ManifestApp&,AppManager*,const InstallTask*){}
+inline const char *http_handle_failed_install(const ManifestApp&,AppManager*m,const InstallTask*,const char*e){if(!strcmp(e,kInstallReplaceRequired)) m->set_install_phase(InstallPhase::Replace);return "install";}
 inline bool http_cancel_install(AppManager*,bool* =nullptr){return true;}
 inline void http_recover_committed_install(AppManager*){}
 inline bool http_uninstall_artifact(const char*,AppManager*){registry.count=0;return true;}

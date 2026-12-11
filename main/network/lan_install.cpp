@@ -47,6 +47,8 @@ constexpr EventBits_t kChunkReady = 1, kRebootSeen = 2;
 enum class Phase { Idle, Queued, Verifying, Preparing, WritingApp, WritingData,
                    Read, Restart, Done, DoneRestart, Failed };
 
+enum class ReplaceDecision { None, Confirm, Cancel };
+
 struct Transfer {
     Phase phase = Phase::Idle;
     Phase active_stage = Phase::Idle;
@@ -59,6 +61,7 @@ struct Transfer {
     unsigned percent = 0;
     bool interrupted = false;
     bool display_only = false;
+    ReplaceDecision decision = ReplaceDecision::None;
     int64_t queued_at = 0;
 };
 struct RebootLogin {
@@ -219,6 +222,16 @@ esp_err_t start(httpd_req_t *req) {
             return problem(req, "401 Unauthorized", "session");
         }
     }
+    const bool display_only = !strcmp(req->uri, "/install/display");
+    ReplaceDecision decision = ReplaceDecision::None;
+    if (httpd_req_get_hdr_value_len(req, "X-Xiaoke-Decision")) {
+        char value[8];
+        if (display_only || httpd_req_get_hdr_value_str(req, "X-Xiaoke-Decision", value, sizeof(value)) != ESP_OK)
+            return problem(req, "400 Bad Request", "pending");
+        if (!strcmp(value, "replace")) decision = ReplaceDecision::Confirm;
+        else if (!strcmp(value, "cancel")) decision = ReplaceDecision::Cancel;
+        else return problem(req, "400 Bad Request", "pending");
+    }
     if (req->content_len == 0 || req->content_len > kManifestLimit)
         return problem(req, "413 Payload Too Large", "manifest");
     auto raw = std::unique_ptr<uint8_t[]>(new (std::nothrow) uint8_t[req->content_len + 1]);
@@ -263,7 +276,8 @@ esp_err_t start(httpd_req_t *req) {
             return problem(req, "401 Unauthorized", "session");
         }
         transfer = Transfer{};
-        transfer.display_only = !strcmp(req->uri, "/install/display");
+        transfer.display_only = display_only;
+        transfer.decision = decision;
 #if XIAOKE_CARD_ARTWORK
         upload_icon = std::move(icon);
 #endif
@@ -489,7 +503,10 @@ bool lan_install::resume_window_open() {
     return esp_timer_get_time() / 1000000 < kResumeWindow;
 }
 
-bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress notify, void *context) {
+bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress notify, void *context,
+                      bool &cancelled, const char *&error) {
+    error = "App unavailable. Check installation";
+    cancelled = false;
 #if XIAOKE_CARD_ARTWORK
     CardIcon icon;
     const CardIcon *art = &icon;
@@ -497,11 +514,13 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
     const CardIcon *art = nullptr;
 #endif
     bool display_only;
+    ReplaceDecision decision;
     {
         std::lock_guard<std::mutex> lock(transfer_mutex);
         if (transfer.phase != Phase::Queued || !sta_address) return false;
         app = upload_manifest;
         display_only = transfer.display_only;
+        decision = transfer.decision;
 #if XIAOKE_CARD_ARTWORK
         icon = std::move(upload_icon);
 #endif
@@ -511,25 +530,26 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
     ManifestApp pending{};
     InstallTask task{};
     PendingLayout layout{};
-    const auto matches = [&](const char *id, const char *version, const char *hash) {
-        return !strcmp(id, app.id) && !strcmp(version, app.version) && !strcasecmp(hash, app.sha256);
-    };
     if (!manager->running_from_factory()) {
         finish("device");
         return false;
     }
-    bool absent;
-    const bool staged = manager->load_pending_layout(&layout, &absent);
-    if ((!staged && !absent) || (manager->take_pending_install(&pending, &task) &&
-         (strcmp(pending.bin_url, kLANInstallSource) || !matches(pending.id, pending.version, pending.sha256) ||
-          task.phase == InstallPhase::Cancelling)) ||
-        (staged && (layout.version == PendingLayout::Removing || !matches(layout.app_id, layout.release_version, layout.artifact_sha256)))) {
+    bool layout_absent, request_absent;
+    const bool staged = manager->load_pending_layout(&layout, &layout_absent);
+    const bool queued = manager->take_pending_install(&pending, &task, &request_absent);
+    if ((!staged && !layout_absent) || (!queued && !request_absent)) {
+        finish("storage");
+        return false;
+    }
+    if ((queued && (!same_install_request(app, pending) || !same_install_owner(nullptr, task.user, task.device) || task.phase == InstallPhase::Cancelling)) ||
+        (staged && (layout.version == PendingLayout::Removing || !same_install_owner(nullptr, layout.install_user, layout.install_device) ||
+                    !same_install_release(app, layout.app_id, layout.release_version, layout.artifact_sha256)))) {
         finish("pending");
         return false;
     }
     if (display_only) {
-        // An authenticated repair may attach display fields only to the exact installed raw BIN.
-        if (manager->take_pending_install(&pending, &task) || manager->load_pending_layout(&layout) ||
+        // The exact installed raw BIN may accept metadata outside an install transaction.
+        if (queued || staged ||
             app.app_source_offset || app.size != app.app_image_size || strcasecmp(app.sha256, app.app_sha256)) {
             finish("pending");
             return false;
@@ -548,20 +568,40 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
         finish(saved ? nullptr : "storage");
         return saved;
     }
-    if (!manager->queue_install(app, InstallTask{})) {
+    if (decision != ReplaceDecision::None) {
+        // Only a matching paused local request can authorize reuse of the old slot.
+        if (!queued || staged || task.phase != InstallPhase::Replace) {
+            finish("pending");
+            return false;
+        }
+        if (decision == ReplaceDecision::Cancel) {
+            cancelled = manager->set_install_phase(InstallPhase::Cancelling) && http_cancel_install(manager);
+            error = cancelled ? "Installation cancelled" : "Cannot cancel. Retry later";
+            finish(cancelled ? "cancelled" : "storage");
+            return cancelled;
+        }
+        task.replace = true;
+    } else if (queued && task.phase == InstallPhase::Replace) {
+        error = kInstallReplaceRequired;
+        finish("replace");
+        return false;
+    }
+    task.phase = InstallPhase::Waiting;
+    if (!manager->queue_install(app, task)) {
         finish("storage");
         return false;
     }
     if (notify) notify("Downloading / verifying", 0, context);
     ProgressObserver observer{notify, context};
-    const bool ok = local_install_artifact(app, manager, read_range, progress, &observer, art);
+    const bool ok = local_install_artifact(app, manager, read_range, progress, &observer, art, task.replace);
     if (!ok) {
-        http_cleanup_failed_install(app, manager, nullptr);
-        const char *error = http_install_error();
-        const char *status = "install";
-        if (transfer.interrupted) status = "transfer";
-        else if (!strcmp(error, kInstallChecksumMismatch)) status = "checksum";
-        else if (strstr(error, "space") || !strcmp(error, kInstallReplaceRequired)) status = "space";
+        error = http_install_error();
+        const auto *status = http_handle_failed_install(app, manager, nullptr, error);
+        if (!strcmp(status, "storage")) error = "Cannot save request";
+        {
+            std::lock_guard<std::mutex> lock(transfer_mutex);
+            if (transfer.interrupted && !strcmp(status, "install")) status = "transfer";
+        }
         finish(status);
         return false;
     }

@@ -170,3 +170,87 @@ int main() {
                             '-fsanitize=address,undefined', '-I'+str(ROOT/'main/app_manager'),
                             '-I'+str(ROOT/'main/manifest'), str(path/'test.cc'), '-o', str(path/'test')], check=True)
             subprocess.run([str(path/'test')], check=True)
+
+    def test_queue_before_layout_keeps_its_release_and_owner(self):
+        source = (ROOT / "main/app_manager/AppManager.cpp").read_text()
+        header = (ROOT / "main/app_manager/AppManager.hpp").read_text()
+        program = r'''
+#include "manifest_parser.h"
+#include "InstallTask.hpp"
+#include <cassert>
+#include <mutex>
+#include <vector>
+'''
+        program += function(header, 'struct PendingLayout') + ';\n'
+        program += function(source, 'struct PendingInstall') + ';\n'
+        program += r'''
+using nvs_handle_t = int;
+constexpr int ESP_OK=0, ESP_FAIL=1, ESP_ERR_NVS_NOT_FOUND=2, NVS_READWRITE_PURGE=2;
+std::vector<uint8_t> blob;
+int read_error=0, writes=0;
+int nvs_open(const char*,int,int*) {return ESP_OK;}
+void nvs_close(int) {}
+int nvs_get_blob(int,const char*,void* out,size_t* size) {
+    if (read_error) return read_error;
+    if (blob.empty()) return ESP_ERR_NVS_NOT_FOUND;
+    assert(blob.size() <= *size);
+    memcpy(out,blob.data(),blob.size()); *size=blob.size();
+    return ESP_OK;
+}
+int nvs_commit(int) {return ESP_OK;}
+int nvs_set_u8(int,const char*,uint8_t) {return ESP_OK;}
+namespace nvs_cache {
+int write_required(int,const char*,const void* data,size_t size) {
+    ++writes;
+    const auto* first=static_cast<const uint8_t*>(data);
+    blob.assign(first,first+size);
+    return ESP_OK;
+}
+template<class F> int with_cache_reclaim(F write) {return write();}
+}
+class AppManager {
+    std::mutex install_phase_mutex_;
+public:
+    bool load_pending_layout(PendingLayout*,bool* absent) {*absent=true;return false;}
+    bool cancellation_requested(bool* ok) {*ok=true;return false;}
+    bool queue_install(const ManifestApp&,const InstallTask&);
+};
+'''
+        program += function(source, 'bool AppManager::queue_install(')
+        program += r'''
+int main() {
+    for (bool local : {true,false}) {
+        AppManager manager;
+        blob.clear(); writes=0;
+        ManifestApp app{};
+        strcpy(app.id,"test"); strcpy(app.version,"1.0"); memset(app.sha256,'a',64);
+        strcpy(app.bin_url, local ? kLANInstallSource : "https://example.test/one");
+        InstallTask task=local ? InstallTask{} : InstallTask{1,2};
+        assert(manager.queue_install(app,task));
+        memset(app.sha256,'A',64);
+        if (!local) strcpy(app.bin_url,"https://example.test/two");
+        assert(manager.queue_install(app,task));
+        const auto expected=blob;
+        auto wrong=app;
+        strcpy(wrong.bin_url,local ? "https://example.test/other" : kLANInstallSource);
+        assert(!manager.queue_install(wrong,task));
+        assert(!manager.queue_install(app,InstallTask{1,7}));
+        wrong=app; wrong.sha256[0]='d';
+        assert(!manager.queue_install(wrong,task));
+        wrong=app; wrong.is_base=true;
+        assert(!manager.queue_install(wrong,task));
+        read_error=ESP_FAIL;
+        assert(!manager.queue_install(app,task)); read_error=ESP_OK;
+        assert(expected==blob && writes==2);
+        blob.pop_back();
+        assert(!manager.queue_install(app,task) && writes==2);
+    }
+}
+'''
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path / 'test.cc').write_text(program)
+            subprocess.run([shutil.which('c++'), '-std=c++17', '-Wall', '-Wextra', '-Werror',
+                            '-fsanitize=address,undefined', '-I'+str(ROOT/'main/app_manager'),
+                            '-I'+str(ROOT/'main/manifest'), str(path/'test.cc'), '-o', str(path/'test')], check=True)
+            subprocess.run([str(path/'test')], check=True)

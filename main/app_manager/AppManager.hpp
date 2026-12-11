@@ -53,7 +53,7 @@ public:
 
     bool running_from_factory() const;
     bool queue_install(const ManifestApp &app, const InstallTask &task);
-    bool take_pending_install(ManifestApp *app, InstallTask *task = nullptr);
+    bool take_pending_install(ManifestApp *app, InstallTask *task = nullptr, bool *absent = nullptr);
     bool set_install_phase(InstallPhase phase);
     bool save_pending_layout(const PendingLayout &layout);
     bool load_pending_layout(PendingLayout *layout, bool *absent = nullptr) const;
