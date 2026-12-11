@@ -114,6 +114,8 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
             'install': {'app': {'source_offset': app_offset, 'image_size': len(data),
                                 'partition_size': source_app_size,
                                 'sha256': hashlib.sha256(data).hexdigest()}, 'partitions': []}}
+        if ota_identity == 1:
+            manifest['ota_cleanup'] = 1
         if flash_mb == 32:
             # OTA replaces the factory app, while full recovery installs the 32 MiB bootloader.
             manifest['min_flash_size'] = flash_mb << 20

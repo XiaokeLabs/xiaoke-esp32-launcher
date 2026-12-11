@@ -22,7 +22,7 @@ constexpr int ESP_ERR_NVS_NOT_ENOUGH_SPACE = 4357;
 struct nvs_stats_t { size_t available_entries; };
 inline size_t cache_available = 630;
 inline int nvs_get_stats(const char*, nvs_stats_t* stats) { stats->available_entries=cache_available; return ESP_OK; }
-inline int nvs_erase_all(nvs_handle_t) { return ESP_ERR_NVS_NOT_FOUND; }
+int nvs_erase_all(nvs_handle_t);
 ''')
             (p/'esp_partition.h').write_text(r'''#pragma once
 #include <cstdint>
@@ -47,11 +47,16 @@ size_t write_budget=512,last_write=0;
 int commits=0,fail_commit=0,open_error=0,erase_error=0,purge_error=0,write_error=0,erases=0;
 esp_partition_t factory{0x20000,0x1c0000,0},app{0x1e0000,0x240000,16};
 const esp_partition_t*esp_partition_find_first(int,int subtype,const char*){return subtype==0?&factory:&app;}
-int nvs_open(const char*ns,int,nvs_handle_t*h){*h=!strcmp(ns,"xiaoke_apps")?1:!strcmp(ns,"xk_card_icons")?3:2;return open_error;}
-std::string key(nvs_handle_t h,const char*k){return h==1?k:std::string(h==3?"icon/":"app-info/")+k;}
-int nvs_get_blob(nvs_handle_t h,const char*k,void*out,size_t*size){auto it=durable.find(key(h,k));if(it==durable.end())return ESP_ERR_NVS_NOT_FOUND;if(*size<it->second.size())return 3;*size=it->second.size();memcpy(out,it->second.data(),*size);return 0;}
+int nvs_open(const char*ns,int,nvs_handle_t*h){*h=!strcmp(ns,"xiaoke_apps")?1:!strcmp(ns,"xk_card_icons")?3:!strcmp(ns,"xk_display")?4:2;return open_error;}
+std::string key(nvs_handle_t h,const char*k){return h==1?k:std::string(h==3?"icon/":h==4?"display/":"app-info/")+k;}
+int nvs_get_blob(nvs_handle_t h,const char*k,void*out,size_t*size){auto it=durable.find(key(h,k));if(it==durable.end())return ESP_ERR_NVS_NOT_FOUND;if(out&&*size<it->second.size())return 3;*size=it->second.size();if(out)memcpy(out,it->second.data(),*size);return 0;}
 int nvs_set_blob(nvs_handle_t h,const char*k,const void*in,size_t size){last_write=size;if(write_error)return write_error;if(size>write_budget)return 4357;auto*b=(const unsigned char*)in;pending[key(h,k)]=Bytes(b,b+size);return 0;}
 int nvs_erase_key(nvs_handle_t h,const char*k){++erases;if(erase_error)return erase_error;if(!durable.count(key(h,k)))return ESP_ERR_NVS_NOT_FOUND;pending[key(h,k)]={};return 0;}
+int nvs_erase_all(nvs_handle_t h){
+  const auto prefix=key(h,"");
+  for(const auto&[k,_]:durable) if(k.compare(0,prefix.size(),prefix)==0) pending[k]={};
+  return 0;
+}
 int nvs_purge_all(nvs_handle_t){return purge_error;}
 int nvs_commit(nvs_handle_t){if(++commits==fail_commit){pending.clear();return 7;}for(auto&[k,v]:pending){if(v.empty())durable.erase(k);else durable[k]=v;}pending.clear();return 0;}
 void nvs_close(nvs_handle_t){pending.clear();}
@@ -202,7 +207,22 @@ int main(){
  for (int fault : {0, 1, 2})
    for (bool remove_first : {false, true}) coexistence_and_restart(fault, remove_first);
  card_icon_states_survive_reopen();
+ reset();
+ assert(app_registry_load(&r));
+ write_budget=1024;
+ assert(app_registry_save_summary(r.apps[0],"Saved preview","Author"));
+ durable["app-info/removed"]={1,2};
+ durable["icon/removed"]={3,4};
+ durable["unrelated-setting"]={5,6};
+ assert(app_registry_retire_legacy_display());
+ assert(app_registry_load(&r)&&r.count==1&&r.apps[0].install_id[0]);
+ assert(durable.at("display/app").size()==306);
+ assert(!durable.count("app-info/app")&&!durable.count("app-info/removed")&&!durable.count("icon/removed"));
+ assert((durable.at("unrelated-setting")==Bytes{5,6}));
+ char migrated[64];
+ assert(app_registry_summary(r.apps[0],migrated,sizeof(migrated))&&!strcmp(migrated,"Saved preview"));
+ assert(app_registry_remove("xiaozhi")&&!durable.count("display/app"));
 }
 ''')
-            subprocess.run([shutil.which('c++'),'-std=c++17','-O1','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-DXIAOKE_CARD_ARTWORK=1','-I'+str(p),'-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),str(ROOT/'scripts/tests/local_display_no_flash.cc'),str(ROOT/'main/app_manager/AppRegistry.cpp'),str(p/'test.cc'),'-o',str(p/'test')],check=True)
+            subprocess.run([shutil.which('c++'),'-std=c++17','-O1','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-fno-omit-frame-pointer','-DXIAOKE_CARD_ARTWORK=1','-I'+str(p),'-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),'-I'+str(ROOT/'scripts/tests'),str(ROOT/'scripts/tests/local_display_no_flash.cc'),str(ROOT/'main/app_manager/AppRegistry.cpp'),str(p/'test.cc'),'-o',str(p/'test')],check=True)
             subprocess.run([str(p/'test')],check=True,timeout=10)

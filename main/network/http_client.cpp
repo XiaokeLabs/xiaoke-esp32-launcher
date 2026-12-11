@@ -9,6 +9,7 @@
 #include "board.h"
 #include "config.h"
 #include "market_auth.h"
+#include "wifi_manager.h"
 #include "install_receipts.h"
 #include "HttpRange.hpp"
 #include "InstallPackageCache.hpp"
@@ -1071,12 +1072,17 @@ const char *http_install_error() { return install_error; }
 bool http_manifest_catalog_changed(){return manifest_catalog_changed;}
 bool http_manifest_account_required() { return manifest_account_required; }
 
+static bool legacy_storage_complete();
+
 bool http_check_ota(ManifestApp *ota, const InstallTask *task)
 {
     using query_value::encode;
+    const bool transition = XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY;
+    if (transition && (!legacy_storage_complete() || !wifi_manager_update_storage_ready() ||
+                       !market_auth_update_storage_ready())) return false;
     const std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
         "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme()) +
-        "&ota_identity=" + (XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY ? "1%2C2" : "2");
+        (transition ? "&ota_identity=1%2C2&ota_cleanup=1" : "&ota_identity=2");
     return fetch_manifest(url.c_str(), nullptr, nullptr, task, ota);
 }
 
@@ -1200,6 +1206,7 @@ static bool claimed_by_app(const esp_partition_info_t &entry, const AppRegistry 
 namespace legacy_pool {
 constexpr char marker[] = "pool_clean_v1";
 constexpr char handoff[] = "xiaoke_handoff";
+bool completed = false;
 
 bool ready() {
     if (core_update_active()) return false;
@@ -1209,10 +1216,26 @@ bool ready() {
     if (opened != ESP_OK) return false;
     // Only an explicit NOT_FOUND is safe, including for malformed/partial jobs.
     bool idle = true;
-    for (const char *key : {marker, "layout_v3", "pending_v3", "install_phase"})
+    for (const char *key : {"layout_v3", "pending_v3", "install_phase"})
         if (nvs_find_key(h, key, nullptr) != ESP_ERR_NVS_NOT_FOUND) { idle = false; break; }
     nvs_close(h);
     return idle;
+}
+
+bool retire_marker() {
+    nvs_handle_t h;
+    auto err = nvs_open(handoff, NVS_READONLY, &h);
+    if (err == ESP_ERR_NVS_NOT_FOUND) return true;
+    if (err != ESP_OK) return false;
+    err = nvs_find_key(h, marker, nullptr);
+    nvs_close(h);
+    if (err == ESP_ERR_NVS_NOT_FOUND) return true;
+    if (err != ESP_OK || nvs_open(handoff, NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
+    err = nvs_erase_key(h, marker);
+    if (err == ESP_OK) err = nvs_purge_all(h);
+    if (err == ESP_OK) err = nvs_commit(h);
+    nvs_close(h);
+    return err == ESP_OK;
 }
 
 bool confirmed(const std::vector<esp_partition_info_t> &entries, uint32_t begin) {
@@ -1321,8 +1344,10 @@ bool sweep(std::vector<esp_partition_info_t> &entries, uint32_t begin, uint32_t 
 }
 } // namespace legacy_pool
 
+static bool legacy_storage_complete() { return legacy_pool::completed; }
+
 void http_reclaim_legacy_storage(AppManager *manager, void (*progress)(unsigned)) {
-    if (!manager || !manager->running_from_factory() || !legacy_pool::ready()) return;
+    if (legacy_pool::completed || !manager || !manager->running_from_factory() || !legacy_pool::ready()) return;
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, "factory");
     uint32_t size = 0, physical = 0;
     std::vector<esp_partition_info_t> entries;
@@ -1331,17 +1356,14 @@ void http_reclaim_legacy_storage(AppManager *manager, void (*progress)(unsigned)
         esp_flash_get_physical_size(nullptr, &physical) != ESP_OK || size > physical ||
         !read_current_table(&entries, size)) return;
     const uint32_t begin = factory->address + factory->size;
-    if (!legacy_pool::confirmed(entries, begin) || !legacy_pool::sweep(entries, begin, size, progress)) {
+    if (!legacy_pool::confirmed(entries, begin) || !legacy_pool::sweep(entries, begin, size, progress) ||
+        !app_registry_retire_legacy_display() || !legacy_pool::retire_marker()) {
         ESP_LOGW(TAG, "Legacy storage cleanup deferred");
         return;
     }
-    // Never evict installation state to write the marker. If interrupted or
-    // out of NVS space, the next idle boot rebuilds the gaps and skips blank sectors.
-    nvs_handle_t h;
-    if (nvs_open(legacy_pool::handoff, NVS_READWRITE, &h) != ESP_OK) return;
-    if (nvs_set_u8(h, legacy_pool::marker, 1) != ESP_OK || nvs_commit(h) != ESP_OK)
-        ESP_LOGW(TAG, "Legacy storage cleanup marker unavailable");
-    nvs_close(h);
+    // The acknowledgment lasts only until reboot. Its removal from the
+    // upgrade path requires no persistent compatibility key in the next build.
+    legacy_pool::completed = true;
 }
 
 static bool remove_previous_layout(const PendingLayout &pending, bool &changed) {

@@ -16,12 +16,19 @@ struct LauncherImageIdentity {
   char magic[8];
   uint8_t version;
   char code[65];
+#if XIAOKE_OTA_IMAGE_IDENTITY == 1
+  char cleanup[8];
+#endif
 };
 static constexpr char kIdentityMagic[] = "XKOTA001";
 #ifdef ESP_PLATFORM
 extern "C" __attribute__((section(".rodata_custom_desc"), used))
 const LauncherImageIdentity xiaoke_ota_image_identity = {
-    {'X', 'K', 'O', 'T', 'A', '0', '0', '1'}, XIAOKE_OTA_IMAGE_IDENTITY, CONFIG_XIAOKE_BASE_CODE};
+    {'X', 'K', 'O', 'T', 'A', '0', '0', '1'}, XIAOKE_OTA_IMAGE_IDENTITY, CONFIG_XIAOKE_BASE_CODE
+#if XIAOKE_OTA_IMAGE_IDENTITY == 1
+    , {'X', 'K', 'C', 'L', 'N', '0', '0', '1'}
+#endif
+};
 #endif
 
 namespace {

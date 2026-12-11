@@ -37,6 +37,11 @@ class ReleaseVersionTest(unittest.TestCase):
         self.assertEqual(launcher_image_identity(data, 'test-launcher'), 2)
         with self.assertRaisesRegex(ValueError, 'launcher code'):
             launcher_image_identity(data, 'another-launcher')
+        data[296] = 1
+        with self.assertRaisesRegex(ValueError, 'cleanup marker'):
+            launcher_image_identity(data, 'test-launcher')
+        data[362:370] = b'XKCLN001'
+        self.assertEqual(launcher_image_identity(data, 'test-launcher'), 1)
 
     def test_sdk_version_field_and_semver_boundaries(self):
         for value in ['1.1.0', '1.0.99-lab.1', '2.0.0-rc.10+build.001', '0.0.0',

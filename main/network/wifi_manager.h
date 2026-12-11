@@ -17,6 +17,7 @@ bool wifi_manager_request_startup_setup(void);
 bool wifi_manager_show_setup(void);
 bool wifi_manager_finish_setup(void);
 bool wifi_manager_is_connected(void);
+bool wifi_manager_update_storage_ready(void);
 bool wifi_manager_portal_active(void);
 bool wifi_manager_sync_time(void);
 

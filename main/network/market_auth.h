@@ -27,6 +27,7 @@ int market_auth_favorite(const char *id, bool favorite);
 int market_auth_pair(char code[7], uint32_t &valid_ms);
 // Local task association only. Hub still verifies the complete device token.
 bool market_auth_binding(uint64_t &user, uint64_t &device);
+bool market_auth_update_storage_ready();
 bool market_auth_token_binding(const char *token, uint64_t &user, uint64_t &device);
 bool market_auth_clear_if(const char *token);
 bool market_auth_is_current(const char *token);

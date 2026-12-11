@@ -91,6 +91,6 @@ int main(){
 ''')
             subprocess.run([shutil.which('c++'),'-std=c++17','-O1','-Wall','-Wextra','-Werror',
                 '-fsanitize=address,undefined','-fno-omit-frame-pointer','-I'+str(path),
-                '-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),
+                '-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),'-I'+str(ROOT/'scripts/tests'),
                 str(ROOT/'scripts/tests/local_display_no_flash.cc'),str(ROOT/'main/app_manager/AppRegistry.cpp'),str(path/'test.cc'),'-o',str(path/'test')],check=True)
             subprocess.run([str(path/'test')],check=True)

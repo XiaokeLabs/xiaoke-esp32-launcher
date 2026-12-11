@@ -39,6 +39,7 @@ struct AppRegistry {
 
 bool app_registry_load(AppRegistry *registry);
 bool app_registry_save(const AppRegistry &registry);
+bool app_registry_retire_legacy_display();
 bool app_registry_remove(const char *app_id);
 bool app_registry_forget_display(const char *label);
 bool app_registry_upsert(const ManifestApp &manifest, const char *label,

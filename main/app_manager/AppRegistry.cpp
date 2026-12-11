@@ -8,6 +8,7 @@
 #include <memory>
 
 #include "esp_partition.h"
+#include "esp_random.h"
 #include "nvs.h"
 #include "NvsCacheBudget.hpp"
 
@@ -16,6 +17,15 @@ struct AppSummary {
   char id[64]{}, version[32]{}, text[128]{}, publisher[64]{};
 };
 constexpr char kIconNamespace[] = "xk_card_icons";
+constexpr char kSummaryNamespace[] = "xk_app_info";
+constexpr char kDisplayNamespace[] = "xk_display";
+bool legacy_display_retired;
+// Persistent fallback shared with the launcher code build.
+struct DisplayHeader {
+  char id[64], version[32], description[128], publisher[64];
+  uint8_t install_id[16], state, side;
+};
+static_assert(sizeof(DisplayHeader) == 306);
 #if XIAOKE_CARD_ARTWORK
 struct CachedAppIcon {
   char id[64]{}, version[32]{};
@@ -37,6 +47,61 @@ bool dynamic_label(const char *label, size_t capacity) {
     if (!strcmp(label, fixed))
       return false;
   return true;
+}
+
+bool read_display(const InstalledAppRecord &app, DisplayHeader &header, CardIcon *icon = nullptr) {
+  nvs_handle_t h;
+  if (nvs_open(kDisplayNamespace, NVS_READONLY, &h) != ESP_OK) return false;
+  size_t size = 0;
+  auto err = nvs_get_blob(h, app.label, nullptr, &size);
+  std::unique_ptr<uint8_t[]> data;
+  if (err == ESP_OK && size >= sizeof(header) && size <= sizeof(header) + CardIcon::bytes(112))
+    data.reset(new (std::nothrow) uint8_t[size]);
+  if (data) err = nvs_get_blob(h, app.label, data.get(), &size);
+  nvs_close(h);
+  if (!data || err != ESP_OK || size < sizeof(header)) return false;
+  memcpy(&header, data.get(), sizeof(header));
+  if (strncmp(header.id, app.id, sizeof(header.id)) || strncmp(header.version, app.version, sizeof(header.version)) ||
+      memcmp(header.install_id, app.install_id, sizeof(header.install_id)) ||
+      !terminated(header.description, sizeof(header.description)) || !terminated(header.publisher, sizeof(header.publisher)) ||
+      header.state > CardIcon::Available) return false;
+  if (header.state == CardIcon::Available) {
+#if XIAOKE_CARD_ARTWORK
+    if (header.side != device_card_icon_side() || size != sizeof(header) + CardIcon::bytes(header.side)) return false;
+    if (icon) {
+      memmove(data.get(), data.get() + sizeof(header), size - sizeof(header));
+      icon->data.reset(data.release());
+    }
+#else
+    return false;
+#endif
+  } else if (header.side || size != sizeof(header)) {
+    return false;
+  }
+  if (icon) {
+    icon->state = static_cast<CardIcon::State>(header.state);
+    icon->side = header.side;
+  }
+  return true;
+}
+
+void cache_display(const InstalledAppRecord &app, DisplayHeader &header, const CardIcon &icon) {
+  const size_t pixels = icon.state == CardIcon::Available ? CardIcon::bytes(icon.side) : 0;
+  const size_t size = sizeof(header) + pixels;
+  if (!nvs_cache::can_cache(size)) return;
+  std::unique_ptr<uint8_t[]> data(new (std::nothrow) uint8_t[size]);
+  if (!data) return;
+  snprintf(header.id, sizeof(header.id), "%s", app.id);
+  snprintf(header.version, sizeof(header.version), "%s", app.version);
+  memcpy(header.install_id, app.install_id, sizeof(header.install_id));
+  header.state = icon.state;
+  header.side = pixels ? icon.side : 0;
+  memcpy(data.get(), &header, sizeof(header));
+  if (pixels) memcpy(data.get() + sizeof(header), icon.data.get(), pixels);
+  nvs_handle_t h;
+  if (nvs_open(kDisplayNamespace, NVS_READWRITE_PURGE, &h) != ESP_OK) return;
+  if (nvs_set_blob(h, app.label, data.get(), size) == ESP_OK) (void)nvs_commit(h);
+  nvs_close(h);
 }
 
 bool valid_registry(const AppRegistry &registry) {
@@ -175,7 +240,7 @@ const InstalledAppRecord *app_registry_find(const AppRegistry &registry,
 }
 
 bool app_registry_forget_display(const char *label) {
-  const char *namespaces[] = {"xk_app_info", kIconNamespace};
+  const char *namespaces[] = {kSummaryNamespace, kIconNamespace, kDisplayNamespace};
   for (const char *name : namespaces) {
     nvs_handle_t h;
     auto result = nvs_open(name, NVS_READONLY, &h);
@@ -286,6 +351,7 @@ bool app_registry_upsert(const ManifestApp &manifest, const char *label,
 
 bool app_registry_save_summary(const InstalledAppRecord &app,
                                const char *description, const char *publisher) {
+  if (legacy_display_retired) return true;
   if (!app.valid || !app.id[0] ||
       !dynamic_label(app.label, sizeof(app.label)) || !description)
     return false;
@@ -311,7 +377,7 @@ bool app_registry_save_summary(const InstalledAppRecord &app,
       value.text[start - 1] = 0;
   }
   nvs_handle_t handle;
-  if (nvs_open("xk_app_info", NVS_READWRITE_PURGE, &handle) != ESP_OK)
+  if (nvs_open(kSummaryNamespace, NVS_READWRITE_PURGE, &handle) != ESP_OK)
     return false;
   AppSummary current;
   size_t length = sizeof(current);
@@ -335,8 +401,15 @@ bool app_registry_summary(const InstalledAppRecord &app, char *out,
   *out = 0;
   if (publisher && publisher_capacity)
     *publisher = 0;
+  if (legacy_display_retired) {
+    DisplayHeader header{};
+    if (!read_display(app, header)) return false;
+    snprintf(out, capacity, "%s", header.description);
+    if (publisher && publisher_capacity) snprintf(publisher, publisher_capacity, "%s", header.publisher);
+    return header.description[0] || header.publisher[0];
+  }
   nvs_handle_t handle;
-  if (nvs_open("xk_app_info", NVS_READONLY, &handle) != ESP_OK)
+  if (nvs_open(kSummaryNamespace, NVS_READONLY, &handle) != ESP_OK)
     return false;
   AppSummary value;
   size_t size = sizeof(value);
@@ -358,6 +431,11 @@ bool app_registry_summary(const InstalledAppRecord &app, char *out,
 void app_registry_icon(const InstalledAppRecord &app, CardIcon &out) {
   out = {};
   if (local_display::icon(app, out)) return;
+  if (legacy_display_retired) {
+    DisplayHeader header{};
+    (void)read_display(app, header, &out);
+    return;
+  }
   nvs_handle_t handle;
   if (nvs_open(kIconNamespace, NVS_READONLY, &handle) != ESP_OK) return;
   const unsigned side = device_card_icon_side();
@@ -391,6 +469,7 @@ void app_registry_save_icon(const InstalledAppRecord &app, const CardIcon &icon)
   if (icon.state == CardIcon::Available && previous.state == CardIcon::Available &&
       icon.side == previous.side && !memcmp(icon.data.get(), previous.data.get(), CardIcon::bytes(icon.side))) return;
   if (local_display::save_icon(app, icon)) return;
+  if (legacy_display_retired) return;
   std::unique_ptr<CachedAppIcon> cache(new (std::nothrow) CachedAppIcon);
   if (!cache) return;
   snprintf(cache->id, sizeof(cache->id), "%s", app.id);
@@ -407,6 +486,62 @@ void app_registry_save_icon(const InstalledAppRecord &app, const CardIcon &icon)
   nvs_close(handle);
 }
 #endif
+
+bool app_registry_retire_legacy_display() {
+  auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
+  if (!registry || !app_registry_load(registry.get())) return false;
+  bool changed = false;
+  for (size_t i = 0; i < registry->count; ++i) {
+    auto &id = registry->apps[i].install_id;
+    if (std::any_of(id, id + sizeof(id), [](uint8_t byte) { return byte != 0; })) continue;
+    esp_fill_random(id, sizeof(id));
+    if (std::all_of(id, id + sizeof(id), [](uint8_t byte) { return byte == 0; })) return false;
+    changed = true;
+  }
+  if (changed && !app_registry_save(*registry)) return false;
+
+  for (const char *name : {kSummaryNamespace, kIconNamespace}) {
+    nvs_handle_t handle;
+    const auto err = nvs_open(name, NVS_READONLY, &handle);
+    if (err == ESP_ERR_NVS_NOT_FOUND) continue;
+    if (err != ESP_OK) return false;
+    nvs_close(handle);
+
+    // Move optional data into the per-installation NVS cache. The migration
+    // never writes to a live program, display partition or private save area.
+    if (!legacy_display_retired) {
+      for (size_t i = 0; i < registry->count; ++i) {
+        const auto &app = registry->apps[i];
+        DisplayHeader cached{};
+        if (read_display(app, cached)) continue;
+        const bool summary = !local_display::summary(app, cached.description, sizeof(cached.description),
+                                                      cached.publisher, sizeof(cached.publisher)) &&
+                             app_registry_summary(app, cached.description, sizeof(cached.description),
+                                                  cached.publisher, sizeof(cached.publisher));
+        if (!summary) {
+          cached.description[0] = 0;
+          cached.publisher[0] = 0;
+        }
+        CardIcon icon;
+#if XIAOKE_CARD_ARTWORK
+        if (local_display::icon(app, icon)) icon = {};
+        else app_registry_icon(app, icon);
+#endif
+        if (summary || icon.state != CardIcon::Unspecified) cache_display(app, cached, icon);
+      }
+      legacy_display_retired = true;
+    }
+
+    if (nvs_open(name, NVS_READWRITE_PURGE, &handle) != ESP_OK) return false;
+    auto erased = nvs_erase_all(handle);
+    if (erased == ESP_OK) erased = nvs_purge_all(handle);
+    if (erased == ESP_OK) erased = nvs_commit(handle);
+    nvs_close(handle);
+    if (erased != ESP_OK) return false;
+  }
+  legacy_display_retired = true;
+  return true;
+}
 
 bool app_registry_last_id(char *out, size_t capacity) {
   if (!out || !capacity)

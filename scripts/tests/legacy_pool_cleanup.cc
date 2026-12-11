@@ -10,7 +10,7 @@ constexpr uint8_t ESP_PARTITION_TYPE_ANY=255, ESP_PARTITION_SUBTYPE_APP_OTA_MIN=
 constexpr char APP_PARTITION_NAME[]="app";
 #define ESP_LOGW(...) ((void)0)
 using nvs_handle_t = int;
-constexpr int NVS_READONLY=1, NVS_READWRITE=2, ESP_ERR_NVS_NOT_FOUND=3;
+constexpr int NVS_READONLY=1, NVS_READWRITE_PURGE=2, ESP_ERR_NVS_NOT_FOUND=3;
 void *esp_flash_default_chip = &fixed;
 std::vector<esp_partition_info_t> table;
 std::vector<esp_partition_t> loaded;
@@ -19,7 +19,7 @@ std::vector<uint8_t> flash;
 std::vector<bool> allowed, erased;
 bool factory=true, active=false, marker=false, namespace_exists=true;
 std::string busy;
-enum class Fault { None, Open, Find, Table, Registry, Size, Read, Erase, Verify, ReadBack, Set, Commit };
+enum class Fault { None, Open, Find, Table, Registry, Size, Read, Erase, Verify, ReadBack, Display, Purge, Commit };
 Fault fault;
 int handles=0, iterators=0, reads=0, erases=0, progress_value=-1;
 struct AppManager { bool running_from_factory() const {return factory;} } manager;
@@ -40,15 +40,18 @@ int nvs_find_key(int h,const char *key,void*) {
     if(fault==Fault::Find) return -1;
     return (busy==key || (marker&&!strcmp(key,"pool_clean_v1"))) ? ESP_OK : ESP_ERR_NVS_NOT_FOUND;
 }
-int nvs_set_u8(int h,const char *key,uint8_t value) {
-    assert(h==NVS_READWRITE && !strcmp(key,"pool_clean_v1") && value==1);
+int nvs_erase_key(int h,const char *key) {
+    assert(h==NVS_READWRITE_PURGE && !strcmp(key,"pool_clean_v1"));
     for(size_t s=0;s<allowed.size();++s)
         if(allowed[s]) assert(std::all_of(flash.begin()+s*kSector,flash.begin()+(s+1)*kSector,[](auto b){return b==255;}));
-    return fault==Fault::Set ? -1 : ESP_OK;
+    return ESP_OK;
+}
+int nvs_purge_all(int) {
+    return fault==Fault::Purge ? -1 : ESP_OK;
 }
 int nvs_commit(int) {
     if(fault==Fault::Commit) return -1;
-    marker=namespace_exists=true;return ESP_OK;
+    marker=false;return ESP_OK;
 }
 size_t esp_partition_find(int,int,const char*) {if(loaded.empty())return 0;++iterators;return 1;}
 const esp_partition_t *esp_partition_get(size_t i) {return &loaded.at(i-1);}
@@ -64,6 +67,7 @@ bool ReadChecksummed(RawTable &out,int &n) {
 }
 }
 bool app_registry_load(AppRegistry *out) {*out=registry;return fault!=Fault::Registry;}
+bool app_registry_retire_legacy_display() {return fault!=Fault::Display;}
 void vTaskDelay(int) {}
 void progress(unsigned pct) {assert(pct<=100 && int(pct)>progress_value);progress_value=pct;}
 int esp_flash_read(void*,void *out,uint32_t at,uint32_t n){
@@ -95,6 +99,7 @@ void add(const char *name,uint8_t type,uint8_t subtype,uint32_t at,uint32_t n){
 }
 void reset(uint32_t size=0x400000){
     fault=Fault::None;marker=active=false;namespace_exists=factory=true;busy.clear();
+    legacy_pool::completed=false;
     reads=erases=0;progress_value=-1;physical_flash=size;
     table.clear();loaded.clear();registry={};
     flash.assign(size,0x5a);
@@ -121,10 +126,10 @@ void run(){
     http_reclaim_legacy_storage(&manager,progress);
     assert(handles==0 && iterators==0);
 }
-void blocked() {run();assert(!reads&&!erases&&!marker);}
+void blocked() {run();assert(!reads&&!erases&&!legacy_pool::completed);}
 void complete(){
     const auto before=flash;
-    run();assert(marker);
+    run();assert(legacy_pool::completed&&!marker);
     for(size_t i=0;i<flash.size();++i) assert(flash[i]==(allowed[i/kSector]?255:before[i]));
     const auto count=reads;run();assert(reads==count);
 }
@@ -145,10 +150,11 @@ int main() {
     setup();loaded.back().size+=kSector;blocked();
     setup();add("unexpected",1,2,0x200000,0x1000);blocked();
     setup();registry.count=0;blocked();
-    for(auto f:{Fault::Read,Fault::Erase,Fault::Verify,Fault::ReadBack,Fault::Set,Fault::Commit}){
-        setup();fault=f;run();assert(!marker);
+    setup();marker=true;complete();
+    for(auto f:{Fault::Read,Fault::Erase,Fault::Verify,Fault::ReadBack,Fault::Display,Fault::Purge,Fault::Commit}){
+        setup();marker=true;fault=f;run();assert(!legacy_pool::completed);
         if(f==Fault::Verify)std::fill(erased.begin(),erased.end(),false);
         fault=Fault::None;complete();
     }
-    puts("Verified offline cleanup, failure deferral, retry, geometry and marker across four flash capacities");
+    puts("Verified offline cleanup, failure deferral, retry, geometry and marker retirement");
 }

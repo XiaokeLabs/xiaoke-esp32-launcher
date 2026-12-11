@@ -950,6 +950,12 @@ bool wifi_manager_request_startup_setup(void) {
   return true;
 }
 
+static std::atomic<bool> update_storage_ready;
+
+bool wifi_manager_update_storage_ready(void) {
+  return update_storage_ready.load();
+}
+
 bool wifi_manager_start(void) {
   if (!s_events) {
     s_events = xEventGroupCreate();
@@ -986,7 +992,8 @@ bool wifi_manager_start(void) {
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_start());
   // The radio supplies entropy for the encryption nonce after Wi-Fi starts.
-  if (legacy_profiles && !wifi_settings::Save(s_settings))
+  update_storage_ready = !legacy_profiles || wifi_settings::Save(s_settings);
+  if (!update_storage_ready)
     ESP_LOGW(TAG, "Could not update saved network storage");
   if (esp_wifi_set_max_tx_power(s_settings.max_tx_power) != ESP_OK)
     ESP_LOGW(TAG, "Saved TX power unavailable on this radio");

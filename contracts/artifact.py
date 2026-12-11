@@ -16,6 +16,8 @@ def launcher_image_identity(data, base_code):
     if (marker != b'XKOTA001' or identity not in (1, 2)
             or b'\0' not in code or code.split(b'\0', 1)[0] != base_code.encode()):
         raise ValueError('Launcher image identity differs from the selected launcher code')
+    if identity == 1 and data[offset + 74:offset + 82] != b'XKCLN001':
+        raise ValueError('Transition image is missing its storage cleanup marker')
     return identity
 
 

@@ -90,6 +90,15 @@ static bool valid_pair_key(const char *proof) {
          strspn(proof, "0123456789abcdef") == kPairKeyLength;
 }
 
+bool market_auth_update_storage_ready() {
+  // Reuse the verified read-and-rewrite path without creating any credentials.
+  std::lock_guard<std::mutex> lock(credential_mutex);
+  char proof[kPairKeyLength + 1]{};
+  const auto err = read_credential(kPairKey, proof, kPairKeyLength, valid_pair_key);
+  credential_storage::Wipe(proof, sizeof(proof));
+  return err == ESP_OK || err == ESP_ERR_NVS_NOT_FOUND;
+}
+
 static esp_err_t load_pair_key(char (&proof)[kPairKeyLength + 1]) {
   std::lock_guard<std::mutex> lock(credential_mutex);
   const auto err = read_credential(kPairKey, proof, kPairKeyLength, valid_pair_key);
