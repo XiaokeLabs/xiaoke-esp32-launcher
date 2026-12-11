@@ -18,13 +18,19 @@ class UninstallLifecycleTest(unittest.TestCase):
         pending_layout = function(manager, "struct PendingLayout") + ";\n"
         production = "\n".join(function(source, name) for name in (
             "bool same_label(", "bool dynamic_app(", "bool normalize_ota_subtypes(",
+            "bool align_up(", "esp_partition_subtype_t data_subtype(", "bool protected_entry(",
+            "bool valid_table_geometry(", "bool recovery_boundaries_match(",
+            "bool find_install_cache(", "bool plan_app_partitions(", "bool build_dynamic_table(",
             "uint32_t layout_crc(", "bool planned_layout_pending(", "bool erase_installed_partition(",
             "bool erase_package_cache(", "bool claimed_by_app(", "bool remove_previous_layout(",
             "static bool install_matches_registry(", "static bool app_install_committed(", "static bool complete_app_install(",
             "bool http_uninstall_artifact(", "bool http_cancel_install(",
             "void http_cleanup_failed_install(", "const char *http_handle_failed_install(", "void http_recover_committed_install(",
         ))
-        production = '#include "app_manager/AppDisplayPartition.hpp"\n' + production
+        production = ('#include "app_manager/AppDisplayPartition.hpp"\n'
+                      '#include "app_manager/PoolAllocator.hpp"\n'
+                      '#include "network/InstallPackageCache.hpp"\n' +
+                      function(source, "struct DynamicPlan") + ";\n" + production)
         adapter = r'''
 #include "app_manager/AppRegistry.hpp"
 #include "app_manager/InstallTask.hpp"
@@ -393,6 +399,95 @@ static void cancel_after_staging(bool selected_first, unsigned resources, bool u
     assert(!app_registry_find(state.registry, "selected"));
   }
 }
+// With all 16 OTA subtypes in use the old label must be reused, but a
+// larger executable can only fit at another address. Capture a real split
+// package and interrupt replacement on either side of the table commit.
+static void cancel_split_replacement(uint32_t phase, bool published) {
+  prepare(true, 0, Fault::None);
+  state.current.resize(fixed.size());
+  state.registry.count = XIAOKE_MAX_INSTALLED_APPS;
+  uint32_t cursor = fixed[3].address + fixed[3].size;
+  for (unsigned i = 0; i < state.registry.count; ++i) {
+    auto& r = state.registry.apps[i];
+    r.valid = 1;
+    r.subtype = 16 + i;
+    r.address = cursor;
+    r.size = !i ? 0x30000 : (i == 15 ? 0x120000 : 0xe0000);
+    if (i) {
+      snprintf(r.id, sizeof(r.id), "peer%u", i);
+      snprintf(r.label, sizeof(r.label), "app%u", i);
+    }
+    state.current.push_back(entry(r.label, 0, r.subtype, cursor, r.size));
+    cursor += r.size;
+  }
+  const auto peer = state.registry.apps[1];
+  auto& old = state.registry.apps[0];
+  old.data_count = 1;
+  strcpy(old.data_labels[0], "private");
+  strcpy(old.source_labels[0], "nvs");
+  state.current.push_back(entry("private", 1, 2, cursor, 0x6000));
+  assert(valid_table_geometry(state.current, physical_flash) && recovery_boundaries_match(state.current));
+  auto& app = state.manifest;
+  strcpy(app.id, old.id); strcpy(app.version, "2.0.0");
+  app.size = app.app_image_size = app.app_partition_size = 0x70000;
+  app.install_partition_count = 1;
+  auto& nvs = app.install_partitions[0];
+  strcpy(nvs.type, "data"); strcpy(nvs.subtype, "nvs"); strcpy(nvs.label, "nvs");
+  nvs.partition_size = 0x6000;
+  DynamicPlan keep{}, replacement{};
+  assert(!build_dynamic_table(app, physical_flash, &keep, true, 0x2000));
+  assert(build_dynamic_table(app, physical_flash, &replacement, false, 0x2000));
+  assert(valid_table_geometry(replacement.entries, physical_flash) && recovery_boundaries_match(replacement.entries));
+  InstallPackageCache cache(app, 0x8000);
+  assert(find_install_cache(replacement, fixed[3].address + fixed[3].size, physical_flash, cache));
+  assert(cache.app_slot && cache.app_slot != old.address && cache.app_slot == replacement.app.pos.offset);
+  assert(!replacement.replaced.empty() && replacement.preserved_nvs == 1);
+  std::vector<uint8_t> flash(physical_flash, 0xff), image(app.size, 0x4e), buffer(kSector);
+  assert(cache.capture(0, image.data(), image.size(), buffer.data(), [&](uint32_t at, const uint8_t* bytes) {
+    assert(at + kSector <= physical_flash);
+    memcpy(&flash[at], bytes, kSector);
+    return true;
+  }));
+  assert(size_t(std::count(flash.begin(), flash.end(), 0x4e)) == app.size);
+  auto& p = state.pending;
+  p.version = phase; p.write_started = 1;
+  p.original_table_crc = layout_crc(state.current);
+  p.planned_table_crc = layout_crc(replacement.entries);
+  p.subtype = replacement.app.subtype;
+  p.address = replacement.app.pos.offset; p.size = replacement.app.pos.size;
+  p.data_count = 1; p.preserved_nvs = replacement.preserved_nvs;
+  strcpy(p.data_labels[0], replacement.data_labels[0].c_str());
+  strcpy(p.app_id, app.id); strcpy(p.app_label, old.label); strcpy(p.release_version, app.version);
+  p.cached_in_app_slot = 1; p.cache_address = cache.address; p.cache_size = cache.size;
+  p.install_user = 1; p.install_device = 2;
+  state.queued = true;
+  AppManager manager;
+  if (published) {
+    state.current = replacement.entries;
+    const auto& display = replacement.display.pos;
+    assert(display.size == 0x2000);
+    std::fill_n(flash.begin() + display.offset, display.size, 0x4e);
+  } else {
+    // A stale handoff must never erase another registered slot.
+    p.address = peer.address;
+    assert(!http_cancel_install(&manager) && state.erased.empty() && state.queued);
+    p.address = cache.app_slot;
+  }
+  state.erase_failure_after = 1;
+  assert(!http_cancel_install(&manager) && state.queued && state.cancelling);
+  assert(state.replacement.empty() && state.pending.version == phase);
+  state.erase_failure_after = -1;
+  http_recover_committed_install(&manager);
+  assert(!state.queued && !state.cancelling && !state.pending.app_id[0]);
+  assert(state.registry.count == 15 && same_record(app_registry_find(state.registry, peer.id), peer));
+  for (auto range : state.erased) {
+    const auto end = range.first + range.second;
+    assert(end <= peer.address || range.first >= cursor);
+    assert(published || range.first < cache.app_slot || range.first >= cache.app_slot + kSector);
+    std::fill_n(flash.begin() + range.first, range.second, 0xff);
+  }
+  assert(std::all_of(flash.begin(), flash.end(), [](uint8_t value) { return value == 0xff; }));
+}
 static void cancel_committed_install(Fault fault) {
   prepare(true, 2, fault);
   std::strcpy(state.registry.apps[0].version, "2.0.0");
@@ -483,6 +578,9 @@ void failure_disposition_for_both_sources() {
   }
 }
 int main() {
+  cancel_split_replacement(PendingLayout::Replacing, false);
+  cancel_split_replacement(PendingLayout::Staged, false);
+  cancel_split_replacement(PendingLayout::Staged, true);
   failure_disposition_for_both_sources();
   failed_attempt_recovery();
   AppManager manager;

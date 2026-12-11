@@ -135,6 +135,6 @@ bool manifest_parse_local_app(const char *json, size_t max_image_size, const cha
 #if XIAOKE_CARD_ARTWORK
 bool manifest_parse_local_app(const char *json, size_t max_image_size, const char *board,
                               const char *target, const char *layout_id, ManifestApp *out, CardIcon &icon,
-                              unsigned icon_side = 0);
+                              unsigned icon_side = 0, bool display_only = false);
 #endif
 #endif

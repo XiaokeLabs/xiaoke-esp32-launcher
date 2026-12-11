@@ -260,7 +260,7 @@ esp_err_t start(httpd_req_t *req) {
 #if XIAOKE_CARD_ARTWORK
         CardIcon icon;
         const bool parsed = manifest_parse_local_app(json, flash_size, board, CONFIG_IDF_TARGET,
-                                                     XIAOKE_LAYOUT_ID, &upload_manifest, icon, device_card_icon_side());
+                                                     XIAOKE_LAYOUT_ID, &upload_manifest, icon, device_card_icon_side(), display_only);
 #else
         const bool parsed = manifest_parse_local_app(json, flash_size, board, CONFIG_IDF_TARGET,
                                                      XIAOKE_LAYOUT_ID, &upload_manifest);

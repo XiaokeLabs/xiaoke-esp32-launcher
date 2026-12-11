@@ -569,6 +569,7 @@ struct DynamicPlan {
     std::vector<esp_partition_info_t> entries;
     std::vector<esp_partition_info_t> previous_entries;
     esp_partition_info_t app{};
+    esp_partition_info_t display{}; // Only a newly allocated companion or a reserved app tail.
     std::vector<esp_partition_info_t> data;
     std::vector<std::string> data_labels; /* source partition -> target label */
     uint16_t preserved_nvs = 0;
@@ -858,6 +859,7 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
         display.subtype = app_display_partition::subtype;
         display.pos.size = display_bytes;
         memcpy(display.label, name.data(), name.size());
+        plan->display = display;
         plan->entries.push_back(display);
     }
     std::sort(plan->entries.begin(), plan->entries.end(), [](const auto &a, const auto &b) {
@@ -873,6 +875,7 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
     for (const auto &entry : plan->entries) {
         if (same_label(entry, label)) { plan->app.subtype = entry.subtype; break; }
     }
+    if (display_bytes && !separate_display) plan->display = plan->app;
     plan->previous_entries = std::move(current);
     if (keep) {
         strncpy(plan->previous_label, old_record->label, sizeof(plan->previous_label) - 1);
@@ -1402,8 +1405,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
             return true;
         };
         const auto planned = [&](bool keep_previous) {
+            // Artwork must never force destructive replacement or prevent an install.
             return try_layout(keep_previous, display_bytes) ||
-                   (staged && display_bytes && try_layout(keep_previous, 0));
+                   (display_bytes && try_layout(keep_previous, 0));
         };
         if (!planned(true)) {
             if (!planned(false)) return false;
@@ -1518,6 +1522,29 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
             ESP_LOGE(TAG, "writing generated partition table failed; recover with Web Serial full.bin");
             return false;
         }
+        // The verified table now owns the display area, including on cancellation.
+        // IDF still exposes the previous table until restart. Use only the freshly
+        // allocated range, never a partition looked up by its old label.
+        if (plan.display.pos.size && install_icon && install_icon->state == CardIcon::Available &&
+            !install_cancelled()) {
+            const auto &entry = plan.display;
+            esp_partition_t storage = *factory;
+            storage.type = static_cast<decltype(storage.type)>(entry.type);
+            storage.subtype = static_cast<decltype(storage.subtype)>(entry.subtype);
+            storage.address = entry.pos.offset;
+            storage.size = entry.pos.size;
+            storage.encrypted = factory->encrypted && entry.type == ESP_PARTITION_TYPE_APP;
+            memcpy(storage.label, entry.label, sizeof(entry.label));
+            // Even an unchanged placeholder must be journalled before its first write.
+            const bool same_table = pending.planned_table_crc == pending.original_table_crc;
+            bool owned = !same_table || pending.write_started;
+            if (!owned) {
+                pending.write_started = 1;
+                owned = manager->save_pending_layout(pending);
+            }
+            if (owned && !local_display::stage_icon(&storage, app, pending.receipt_nonce, *install_icon))
+                ESP_LOGW(TAG, "Artwork unavailable before restart");
+        }
         if (install_cancelled() || !manager->set_install_phase(InstallPhase::Restart) ||
             install_cancelled())
             return false;
@@ -1585,10 +1612,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     const char *data_labels[MANIFEST_MAX_INSTALL_PARTITIONS] = {};
     for (int i = 0; i < app.install_partition_count; ++i) data_labels[i] = pending.data_labels[i];
     if (install_cancelled() || !current_binding()) return false;
-    if (!local_display::save(target_app, app, pending.receipt_nonce, install_icon, false)) {
-        install_error = "Cannot save installed App details";
-        return false;
-    }
+    if (!local_display::save(target_app, app, pending.receipt_nonce, install_icon, false))
+        ESP_LOGW(TAG, "Installed artwork unavailable; allow catalog backfill");
     if (!manager->record_install(app, pending.app_label, pending.subtype,
                                   pending.address, pending.size, data_labels,
                                   static_cast<size_t>(app.install_partition_count), pending.receipt_nonce)) {
@@ -1641,7 +1666,11 @@ bool http_cancel_install(AppManager *manager, bool *completed)
     const bool original = layout_crc(current) == pending.original_table_crc;
     if (pending.version == PendingLayout::Downloading || (planned_layout_pending(pending, current) && !pending.write_started))
         return erase_package_cache(pending, true) && manager->clear_install_request();
-    if (!erase_package_cache(pending)) return false;
+    // With the old table still live, a split download can already occupy a
+    // different, unpublished slot. No entry in the old table will reclaim it.
+    const bool unpublished_slot = original && pending.cached_in_app_slot &&
+                                  pending.planned_table_crc != pending.original_table_crc;
+    if (!erase_package_cache(pending, unpublished_slot)) return false;
     // An interrupted, confirmed in-place replacement can still have the old
     // table after its first erase. In that case the registry owns the old ranges.
     const auto *old = original && pending.write_started && registered && !pending.previous_label[0] ? registered : nullptr;
