@@ -87,7 +87,23 @@ typedef struct {
 } ManifestIndex;
 
 #ifdef __cplusplus
+#include <cstring>
+#include <strings.h>
+inline bool same_install_release(const ManifestApp &app, const char *id, const char *version, const char *sha256) {
+    return !std::strncmp(app.id, id, sizeof(app.id)) &&
+           !std::strncmp(app.version, version, sizeof(app.version)) &&
+           !strncasecmp(app.sha256, sha256, sizeof(app.sha256));
+}
+inline bool same_install_release(const ManifestApp &a, const ManifestApp &b) {
+    return same_install_release(a, b.id, b.version, b.sha256);
+}
 inline constexpr char kLANInstallSource[] = "https://lan-install.invalid/";
+inline bool is_local_install(const ManifestApp &app) {
+    return !std::strncmp(app.bin_url, kLANInstallSource, sizeof(app.bin_url));
+}
+inline bool same_install_request(const ManifestApp &a, const ManifestApp &b) {
+    return same_install_release(a, b) && a.is_base == b.is_base && is_local_install(a) == is_local_install(b);
+}
 enum : uint8_t { kShareWifiName = 1, kShareWifiPassword = 2, kShareLanguage = 4, kShareTheme = 8 };
 inline uint8_t wifi_share_fields(const ManifestNVS &rule) {
     return (rule.ssid_key[0] ? kShareWifiName : 0) |

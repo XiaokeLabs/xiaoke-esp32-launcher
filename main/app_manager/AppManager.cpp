@@ -34,6 +34,11 @@ struct RemovalRecord {
 struct PendingInstall {
     ManifestApp app;
     InstallTask task;
+
+    bool matches(const ManifestApp &incoming, const InstallTask &owner) const {
+        return same_install_request(incoming, app) &&
+               same_install_owner(&owner, task.user, task.device);
+    }
 };
 static_assert(offsetof(ManifestApp, install_partition_count) ==
               (offsetof(ManifestApp, app_sha256) + sizeof(ManifestApp::app_sha256) + alignof(int) - 1) / alignof(int) * alignof(int),
@@ -146,18 +151,29 @@ bool AppManager::queue_install(const ManifestApp &app, const InstallTask &task) 
     PendingLayout layout{};
     bool absent;
     if (load_pending_layout(&layout, &absent)) {
-        if (layout.version == PendingLayout::Removing || strcmp(layout.app_id, app.id) ||
-            strcmp(layout.release_version, app.version) || strcasecmp(layout.artifact_sha256, app.sha256) ||
-            (!app.is_base && (layout.install_user != task.user || layout.install_device != task.device))) return false;
+        if (layout.version == PendingLayout::Removing ||
+            !same_install_release(app, layout.app_id, layout.release_version, layout.artifact_sha256) ||
+            (!app.is_base && !same_install_owner(&task, layout.install_user, layout.install_device))) return false;
     } else if (!absent) return false;
     bool phase_read;
     const bool cancelling = cancellation_requested(&phase_read);
     if (!phase_read || (cancelling && task.phase != InstallPhase::Cancelling)) return false;
-    auto *record = new (std::nothrow) PendingInstall{app, task};
+    auto *record = new (std::nothrow) PendingInstall{};
     if (!record) return false;
     nvs_handle_t h = 0;
     auto err = nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h);
     if (err == ESP_OK) {
+        // A request may already own the queue before its partition plan exists.
+        size_t size = sizeof(*record);
+        err = nvs_get_blob(h, "pending_v3", record, &size);
+        const bool same_request = err == ESP_OK && size == sizeof(*record) && record->matches(app, task);
+        if (err != ESP_ERR_NVS_NOT_FOUND && !same_request) {
+            nvs_close(h);
+            delete record;
+            return false;
+        }
+        record->app = app;
+        record->task = task;
         err = nvs_cache::write_required(h, "pending_v3", record, sizeof(*record));
         if (err == ESP_OK) err = nvs_cache::with_cache_reclaim(
             [&] { return nvs_set_u8(h, "install_phase", uint8_t(task.phase)); });
@@ -167,27 +183,33 @@ bool AppManager::queue_install(const ManifestApp &app, const InstallTask &task) 
     delete record;
     return err == ESP_OK;
 }
-bool AppManager::take_pending_install(ManifestApp *app, InstallTask *task) {
+bool AppManager::take_pending_install(ManifestApp *app, InstallTask *task, bool *absent) {
+    if (absent) *absent = false;
     if (!app || !running_from_factory()) return false;
     auto *record = new (std::nothrow) PendingInstall{};
     if (!record) return false;
     nvs_handle_t h = 0;
-    if (nvs_open("xiaoke_handoff", NVS_READONLY, &h) != ESP_OK) {
+    const auto opened = nvs_open("xiaoke_handoff", NVS_READONLY, &h);
+    if (opened != ESP_OK) {
+        if (absent) *absent = opened == ESP_ERR_NVS_NOT_FOUND;
         delete record;
         return false;
     }
     size_t size = sizeof(*record);
     auto get = nvs_get_blob(h, "pending_v3", record, &size);
-    const bool valid = get == ESP_OK && size == sizeof(*record) &&
+    if (absent) *absent = get == ESP_ERR_NVS_NOT_FOUND;
+    bool valid = get == ESP_OK && size == sizeof(*record) &&
                        record->task.phase <= InstallPhase::ShareSettings;
     if (valid) {
         *app = record->app;
         if (task) {
             *task = record->task;
             uint8_t phase;
-            if (nvs_get_u8(h, "install_phase", &phase) == ESP_OK &&
-                phase <= uint8_t(InstallPhase::ShareSettings))
+            const auto read = nvs_get_u8(h, "install_phase", &phase);
+            if (read == ESP_OK && phase <= uint8_t(InstallPhase::ShareSettings))
                 task->phase = InstallPhase(phase);
+            else if (read != ESP_ERR_NVS_NOT_FOUND)
+                valid = false;
         }
     }
     nvs_close(h);

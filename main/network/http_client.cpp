@@ -1089,8 +1089,7 @@ bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon, const InstallT
     if (artifact->is_base) {
         std::unique_ptr<ManifestApp> current(new (std::nothrow) ManifestApp{});
         if (!current || !http_check_ota(current.get(), task) || !current->is_base ||
-            strcmp(current->id, artifact->id) || strcmp(current->version, artifact->version) ||
-            strcasecmp(current->sha256, artifact->sha256)) return false;
+            !same_install_release(*current, *artifact)) return false;
         *artifact = *current;
         return true;
     }
@@ -1103,8 +1102,7 @@ bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon, const InstallT
     std::unique_ptr<ManifestIndex> index(new (std::nothrow) ManifestIndex{});
     if (!index || !fetch_manifest(url.c_str(), index.get(), nullptr, task)) return false;
     const auto refresh = [&](const ManifestApp &candidate) {
-        if (strcmp(candidate.id, artifact->id) || strcmp(candidate.version, artifact->version) ||
-            strcasecmp(candidate.sha256, artifact->sha256)) return false;
+        if (!same_install_release(candidate, *artifact)) return false;
         *artifact = candidate;
         return true;
     };
@@ -1340,14 +1338,12 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     bool absent;
     bool staged = manager->load_pending_layout(&pending, &absent);
     if ((!staged && !absent) || (staged && pending.version == PendingLayout::Removing)) return false;
-    if (staged && (strcmp(pending.app_id, app.id) || strcmp(pending.release_version, app.version) ||
-                   strcasecmp(pending.artifact_sha256, app.sha256))) {
+    if (staged && !same_install_release(app, pending.app_id, pending.release_version, pending.artifact_sha256)) {
         install_error = "Finish or cancel pending install";
         return false;
     }
     if (staged && !core &&
-        (task ? !task->belongs_to(pending.install_user, pending.install_device)
-              : pending.install_user || pending.install_device)) return false;
+        !same_install_owner(task, pending.install_user, pending.install_device)) return false;
     if (staged && pending.version == PendingLayout::Downloading) {
         if (!erase_package_cache(pending, true) || !manager->clear_pending_layout()) return false;
         staged = false;
@@ -1416,6 +1412,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                 return false;
             }
         }
+        // A successful fallback consumes the error from the rejected layout.
+        install_error = kInstallDownloadFailed;
     }
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     if (!factory || !current_binding()) return false;
@@ -1602,13 +1600,13 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
 }
 
 bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalInstallRead read,
-                            InstallProgress progress, void *context, const CardIcon *icon)
+                            InstallProgress progress, void *context, const CardIcon *icon, bool replace)
 {
     if (!manager || !read || local_install_read || app.is_base) return false;
     local_install_read = read;
     local_install_context = context;
     bool restart = false;
-    const bool ok = http_install_artifact(app, manager, restart, progress, context, nullptr, false, nullptr, nullptr, icon);
+    const bool ok = http_install_artifact(app, manager, restart, progress, context, nullptr, replace, nullptr, nullptr, icon);
     local_install_read = nullptr;
     local_install_context = nullptr;
     return ok;
@@ -1676,7 +1674,7 @@ bool http_cancel_install(AppManager *manager, bool *completed)
 
 // Only an uncommitted transaction owned by this failed attempt may roll back.
 // Once a receipt or a factory promotion owns it, keep its recovery path intact.
-void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task) {
+static void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task) {
     PendingLayout pending{};
     if (!manager || core_update_active()) return;
     bool absent;
@@ -1685,17 +1683,32 @@ void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, co
         auto queued = std::unique_ptr<ManifestApp>(new (std::nothrow) ManifestApp{});
         InstallTask owner{};
         if (queued && manager->take_pending_install(queued.get(), &owner) &&
-            (task ? task->belongs_to(owner.user, owner.device) : !owner.user && !owner.device) &&
-            !strcmp(queued->id, app.id) && !strcmp(queued->version, app.version) &&
-            !strcasecmp(queued->sha256, app.sha256) && manager->set_install_phase(InstallPhase::Cancelling))
+            same_install_owner(task, owner.user, owner.device) && same_install_request(*queued, app) &&
+            manager->set_install_phase(InstallPhase::Cancelling))
             manager->clear_install_request();
         return;
     }
-    if (pending.version == PendingLayout::Removing || strcmp(pending.app_id, app.id) ||
-        strcmp(pending.release_version, app.version) || strcasecmp(pending.artifact_sha256, app.sha256)) return;
-    if (!app.is_base && (task ? !task->belongs_to(pending.install_user, pending.install_device)
-                              : pending.install_user || pending.install_device)) return;
+    if (pending.version == PendingLayout::Removing || !same_install_release(app, pending.app_id, pending.release_version, pending.artifact_sha256)) return;
+    if (!app.is_base && !same_install_owner(task, pending.install_user, pending.install_device)) return;
     http_cancel_install(manager);
+}
+
+const char *http_handle_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task,
+                                       const char *error) {
+    const bool replace = !strcmp(error, kInstallReplaceRequired);
+    if (replace || !strcmp(error, "Not enough space. Remove app") || !strcmp(error, "App slots full. Remove one") ||
+        !strcmp(error, "Resource conflict. Remove app")) {
+        std::unique_ptr<ManifestApp> queued(new (std::nothrow) ManifestApp{});
+        InstallTask owner{};
+        if (!queued || !manager->take_pending_install(queued.get(), &owner)) return "storage";
+        if (!same_install_request(*queued, app) || !same_install_owner(task, owner.user, owner.device)) return "pending";
+        if (!manager->set_install_phase(replace ? InstallPhase::Replace : InstallPhase::Space)) return "storage";
+        return replace ? "replace" : "space";
+    }
+    http_cleanup_failed_install(app, manager, task);
+    if (!strcmp(error, kInstallChecksumMismatch)) return "checksum";
+    if (!strcmp(error, "Finish or cancel pending install")) return "pending";
+    return "install";
 }
 
 bool http_uninstall_artifact(const char *app_id, AppManager *manager)

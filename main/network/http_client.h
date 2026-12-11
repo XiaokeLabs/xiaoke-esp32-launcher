@@ -40,11 +40,14 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                            bool *app_committed = nullptr, const CardIcon *install_icon = nullptr);
 using LocalInstallRead = bool (*)(uint32_t offset, uint8_t *data, size_t size, void *context);
 bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalInstallRead read,
-                            InstallProgress progress, void *context, const CardIcon *icon = nullptr);
+                            InstallProgress progress, void *context, const CardIcon *icon = nullptr, bool replace = false);
 const char *http_install_error();
 bool http_uninstall_artifact(const char *app_id, AppManager *manager);
 bool http_cancel_install(AppManager *manager, bool *completed = nullptr);
-void http_cleanup_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task);
+// Park recoverable requests or roll back the matching transaction. The returned
+// code is also used by the device web page.
+const char *http_handle_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task,
+                                       const char *error);
 // Resume local cleanup before starting the network worker.
 void http_recover_committed_install(AppManager *manager);
 // Called before the UI starts, only after the new factory has been verified.

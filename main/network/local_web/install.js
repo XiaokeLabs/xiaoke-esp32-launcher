@@ -33,6 +33,8 @@ const localCatalogs = {
     "range": "The requested file segment has an invalid position, length, or sequence. Retry the upload.",
     "pending": "Resolve the unfinished installation on the device first.",
     "checksum": "The .bin checksum differs from the checksum in the manifest. Download both files again.",
+    "replace": "There is only room for one version. Replace the installed firmware? If this update fails, the old version may be lost.",
+    "cancelled": "Installation cancelled.",
     "space": "Not enough device storage.",
     "install": "Installation did not finish. Check the files and device.",
     "reconnect": "Could not reconnect after restart. Check the device IP and continue with the same files.",
@@ -83,6 +85,8 @@ const localCatalogs = {
     "range": "上传的文件片段位置、长度或顺序不正确。请重新上传。",
     "pending": "请先在设备上处理未完成的安装。",
     "checksum": "安装包的校验值与安装清单记录的不一致。请重新下载两个文件。",
+    "replace": "空间只能容纳一个版本。要替换已安装的固件吗？如果升级失败，旧版本可能丢失。",
+    "cancelled": "已取消安装。",
     "space": "设备空间不足。",
     "install": "安装未完成，请检查文件和设备状态。",
     "reconnect": "设备重启后仍无法连接。请核对设备 IP，再选择相同文件继续。",
@@ -133,6 +137,8 @@ const localCatalogs = {
     "range": "上傳的檔案片段位置、長度或順序有誤。請重新上傳。",
     "pending": "請先在裝置上處理未完成的安裝。",
     "checksum": "安裝套件的校驗值與安裝清單不符。請重新下載兩個檔案。",
+    "replace": "空間只能容納一個版本。要取代已安裝的韌體嗎？如果更新失敗，舊版本可能遺失。",
+    "cancelled": "已取消安裝。",
     "space": "裝置空間不足。",
     "install": "安裝未完成，請檢查檔案及裝置狀態。",
     "reconnect": "裝置重新啟動後仍無法連線。請核對裝置 IP，再選擇相同檔案繼續。",
@@ -183,6 +189,8 @@ const localCatalogs = {
     "range": "送信するデータの位置、長さ、または順序が正しくありません。もう一度アップロードしてください。",
     "pending": "先にデバイスの未完了インストールに対応してください。",
     "checksum": "ファームウェアのチェックサムがインストール情報と一致しません。両方のファイルをダウンロードし直してください。",
+    "replace": "空き容量は1バージョン分です。インストール済みのファームウェアを置き換えますか？更新に失敗すると旧バージョンが失われる可能性があります。",
+    "cancelled": "インストールをキャンセルしました。",
     "space": "デバイスの容量が不足しています。",
     "install": "インストール未完了です。ファイルとデバイスを確認してください。",
     "reconnect": "再起動後に接続できません。IP を確認し、同じファイルで続行してください。",
@@ -233,6 +241,8 @@ const localCatalogs = {
     "range": "전송할 파일 조각의 위치, 길이 또는 순서가 잘못되었습니다. 다시 업로드하세요.",
     "pending": "먼저 기기에서 미완료 설치를 처리하세요.",
     "checksum": "설치 패키지의 체크섬이 설치 정보와 다릅니다. 두 파일을 다시 다운로드하세요.",
+    "replace": "한 버전만 저장할 수 있습니다. 설치된 펌웨어를 교체할까요? 업데이트에 실패하면 이전 버전이 손실될 수 있습니다.",
+    "cancelled": "설치가 취소되었습니다.",
     "space": "기기 저장 공간이 부족합니다.",
     "install": "설치가 완료되지 않았습니다. 파일과 기기를 확인하세요.",
     "reconnect": "재시작 후 연결할 수 없습니다. 기기 IP를 확인하고 같은 파일로 계속하세요.",
@@ -283,6 +293,8 @@ const localCatalogs = {
     "range": "Position, Länge oder Reihenfolge des Dateiblocks ist ungültig. Starte den Upload erneut.",
     "pending": "Zuerst die offene Installation am Gerät bearbeiten.",
     "checksum": "Die Prüfsumme der .bin-Datei stimmt nicht mit der Installationsdatei überein. Lade beide Dateien erneut herunter.",
+    "replace": "Es ist nur Platz für eine Version. Installierte Firmware ersetzen? Bei einem Fehler kann die bisherige Version verloren gehen.",
+    "cancelled": "Installation abgebrochen.",
     "space": "Nicht genug Gerätespeicher.",
     "install": "Installation nicht abgeschlossen. Dateien und Gerät prüfen.",
     "reconnect": "Nach Neustart keine Verbindung. Geräte-IP prüfen und mit denselben Dateien fortfahren.",
@@ -333,6 +345,8 @@ const localCatalogs = {
     "range": "La position, la longueur ou l’ordre du bloc de données est incorrect. Recommencez l’envoi.",
     "pending": "Traitez d’abord l’installation inachevée sur l’appareil.",
     "checksum": "La somme de contrôle du fichier .bin diffère de celle du manifeste. Téléchargez à nouveau les deux fichiers.",
+    "replace": "Une seule version peut tenir en mémoire. Remplacer le micrologiciel installé ? En cas d’échec, la version précédente risque d’être perdue.",
+    "cancelled": "Installation annulée.",
     "space": "Espace insuffisant sur l’appareil.",
     "install": "Installation inachevée. Vérifiez les fichiers et l’appareil.",
     "reconnect": "Connexion impossible après redémarrage. Vérifiez l’IP et continuez avec les mêmes fichiers.",
@@ -383,6 +397,8 @@ const localCatalogs = {
     "range": "La posición, el tamaño o el orden del bloque de datos es incorrecto. Vuelve a subir los archivos.",
     "pending": "Resuelve primero la instalación pendiente en el dispositivo.",
     "checksum": "La suma de verificación del archivo .bin no coincide con la del manifiesto. Vuelve a descargar ambos archivos.",
+    "replace": "Solo hay espacio para una versión. ¿Reemplazar el firmware instalado? Si la actualización falla, podría perderse la versión anterior.",
+    "cancelled": "Instalación cancelada.",
     "space": "Espacio insuficiente en el dispositivo.",
     "install": "Instalación incompleta. Comprueba archivos y dispositivo.",
     "reconnect": "No se pudo reconectar tras reiniciar. Comprueba la IP y continúa con los mismos archivos.",
@@ -433,6 +449,8 @@ const localCatalogs = {
     "range": "A posição, o tamanho ou a ordem do bloco de dados é inválida. Repita o envio.",
     "pending": "Resolva primeiro a instalação pendente no dispositivo.",
     "checksum": "A soma de verificação do arquivo .bin difere da indicada no manifesto. Baixe os dois arquivos novamente.",
+    "replace": "Só há espaço para uma versão. Substituir o firmware instalado? Se a atualização falhar, a versão anterior poderá ser perdida.",
+    "cancelled": "Instalação cancelada.",
     "space": "Espaço insuficiente no dispositivo.",
     "install": "Instalação incompleta. Confira arquivos e dispositivo.",
     "reconnect": "Não foi possível reconectar após reiniciar. Confira o IP e continue com os mesmos arquivos.",
@@ -483,6 +501,8 @@ const localCatalogs = {
     "range": "Неверная позиция, длина или очерёдность фрагмента файла. Повторите отправку.",
     "pending": "Сначала завершите незавершённую установку на устройстве.",
     "checksum": "Контрольная сумма файла .bin отличается от указанной в файле установки. Скачайте оба файла заново.",
+    "replace": "Места хватит только для одной версии. Заменить установленную прошивку? При неудачном обновлении прежняя версия может быть потеряна.",
+    "cancelled": "Установка отменена.",
     "space": "Недостаточно места на устройстве.",
     "install": "Установка не завершена. Проверьте файлы и устройство.",
     "reconnect": "Нет связи после перезапуска. Проверьте IP и продолжите с теми же файлами.",
@@ -602,10 +622,11 @@ async function validateFiles() {
   setStatus('ready');
 }
 
-async function call(path, {code, chunk, body} = {}) {
+async function call(path, {code, chunk, body, decision} = {}) {
   const headers = {};
   if (session) headers['X-Xiaoke-Session'] = session;
   if (code) headers['X-Xiaoke-PIN'] = code;
+  if (decision) headers['X-Xiaoke-Decision'] = decision;
   if (chunk !== undefined) headers['X-Xiaoke-Chunk'] = String(chunk);
   const response = await fetch('/install/' + path, {
     method: code || body ? 'POST' : 'GET', body, headers, cache: 'no-store', signal: AbortSignal.timeout(8000)
@@ -633,11 +654,19 @@ async function reconnect() {
 }
 
 async function install(release) {
-  for (let attempt = 0; attempt < 2; attempt++) {
-    await call('start', {body: release.json});
+  let decision;
+  let restarts = 0;
+  while (restarts < 2) {
+    await call('start', {body: release.json, decision});
     for (;;) {
       const state = await call('state');
-      if (state.phase === Failed) throw failure(Object.hasOwn(localCatalogs.en,state.error) ? state.error : 'install');
+      if (state.phase === Failed) {
+        if (state.error === 'replace' && !decision) {
+          decision = window.confirm(t('replace')) ? 'replace' : 'cancel';
+          break;
+        }
+        throw failure(Object.hasOwn(localCatalogs.en,state.error) ? state.error : 'install');
+      }
       if (state.phase === Done) {
         setStatus('done', true);
         return;
@@ -646,6 +675,8 @@ async function install(release) {
         progress.removeAttribute('value');
         setStatus('restarting');
         await reconnect();
+        restarts++;
+        decision = undefined;
         break;
       }
       progress.value = state.percent ?? 0;

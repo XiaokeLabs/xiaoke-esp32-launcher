@@ -703,9 +703,7 @@ void ManagerUI::install(const ManifestApp &app, bool replace, bool background, u
     pair_account();
     return;
   }
-  if (pending_valid_ &&
-      (strcmp(pending_.id, app.id) || strcmp(pending_.version, app.version) ||
-       strcmp(pending_.sha256, app.sha256))) {
+  if (pending_valid_ && !same_install_request(pending_, app)) {
     enter_transfer();
     format_display(transfer_status_, sizeof(transfer_status_), "%s",
              i18n_text("Finish or cancel the current installation"));
@@ -923,8 +921,7 @@ void ManagerUI::work() {
             const auto &app = reply_index_->apps[i];
             for (int j = 0; j < retry->count; ++j) {
               const auto &fresh = retry->apps[j];
-              if (!strcmp(fresh.id, app.id) && !strcmp(fresh.version, app.version) &&
-                  !strcmp(fresh.sha256, app.sha256)) {
+              if (same_install_release(fresh, app)) {
                 icon = std::move(retry->card_icons[j]);
                 break;
               }
@@ -963,8 +960,7 @@ void ManagerUI::work() {
             auto &observer = *static_cast<Observer *>(context);
             observer.ui->progress(stage, percent, observer.first);
             observer.first = false;
-          }, &observer);
-      error = "App unavailable. Check installation";
+          }, &observer, cancelled, error);
 #endif
     } else if (job == Job::Install) {
       // Revalidate the selected release and current ACL immediately before any
@@ -1022,13 +1018,10 @@ void ManagerUI::work() {
         cancelled = !committed;
         error = ok ? (committed ? "Installed" : "Installation cancelled")
                    : "Cannot cancel. Retry later";
-      } else if (!ok && !strcmp(error, kInstallReplaceRequired))
-        manager_->set_install_phase(InstallPhase::Replace);
-      else if (!ok && (strstr(error, "space") || strstr(error, "slots") ||
-                       strstr(error, "Resource conflict")))
-        manager_->set_install_phase(InstallPhase::Space);
-      else if (!ok && matches && error[0])
-        http_cleanup_failed_install(request_, manager_, &task);
+      } else if (!ok && matches && error[0]) {
+        if (!strcmp(http_handle_failed_install(request_, manager_, &task, error), "storage"))
+          error = "Cannot save request";
+      }
     } else if (job == Job::Cancel) {
       ok = http_cancel_install(manager_, &committed);
       error = "Cannot cancel. Retry later";
@@ -1513,7 +1506,7 @@ void ManagerUI::background_tick() {
     } else {
       pending_valid_ = manager_->take_pending_install(&pending_, &install_task_);
       if (done == Job::LANInstall && pending_valid_)
-        install_binding_changed_ = !strcmp(pending_.bin_url, kLANInstallSource);
+        install_binding_changed_ = is_local_install(pending_);
       needs_space_ = pending_valid_ && install_task_.phase == InstallPhase::Space;
       if (pending_valid_ || screen_ == Screen::Transfer)
         format_display(transfer_status_, sizeof(transfer_status_), "%s", reply_error_);
@@ -1524,7 +1517,7 @@ void ManagerUI::background_tick() {
         pointer_.Cancel();
         selected_ = first_action();
       }
-      if (pending_valid_ && screen_ == Screen::Transfer && install_task_.phase == InstallPhase::Replace) {
+      if (pending_valid_ && !is_local_install(pending_) && screen_ == Screen::Transfer && install_task_.phase == InstallPhase::Replace) {
         detail_ = pending_;
         navigate(Screen::Replace);
       }
@@ -1737,12 +1730,14 @@ int ManagerUI::item_count() const {
       return 4;
     if (completed_valid_)
       return touch_back ? 2 : 3;
-    if ((install_running_ || lan_waiting_) && !strcmp(pending_.bin_url, kLANInstallSource))
+    if ((install_running_ || lan_waiting_) && is_local_install(pending_))
       return 2;
     if (cancel_pending_ || (!pending_valid_ && !install_running_))
       return touch_back ? 1 : 2;
     if (install_running_ || resuming_install())
       return 3;
+    if (is_local_install(pending_) && needs_space_ && install_task_.phase == InstallPhase::Space)
+      return touch_back ? 3 : 4;
     if (install_binding_changed_ || install_task_.phase == InstallPhase::Cancelling)
       return touch_back ? 2 : 3;
     return (needs_space_ ? 5 : 4) - (touch_back ? 1 : 0);
@@ -1796,12 +1791,14 @@ ManagerUI::Action ManagerUI::action(int item) const {
       return item == 1 ? Action::Open : item == 2 ? Action::Back : Action::None;
     if (!item)
       return Action::None;
-    if ((install_running_ || lan_waiting_) && !strcmp(pending_.bin_url, kLANInstallSource))
+    if ((install_running_ || lan_waiting_) && is_local_install(pending_))
       return item == 1 ? Action::Back : Action::None;
     if (cancel_pending_ || (!pending_valid_ && !install_running_))
       return item == 1 ? Action::Back : Action::None;
     if (install_running_ || resuming_install())
       return item == 1 ? Action::Cancel : Action::Back;
+    if (is_local_install(pending_) && needs_space_ && install_task_.phase == InstallPhase::Space)
+      return item == 1 ? Action::Clean : item == 2 ? Action::Cancel : Action::Back;
     if (install_binding_changed_ || install_task_.phase == InstallPhase::Cancelling)
       return item == 1 ? Action::Cancel : Action::Back;
     return item == 1                   ? (market_ready() ? Action::Retry : Action::None)
@@ -2112,7 +2109,7 @@ void ManagerUI::redraw() {
         : replace ? i18n_text(kInstallReplaceRequired)
         : transfer && cancel_pending_ ? (layout.height <= 90 ? i18n_text("Cancelling installation") : "")
         : transfer && install_binding_changed_ && !completed_valid_ &&
-              strcmp(pending_.bin_url, kLANInstallSource)
+              !is_local_install(pending_)
             ? i18n_text("Registration changed. Cancel installation")
         : transfer && first == 2
             ? i18n_text(!board.NetworkConnected() ? "Offline" :
@@ -3270,7 +3267,7 @@ void ManagerUI::run() {
     resume_install_ = install_task_.phase == InstallPhase::Cancelling ||
                       (install_task_.phase == InstallPhase::Restart && software_restart);
     if (install_task_.phase == InstallPhase::Restart) {
-      const bool lan = !strcmp(pending_.bin_url, kLANInstallSource);
+      const bool lan = is_local_install(pending_);
       lan_waiting_ = lan && resume_install_;
       resume_install_ = !lan && resume_install_;
       restore_install_view = (lan_waiting_ || (resume_install_ && install_task_.user && install_task_.device)) &&

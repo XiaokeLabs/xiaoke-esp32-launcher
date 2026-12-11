@@ -23,3 +23,9 @@ struct InstallTask {
         return owner && binding && user == owner && device == binding;
     }
 };
+
+// Local uploads have no Hub binding. A partial binding is never a valid owner.
+inline bool same_install_owner(const InstallTask *task, uint64_t user, uint64_t device) {
+    if (!task || (!task->user && !task->device)) return !user && !device;
+    return task->belongs_to(user, device);
+}

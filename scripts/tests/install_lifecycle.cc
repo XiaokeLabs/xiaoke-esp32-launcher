@@ -42,6 +42,7 @@ struct State {
     bool display_planned = false;
     bool display_saved = false;
     unsigned boots = 0, boot_selections = 0, aborts = 0, receipts = 0, whole_package_reads = 0;
+    bool requires_replacement = false;
     std::atomic<bool> cancelled{false};
     PendingLayout pending;
 };
@@ -200,9 +201,9 @@ struct DynamicPlan {
     uint32_t unused_app_offset = 0;
 };
 #include "cache_allocation.inc"
-bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool = false,
+bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool keep_previous = false,
                          uint32_t display_bytes = 0) {
-    if (fails(Fault::Allocate)) return false;
+    if (fails(Fault::Allocate) || (keep_previous && state.requires_replacement)) return false;
     state.display_planned |= display_bytes != 0;
     plan->previous_entries.resize(1);
     std::strcpy(reinterpret_cast<char *>(plan->previous_entries[0].label), "previous");
@@ -428,6 +429,7 @@ ManifestApp release(bool has_resource) {
 
 void reset() {
     state.fault = Fault::None;
+    state.requires_replacement = false;
     state.table_committed = state.queued = state.registered = false;
     state.app_verified = state.resource_verified = false;
     state.receipt_pending = false;
@@ -652,6 +654,21 @@ int main() {
         wrong_image.app_sha256[0] = '0';
         assert(!install(manager, wrong_image) && !state.registered && scratch[candidate.address] == 0x42);
         assert(install(manager, app) && state.whole_package_reads == reads_before_retry + 1 && state.registered);
+    }
+    {
+        reset();
+        AppManager manager;
+        const auto app = release(true);
+        state.queued = true;
+        state.requires_replacement = true;
+        const auto upload = [&](bool confirmed) {
+            return local_install_artifact(app, &manager,
+                [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, nullptr, confirmed);
+        };
+        assert(!upload(false) && !strcmp(install_error, kInstallReplaceRequired));
+        assert(!state.table_committed && !state.pending.app_id[0] && !state.registered);
+        assert(upload(true) && state.table_committed);
+        assert(upload(true) && state.registered);
     }
     // Run both entry points against the same display store in both orders.
     // Simulate a reset between planning and committing each new version.

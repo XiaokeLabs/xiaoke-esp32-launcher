@@ -22,7 +22,7 @@ class UninstallLifecycleTest(unittest.TestCase):
             "bool erase_package_cache(", "bool claimed_by_app(", "bool remove_previous_layout(",
             "static bool install_matches_registry(", "static bool app_install_committed(", "static bool complete_app_install(",
             "bool http_uninstall_artifact(", "bool http_cancel_install(",
-            "void http_cleanup_failed_install(", "void http_recover_committed_install(",
+            "void http_cleanup_failed_install(", "const char *http_handle_failed_install(", "void http_recover_committed_install(",
         ))
         production = '#include "app_manager/AppDisplayPartition.hpp"\n' + production
         adapter = r'''
@@ -64,6 +64,7 @@ public:
   }
   bool cancellation_requested(bool* valid) const { *valid = true; return state.cancelling; }
   bool set_install_phase(InstallPhase phase) {
+    if(phase==InstallPhase::Space || phase==InstallPhase::Replace) { state.task.phase=phase; return true; }
     assert(phase == InstallPhase::Cancelling);
     if (state.fault == Fault::PhaseWrite) return false;
     state.cancelling = true; return true;
@@ -461,7 +462,28 @@ static void failed_attempt_recovery() {
   http_cleanup_failed_install(manifest,&manager,&state.task);
   assert(!state.queued);
 }
+void failure_disposition_for_both_sources() {
+  for (bool local : {false,true}) {
+    prepare(true,1,Fault::None);
+    AppManager manager;
+    state.queued=true;
+    state.task=local ? InstallTask{} : InstallTask{5,9};
+    auto app=state.manifest;
+    strcpy(app.id,"sample"); strcpy(app.version,"1.2"); memset(app.sha256,'a',64); app.sha256[64]=0;
+    strcpy(app.bin_url,local ? kLANInstallSource : "https://example.test/bin");
+    state.manifest=app; memset(state.manifest.sha256,'A',64);
+    const auto *owner=local ? nullptr : &state.task;
+    auto decision=[&](const char* error) {return std::string(http_handle_failed_install(app,&manager,owner,error));};
+    auto other=app; strcpy(other.version,"2");
+    assert(!strcmp(http_handle_failed_install(other,&manager,owner,kInstallReplaceRequired),"pending"));
+    assert(decision("App slots full. Remove one")=="space" && state.task.phase==InstallPhase::Space);
+    assert(decision("Not enough space. Remove app")=="space");
+    assert(decision(kInstallReplaceRequired)=="replace" && state.task.phase==InstallPhase::Replace);
+    assert(state.queued && state.erased.empty());
+  }
+}
 int main() {
+  failure_disposition_for_both_sources();
   failed_attempt_recovery();
   AppManager manager;
   prepare(true, 1, Fault::None);

@@ -10,5 +10,6 @@ const char *address();
 const char *pin();
 bool queued();
 bool resume_window_open();
-bool run(AppManager *manager, ManifestApp &app, InstallProgress notify, void *context);
+bool run(AppManager *manager, ManifestApp &app, InstallProgress notify, void *context,
+         bool &cancelled, const char *&error);
 }
