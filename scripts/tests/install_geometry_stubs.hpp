@@ -21,7 +21,7 @@ static_assert(sizeof(esp_partition_info_t)==32);
 namespace partition_table {
 using RawTable = std::array<esp_partition_info_t, kPartitionTableSize / sizeof(esp_partition_info_t)>;
 }
-struct esp_partition_t{uint8_t type,subtype;uint32_t address,size;char label[17];bool encrypted=false;};
+struct esp_partition_t{uint8_t type,subtype;uint32_t address,size;char label[17];bool encrypted=false;void* flash_chip=nullptr;};
 std::array<esp_partition_t,4> fixed{{{1,2,0x9000,0x6000,"nvs"},{1,0,0xf000,0x2000,"otadata"},
     {1,1,0x11000,0x1000,"phy_init"},{0,0,0x20000,0x160000,"factory"}}};
 uint32_t physical_flash=0x400000;
