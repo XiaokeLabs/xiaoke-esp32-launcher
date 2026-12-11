@@ -37,6 +37,9 @@ struct AppManager {
 };
 inline CoreUpdateAction core_update_resume(CoreUpdateRecord*){events.push_back("resume");return action;}
 inline bool http_finish_core_update(AppManager*){assert(!display&&!network&&live_managers==1);events.push_back("cleanup");return cleanup_ok;}
+inline void http_reclaim_legacy_storage(AppManager*,void (*progress)(unsigned)){
+ assert(display&&!network&&live_managers==1);events.push_back("sweep");progress(50);
+}
 inline const char* http_ui_theme(){return "light";}
 struct Board {
  static Board& GetInstance(){static Board b;return b;}
@@ -119,11 +122,12 @@ int main(int,char** argv){
  try{app_main();}catch(const Restart&){restarted=true;}catch(const Paused&){paused=true;}
  assert(live_managers==0);
  auto has=[](const char* s){return std::find(events.begin(),events.end(),s)!=events.end();};
+ assert(has("sweep")== (mode==0||mode==6));
  if(mode==0||mode==6){
   assert(!restarted&&!paused&&has("ui")&&!network&&!has("network"));
   assert(has("save_language")==language_missing&&has("commit_language")==language_missing);
   auto pos=[](const char* s){return std::find(events.begin(),events.end(),s)-events.begin();};
-  assert(pos("display")<pos("manager")&&pos("manager")<pos("ui"));
+  assert(pos("display")<pos("manager")&&pos("manager")<pos("sweep")&&pos("sweep")<pos("ui"));
  }else if(mode==1||mode==2){
   assert(restarted&&!paused&&!display&&!network&&!has("board")&&!has("ui"));
   assert(has("cleanup")== (mode==2));

@@ -27,6 +27,7 @@
 #include "esp_flash_partitions.h"
 #include "esp_http_client.h"
 #include "esp_log.h"
+#include "nvs.h"
 #include "esp_partition.h"
 #include "esp_random.h"
 #include "esp_system.h"
@@ -1192,6 +1193,155 @@ static bool claimed_by_app(const esp_partition_info_t &entry, const AppRegistry 
             if (same_label(entry, app.data_labels[j])) return true;
     }
     return false;
+}
+
+// One offline migration for releases that retired slots and download buffers
+// without erasing them. Run before any worker can acquire space in the pool.
+namespace legacy_pool {
+constexpr char marker[] = "pool_clean_v1";
+constexpr char handoff[] = "xiaoke_handoff";
+
+bool ready() {
+    if (core_update_active()) return false;
+    nvs_handle_t h;
+    const auto opened = nvs_open(handoff, NVS_READONLY, &h);
+    if (opened == ESP_ERR_NVS_NOT_FOUND) return true;
+    if (opened != ESP_OK) return false;
+    // Only an explicit NOT_FOUND is safe, including for malformed/partial jobs.
+    bool idle = true;
+    for (const char *key : {marker, "layout_v3", "pending_v3", "install_phase"})
+        if (nvs_find_key(h, key, nullptr) != ESP_ERR_NVS_NOT_FOUND) { idle = false; break; }
+    nvs_close(h);
+    return idle;
+}
+
+bool confirmed(const std::vector<esp_partition_info_t> &entries, uint32_t begin) {
+    // IDF caches the boot table. Reject stale, additional or missing ranges,
+    // even if the on-flash table has a valid checksum.
+    size_t count = 0;
+    for (auto it = esp_partition_find(ESP_PARTITION_TYPE_ANY, ESP_PARTITION_SUBTYPE_ANY, nullptr);
+         it; it = esp_partition_next(it)) {
+        const auto *p = esp_partition_get(it);
+        if (!p || p->flash_chip != esp_flash_default_chip ||
+            std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
+                return same_label(e, p->label) && e.type == p->type && e.subtype == p->subtype &&
+                       e.pos.offset == p->address && e.pos.size == p->size;
+            })) {
+            esp_partition_iterator_release(it);
+            return false;
+        }
+        ++count;
+    }
+    if (count != entries.size()) return false;
+    auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
+    if (!registry || !app_registry_load(registry.get())) return false;
+    // Every live program and resource must have exactly one owner. The only
+    // unregistered slot in a fresh factory layout is the initial placeholder.
+    size_t owned = 0;
+    for (size_t i = 0; i < registry->count; ++i) {
+        const auto &app = registry->apps[i];
+        if (std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
+                return dynamic_app(e) && same_label(e, app.label) && e.pos.offset == app.address &&
+                       e.pos.size == app.size && e.subtype == app.subtype;
+            })) return false;
+        ++owned;
+        for (size_t j = 0; j < app.data_count; ++j) {
+            if (std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
+                    return e.type == ESP_PARTITION_TYPE_DATA && e.pos.offset >= begin &&
+                           same_label(e, app.data_labels[j]) && e.subtype != app_display_partition::subtype;
+                })) return false;
+            ++owned;
+        }
+        for (const auto &e : entries)
+            if (app_display_partition::belongs_to(e, app.address)) ++owned;
+    }
+    const size_t dynamic = std::count_if(entries.begin(), entries.end(),
+                                        [&](const auto &e) { return e.pos.offset >= begin; });
+    return dynamic == owned || (!registry->count && dynamic == 1 &&
+        std::any_of(entries.begin(), entries.end(), [&](const auto &e) {
+            return dynamic_app(e) && same_label(e, APP_PARTITION_NAME) && e.pos.offset == begin;
+        }));
+}
+
+bool sweep(std::vector<esp_partition_info_t> &entries, uint32_t begin, uint32_t end,
+           void (*progress)(unsigned)) {
+    std::sort(entries.begin(), entries.end(), [](const auto &a, const auto &b) {
+        return a.pos.offset < b.pos.offset;
+    });
+    uint32_t free_bytes = end - begin;
+    for (const auto &e : entries) if (e.pos.offset >= begin) free_bytes -= e.pos.size;
+    if (!free_bytes) return true;
+    std::unique_ptr<uint8_t[]> buffer(new (std::nothrow) uint8_t[kSector]);
+    if (!buffer) return false;
+    const auto read = [&](uint32_t at) {
+        return esp_flash_read(nullptr, buffer.get(), at, kSector) == ESP_OK;
+    };
+    const auto blank = [&] {
+        return std::all_of(buffer.get(), buffer.get() + kSector, [](uint8_t b) { return b == 0xff; });
+    };
+    uint32_t cursor = begin, scanned = 0, next_percent = 0;
+    bool changed = false;
+    const auto gap = [&](uint32_t limit) {
+        while (cursor < limit) {
+            // Group adjacent dirty sectors within one 64 KiB erase block.
+            const uint32_t stop = cursor + std::min(limit - cursor, kAppAlignment - cursor % kAppAlignment);
+            uint32_t dirty = cursor;
+            while (cursor < stop) {
+                if (!read(cursor)) return false;
+                const bool clean = blank();
+                const uint32_t past = cursor + kSector;
+                if (clean || past == stop) {
+                    const uint32_t last = clean ? cursor : past;
+                    if (dirty < last) {
+                        changed = true;
+                        if (esp_flash_erase_region(nullptr, dirty, last - dirty) != ESP_OK) return false;
+                        for (uint32_t at = dirty; at < last; at += kSector)
+                            if (!read(at) || !blank()) return false;
+                    }
+                    dirty = past;
+                }
+                cursor = past;
+                scanned += kSector;
+            }
+            const unsigned percent = uint64_t(scanned) * 100 / free_bytes;
+            if (changed && progress && (percent >= next_percent || percent == 100)) {
+                progress(percent);
+                next_percent = percent + 5;
+            }
+            vTaskDelay(1);
+        }
+        return true;
+    };
+    for (const auto &e : entries) {
+        if (e.pos.offset < begin) continue;
+        if (!gap(e.pos.offset)) return false;
+        cursor = e.pos.offset + e.pos.size;
+    }
+    return gap(end) && scanned == free_bytes;
+}
+} // namespace legacy_pool
+
+void http_reclaim_legacy_storage(AppManager *manager, void (*progress)(unsigned)) {
+    if (!manager || !manager->running_from_factory() || !legacy_pool::ready()) return;
+    const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, "factory");
+    uint32_t size = 0, physical = 0;
+    std::vector<esp_partition_info_t> entries;
+    if (!factory || factory != esp_ota_get_running_partition() ||
+        esp_flash_get_size(nullptr, &size) != ESP_OK || !size || size % kSector ||
+        esp_flash_get_physical_size(nullptr, &physical) != ESP_OK || size > physical ||
+        !read_current_table(&entries, size)) return;
+    const uint32_t begin = factory->address + factory->size;
+    if (!legacy_pool::confirmed(entries, begin) || !legacy_pool::sweep(entries, begin, size, progress)) {
+        ESP_LOGW(TAG, "Legacy storage cleanup deferred");
+        return;
+    }
+    // Never evict installation state to write the marker. If interrupted or
+    // out of NVS space, the next idle boot rebuilds the gaps and skips blank sectors.
+    nvs_handle_t h;
+    if (nvs_open(legacy_pool::handoff, NVS_READWRITE, &h) != ESP_OK) return;
+    if (nvs_set_u8(h, legacy_pool::marker, 1) != ESP_OK || nvs_commit(h) != ESP_OK)
+        ESP_LOGW(TAG, "Legacy storage cleanup marker unavailable");
+    nvs_close(h);
 }
 
 static bool remove_previous_layout(const PendingLayout &pending, bool &changed) {
