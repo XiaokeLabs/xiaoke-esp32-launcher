@@ -138,13 +138,25 @@ static bool save_record(const esp_partition_t *p, const char *id, const char *ve
         const auto available = [&](uint32_t at) {
             Header prior;
             if (esp_partition_read(p, at, &prior, sizeof(prior)) != ESP_OK) return false;
+            uint32_t used = 0;
             if (prior.tag == magic && prior.header_crc == checksum(prior) &&
-                !memcmp(prior.install_id, nonce, 16) && !strncmp(prior.id, id, sizeof(prior.id)) &&
-                !strncmp(prior.version, version, sizeof(prior.version))) return true;
+                !strncmp(prior.id, id, sizeof(prior.id))) {
+                if (!memcmp(prior.install_id, nonce, 16) &&
+                    !strncmp(prior.version, version, sizeof(prior.version))) return true;
+                // In-place upgrades can leave an intact older version's display bank.
+                // Verify its pixels and require erased padding before reclaiming it.
+                Record previous;
+                if (!memchr(prior.version, 0, sizeof(prior.version)) || !prior.version[0] ||
+                    !strcmp(prior.version, version) || !memcmp(prior.install_id, nonce, 16) ||
+                    !read_record(p, at, id, prior.version, prior.install_id, previous)) return false;
+                used = header_bytes + (previous.pixels ? CardIcon::bytes(prior.side) : 0);
+            }
             uint8_t buffer[128];
-            for (uint32_t n = 0; n < bank; n += sizeof(buffer)) {
-                if (esp_partition_read_raw(p, at + n, buffer, sizeof(buffer)) != ESP_OK ||
-                    !std::all_of(buffer, buffer + sizeof(buffer), [](uint8_t value) { return value == 0xff; })) return false;
+            while (used < bank) {
+                const size_t count = std::min<size_t>(sizeof(buffer), bank - used);
+                if (esp_partition_read_raw(p, at + used, buffer, count) != ESP_OK ||
+                    !std::all_of(buffer, buffer + count, [](uint8_t value) { return value == 0xff; })) return false;
+                used += count;
             }
             return true;
         };
@@ -166,11 +178,6 @@ bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce
           const CardIcon *icon, bool repair) {
     return save_record(p, app.id, app.version, app.description, app.publisher,
                        app.app_image_size, nonce, icon, repair);
-}
-
-bool save_icon(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,
-               const CardIcon &icon) {
-    return save_record(p, app.id, app.version, "", "", app.app_image_size, nonce, &icon, true);
 }
 
 bool save_icon(const InstalledAppRecord &app, const CardIcon &icon) {

@@ -386,7 +386,8 @@ void app_registry_save_icon(const InstalledAppRecord &app, const CardIcon &icon)
   if (icon.state == CardIcon::Available && (!icon.data || icon.side != device_card_icon_side())) return;
   CardIcon previous;
   app_registry_icon(app, previous);
-  if (icon.state == CardIcon::Missing && previous.state == CardIcon::Missing) return;
+  // Catalog backfill must preserve artwork supplied by the installed package.
+  if (icon.state == CardIcon::Missing && previous.state != CardIcon::Unspecified) return;
   if (icon.state == CardIcon::Available && previous.state == CardIcon::Available &&
       icon.side == previous.side && !memcmp(icon.data.get(), previous.data.get(), CardIcon::bytes(icon.side))) return;
   if (local_display::save_icon(app, icon)) return;

@@ -53,7 +53,6 @@ bool manifest_catalog_changed = false;
 const std::atomic<bool> *install_cancel = nullptr;
 LocalInstallRead local_install_read = nullptr;
 void *local_install_context = nullptr;
-const CardIcon *local_install_icon = nullptr;
 bool install_cancelled() {
     if (!install_cancel || !install_cancel->load()) return false;
     install_error = "Installation cancelled";
@@ -1384,36 +1383,38 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
                 package.size > flash_size - package.address) return false;
         } else if (pending.cache_size) return false;
     }
-    bool cache_planned = false;
-    if (needs_table && online && !core && install_icon && recovery) {
-        // Reserve the same space even when the catalog icon is temporarily unavailable.
+    if (needs_table) {
+        // Plan the same durable display storage for both installation sources.
+        // Keep room for an icon even if a catalog response temporarily omits it.
         CardIcon slot;
         slot.state = CardIcon::Missing;
-        DynamicPlan with_icon;
-        auto icon_package = package;
-        if (build_dynamic_table(app, flash_size, &with_icon, true, local_display::required_space(app, &slot)) &&
-            (staged ? layout_crc(with_icon.entries) == pending.planned_table_crc
-                    : find_install_cache(with_icon, recovery->address + recovery->size, flash_size, icon_package))) {
-            plan = std::move(with_icon);
-            package = icon_package;
-            cache_planned = !staged;
-        }
-    }
-    if (needs_table && plan.entries.empty()) {
-        const uint32_t display_bytes = online ? 0 : local_display::required_space(app, local_install_icon);
-        if (!build_dynamic_table(app, flash_size, &plan, true, display_bytes)) {
-            if (!build_dynamic_table(app, flash_size, &plan, false, display_bytes)) return false;
+        const uint32_t display_bytes = core ? 0 : local_display::required_space(app, install_icon ? &slot : nullptr);
+        const auto try_layout = [&](bool keep_previous, uint32_t bytes) {
+            DynamicPlan candidate;
+            if (!build_dynamic_table(app, flash_size, &candidate, keep_previous, bytes)) return false;
+            if (staged) {
+                if (layout_crc(candidate.entries) != pending.planned_table_crc) return false;
+            } else if (online) {
+                auto scratch = package;
+                if (!recovery || !find_install_cache(candidate, recovery->address + recovery->size, flash_size, scratch)) {
+                    install_error = "Not enough space. Remove app";
+                    return false;
+                }
+                package = scratch;
+            }
+            plan = std::move(candidate);
+            return true;
+        };
+        const auto planned = [&](bool keep_previous) {
+            return try_layout(keep_previous, display_bytes) ||
+                   (staged && display_bytes && try_layout(keep_previous, 0));
+        };
+        if (!planned(true)) {
+            if (!planned(false)) return false;
             if (!replace) {
                 install_error = kInstallReplaceRequired;
                 return false;
             }
-        }
-        if (staged && layout_crc(plan.entries) != pending.planned_table_crc) return false;
-    }
-    if (online && !staged) {
-        if (!cache_planned && (!recovery || !find_install_cache(plan, recovery->address + recovery->size, flash_size, package))) {
-            install_error = "Not enough space. Remove app";
-            return false;
         }
     }
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
@@ -1586,12 +1587,10 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     const char *data_labels[MANIFEST_MAX_INSTALL_PARTITIONS] = {};
     for (int i = 0; i < app.install_partition_count; ++i) data_labels[i] = pending.data_labels[i];
     if (install_cancelled() || !current_binding()) return false;
-    if (!online && !local_display::save(target_app, app, pending.receipt_nonce, local_install_icon, false)) {
+    if (!local_display::save(target_app, app, pending.receipt_nonce, install_icon, false)) {
         install_error = "Cannot save installed App details";
         return false;
     }
-    if (online && install_icon && install_icon->state != CardIcon::Unspecified)
-        (void)local_display::save_icon(target_app, app, pending.receipt_nonce, *install_icon);
     if (!manager->record_install(app, pending.app_label, pending.subtype,
                                   pending.address, pending.size, data_labels,
                                   static_cast<size_t>(app.install_partition_count), pending.receipt_nonce)) {
@@ -1608,12 +1607,10 @@ bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalIn
     if (!manager || !read || local_install_read || app.is_base) return false;
     local_install_read = read;
     local_install_context = context;
-    local_install_icon = icon;
     bool restart = false;
-    const bool ok = http_install_artifact(app, manager, restart, progress, context);
+    const bool ok = http_install_artifact(app, manager, restart, progress, context, nullptr, false, nullptr, nullptr, icon);
     local_install_read = nullptr;
     local_install_context = nullptr;
-    local_install_icon = nullptr;
     return ok;
 }
 

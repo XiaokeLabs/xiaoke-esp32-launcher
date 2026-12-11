@@ -138,6 +138,27 @@ int main() {
         assert(!local_display::save(&part,app,record.install_id,&icon,false));
         part.subtype=16;
 
+        // A legacy online update kept one previous-version bank beside unrelated data.
+        auto &version = record.version;
+        strcpy(version,"2.0.0");
+        std::fill(flash.end()-space/2,flash.end(),0x61);
+        const auto old_slot=flash;
+        const size_t first=flash.size()-space;
+        assert(!local_display::icon(record,stored));
+        auto preserved=[&] {
+            const auto snapshot=flash;
+            assert(!local_display::save_icon(record,icon) && flash==snapshot);
+        };
+        strcpy(record.id,"other"); preserved(); strcpy(record.id,app.id);
+        flash[first+336]^=1; preserved(); flash=old_slot;
+        flash[first+space/2-1]=0x41; preserved(); flash=old_slot;
+        icon.data[0]=37;
+        assert(local_display::save_icon(record,icon));
+        assert(local_display::icon(record,stored) && stored.data[0]==37);
+        assert(std::equal(flash.begin(),flash.begin()+first,old_slot.begin()));
+        assert(std::equal(flash.end()-space/2,flash.end(),old_slot.end()-space/2));
+        strcpy(app.version,version);
+
         // The original executable fills its slot. Both generations live in the owned data range.
         const auto existing_flash=flash;
         companion.size=space;
@@ -154,9 +175,9 @@ int main() {
         assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
         assert(flash==existing_flash);
         std::fill(companion_flash.begin(), companion_flash.end(), 255);
-        assert(local_display::save_icon(&part,app,record.install_id,icon));
+        assert(local_display::save(&part,app,record.install_id,&icon,false));
         assert(local_display::icon(record,stored) && !memcmp(stored.data.get(),icon.data.get(),bytes));
-        assert(!local_display::summary(record,text,sizeof(text),nullptr,0));
+        assert(local_display::summary(record,text,sizeof(text),nullptr,0) && !strcmp(text,app.description));
         icon.data[0]++;
         assert(local_display::save_icon(record,icon));
         assert(local_display::icon(record,stored) && !memcmp(stored.data.get(),icon.data.get(),bytes));
