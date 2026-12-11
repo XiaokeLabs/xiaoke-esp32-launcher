@@ -46,6 +46,11 @@ struct State {
     PendingLayout pending;
 };
 State state;
+LocalInstallRead local_install_read = nullptr;
+void *local_install_context = nullptr;
+bool fail_display_write = false;
+CardIcon persisted_display;
+std::string persisted_version;
 const std::atomic<bool> *install_cancel = nullptr;
 const char *install_error = nullptr;
 const esp_partition_t candidate{0, 16, 0x1e0000, 0x40000, "app_test"};
@@ -166,6 +171,7 @@ bool save_cache_sector(uint32_t address, const uint8_t *data, bool) {
 }
 void check_cached(const InstallPackageCache *cache, uint32_t offset, size_t size) {
     uint32_t address;
+    if (local_install_read) { assert(!cache); return; }
     assert(cache && cache->locate(offset, size, address));
     for (size_t i = 0; i < size; ++i) assert(scratch[address + i] == package_byte(offset + i));
 }
@@ -313,7 +319,7 @@ bool stream(const char *, uint32_t offset, size_t size, bool (*writer)(const uin
             return true;
         }
         ++state.whole_package_reads;
-        assert(offset == 0 && std::strcmp(stage, "Downloading / verifying") == 0 && !report_complete);
+        assert(offset == 0 && !strcmp(stage, local_install_read ? "Verify package" : "Downloading / verifying") && !report_complete);
         if (fails(Fault::CancelDuringVerification)) {
             state.cancelled = true;
             return !install_cancelled();
@@ -343,6 +349,7 @@ void esp_restart() { ++state.boots; }
 bool app_registry_forget_display(const char*) { return true; }
 bool market_stage_install_receipt(const PendingLayout &pending, AppManager*) {
     assert(state.registered && state.pending.app_id[0] && state.queued);
+    if (!pending.install_user) return true;
     assert(pending.install_user == 1 && pending.install_device == 2 && pending.receipt_nonce[0] == 7);
     if (fails(Fault::ReceiptPersistence)) return false;
     state.receipt_pending = true;
@@ -369,20 +376,17 @@ static bool read_current_table(std::vector<esp_partition_info_t> *entries, uint3
 static bool app_install_committed(const PendingLayout &) { return state.registered; }
 #include "commit_identity.inc"
 
-static constexpr bool local_install_read = false;
-static constexpr CardIcon *local_install_icon = nullptr;
 namespace local_display {
-uint32_t required_space(const ManifestApp &, const CardIcon *icon) {
-    assert(icon && icon->state != CardIcon::Unspecified);
-    return 8192;
+uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
+    return icon || app.description[0] || app.publisher[0] ? 8192 : 0;
 }
-bool save(const esp_partition_t *, const ManifestApp &, const uint8_t *, const CardIcon *, bool) {
-    assert(false);
-    return false;
-}
-bool save_icon(const esp_partition_t *partition, const ManifestApp &, const uint8_t *, const CardIcon &icon) {
-    assert(partition == &candidate && state.app_verified && !state.registered);
-    assert(icon.state != CardIcon::Unspecified);
+bool save(const esp_partition_t *partition, const ManifestApp &app, const uint8_t *nonce,
+          const CardIcon *icon, bool repair) {
+    assert(partition == &candidate && state.app_verified && !state.registered && !repair);
+    assert(!memcmp(nonce, state.pending.receipt_nonce, 16));
+    if (fail_display_write) return false;
+    persisted_display = icon ? *icon : CardIcon{};
+    persisted_version = app.version;
     state.display_saved = true;
     return true;
 }
@@ -648,6 +652,40 @@ int main() {
         wrong_image.app_sha256[0] = '0';
         assert(!install(manager, wrong_image) && !state.registered && scratch[candidate.address] == 0x42);
         assert(install(manager, app) && state.whole_package_reads == reads_before_retry + 1 && state.registered);
+    }
+    // Run both entry points against the same display store in both orders.
+    // Simulate a reset between planning and committing each new version.
+    for (bool upload_first : {false, true}) {
+        persisted_version.clear();
+        for (unsigned step = 0; step < 3; ++step) {
+            reset();
+            AppManager manager;
+            ManifestApp app = release(true);
+            snprintf(app.version, sizeof(app.version), "1.0.%u", step);
+            CardIcon icon;
+            icon.state = CardIcon::Available;
+            icon.side = 48;
+            icon.data.reset(new uint8_t[CardIcon::bytes(48)]{});
+            icon.data[0] = uint8_t(step + 1);
+            const bool upload = (step % 2 == 0) == upload_first;
+            const auto attempt = [&](bool via_upload) {
+                if (!via_upload) return install(manager, app, &icon);
+                state.queued = true;
+                return local_install_artifact(app, &manager,
+                    [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, &icon);
+            };
+            const auto previous = persisted_version;
+            assert(attempt(upload) && state.display_planned && !state.registered);
+            const auto pending = state.pending;
+            assert(!attempt(!upload) && !state.registered && persisted_version == previous);
+            assert(state.pending.install_user == pending.install_user &&
+                   !memcmp(state.pending.receipt_nonce, pending.receipt_nonce, sizeof(pending.receipt_nonce)));
+            fail_display_write = true;
+            assert(!attempt(upload) && !state.registered && persisted_version == previous);
+            fail_display_write = false;
+            assert(attempt(upload) && state.registered && persisted_version == app.version);
+            assert(persisted_display.state == CardIcon::Available && persisted_display.data[0] == step + 1);
+        }
     }
     check_unchanged_layout_is_marked_before_write();
     check_committed_offline_recovery();

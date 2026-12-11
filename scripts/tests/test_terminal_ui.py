@@ -217,8 +217,13 @@ inline uint8_t http_wifi_share_notice(const ManifestNVS &rule){return wifi_avail
 inline unsigned install_attempts = 0;
 inline uint8_t last_install_wifi_share = 0;
 inline bool install_commits=false,install_restarts=false;
-inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task,bool* committed,const CardIcon*){
+inline bool http_install_artifact(const ManifestApp&,AppManager*,bool& restart,void(*)(const char*,unsigned,void*),void*,const std::atomic<bool>*,bool,const InstallTask*task,bool* committed,const CardIcon* artwork){
  restart=install_restarts;
+#if XIAOKE_CARD_ARTWORK
+ assert(artwork && artwork->state==install_icon.state);
+#else
+ assert(!artwork);
+#endif
  if(committed)*committed=install_commits;
  ++install_attempts;last_install_wifi_share=task?task->settings_share:0;return install_ok;
 }
@@ -503,6 +508,28 @@ int main(){
  }
 #if XIAOKE_CARD_ARTWORK
  {
+  AppManager manager;
+  ManagerUI ui(&manager);
+  ui.refresh_installed();
+  assert(ui.installed_.count);
+  auto &cached=ui.installed_icons_[0];
+  cached.state=CardIcon::Available; cached.side=48;
+  cached.data.reset(new uint8_t[CardIcon::bytes(48)]{});
+  const auto installed_pixels=cached.data;
+  ManifestIndex page{};
+  page.count=1;
+  strcpy(page.apps[0].id,ui.installed_.apps[0].id);
+  strcpy(page.apps[0].version,ui.installed_.apps[0].version);
+  page.card_icons[0].state=CardIcon::Missing;
+  ui.apply_installed_display(page);
+  assert(cached.data==installed_pixels);
+  strcpy(page.apps[0].version,"9.9.9");
+  page.card_icons[0].state=CardIcon::Available; page.card_icons[0].side=48;
+  page.card_icons[0].data.reset(new uint8_t[CardIcon::bytes(48)]{});
+  ui.apply_installed_display(page);
+  assert(cached.data==installed_pixels);
+ }
+ {
   auto &board=Board::GetInstance();board.connected=true;
   install_ok=install_restarts=true;
   install_icon.state=CardIcon::Missing;
@@ -517,7 +544,7 @@ int main(){
    const auto before=persisted_icon_count;
    ui.install(release);
    try {ui.work();} catch(const Stop&) {}
-   assert(ui.reply_restart_&&persisted_icon_count==before+unsigned(committed));
+   assert(ui.reply_restart_&&persisted_icon_count==before);
   }
   install_ok=install_restarts=install_commits=false;
   install_icon={};board.connected=false;

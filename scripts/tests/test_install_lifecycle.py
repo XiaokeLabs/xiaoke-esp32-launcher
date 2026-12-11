@@ -22,7 +22,8 @@ class InstallLifecycleTest(unittest.TestCase):
                             function(source, "static bool erase_package_cache("),
                             function(source, "static bool complete_app_install("),
                             function(source, "void http_recover_committed_install("),
-                            function(source, "bool http_install_artifact(")))
+                            function(source, "bool http_install_artifact("),
+                            function(source, "bool local_install_artifact(")))
             )
             (path / "production_verify.inc").write_text("\n".join((
                 function(source, "const char *finish_sha256("),

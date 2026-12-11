@@ -571,8 +571,11 @@ void ManagerUI::apply_installed_display(const ManifestIndex &index) {
     if (app.publisher[0] && !strcmp(local->version, app.version))
       format_display(installed_publishers_[slot], sizeof(installed_publishers_[slot]), "%s", app.publisher);
 #if XIAOKE_CARD_ARTWORK
-    if (index.card_icons[i].state != CardIcon::Unspecified)
-      installed_icons_[slot] = index.card_icons[i];
+    const auto &icon = index.card_icons[i];
+    if (icon.state != CardIcon::Unspecified &&
+        (installed_icons_[slot].state != CardIcon::Available ||
+         (icon.state == CardIcon::Available && !strcmp(local->version, app.version))))
+      installed_icons_[slot] = icon;
 #endif
   }
 }
@@ -1000,24 +1003,13 @@ void ManagerUI::work() {
           ok = false;
           error = "";
         } else if (ok) {
-          bool app_committed = false;
           ok = http_install_artifact(
               reply_app_, manager_, restart,
               [](const char *stage, unsigned percent, void *ctx) {
                 static_cast<ManagerUI *>(ctx)->progress(stage, percent);
               },
-              this, &cancel_install_, task.replace, &task, &app_committed, install_icon);
+              this, &cancel_install_, task.replace, &task, nullptr, install_icon);
           error = http_install_error();
-#if XIAOKE_CARD_ARTWORK
-          if (ok && app_committed && icon.state != CardIcon::Unspecified) {
-            AppRegistry local;
-            if (app_registry_load(&local)) {
-              const auto *installed = app_registry_find(local, reply_app_.id);
-              if (installed && !strcmp(installed->version, reply_app_.version))
-                app_registry_save_icon(*installed, icon);
-            }
-          }
-#endif
         } else {
           error = "Cannot save download request";
         }

@@ -132,6 +132,7 @@ void card_icon_states_survive_reopen() {
   available.data[bytes - 1] = 0xed;
   write_budget = 1024;
   app_registry_save_icon(updated, available);
+  app_registry_save_icon(updated, missing);
   app_registry_icon(updated, stored);
   assert(stored.state == CardIcon::Available && stored.side == available.side && stored.data[bytes - 1] == 0xed);
   app_registry_icon(original, stored);

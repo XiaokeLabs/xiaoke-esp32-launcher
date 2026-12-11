@@ -9,8 +9,6 @@ namespace local_display {
 uint32_t required_space(const ManifestApp &app, const CardIcon *icon);
 bool save(const esp_partition_t *partition, const ManifestApp &app,
           const uint8_t *install_id, const CardIcon *icon, bool repair);
-bool save_icon(const esp_partition_t *partition, const ManifestApp &app,
-               const uint8_t *install_id, const CardIcon &icon);
 bool save_icon(const InstalledAppRecord &app, const CardIcon &icon);
 bool summary(const InstalledAppRecord &app, char *out, size_t size,
              char *publisher, size_t publisher_size);
