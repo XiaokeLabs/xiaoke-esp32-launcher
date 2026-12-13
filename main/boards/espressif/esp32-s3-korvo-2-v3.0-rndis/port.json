@@ -111,7 +111,6 @@
     "debounce_ms": 30,
     "confirm": "REC or PLAY",
     "back": "SET",
-    "settings_hold_ms": 3000,
     "failure": "reset navigation"
   },
   "voice": {

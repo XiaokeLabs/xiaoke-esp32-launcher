@@ -4,7 +4,7 @@
 #include "spi_board.hpp"
 #include "i2c_bus.hpp"
 #include "tca9555.hpp"
-#include "three_key_navigation.hpp"
+#include "sampled_navigation.hpp"
 #include "rotary_encoder.hpp"
 #include "touch_input.hpp"
 #include <optional>
@@ -76,22 +76,25 @@ public:
   }
 
  HardwareBoard() : SpiBoard(kConfig, esp_lcd_new_panel_spd2010) {}
- const char *NavigationHint() const override { return "Turn: choose; press knob: open; hold knob: return"; }
+ const char *NavigationHint() const override { return "Turn: choose; press knob: open"; }
  bool HasPointer() const override { return touch_.Available(); }
  bool HasPhysicalColumnGesture() const override { return false; }
  bool ReadPointer(BoardPointer &point) override {
   return touch_.Read(point, DisplayWidth(), DisplayHeight());
  }
+ void DiscardDirectionEdges() override { encoder_.Discard(); }
  bool ButtonPressed(BoardButton b) override {
   Poll();
   if(b==BoardButton::Down && encoder_.Pressed(true))return true;
   if(b==BoardButton::Up && encoder_.Pressed(false))return true;
   return knob_.Pressed(b);
  }
- bool ButtonRead(BoardButton b) override { Poll();return knob_.Read(b); }
- bool ButtonLongPress(BoardButton b,uint32_t ms) override {
-  Poll();return knob_.LongPress(b,ms);
+ bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
+     Poll();
+     input = knob_.TakePrimary();
+     return true;
  }
+ bool ButtonRead(BoardButton b) override { Poll();return knob_.Read(b); }
  bool RoundDisplay() const override { return true; }
 protected:
  void InitializePower() override {
@@ -118,7 +121,6 @@ private:
   const auto now=esp_timer_get_time();if(now-polled_<10000)return;polled_=now;
   uint16_t value=0;
   if(!io_ || !io_->ReadInputs(value)){knob_.Reset();return;}
-  // ThreeKeyNavigation 在松开时确认，长按返回/设置不会同时点开 App。
   knob_.Update(value&8 ? 0 : 4,now);
  }
  BoardI2cBus bus_{47,48};
@@ -126,7 +128,7 @@ private:
  TouchInput touch_;
  std::optional<Tca9555> io_;
  RotaryEncoder encoder_{41,42};
- ThreeKeyNavigation knob_;
+ SampledNavigation knob_;
  int64_t polled_=0;
 };
 DECLARE_BOARD(HardwareBoard)

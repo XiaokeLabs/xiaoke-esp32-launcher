@@ -30,7 +30,6 @@ public:
     bool ButtonRead(BoardButton b) override { return input_.Read(b); }
     uint8_t PrimaryButtonSource() const override { return input_.PrimarySource(); }
     bool ButtonPressed(BoardButton b) override { return input_.Pressed(b); }
-    bool ButtonLongPress(BoardButton b, uint32_t ms) override { return input_.LongPress(b, ms); }
     void FlushDisplay(const uint16_t *pixels) override;
 protected:
     virtual void InitializePower() {}

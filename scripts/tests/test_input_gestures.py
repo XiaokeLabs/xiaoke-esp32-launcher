@@ -108,7 +108,9 @@ inline int gpio_get_level(int pin){return (pressed>>pin&1)==0;}
    (p/'esp_timer.h').write_text('#pragma once\n#include <cstdint>\ninline int64_t now=0;\ninline int64_t esp_timer_get_time(){return now;}\n')
    (p/'alias.cpp').write_text(r'''
 #include "navigation_input.hpp"
+#include "primary_click.hpp"
 #include <cassert>
+#include <initializer_list>
 int main(){
  NavigationInput inputs(0,4,5,false,-1,false,14);
  inputs.Initialize();
@@ -128,23 +130,59 @@ int main(){
  assert(inputs.Pressed(BoardButton::Ok));
  now+=700000;
  assert(!inputs.Read(BoardButton::Back));
+ assert(!stable((1ULL<<14)|(1ULL<<0))); // Neither key can restart an overlap.
+ assert(!stable(1ULL<<14));
  assert(!stable(0));
  assert(inputs.PrimarySource()==0);
  assert(!inputs.Pressed(BoardButton::Ok));
  assert(stable(1ULL<<14));
  now+=700000;
- assert(inputs.LongPress(BoardButton::Back,600));
+ assert(inputs.Pressed(BoardButton::Ok));
+ assert(inputs.Read(BoardButton::Ok) && !inputs.Read(BoardButton::Back));
  assert(!stable(0));
  assert(!inputs.Pressed(BoardButton::Ok));
  assert(stable(1ULL<<0));
  assert(inputs.PrimarySource()==1);
  assert(!stable(0));
  assert(inputs.Pressed(BoardButton::Ok));
+ for(bool native:{true,false}){
+  PrimaryButtonSources source;
+  assert(source.ReadDebounced(native,!native));
+  assert(source.ReadDebounced(true,true));
+  assert(!source.ReadDebounced(!native,native));
+  assert(!source.ReadDebounced(true,true));
+  assert(!source.ReadDebounced(native,!native));
+  assert(!source.ReadDebounced(false,false));
+  assert(source.ReadDebounced(!native,native));
+ }
+ // Interrupted ADC and keyboard presses cannot become a click or a second hold.
+ using namespace base_ui;
+ for(bool already_held:{false,true}){
+  KeypadPrimary keys;
+  PrimaryClick click;
+  PrimaryButtonInput input;
+  assert(click.UpdateLevel(keys.ReadDebounced(false,true),0)==PrimaryAction::None);
+  if(already_held) assert(click.UpdateLevel(true,600000)==PrimaryAction::Hold);
+  keys.CancelKey();
+  assert(!keys.ReadDebounced(false,true));
+  assert(keys.TakeCancellation(input) && input.overflow);
+  click.Replay(input,700000,true,[](bool,PrimaryAction a,uint8_t){assert(a==PrimaryAction::None);});
+  assert(!keys.TakeCancellation(input));
+  assert(!keys.ReadDebounced(false,true));
+  assert(click.UpdateLevel(keys.ReadDebounced(false,false),1500000)==PrimaryAction::None);
+  assert(click.UpdateLevel(false,2000000)==PrimaryAction::None);
+  assert(keys.ReadDebounced(false,true));
+ }
+ KeypadPrimary keys;
+ assert(keys.ReadDebounced(true,false));
+ keys.CancelKey();
+ PrimaryButtonInput input;
+ assert(!keys.TakeCancellation(input) && keys.ReadDebounced(true,false));
 }
 ''')
    compile_args=shlex.split(os.environ.get('CXX','c++'))
    subprocess.run([*compile_args,'-std=c++17','-Wall','-Wextra','-Werror','-I'+str(p),
-                   '-I'+str(ROOT/'main/boards/common'),str(p/'alias.cpp'),'-o',str(p/'alias')],check=True)
+                   '-I'+str(ROOT/'main/boards/common'),'-I'+str(ROOT/'main/ui'),str(p/'alias.cpp'),'-o',str(p/'alias')],check=True)
    subprocess.run([str(p/'alias')],check=True)
 
  def test_square_boot_ignores_the_exit_key_until_both_keys_are_released(self):
@@ -249,6 +287,15 @@ int main(){
   for(const auto next:{main_boot,alias_boot}){
    sample(next,80000);sample(0,400000);flush();
    assert(actions.size()==1&&actions[0]==PrimaryAction::Execute);
+   actions.clear();
+  }
+  for(const auto first:{main_boot,alias_boot}){
+   const auto second=first==main_boot?alias_boot:main_boot;
+   sample(first,650000);flush();
+   sample(first|second,20000);sample(second,20000);flush();
+   sample(first|second,650000);flush();
+   sample(first,20000);sample(0,400000);flush();
+   assert(actions.size()==1&&actions[0]==PrimaryAction::Hold);
    actions.clear();
   }
   sample(alias_boot,650000);flush();
@@ -360,6 +407,10 @@ int main(){
  DirectionRepeat repeat;assert(repeat.Update(true,true,0));assert(!repeat.Update(true,true,100000));
  assert(!repeat.Update(true,true,419999));assert(repeat.Update(true,false,420000));
  assert(!repeat.Update(true,true,500000));assert(repeat.Update(true,false,530000));
- assert(!repeat.Update(false,true,600000));assert(repeat.Update(false,true,700000)); // legacy edge-only driver
+ assert(!repeat.Update(false,true,600000));assert(repeat.Update(false,true,700000));
+ repeat.Discard(true);
+ assert(!repeat.Update(true,true,800000)&&!repeat.Update(true,false,1500000));
+ assert(!repeat.Update(false,true,1600000));
+ assert(repeat.Update(true,true,1700000));
 }
 ''');subprocess.run(shlex.split(os.environ.get('CXX','c++'))+['-std=c++17','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-I'+str(ROOT/'main/ui'),str(p/'test.cpp'),'-o',str(p/'test')],check=True);subprocess.run([str(p/'test')],check=True)

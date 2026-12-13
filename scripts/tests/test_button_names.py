@@ -22,7 +22,7 @@ class PhysicalButtonNames(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             folder = Path(temporary)
             (folder/'board.h').write_text('''#pragma once
-struct Board {bool touch=false;const char *hint="Up/down: choose; confirm: open; hold confirm: return";
+struct Board {bool touch=false;const char *hint="Up/down: choose; confirm: open";
 static Board &GetInstance(){static Board board;return board;}
 bool HasPointer()const{return touch;}bool HasPhysicalColumnGesture()const{return true;}
 int DisplayWidth()const{return 320;}int DisplayHeight()const{return 320;}
@@ -45,11 +45,11 @@ int main(){
    if(std::string(XIAOKE_CONFIRM_KEY_NAME)=="BOOT"||std::string(XIAOKE_CONFIRM_KEY_NAME)=="RST")
     assert(hint.find(i18n_text("confirm button"))==std::string::npos);
   }
-  for(const char*source:{"Click: next; double-click: open; hold: return","Next: choose; confirm: open; hold confirm: return","Previous: choose; confirm: open; hold confirm: return"}){
+  for(const char*source:{"Click: next; double-click: open","Next: choose; confirm: open","Previous: choose; confirm: open"}){
    b.hint=source;hint=base_ui::navigation_hint(b);if(*XIAOKE_CONFIRM_KEY_NAME)assert(hint.find(base_ui::primary_key_name())!=std::string::npos);
   }
   if(XIAOKE_VOICE_BUTTON)assert(std::string(base_ui::voice_hint(b)).find(base_ui::primary_key_name())!=std::string::npos);
-  b.touch=false;b.hint="Up/down: choose; confirm: open; hold confirm: return";
+  b.touch=false;b.hint="Up/down: choose; confirm: open";
   assert(base_ui::show_column_key_hint(b,true));
   assert(!base_ui::show_column_key_hint(b,false));
   assert(*base_ui::column_key_hint(b));

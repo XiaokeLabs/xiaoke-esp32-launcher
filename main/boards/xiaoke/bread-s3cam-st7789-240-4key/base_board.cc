@@ -98,13 +98,10 @@ private:
       else
         boot_armed_ = now - boot_released_at_ >= PrimaryButtonSampler::kDebounceUs;
     }
-    if (boot_armed_ && !boot_source_ && (main_boot || alias_boot))
-      boot_source_ = main_boot ? 1 : 2;
     if (boot_armed_) {
-      boot_.Sample(boot_source_ == 2 ? alias_boot : main_boot, now, boot_source_);
-      // An overlapping second BOOT key must wait for both keys to be released.
-      if (!main_boot && !alias_boot && !boot_.Down())
-        boot_source_ = 0;
+      const bool pressed = boot_source_.Select(main_boot, alias_boot);
+      boot_.Sample(pressed, now, boot_source_.Source());
+      boot_source_.FinishSample(main_boot, alias_boot, boot_.Down());
     }
     up_.Sample(up, now);
     down_.Sample(next, now);
@@ -115,7 +112,7 @@ private:
   PrimaryButtonSampler boot_, up_, down_;
   esp_timer_handle_t input_timer_ = nullptr;
   int64_t boot_released_at_ = -1;
-  uint8_t boot_source_ = 0;
+  PrimaryButtonSources boot_source_;
   bool boot_armed_ = false;
 };
 DECLARE_BOARD(BreadS3St7789Square)

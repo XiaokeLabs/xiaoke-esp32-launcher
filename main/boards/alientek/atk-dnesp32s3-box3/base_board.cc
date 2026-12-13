@@ -57,7 +57,7 @@ public:
   }
 
  HardwareBoard() : SpiBoard(kConfig, esp_lcd_new_panel_st7789) {}
- const char *NavigationHint() const override { return "K1/K2: choose; BOOT: open; hold BOOT: return"; }
+ const char *NavigationHint() const override { return "K1/K2: choose; BOOT: open"; }
  bool ButtonRead(BoardButton b) override { Poll(); return keys_.Read(b) || SpiBoard::ButtonRead(b); }
  bool ButtonPressed(BoardButton b) override {
   Poll();

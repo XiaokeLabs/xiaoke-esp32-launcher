@@ -269,7 +269,9 @@ int run_manifest_parser_tests() {
     EXPECT(&s, !parse(update, &out) && !check_ota(paged));
     EXPECT(&s, !manifest_parse(nullptr, 0, board, target, layout, &out));
     for (const auto &bad : {replace(update, "test-core", "other-core"), replace(update, "base_code", "other_key"),
-                            replace(update, "\"theme\":\"light\"", "\"theme\":\"dark\""), replace(update, "\"language\":\"en\"", "\"language\":\"ja\"")}) {
+                            replace(update, "\"theme\":\"light\"", "\"theme\":\"dark\""),
+                            replace(update, "\"themes\":[\"light\"]", "\"themes\":[\"dark\"]"),
+                            replace(update, "\"language\":\"en\"", "\"language\":\"ja\"")}) {
         EXPECT(&s, !check_ota(bad));
     }
     for (const auto &pair : {std::pair<const char *, const char *>{"1.10.0", "1.9.0"},

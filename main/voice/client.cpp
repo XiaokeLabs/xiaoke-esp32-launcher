@@ -161,9 +161,7 @@ bool VoiceClient::Open() {
   allow_actions_ = false;
   playback_allowed_ = false;
   active_ = true;
-  held_ = false;
-  cancel_ = false;
-  selection_ = 0;
+  browse_ = favorite_ = 0;
   const auto result = xTaskCreate(Task, "market_voice", 12288, this, 4, &task_);
   if (result != pdPASS) {
     task_ = nullptr;
@@ -180,13 +178,11 @@ void VoiceClient::Close() {
   ++registration_generation_;
 #endif
   active_ = false;
-  automatic_ = next_turn_ = playback_ack_ = false;
+  next_turn_ = playback_ack_ = false;
   allow_actions_ = false;
   playback_allowed_ = false;
   turn_++;
-  held_ = false;
-  selection_ = favorite_ = 0;
-  cancel_ = true;
+  browse_ = favorite_ = 0;
   action_pending_ = false;
   displayed_ = 0;
   spoken_revision_ = 0;
@@ -224,12 +220,9 @@ bool VoiceClient::ToggleConversation() {
     Status("Conversation ended");
     return false;
   }
-  automatic_ = true;
   next_turn_ = playback_ack_ = false;
-  if (!Open()) {
-    automatic_ = false;
+  if (!Open())
     return false;
-  }
   allow_actions_ = true;
   return true;
 }
@@ -237,7 +230,7 @@ bool VoiceClient::Favorite(const char *id, bool add) {
   if (!mutex_ || !id || !*id)
     return false;
   xSemaphoreTake(mutex_, portMAX_DELAY);
-  const bool ready = active_ && automatic_ && state_.ready && !favorite_ &&
+  const bool ready = active_ && state_.ready && !favorite_ &&
                      !strcmp(id, focus_);
   if (ready) {
     Copy(favorite_id_, sizeof(favorite_id_), id);
@@ -247,28 +240,13 @@ bool VoiceClient::Favorite(const char *id, bool add) {
   xSemaphoreGive(mutex_);
   return ready;
 }
-void VoiceClient::Hold(bool value) {
-  automatic_ = false;
-  if (value && !active_ && !Open())
-    return;
-  if (!mutex_)
-    return;
-  xSemaphoreTake(mutex_, portMAX_DELAY);
-  const bool previous = held_.exchange(value);
-  if (value && !previous) {
-    allow_actions_ = false;
-    playback_allowed_ = false;
-    turn_++;
-  } else if (!value && previous && !cancel_)
-    allow_actions_ = true;
-  xSemaphoreGive(mutex_);
-}
 void VoiceClient::View(const char *column, uint64_t generation, bool at_root,
                        const char *focus, const char *filter, int page,
                        uint64_t epoch, uint64_t external,
                        const VoiceEntry *visible, int count,
                        const char *focus_name, const char *focus_version,
-                       const char *focus_sha, bool app_detail) {
+                       const char *focus_sha, bool app_detail, int screen_first,
+                       int screen_last) {
   if (!mutex_)
     mutex_ = xSemaphoreCreateMutex();
   if (!mutex_)
@@ -278,12 +256,13 @@ void VoiceClient::View(const char *column, uint64_t generation, bool at_root,
       app_detail_ != app_detail ||
       strcmp(focus_, focus) || strcmp(search_, filter ? filter : "") ||
       result_page_ != page || result_epoch_ != epoch ||
-      external_revision_ != external) {
+      external_revision_ != external || screen_first_ != screen_first ||
+      screen_last_ != screen_last) {
     ++view_revision_;
     if (generation_ != generation || strcmp(column_, column)) {
       context_dirty_ = true;
       action_pending_ = false;
-      selection_ = favorite_ = 0;
+      browse_ = favorite_ = 0;
       displayed_ = 0;
       state_.count = 0;
       state_.revision = 0;
@@ -309,6 +288,8 @@ void VoiceClient::View(const char *column, uint64_t generation, bool at_root,
   if (visible_count_ != count)
     focus_dirty_ = true;
   visible_count_ = count;
+  screen_first_ = screen_first;
+  screen_last_ = screen_last;
   Copy(focus_name_, sizeof(focus_name_), focus_name);
   Copy(focus_version_, sizeof(focus_version_), focus_version);
   Copy(focus_sha_, sizeof(focus_sha_), focus_sha);
@@ -331,38 +312,6 @@ void VoiceClient::Context(uint32_t bytes, const char *version,
   Copy(installation_, sizeof(installation_), installation);
   Copy(install_id_, sizeof(install_id_), id);
   Copy(progress_, sizeof(progress_), progress);
-  xSemaphoreGive(mutex_);
-}
-void VoiceClient::Cancel() {
-  if (automatic_) {
-    Close();
-    Status("Conversation ended");
-    return;
-  }
-  if (mutex_)
-    xSemaphoreTake(mutex_, portMAX_DELAY);
-  allow_actions_ = false;
-  playback_allowed_ = false;
-  turn_++;
-  held_ = false;
-  selection_ = favorite_ = 0;
-  cancel_ = true;
-  action_pending_ = false;
-  if (mutex_)
-    xSemaphoreGive(mutex_);
-}
-void VoiceClient::Select(int n, uint64_t r) {
-  if (n < 1 || n > VOICE_RESULT_MAX_APPS)
-    return;
-  if (!mutex_)
-    return;
-  xSemaphoreTake(mutex_, portMAX_DELAY);
-  turn_++;
-  playback_allowed_ = false;
-  allow_actions_ = true;
-  revision_ = r;
-  selection_ = n;
-  held_ = false;
   xSemaphoreGive(mutex_);
 }
 void VoiceClient::Snapshot(VoiceSnapshot &out) {
@@ -388,7 +337,7 @@ bool VoiceClient::TakeAction(VoiceAction &a) {
     return false;
   xSemaphoreTake(mutex_, portMAX_DELAY);
   const bool pending =
-      action_pending_ && allow_actions_ && !held_ && action_turn_ == turn_;
+      action_pending_ && allow_actions_ && action_turn_ == turn_;
   if (pending) {
     const bool installs = !std::strcmp(action_.kind, "install") ||
                           !std::strcmp(action_.kind, "retry");
@@ -441,12 +390,11 @@ bool VoiceClient::Event(const char *text, const char *credential) {
   const char *type = String(root.get(), "type");
 #ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
   std::printf("XKVOICE event=%s turn=%llu current=%llu generation=%llu "
-              "current_generation=%llu allow=%u held=%u\n",
+              "current_generation=%llu allow=%u\n",
               type, (unsigned long long)Number(root.get(), "turn"),
               (unsigned long long)turn_.load(),
               (unsigned long long)Number(root.get(), "generation"),
-              (unsigned long long)generation_, unsigned(allow_actions_.load()),
-              unsigned(held_.load()));
+              (unsigned long long)generation_, unsigned(allow_actions_.load()));
 #endif
   if (!strcmp(type, "error") &&
       !strcmp(String(root.get(), "message"), "registration_required")) {
@@ -460,7 +408,7 @@ bool VoiceClient::Event(const char *text, const char *credential) {
   }
   if (!strcmp(type, "session_end")) {
     active_ = false;
-    automatic_ = next_turn_ = playback_ack_ = false;
+    next_turn_ = playback_ack_ = false;
     playback_allowed_ = allow_actions_ = false;
     action_pending_ = false;
     state_.listening = state_.ready = false;
@@ -485,16 +433,12 @@ bool VoiceClient::Event(const char *text, const char *credential) {
       return false;
     }
     state_.ready = true;
-    if (automatic_)
-      next_turn_ = true;
-    Copy(state_.status, sizeof(state_.status),
-         automatic_ ? "Conversation starting..."
-                    : "Hold to speak. Release to send");
+    next_turn_ = true;
+    Copy(state_.status, sizeof(state_.status), "Conversation starting...");
   } else if (!std::strcmp(type, "listening")) {
     state_.listening = true;
     assistant_ = false;
-    Copy(state_.status, sizeof(state_.status),
-         automatic_ ? "Listening..." : "Listening... release when finished");
+    Copy(state_.status, sizeof(state_.status), "Listening...");
     state_.text[0] = 0;
   } else if (!std::strcmp(type, "asr")) {
     Copy(state_.text, sizeof(state_.text), String(root.get(), "text"));
@@ -516,8 +460,7 @@ bool VoiceClient::Event(const char *text, const char *credential) {
       state_.text[0] = 0;
     used = std::strlen(state_.text);
     Copy(state_.text + used, sizeof(state_.text) - used, part);
-    Copy(state_.status, sizeof(state_.status),
-         automatic_ ? "Speaking..." : "Assistant / hold to interrupt");
+    Copy(state_.status, sizeof(state_.status), "Speaking...");
   } else if (!std::strcmp(type, "idle")) {
     playback_allowed_ = false;
     state_.listening = false;
@@ -525,23 +468,18 @@ bool VoiceClient::Event(const char *text, const char *credential) {
     // to play before an installation closes the voice session.
     playback_drain_turn_ = turn_;
     playback_drain_deadline_ = esp_timer_get_time() + kPlaybackTailUs;
-    if (automatic_)
-      playback_ack_ = true;
-    Copy(state_.status, sizeof(state_.status),
-         automatic_ ? "Conversation active"
-                    : "Hold mic: refine / say install number");
+    playback_ack_ = true;
+    Copy(state_.status, sizeof(state_.status), "Conversation active");
   } else if (!std::strcmp(type, "error") &&
              !std::strcmp(String(root.get(), "message"), "board_unavailable")) {
     playback_allowed_ = false;
     state_.listening = false;
     Copy(state_.status, sizeof(state_.status), "This board is not public to you");
   } else if (!std::strcmp(type, "error")) {
-    if (automatic_) {
-      active_ = false;
-      automatic_ = next_turn_ = playback_ack_ = false;
-      allow_actions_ = false;
-      action_pending_ = false;
-    }
+    active_ = false;
+    next_turn_ = playback_ack_ = false;
+    allow_actions_ = false;
+    action_pending_ = false;
     playback_allowed_ = false;
     state_.listening = false;
     Copy(state_.status, sizeof(state_.status),
@@ -605,9 +543,7 @@ bool VoiceClient::Event(const char *text, const char *credential) {
       v.favorited =
           cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(a, "favorited"));
     }
-    Copy(state_.status, sizeof(state_.status),
-         automatic_ ? "Conversation active"
-                    : "Say install number / hold mic to refine");
+    Copy(state_.status, sizeof(state_.status), "Conversation active");
   } else if (!std::strcmp(type, "action")) {
     if (uint64_t(Number(root.get(), "generation")) != generation_) {
       xSemaphoreGive(mutex_);
@@ -667,7 +603,7 @@ void VoiceClient::Task(void *p) {
   xSemaphoreTake(client->mutex_, portMAX_DELAY);
   client->task_ = nullptr;
   client->active_ = false;
-  client->automatic_ = client->next_turn_ = client->playback_ack_ = false;
+  client->next_turn_ = client->playback_ack_ = false;
   client->state_.ready = false;
   client->state_.listening = false;
   client->playback_allowed_ = false;
@@ -769,16 +705,15 @@ void VoiceClient::Run() {
   };
   uint64_t wireTurn = 0;
   const auto command = [&](const char *type, int selection = 0,
-                           uint64_t revision = 0, bool *sent = nullptr,
-                           const char *favorite_target = nullptr,
-                           uint64_t favorite_generation = 0) {
+                           bool *sent = nullptr, const char *favorite_target = nullptr,
+                           uint64_t target_generation = 0) {
     if (sent)
       *sent = false;
     auto *j = cJSON_CreateObject();
     if (!j)
       return false;
     cJSON_AddStringToObject(j, "type", type);
-    if (automatic_ && strcmp(type, "stop") && strcmp(type, "playback_done") &&
+    if (strcmp(type, "stop") && strcmp(type, "playback_done") &&
         strcmp(type, "focus"))
       cJSON_AddStringToObject(j, "mode", "auto");
     if (!strcmp(type, "favorite"))
@@ -786,15 +721,13 @@ void VoiceClient::Run() {
                               selection > 0 ? "favorite" : "unfavorite");
     if (selection && strcmp(type, "favorite")) {
       cJSON_AddNumberToObject(j, "number", selection);
-      // revision is included above for every command.
     }
     if (!std::strcmp(type, "start") || selection || !strcmp(type, "context") ||
         !strcmp(type, "favorite") || !strcmp(type, "browse") ||
         !strcmp(type, "focus")) {
       xSemaphoreTake(mutex_, portMAX_DELAY);
-      if (!strcmp(type, "favorite") &&
-          (!favorite_target || favorite_generation != generation_ ||
-           strcmp(favorite_target, focus_))) {
+      if ((selection && target_generation != generation_) ||
+          (!strcmp(type, "favorite") && (!favorite_target || strcmp(favorite_target, focus_)))) {
         xSemaphoreGive(mutex_);
         cJSON_Delete(j);
         return true; // The tap's view changed before serialization.
@@ -820,6 +753,10 @@ void VoiceClient::Run() {
         if (filter)
           cJSON_AddItemToObject(terminal, "search", filter);
         cJSON_AddNumberToObject(terminal, "result_page", result_page_);
+        if (screen_first_ > 0 && screen_last_ >= screen_first_) {
+          cJSON_AddNumberToObject(terminal, "screen_first", screen_first_);
+          cJSON_AddNumberToObject(terminal, "screen_last", screen_last_);
+        }
         cJSON_AddNumberToObject(terminal, "result_epoch", result_epoch_);
         cJSON_AddNumberToObject(terminal, "external_revision",
                                 external_revision_);
@@ -872,13 +809,13 @@ void VoiceClient::Run() {
     }
     cJSON_AddNumberToObject(j, "turn", wireTurn);
     cJSON_AddNumberToObject(j, "revision",
-                            selection ? revision : displayed_.load());
+                            selection ? 0 : displayed_.load());
     const bool ok = send(j);
     if (sent)
       *sent = ok;
     return ok;
   };
-  bool previousHeld = false, waiting = false, recording = false;
+  bool waiting = false, recording = false;
   int64_t started = 0;
   int frameRemaining = 0;
   int messageType = 0;
@@ -898,12 +835,18 @@ void VoiceClient::Run() {
     }
     if (focus_dirty_.exchange(false) && !command("focus"))
       break;
-    const int browse = browse_.exchange(0);
-    if (browse) {
-      recording = waiting = false;
-      audio.Recording(false);
-      if (!command("browse", browse))
+    if (browse_) {
+      xSemaphoreTake(mutex_, portMAX_DELAY);
+      const int page = browse_.exchange(0);
+      const auto generation = generation_;
+      xSemaphoreGive(mutex_);
+      bool sent = false;
+      if (page && !command("browse", page, &sent, nullptr, generation))
         break;
+      if (sent) {
+        recording = waiting = false;
+        audio.Recording(false);
+      }
     }
 
     int favorite = 0;
@@ -918,7 +861,7 @@ void VoiceClient::Run() {
     xSemaphoreGive(mutex_);
     if (favorite) {
       bool sent = false;
-      if (!command("favorite", favorite, 0, &sent, favorite_target,
+      if (!command("favorite", favorite, &sent, favorite_target,
                    favorite_generation))
         break;
       if (sent) {
@@ -928,7 +871,7 @@ void VoiceClient::Run() {
       }
     }
 
-    if (automatic_ && TakePlaybackAck()) {
+    if (active_ && TakePlaybackAck()) {
       // All preceding PCM has been synchronously written to the bounded I2S DMA
       // ring. Let its <=40ms tail finish before re-enabling the microphone.
       vTaskDelay(pdMS_TO_TICKS(kPlaybackTailUs / 1000));
@@ -939,60 +882,18 @@ void VoiceClient::Run() {
         break;
       next_turn_ = true;
     }
-    if (automatic_ && next_turn_.exchange(false)) {
+    if (active_ && next_turn_.exchange(false)) {
       if (!command("start"))
         break;
       waiting = true;
       recording = false;
       audio.Recording(true);
     }
-    if (cancel_.exchange(false)) {
-      if (!command("cancel"))
-        break;
-      recording = waiting = false;
-      previousHeld = false;
-      audio.Recording(true);
-    }
-    const int selection = selection_.exchange(0);
-    if (selection) {
-      if (!command("select", selection, revision_))
-        break;
-      recording = waiting = false;
-      audio.Recording(true);
-    }
-    const bool held = held_;
-    if (held && (!previousHeld || wireTurn != turn_)) {
-      xSemaphoreTake(mutex_, portMAX_DELAY);
-      state_.listening = false;
-      assistant_ = false;
-      xSemaphoreGive(mutex_);
-      if (!command("start"))
-        break;
-      waiting = true;
-      recording = false;
-      audio.Recording(true);
-      Status("Starting microphone...");
-    }
-    if (!automatic_ && !held && previousHeld) {
-      if (recording) {
-        if (!command("stop"))
-          break;
-        Status("Thinking... hold to interrupt");
-      } else if (waiting) {
-        if (!command("cancel"))
-          break;
-        Status("Hold until Listening, then speak");
-      }
-      waiting = recording = false;
-      audio.Recording(true);
-    }
-    previousHeld = held;
     if (recording) {
       if (esp_timer_get_time() - started > 30000000) {
         if (!command("stop"))
           break;
         recording = false;
-        held_ = false;
         audio.Recording(true);
         Status("30 seconds sent / thinking...");
       } else {
@@ -1057,17 +958,17 @@ void VoiceClient::Run() {
         xSemaphoreTake(mutex_, portMAX_DELAY);
         bool listening = state_.listening;
         xSemaphoreGive(mutex_);
-        if (automatic_ && recording && !listening) {
+        if (recording && !listening) {
           recording = false;
           audio.Recording(false);
         }
-        if (waiting && listening && (held_ || automatic_)) {
+        if (waiting && listening && active_) {
           waiting = false;
           recording = true;
           started = esp_timer_get_time();
           audio.Recording(true);
         }
-      } else if (!recording && !waiting && !held_ && playback_allowed_) {
+      } else if (!recording && !waiting && playback_allowed_) {
         audio.Recording(false);
         if (message.size() % 2 != 0 || message.size() > sizeof(samples))
           break;

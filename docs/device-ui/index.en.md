@@ -22,14 +22,14 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 ## Six-page mode
 
@@ -47,15 +47,15 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 ## Board mapping
 

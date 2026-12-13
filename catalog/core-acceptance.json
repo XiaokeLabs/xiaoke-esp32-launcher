@@ -122,9 +122,9 @@
     {
       "id": "P0-08",
       "title": "Wi-Fi 自动连接",
-      "positive": "自动连接已保存网络。无记录、启动连接超时或使用板型原配网手势时自动打开手机热点。",
+      "positive": "自动连接已保存网络。无记录、启动连接超时或启动连接期间使用配网手势时自动打开手机热点。",
       "negative": "密码错误、AP 无响应、运行中断网进入恢复，保留本机固件。",
-      "boundary": "原板配网手势与关联完成并发时只开启一次配网。重连发生在安装任务中时，后台空闲后检查登记一次。",
+      "boundary": "启动配网请求与关联完成并发时只开启一次配网。重连发生在安装任务中时，后台空闲后检查登记一次。",
       "host_tests": [
         "test_wifi_reconnect",
         "test_terminal_ui"
@@ -517,6 +517,9 @@
         "disposable-board"
       ],
       "scenes": [
+        "Launcher update available",
+        "Launcher update idle",
+        "Installation and launcher update",
         "Core update in progress",
         "Core update local verification",
         "Core update preparing",

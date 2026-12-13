@@ -116,6 +116,7 @@ public:
   Sample Update(bool valid, bool down, bool inside) {
     if (!valid) {
       const bool cancelled = down_;
+      contact_ = true;
       down_ = false;
       return {captured_, cancelled};
     }
@@ -133,6 +134,7 @@ public:
       down_ = false;
     return {captured_, cancelled};
   }
+  void Cancel() { down_ = false; }
   bool Down() const { return down_; }
 private:
   bool contact_ = false, captured_ = false, down_ = false;
@@ -158,6 +160,7 @@ public:
     return edge ? DirectionAction::Step : DirectionAction::None;
   }
 
+  bool InProgress() const { return down_; }
   bool Pending() const { return down_ && !handled_; }
   void Cancel() { handled_ = true; }
   void Discard(bool down) {
@@ -177,7 +180,15 @@ private:
 // supplies one press edge, repeated edges, or a sampled raw level.
 class DirectionRepeat {
 public:
+  void Discard(bool down) {
+    down_ = false;
+    blocked_ = down;
+  }
   bool Update(bool down, bool edge, int64_t now) {
+    if (blocked_) {
+      blocked_ = down;
+      return false;
+    }
     if (down) {
       if (!down_) {
         down_ = true;
@@ -198,7 +209,7 @@ public:
   }
 
 private:
-  bool down_ = false;
+  bool down_ = false, blocked_ = false;
   int64_t next_ = 0;
 };
 } // namespace base_ui

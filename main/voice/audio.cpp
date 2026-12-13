@@ -220,7 +220,7 @@ void VoiceAudio::Recording(bool active) {
   if (config_.pa >= 0 && !config_.keep_pa)
     gpio_set_level(static_cast<gpio_num_t>(config_.pa), config_.pa_inverted ? (active ? 1 : 0) : (active ? 0 : 1));
   if (active && rx_) {
-    // Discard old RX DMA (including previous playback echo) before PTT.
+    // Discard old RX DMA (including previous playback echo) before recording.
     // This is bounded FIFO draining, not silence/VAD detection.
     uint8_t stale[512];
     size_t got = 0;

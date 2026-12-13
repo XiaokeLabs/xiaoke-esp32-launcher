@@ -4,7 +4,7 @@
 #include <cstdint>
 
 namespace base_ui {
-enum class PointerAction { None, Tap, Previous, Next, PreviousColumn, NextColumn, Back, Settings };
+enum class PointerAction { None, Tap, Previous, Next, PreviousColumn, NextColumn, Back };
 struct PointerEvent {
     PointerAction action = PointerAction::None;
     int x = 0, y = 0;
@@ -23,15 +23,13 @@ class PointerGestures {
 public:
     void Cancel() { active_ = false; blocked_ = true; }
     bool InProgress() const { return active_; }
-    PointerEvent Update(const BoardPointer &p, int64_t now_us, bool setup_on_release = false,
-                        bool horizontal_columns = false) {
+    PointerEvent Update(const BoardPointer &p, int64_t now_us, bool horizontal_columns = false) {
         if (!p.down) {
             if (blocked_) { blocked_ = false; active_ = false; return {}; }
             if (!active_) return {};
             active_ = false;
             if (now_us - start_us_ < 30000) return {}; // 拒绝毛刺触点。
-            if (setup_on_release && !moved_ && now_us - start_us_ > 3000000)
-                return {PointerAction::Settings};
+            if (!moved_ && now_us - start_us_ >= 3000000) return {};
             const int dx = last_x_ - start_x_, dy = last_y_ - start_y_;
             if (std::abs(dy) >= 24 && std::abs(dy) > std::abs(dx))
                 return {dy < 0 ? PointerAction::Next : PointerAction::Previous};
@@ -51,9 +49,9 @@ public:
         }
         last_x_ = p.x; last_y_ = p.y;
         moved_ = moved_ || std::abs(p.x - start_x_) > 12 || std::abs(p.y - start_y_) > 12;
-        if (!setup_on_release && !moved_ && now_us - start_us_ >= 3000000) {
+        if (!moved_ && now_us - start_us_ >= 3000000) {
             Cancel();
-            return {PointerAction::Settings};
+            return {};
         }
         return {};
     }

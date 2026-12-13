@@ -36,7 +36,6 @@ public:
  virtual const char *NavigationHint() const=0;
  virtual bool ButtonRead(BoardButton)=0;
  virtual bool ButtonPressed(BoardButton)=0;
- virtual bool ButtonLongPress(BoardButton,uint32_t)=0;
  virtual void FlushDisplay(const uint16_t *)=0;
 };
 ''')
@@ -48,7 +47,6 @@ struct NavigationInput{
  const char *Hint() const{return "host";}
  bool Read(BoardButton){return false;}
  bool Pressed(BoardButton){return false;}
- bool LongPress(BoardButton,uint32_t){return false;}
 };
 ''')
             (path/'driver/gpio.h').write_text(r'''#pragma once

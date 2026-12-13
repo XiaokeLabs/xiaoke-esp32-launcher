@@ -120,16 +120,12 @@ void ManagerUI::lab_poll() {
       switch_page(-1);
     else if (!strcmp(command, "page_down"))
       switch_page(1);
-    else if (!strcmp(command, "voice_toggle") || !strcmp(command, "ptt_start"))
+    else if (!strcmp(command, "voice_toggle"))
       voice_edge(voice_input::Edge::Begin);
-    else if (!strcmp(command, "ptt_stop"))
-      voice_edge(voice_input::Edge::End);
     else if (!strcmp(command, "favorite") && screen_ == Screen::App) {
       publish_context();
       valid = VoiceClient::Instance().Favorite(detail_.id, !detail_.favorited);
-    } else if (!strcmp(command, "cancel"))
-      voice_edge(voice_input::Edge::Cancel);
-    else
+    } else
       valid = false;
     if (valid && strcmp(command, "state")) {
       base_ui::reset_text_pages();

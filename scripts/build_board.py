@@ -135,6 +135,25 @@ def language_profile_inputs(language):
     return inputs
 
 
+def fit_factory_image(compile_image, options, factory_size, reserve, lab_diagnostics):
+    """Retry a successfully linked, oversized release without SDK log strings."""
+    if compile_image(options) + reserve <= factory_size:
+        return
+    if reserve and not lab_diagnostics:
+        # Keep the layout, checks, certificates and native fonts unchanged.
+        # The changed fragment invalidates the cached sdkconfig in both directions.
+        quiet = re.sub(r'^CONFIG_(?:LOG_DEFAULT_LEVEL_\w+|LOG_MAXIMUM_EQUALS_DEFAULT|'
+                       r'LOG_DYNAMIC_LEVEL_CONTROL|LOG_TAG_LEVEL_IMPL_\w+|ESP_ERR_TO_NAME_LOOKUP)=.*\n?',
+                       '', options, flags=re.MULTILINE)
+        quiet += ('\nCONFIG_LOG_DEFAULT_LEVEL_NONE=y\nCONFIG_LOG_MAXIMUM_EQUALS_DEFAULT=y\n'
+                  'CONFIG_LOG_DYNAMIC_LEVEL_CONTROL=n\nCONFIG_LOG_TAG_LEVEL_IMPL_NONE=y\n'
+                  'CONFIG_ESP_ERR_TO_NAME_LOOKUP=n\n')
+        print('Retrying with SDK logging disabled to retain the factory growth reserve', flush=True)
+        if compile_image(quiet) + reserve <= factory_size:
+            return
+    raise ValueError('Core plus required growth reserve exceeds the frozen factory budget; review a full-recovery layout')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('variant', nargs='?')
@@ -333,22 +352,6 @@ def main():
     # 清除 choice 的旧值，显式 --flash-mb 不能留下默认 16MB 的别名。
     for capacity in (4, 8, 16, 32):
         board_options += f'CONFIG_ESPTOOLPY_FLASHSIZE_{capacity}MB={"y" if capacity == args.flash_mb else "n"}\n'
-    fragment.write_text(f'CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="{partitions}"\n{board_options}'
-                        f'CONFIG_ESPTOOLPY_FLASHSIZE="{args.flash_mb}MB"\n')
-    # sdkconfig 比 defaults 优先。硬件 profile 更新后沿用旧 sdkconfig 会让
-    # 无 PSRAM 板继续启用 PSRAM，或者把 4MB 恢复包误打成 16MB。
-    # Locale changes must invalidate cached sdkconfig/build state even when
-    # the selected language's Kconfig symbol did not change.
-    profile_hash = hashlib.sha256((ROOT/'sdkconfig.defaults').read_bytes() + fragment.read_bytes())
-    for source in sorted(language_profile_inputs(args.language)):
-        profile_hash.update(str(source.relative_to(ROOT)).encode() + b'\0' + source.read_bytes() + b'\0')
-    profile = profile_hash.hexdigest()
-    stamp = output/'hardware-profile.sha256'
-    if not stamp.is_file() or stamp.read_text().strip() != profile:
-        sdkconfig = output/'sdkconfig'
-        if sdkconfig.is_file():
-            sdkconfig.unlink()
-        stamp.write_text(profile + '\n')
     command = [sys.executable, str(idf_path/'tools/idf.py'), '-B', str(output),
                f'-DIDF_TARGET={variant["target"]}', f'-DSDKCONFIG={output / "sdkconfig"}',
                f'-DPROJECT_VER={args.release_version or ""}',
@@ -357,13 +360,32 @@ def main():
                f'-DSDKCONFIG_DEFAULTS={ROOT / "sdkconfig.defaults"};{fragment}',
                f'-DXIAOKE_PARTITION_CSV={partitions}', f'-DXIAOKE_LAYOUT_ID={layout_id(csv)}',
                f'-DXIAOKE_BOARD_NAME={variant["name"]}', 'reconfigure' if args.configure_only else 'build']
-    subprocess.run(command, cwd=ROOT, check=True)
-    if not args.configure_only:
-        description=json.loads((output/'project_description.json').read_text())
-        raw=output/(description['project_name']+'.bin')
-        reserve = 0 if args.flash_mb == 4 else FACTORY_GROWTH_RESERVE
-        if raw.stat().st_size + reserve > factory_size:
-            raise ValueError('Core plus required growth reserve exceeds the frozen factory budget; review a full-recovery layout')
+
+    def compile_image(options):
+        fragment.write_text(f'CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="{partitions}"\n{options}'
+                            f'CONFIG_ESPTOOLPY_FLASHSIZE="{args.flash_mb}MB"\n')
+        # sdkconfig 比 defaults 优先。硬件 profile 更新后沿用旧 sdkconfig 会让
+        # 无 PSRAM 板继续启用 PSRAM，或者把 4MB 恢复包误打成 16MB。
+        # Locale changes must invalidate cached sdkconfig/build state even when
+        # the selected language's Kconfig symbol did not change.
+        profile_hash = hashlib.sha256((ROOT/'sdkconfig.defaults').read_bytes() + fragment.read_bytes())
+        for source in sorted(language_profile_inputs(args.language)):
+            profile_hash.update(str(source.relative_to(ROOT)).encode() + b'\0' + source.read_bytes() + b'\0')
+        profile = profile_hash.hexdigest()
+        stamp = output/'hardware-profile.sha256'
+        if not stamp.is_file() or stamp.read_text().strip() != profile:
+            sdkconfig = output/'sdkconfig'
+            if sdkconfig.is_file():
+                sdkconfig.unlink()
+            stamp.write_text(profile + '\n')
+        subprocess.run(command, cwd=ROOT, check=True)
+        if args.configure_only:
+            return 0
+        description = json.loads((output/'project_description.json').read_text())
+        return (output/(description['project_name']+'.bin')).stat().st_size
+
+    reserve = 0 if args.flash_mb == 4 else FACTORY_GROWTH_RESERVE
+    fit_factory_image(compile_image, board_options, factory_size, reserve, args.lab_diagnostics)
     verify_hardware_profile(output/'sdkconfig', variant, args.flash_mb)
     verify_language_profile(output/'sdkconfig', args.language)
     effective=(output/'sdkconfig').read_text()

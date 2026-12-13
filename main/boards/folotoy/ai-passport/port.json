@@ -88,9 +88,7 @@
     "ok": "[447,1900)",
     "poll_ms": 10,
     "debounce_ms": 30,
-    "confirm": "short release only",
-    "back_hold_ms": 700,
-    "settings_hold_ms": 3000,
+    "confirm": "ADC OK",
     "failure": "reset navigation"
   },
   "voice": {

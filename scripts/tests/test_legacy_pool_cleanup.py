@@ -14,6 +14,17 @@ def build_test(folder):
     names = ["bool valid_table_geometry(", "bool recovery_boundaries_match(", "bool read_current_table(",
              "bool same_label(", "bool dynamic_app(", "namespace legacy_pool {", "void http_reclaim_legacy_storage("]
     (folder / "migration.inc").write_text("\n".join(function(source, name) for name in names))
+    manager = (ROOT / "main/app_manager/AppManager.hpp").read_text()
+    constants = source[source.index("static constexpr uint8_t kTransitionCleanupProof"):
+                       source.index("static bool matches_cleaned_transition")]
+    (folder / "ota_resume.inc").write_text(
+        function(manager, "struct PendingLayout") + ";\n"
+        + constants + "\n"
+        + function(source, "static bool matches_cleaned_transition") + "\n"
+        + function(source, "static bool legacy_storage_complete() {") + "\n"
+        + function(source, "static bool fetch_ota") + "\n"
+        + function(source, "bool http_check_ota(") + "\n"
+    )
     executable = folder / "migration"
     subprocess.run([
         "c++", "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror",

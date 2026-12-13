@@ -103,9 +103,7 @@
     "ok_bit": 12,
     "poll_ms": 10,
     "debounce_ms": 30,
-    "confirm": "B short release only",
-    "back_hold_ms": 700,
-    "settings_hold_ms": 3000,
+    "confirm": "B",
     "failure": "reset navigation"
   },
   "voice": {

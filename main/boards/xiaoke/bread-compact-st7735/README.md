@@ -10,7 +10,7 @@ RES=45, DC=40, CS=41, BLK=42 (active high). Screen VCC=3.3V, GND common.
 Microphone SCK=5, WS=4, SD=6, VDD=3.3V, L/R=GND for the selected left slot.
 Amplifier BCLK=15, LRC=16, DIN=7; use the breakout's specified supply and common
 GND. Speaker connects across the amplifier's + and - terminals.
-BOOT GPIO0 is the navigation/chat button and three-second App exit input.
+In the Launcher, click BOOT (GPIO0) to select the next item, double-click to open it, and hold to start or stop voice. Restart the device to return to the Launcher.
 Do not use header position numbers in place of GPIO numbers.
 
 The ST7735 custom init sequence uses the ILI9341 component's compatible MIPI

@@ -58,7 +58,7 @@ const esp_partition_t* esp_partition_find_first(int,int subtype,const char* labe
 int nvs_open(const char*name,int,nvs_handle_t* handle){*handle=!strcmp(name,"xiaoke_apps")?1:2;return ESP_OK;}
 int nvs_get_blob(nvs_handle_t handle,const char*key,void* output,size_t* size){
  auto found=blobs.find(std::to_string(handle)+key);if(found==blobs.end())return ESP_ERR_NVS_NOT_FOUND;
- auto &blob=found->second;if(*size<blob.size())return 2;*size=blob.size();memcpy(output,blob.data(),blob.size());return ESP_OK;
+ auto &blob=found->second;if(!output){*size=blob.size();return ESP_OK;}if(*size<blob.size())return 2;*size=blob.size();memcpy(output,blob.data(),blob.size());return ESP_OK;
 }
 int nvs_set_blob(nvs_handle_t handle,const char*key,const void* input,size_t size){++writes;auto first=static_cast<const unsigned char*>(input);blobs[std::to_string(handle)+key]=std::vector<unsigned char>(first,first+size);return ESP_OK;}
 int nvs_erase_key(nvs_handle_t handle,const char*key){return blobs.erase(std::to_string(handle)+key)?ESP_OK:ESP_ERR_NVS_NOT_FOUND;}
@@ -69,13 +69,15 @@ int main(){
         blobs.clear();factory.size=size;app.address=factory.address+size;
         ManifestApp manifest{};std::strcpy(manifest.id,"xiaozhi");std::strcpy(manifest.name,"Xiaozhi");std::strcpy(manifest.version,"2.5.3");std::strcpy(manifest.description,"Voice chat and conversations");
         std::strcpy(manifest.publisher,"BIN uploader");
-        assert(app_registry_upsert(manifest,"app_x",16,app.address,app.size,nullptr,0));
+        uint8_t id[16]={1};
+        assert(app_registry_upsert(manifest,"app_x",16,app.address,app.size,nullptr,0,id));
         AppRegistry loaded;assert(app_registry_load(&loaded));
         assert(loaded.count==1 && loaded.apps[0].address==app.address);
  char summary[128], publisher[64];
  assert(app_registry_summary(loaded.apps[0],summary,sizeof(summary),publisher,sizeof(publisher)));
  assert(!strcmp(summary,manifest.description)&&!strcmp(publisher,manifest.publisher));
- auto wrong=loaded.apps[0];strcpy(wrong.id,"another-app");assert(!app_registry_summary(wrong,summary,sizeof(summary)));
+ auto wrong=loaded.apps[0];wrong.install_id[0]++;assert(!app_registry_summary(wrong,summary,sizeof(summary)));
+ wrong=loaded.apps[0];strcpy(wrong.id,"another-app");assert(!app_registry_summary(wrong,summary,sizeof(summary)));
  wrong=loaded.apps[0];strcpy(wrong.version,"2.5.4");
  assert(!app_registry_summary(wrong,summary,sizeof(summary),publisher,sizeof(publisher))&&!publisher[0]);
  const auto before=writes;assert(app_registry_save_summary(loaded.apps[0],manifest.description,manifest.publisher));assert(writes==before);

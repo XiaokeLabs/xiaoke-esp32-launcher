@@ -59,9 +59,9 @@ int main(int argc, char **argv) {
   auto &b = board();
   b.DisplayInit();
   for (const char *text :
-       {"上下键选择；确认键打开；长按确认返回",
-        "Up/down: choose; confirm: open; hold confirm: return",
-        "上下で選択、決定で開く、長押しで戻る",
+       {"上下键选择；确认键打开；双击返回，长按对话",
+        "Up/down: choose; confirm: open; double: back; hold: conversation",
+        "上下で選択、決定で開く、ダブルクリックで戻る",
         "English 中文 日本語 mixed instructions"}) {
     base_ui::FooterMarquee line;
     b.DisplayClear(0x1234);
@@ -203,7 +203,7 @@ int main(int argc, char **argv) {
     });
     // Use the exact Chinese instruction, not translated preview content.
     base_ui::footer_in(b, 2, 64, 156, 16,
-                       "上下键选择；确认键打开；长按确认返回", 0xffff, 0x0863);
+                       "上下键选择；确认键打开；双击返回，长按对话", 0xffff, 0x0863);
     for (int i = 0; i <= base_ui::footer_marquee.span + 24 + 10; ++i) {
       now = 1000000LL + i * 100000;
       base_ui::animate_footer(b);

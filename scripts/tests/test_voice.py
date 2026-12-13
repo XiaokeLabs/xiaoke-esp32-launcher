@@ -1,4 +1,4 @@
-"""Exercise production PTT edge handling and actual voice event/action parsing."""
+"""Exercise production microphone gestures and actual voice event/action parsing."""
 from pathlib import Path
 import os, shutil, subprocess, tempfile, unittest
 from host_prefix import library_flags
@@ -74,8 +74,8 @@ int main(){auto &c=VoiceClient::Instance();VoiceSnapshot snapshot;snapshot.count
  now_us=99999;assert(!c.TakeAction(a)&&c.action_pending_);
  now_us=100000;assert(c.TakeAction(a));assert(!strcmp(a.id,"game"));assert(!c.TakeAction(a));
  assert(c.Event(R"({"type":"action","generation":1,"action":{"kind":"install","id":"game","version":"1","sha256":"abc","revision":4}})"));
- c.Hold(true);c.Hold(false);assert(!c.TakeAction(a));
- c.Cancel();assert(!c.playback_allowed_);assert(c.Event(R"({"type":"action","generation":1,"action":{"kind":"install","id":"game","version":"1","sha256":"abc","revision":4},"turn":0})"));assert(!c.TakeAction(a));c.turn_=0;c.allow_actions_=true;
+ c.Close();assert(!c.TakeAction(a)&&!c.playback_allowed_);
+ c.active_=true;assert(c.Event(R"({"type":"action","generation":1,"action":{"kind":"install","id":"game","version":"1","sha256":"abc","revision":4},"turn":0})"));assert(!c.TakeAction(a));c.turn_=0;c.allow_actions_=true;
  assert(c.Event(R"({"type":"results","generation":1,"selection":{"mode":"open","revision":5,"total":1,"page":1,"apps":[{"id":"game","name":"游戏","version":"1"}]}})"));
  c.Snapshot(snapshot);assert(snapshot.installed_mode);
  assert(!c.Event(R"({"type":"ready","sample_rate":24000,"format":"opus","channels":1})"));
@@ -90,10 +90,11 @@ int main(){auto &c=VoiceClient::Instance();VoiceSnapshot snapshot;snapshot.count
 
  // Automatic mode: release is not part of the state machine; processing stops
  // capture, idle requests playback acknowledgement, and session close discards actions.
- c.active_=true;c.automatic_=true;c.turn_=8;
+ c.active_=true;c.turn_=8;
  strcpy(c.focus_,"tap-target");c.state_.ready=true;
  assert(!c.Favorite("other",true));assert(c.Favorite("tap-target",true));assert(c.favorite_==1&&!strcmp(c.favorite_id_,"tap-target"));assert(!c.Favorite("tap-target",false));
- c.View("mine",c.generation_+1,true,"different");
+ c.Browse(2);assert(c.browse_==2);
+ c.View("mine",c.generation_+1,true,"different");assert(!c.browse_);
  assert(c.at_root_);const auto old_view=c.view_revision_;
  c.View("mine",c.generation_,false,"different");assert(!c.at_root_&&c.view_revision_>old_view);assert(c.favorite_==0&&c.Conversing());
  const auto list_view=c.view_revision_;
@@ -101,8 +102,8 @@ int main(){auto &c=VoiceClient::Instance();VoiceSnapshot snapshot;snapshot.count
  assert(c.app_detail_&&c.view_revision_>list_view&&c.focus_dirty_&&c.Conversing());
  c.View("mine",c.generation_,false,"different");
  assert(!c.app_detail_&&c.view_revision_>list_view+1);
- assert(c.Favorite("different",false));assert(c.favorite_==-1);c.Close();assert(c.favorite_==0);
- c.active_=true;c.automatic_=true;c.turn_=8;c.generation_=1;c.allow_actions_=true;
+ assert(c.Favorite("different",false));assert(c.favorite_==-1);c.Browse(3);c.Close();assert(!c.favorite_&&!c.browse_);
+ c.active_=true;c.turn_=8;c.generation_=1;c.allow_actions_=true;
 
  assert(c.Event(R"({"type":"ready","sample_rate":16000,"format":"pcm_s16le","channels":1})"));
  assert(c.next_turn_&&c.Conversing());c.next_turn_=false;
@@ -122,7 +123,7 @@ int main(){auto &c=VoiceClient::Instance();VoiceSnapshot snapshot;snapshot.count
  assert(!c.Conversing()&&!c.active_&&!c.allow_actions_&&!c.TakeAction(a));
  c.Snapshot(snapshot);char status[160];c.StatusText(status,sizeof(status));
  assert(!snapshot.text[0]&&!strcmp(status,"Conversation ended after silence"));
- c.active_=true;c.automatic_=true;c.action_pending_=true;c.allow_actions_=true;
+ c.active_=true;c.action_pending_=true;c.allow_actions_=true;
  assert(!c.ToggleConversation());assert(!c.Conversing()&&!c.TakeAction(a));
  c.active_=true;c.state_.ready=true;c.state_.listening=true;c.playback_allowed_=true;
  const auto changed=c.state_.changed;VoiceClient::Task(&c);

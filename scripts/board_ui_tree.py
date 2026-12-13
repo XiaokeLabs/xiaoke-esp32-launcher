@@ -45,6 +45,11 @@ def guide_tree(screen,touch,steps,mode):
   nodes=[dict(depth=d,text=t) for d,t in labels]
   nodes[1]['text']=steps[code][1]
   nodes[-1]['text']=steps[code][-1]
+  ui=json.loads((Path(__file__).resolve().parents[1]/'i18n/locales'/f'{code}.json').read_text())['ui']
+  location=ui['System information' if mode=='six' else 'XIAOKE']
+  for key,action in (('progress','View installation'),('update','Launcher update')):
+   node=nodes[IDS.index(key)]
+   node['text']=f"{location} → {ui[action]} · {node['text']}"
   if mode == 'one':
    nodes = [node for key, node in zip(IDS, nodes) if key not in SIX_PAGE_ONLY]
   trees[code]=nodes

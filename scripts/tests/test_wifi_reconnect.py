@@ -66,7 +66,7 @@ int main(){
    p=Path(t);(p/'test.cc').write_text(stub+body+scenarios);subprocess.run(['clang++','-std=c++17',str(p/'test.cc'),'-o',str(p/'test')],check=True);subprocess.run([str(p/'test')],check=True)
  def test_setup_signal_and_phone_completion_use_live_portal(self):
   source=(ROOT/'main/network/wifi_manager.cpp').read_text()
-  start=source.index("bool wifi_manager_request_startup_setup(void) {")
+  start=source.index("bool wifi_manager_trying_saved_networks(void) {")
   request=source[start:source.index("bool wifi_manager_start(void)",start)]
   finish=source[source.index("bool wifi_manager_finish_setup(void) {"):
                 source.index("bool wifi_manager_show_setup(void) {")]
@@ -112,7 +112,7 @@ int main(){
    subprocess.run([str(p/'test')],check=True)
  def test_startup_saved_networks_timeout_and_manual_setup(self):
   source=(ROOT/'main/network/wifi_manager.cpp').read_text()
-  startup=source[source.index('bool wifi_manager_request_startup_setup(void) {'):
+  startup=source[source.index('bool wifi_manager_trying_saved_networks(void) {'):
                  source.index('bool wifi_manager_sync_time(void) {')]
   sdk=r'''
 #include <atomic>

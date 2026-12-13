@@ -39,10 +39,15 @@ struct PendingLayout {
     uint32_t cache_address = 0;
     uint32_t cache_size = 0;
     uint8_t cached_in_app_slot = 0;
+    // Uses the existing alignment padding so the next Launcher can reclaim this layout.
+    uint8_t transition_cleanup_proof[3] = {};
     uint64_t install_user = 0;
     uint64_t install_device = 0;
     uint8_t receipt_nonce[32] = {};
 };
+static_assert(offsetof(PendingLayout, install_user) ==
+              (offsetof(PendingLayout, cached_in_app_slot) + alignof(uint64_t)) /
+                  alignof(uint64_t) * alignof(uint64_t));
 
 class AppManager {
 public:

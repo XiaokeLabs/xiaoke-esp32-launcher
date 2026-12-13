@@ -10,7 +10,7 @@
 #include <initializer_list>
 #include <array>
 
-// PCM-only PTT: no wake word, VAD, voiceprint, AEC or model memory.
+// PCM voice capture uses no wake word, VAD, voiceprint, AEC or model memory.
 class VoiceAudio {
 public:
   ~VoiceAudio();

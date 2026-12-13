@@ -17,9 +17,6 @@ public:
   }
   bool ButtonRead(BoardButton b) override { return keys_.Read(b); }
   bool ButtonPressed(BoardButton b) override { return keys_.Pressed(b); }
-  bool ButtonLongPress(BoardButton b, uint32_t ms) override {
-    return keys_.LongPress(b, ms);
-  }
 
 protected:
   void InitializePower() override {

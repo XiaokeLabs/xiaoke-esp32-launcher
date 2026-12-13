@@ -226,7 +226,7 @@ public:
     const char *NavigationHint() const override {
         if (const auto *hint = std::getenv("XIAOKE_PREVIEW_NAVIGATION"))
             return hint;
-        return "Up/down: choose; confirm: open; hold confirm: return";
+        return "Up/down: choose; confirm: open";
     }
     const char *PrimaryControlLabel() const override { return std::getenv("XIAOKE_PREVIEW_PRIMARY"); }
     const char *NextControlLabel() const override { return std::getenv("XIAOKE_PREVIEW_NEXT"); }
@@ -307,6 +307,7 @@ const char *http_install_error() { return ""; }
 int market_auth_pair(char[7]) { return -1; }
 int market_auth_pair(char[7], uint32_t &) { return -1; }
 extern "C" bool wifi_manager_portal_active() { return false; }
+extern "C" bool wifi_manager_trying_saved_networks() { return false; }
 extern "C" bool wifi_manager_request_startup_setup() { return false; }
 extern "C" bool wifi_manager_show_setup() { return false; }
 extern "C" bool wifi_manager_finish_setup() { return false; }
@@ -318,18 +319,17 @@ bool VoiceClient::Available() const { return voice_available; }
 bool VoiceClient::CloseAndWait(uint32_t) { return true; }
 void VoiceClient::AnnounceRegistrationCode(const char *) {}
 bool VoiceClient::ToggleConversation() {
-    active_ = automatic_ = !Conversing();
+    active_ = !Conversing();
     return true;
 }
-void VoiceClient::Close() { active_ = automatic_ = false; }
-void VoiceClient::Cancel() {}
+void VoiceClient::Close() { active_ = false; }
 void VoiceClient::Snapshot(VoiceSnapshot &out) { out.Reset(); }
 void VoiceClient::StatusText(char *out, size_t capacity) { if (capacity) out[0] = 0; }
 bool VoiceClient::TakeAction(VoiceAction &) { return false; }
 bool VoiceClient::Favorite(const char *, bool) { return false; }
 void VoiceClient::Context(uint32_t, const char *, const char *, const char *, const char *) {}
 void VoiceClient::View(const char *, uint64_t, bool, const char *, const char *, int, uint64_t, uint64_t,
-                       const VoiceEntry *, int, const char *, const char *, const char *, bool) {}
+                       const VoiceEntry *, int, const char *, const char *, const char *, bool, int, int) {}
 
 #ifdef XIAOKE_PREVIEW_DEVICE_FIXTURES
 static const char *local_install_address = "";
@@ -598,6 +598,19 @@ struct PreviewScenes {
                     show((std::string("System information focus ") +
                           std::to_string(index - ui.first_action())).c_str());
                 }
+                std::snprintf(ui.ota_version_, sizeof(ui.ota_version_), "%s", "1.3.42");
+                ui.selected_ = 0;
+                show("Launcher update available");
+                ui.ota_version_[0] = 0;
+                show("Launcher update idle");
+                snprintf(ui.ota_version_, sizeof(ui.ota_version_), "%s", "1.3.42");
+                ui.pending_ = ui.index_.apps[0];
+                ui.pending_valid_ = ui.install_running_ = true;
+                ui.displayed_percent_ = 25;
+                show("Installation and launcher update");
+                ui.pending_valid_ = ui.install_running_ = false;
+                ui.displayed_percent_ = -1;
+                ui.ota_version_[0] = 0;
                 continue;
             }
             view(Screen::Store);

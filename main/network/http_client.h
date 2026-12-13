@@ -19,7 +19,7 @@ const char *market_index_url();
 const char *http_ui_theme();
 const char *http_base_code();
 bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon = nullptr,
-                           const InstallTask *task = nullptr);
+                           const InstallTask *task = nullptr, const AppManager *manager = nullptr);
 uint8_t http_wifi_share_notice(const ManifestNVS &rule);
 /*
  * 从一个 Launcher 合并镜像 URL 按 Range 安装 app 和 data。安装失败时不切换

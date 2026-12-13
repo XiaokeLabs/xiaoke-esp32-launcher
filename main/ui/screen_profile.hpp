@@ -23,7 +23,7 @@ constexpr ScreenClass screen_class(int width, int height) {
 // Class rules govern which navigation elements a panel supports. Its exact
 // geometry, touch capability and monochrome behavior are applied afterwards.
 inline bool single_primary_key(const Board &board) {
-  return !strcmp(board.PhysicalNavigationHint(), "Click: next; double-click: open; hold: return");
+  return !strcmp(board.PhysicalNavigationHint(), "Click: next; double-click: open");
 }
 
 constexpr bool uses_single_page(ScreenClass size, bool touch, bool one_key) {

@@ -18,6 +18,7 @@ class InstallLifecycleTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             (path / "production_install.inc").write_text(
+                source[source.index("static constexpr uint8_t kTransitionCleanupProof"):source.index("static bool fetch_ota(")] +
                 "\n".join((function(source, "static bool erase_installed_partition("),
                             function(source, "static bool erase_package_cache("),
                             function(source, "static bool complete_app_install("),

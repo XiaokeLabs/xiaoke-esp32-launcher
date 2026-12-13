@@ -59,7 +59,7 @@
         "bit": 7,
         "active_high": true
       },
-      "confirm": "GPIO0 short click; hold back/settings"
+      "confirm": "GPIO0"
     }
   },
   "network": {

@@ -1,4 +1,4 @@
-"""Current exact-board operating guide; no retired settings/PTT/pairing flow."""
+"""Operating guide for each board configuration."""
 import json,re
 from pathlib import Path
 from board_ui_tree import guide_tree
@@ -31,84 +31,48 @@ TEXT = {'en': {0: 'Connect power. Wait for the device to start.',
         1: 'On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open '
            '192.168.4.1, choose your Wi-Fi and enter its password.',
         2: 'Insert a working SIM card. Wait for the mobile network to connect.',
-        12: 'While running firmware, hold {exit} for three seconds to return to the launcher.',
-        13: 'While running firmware, touch and hold the screen for three seconds to return to the launcher.',
-        14: 'While running firmware, touch and hold the head sensor for three seconds to return to the launcher.',
-        22: '{reset}: press once to restart the current program. To return to the launcher from firmware, hold '
-            '{exit} for three seconds instead.'},
+        12: 'Restart the device to return to the launcher.'},
  'zh-CN': {0: '接通电源，等待启动。',
            1: '用手机连接屏幕显示的热点，无需热点密码。打开192.168.4.1，选择家中Wi-Fi并输入它的密码。',
            2: '插入可用SIM卡，等待移动网络连接。',
-           12: '使用固件时，按住{exit}3秒返回启动器。',
-           13: '使用固件时，持续按住屏幕3秒返回启动器。',
-           14: '使用固件时，持续触摸头部传感器3秒返回启动器。',
-           22: '{reset}：按一下重启当前程序。从固件返回启动器，请按住{exit}3秒。'},
+           12: '重启设备即可返回启动器。'},
  'zh-TW': {0: '接通電源，等待啟動。',
            1: '用手機連接螢幕顯示的熱點，無需熱點密碼。開啟192.168.4.1，選擇家中Wi-Fi並輸入它的密碼。',
            2: '插入可用SIM卡，等待行動網路連線。',
-           12: '使用韌體時，按住{exit}3秒返回啟動器。',
-           13: '使用韌體時，持續按住螢幕3秒返回啟動器。',
-           14: '使用韌體時，持續觸摸頭部感測器3秒返回啟動器。',
-           22: '{reset}：按一下重新啟動目前程式。從韌體返回啟動器，請按住{exit}3秒。'},
+           12: '重新啟動裝置即可返回啟動器。'},
  'ja': {0: '電源を接続し、起動を待ちます。',
         1: 'スマートフォンを画面のアクセスポイントに接続します。接続パスワードは不要です。192.168.4.1を開き、自宅のWi-Fiとそのパスワードを設定します。',
         2: '有効なSIMカードを挿入し、モバイル回線の接続を待ちます。',
-        12: 'ファームウェア内で{exit}を3秒押すとランチャーに戻ります。',
-        13: 'ファームウェア内で画面を3秒押し続けるとランチャーに戻ります。',
-        14: 'ファームウェア内で頭部センサーに3秒触れるとランチャーに戻ります。',
-        22: '{reset}は現在のプログラムを再起動します。ファームウェアからランチャーに戻るには{exit}を3秒押します。'},
+        12: 'デバイスを再起動するとランチャーに戻ります。'},
  'ko': {0: '전원을 연결하고 시작을 기다리세요.',
         1: '휴대폰을 화면에 표시된 핫스팟에 연결하세요. 핫스팟 비밀번호는 없습니다. 192.168.4.1에서 집의 Wi-Fi를 선택하고 해당 비밀번호를 입력하세요.',
         2: '사용 가능한 SIM을 넣고 이동통신 연결을 기다리세요.',
-        12: '펌웨어에서 {exit}을 3초 누르면 런처로 돌아갑니다.',
-        13: '펌웨어에서 화면을 3초 누르면 런처로 돌아갑니다.',
-        14: '펌웨어에서 머리 센서를 3초 만지면 런처로 돌아갑니다.',
-        22: '{reset}: 한 번 누르면 현재 프로그램 재시작. 펌웨어에서 런처로 돌아가려면 {exit}을 3초 누르세요.'},
+        12: '기기를 다시 시작하면 런처로 돌아갑니다.'},
  'de': {0: 'Strom anschließen und den Start abwarten.',
         1: 'Das Handy mit dem angezeigten Hotspot verbinden. Dafür ist kein Passwort nötig. Unter '
            '192.168.4.1 das eigene WLAN wählen und dessen Passwort eingeben.',
         2: 'Eine aktive SIM einsetzen und die Mobilfunkverbindung abwarten.',
-        12: 'In einer Firmware {exit} drei Sekunden halten, um zum Launcher zurückzukehren.',
-        13: 'In einer Firmware den Bildschirm drei Sekunden halten, um zum Launcher zurückzukehren.',
-        14: 'In einer Firmware den Kopfsensor drei Sekunden berühren, um zum Launcher zurückzukehren.',
-        22: '{reset}: aktuelles Programm neu starten. Für die Rückkehr von einer Firmware zum Launcher {exit} drei '
-            'Sekunden halten.'},
+        12: 'Starte das Gerät neu, um zum Launcher zurückzukehren.'},
  'fr': {0: 'Branchez l’alimentation et attendez le démarrage.',
         1: 'Connectez le téléphone au point d’accès affiché, sans mot de passe. Ouvrez 192.168.4.1, '
            'choisissez votre Wi-Fi et saisissez son mot de passe.',
         2: 'Insérez une carte SIM active et attendez la connexion mobile.',
-        12: 'Dans un micrologiciel, maintenez {exit} trois secondes pour revenir au lanceur.',
-        13: 'Dans un micrologiciel, maintenez l’écran trois secondes pour revenir au lanceur.',
-        14: 'Dans un micrologiciel, touchez le capteur de tête trois secondes pour revenir au lanceur.',
-        22: '{reset} : redémarrer le programme actuel. Pour revenir d’un micrologiciel au lanceur, maintenez plutôt '
-            '{exit} trois secondes.'},
+        12: 'Redémarrez l’appareil pour revenir au lanceur.'},
  'es': {0: 'Conecta la alimentación y espera al inicio.',
         1: 'Conecta el móvil al punto de acceso indicado, sin contraseña. Abre 192.168.4.1, elige tu Wi-Fi e '
            'introduce su contraseña.',
         2: 'Inserta una SIM activa y espera la conexión móvil.',
-        12: 'En un firmware, mantén {exit} tres segundos para volver al lanzador.',
-        13: 'En un firmware, mantén la pantalla tres segundos para volver al lanzador.',
-        14: 'En un firmware, toca el sensor de la cabeza tres segundos para volver al lanzador.',
-        22: '{reset}: reinicia el programa actual. Para volver de un firmware al lanzador, mantén {exit} tres '
-            'segundos.'},
+        12: 'Reinicia el dispositivo para volver al lanzador.'},
  'pt-BR': {0: 'Ligue a alimentação e aguarde a inicialização.',
            1: 'Conecte o celular ao ponto de acesso mostrado, sem senha. Abra 192.168.4.1, escolha seu Wi-Fi '
               'e informe a senha dele.',
            2: 'Insira um SIM ativo e aguarde a conexão móvel.',
-           12: 'No firmware, segure {exit} por três segundos para voltar ao launcher.',
-           13: 'No firmware, segure a tela por três segundos para voltar ao launcher.',
-           14: 'No firmware, toque o sensor da cabeça por três segundos para voltar ao launcher.',
-           22: '{reset}: reinicia o programa atual. Para voltar de um firmware ao launcher, segure {exit} três '
-               'segundos.'},
+           12: 'Reinicie o dispositivo para voltar ao launcher.'},
  'ru': {0: 'Подключите питание и дождитесь запуска.',
         1: 'Подключите телефон к точке доступа с экрана. Пароль точки не нужен. Откройте 192.168.4.1, '
            'выберите домашнюю сеть Wi-Fi и введите её пароль.',
         2: 'Вставьте активную SIM-карту и дождитесь мобильного подключения.',
-        12: 'В прошивке удерживайте {exit} три секунды для возврата в лаунчер.',
-        13: 'В прошивке удерживайте экран три секунды для возврата в лаунчер.',
-        14: 'В прошивке касайтесь датчика головы три секунды для возврата в лаунчер.',
-        22: '{reset}: перезапуск текущей программы. Для возврата из прошивки в лаунчер удерживайте {exit} три '
-            'секунды.'}}
+        12: 'Перезагрузите устройство, чтобы вернуться в лаунчер.'}}
 
 REGISTER_STEP = {'en': 'After connecting, enter the server-issued registration code in Community → My devices → Add device. '
        'Installed firmware remains usable offline.',
@@ -224,49 +188,24 @@ def usage(variant):
     touch = 'touch' in controls.get('navigation', [])
     key = '@confirm'
     back_label = '@back' if back >= 0 and back != action else key
-    params = {'key': key, 'previous': '@previous', 'next': '@next', 'back': back_label, 'exit': key if controls['exit_gpio'] == action else '@back'}
+    params = {'key': key, 'previous': '@previous', 'next': '@next', 'back': back_label}
     if 'keyboard' in kind:
         params['back'] = '@delete'
     elif 'rotary' in kind:
         params['back'] = '@knob' if not touch else back_label
         if not controls.get('physical_column_gesture', True):
             params['back'] = '@knob'
-    elif touch:
-        pass
-    elif kind == 'expander-two-key':
-        params['exit'] = key
-    elif previous >= 0 or following >= 0 or kind in ['three-button', 'four-button', 'adc-six-key', 'adc-keypad-and-button', 'adc-three-key', 'buttons', 'expander-and-gpio-buttons']:
-        if kind == 'adc-six-key':
-            params.update(back=key, exit=key)
-        elif kind == 'adc-three-key':
-            params['back'] = params['key']
-        elif kind == 'adc-keypad-and-button':
-            params['back'] = '@back'
+    elif not touch and kind in ('adc-six-key', 'adc-three-key'):
+        params['back'] = key
+    elif not touch and kind == 'adc-keypad-and-button':
+        params['back'] = '@back'
     dedicated_back = back >= 0 and back != action or 'keyboard' in kind
-    if touch:
-        if action >= 0:
-            pass
-        if action >= 0 or back >= 0:
-            pass
-        if action >= 0 or back >= 0:
-            pass
-    if kind in ['keyboard-and-button', 'adc-keypad-and-button', 'rotary-and-expander-button'] and controls['exit_gpio'] == 0:
-        params['exit'] = 'BOOT'
     binding = json.loads((ROOT / 'catalog/button-names.json').read_text())['boards'][variant]
     physical = binding['labels']
     params.update(fallback=physical.get('fallback', ''), reset=physical.get('reset', ''))
-    for role, param in [('confirm', 'key'), ('back', 'back'), ('previous', 'previous'), ('next', 'next'), ('exit', 'exit')]:
+    for role, param in [('confirm', 'key'), ('back', 'back'), ('previous', 'previous'), ('next', 'next')]:
         if physical.get(role) and (not (param == 'back' and params[param] == '@knob')):
             params[param] = {'Delete': '@delete', 'Enter': '@enter', 'knob': '@knob'}.get(physical[role], physical[role])
-    if kind in ['keyboard-and-button', 'rotary-and-expander-button'] and params['fallback']:
-        pass
-    if params['reset']:
-        pass
-    method = controls.get('exit_method', '')
-    if method == 'touch-hold-3s':
-        pass
-    elif method == 'head-touch-hold-3s':
-        pass
     localized_labels = {'en': ('up button', 'down button', 'knob', 'confirm button', 'back button'), 'zh-CN': ('上键', '下键', '旋钮', '确认键', '返回键'), 'zh-TW': ('上鍵', '下鍵', '旋鈕', '確認鍵', '返回鍵'), 'ja': ('上キー', '下キー', 'つまみ', '決定キー', '戻るキー'), 'ko': ('위 버튼', '아래 버튼', '다이얼', '확인 버튼', '뒤로 버튼'), 'de': ('Auf-Taste', 'Ab-Taste', 'Drehknopf', 'Bestätigungstaste', 'Zurück-Taste'), 'fr': ('touche haut', 'touche bas', 'molette', 'touche de validation', 'touche retour'), 'es': ('botón arriba', 'botón abajo', 'mando', 'botón de confirmar', 'botón de volver'), 'pt-BR': ('botão para cima', 'botão para baixo', 'botão giratório', 'botão de confirmar', 'botão de voltar'), 'ru': ('кнопка вверх', 'кнопка вниз', 'ручка', 'кнопка подтверждения', 'кнопка назад')}
     delete_labels = {'en': 'Delete', 'zh-CN': '删除键', 'zh-TW': '刪除鍵', 'ja': 'Deleteキー', 'ko': 'Delete 키', 'de': 'Delete-Taste', 'fr': 'Suppr', 'es': 'Supr', 'pt-BR': 'Delete', 'ru': 'Delete'}
     localized = {code: {k: dict(zip(('@previous', '@next', '@knob', '@confirm', '@back'), localized_labels[code])).get(v, v) for k, v in params.items()} for code in LANGS}
@@ -294,7 +233,9 @@ def usage(variant):
     dedicated_back = controls.get('dedicated_back', dedicated_back)
     for labels in localized.values():
         for role, label in controls.get('control_labels', {}).items():
-            labels['key' if role == 'confirm' else role] = label
+            param = 'key' if role == 'confirm' else role
+            if param in labels:
+                labels[param] = label
     if back_direction:
         dedicated_back = False
         previous = following = 1
@@ -310,8 +251,7 @@ def usage(variant):
         labels = {**localized[code]}
         locale = json.loads((ROOT / 'i18n/locales' / (code + '.json')).read_text())['ui']
         if 'primary_alias_gpio' in controls:
-            for role in ('key', 'exit'):
-                labels[role] += f' / {BOOT_ALIAS[code]}'
+            labels['key'] += f' / {BOOT_ALIAS[code]}'
         lines = [TEXT[code][i].format(**labels) for i in (0, 2 if port['network']['transport'] in ('ml307', 'rndis') else 1)]
         if has_physical:
             arrows = (labels['previous'], labels['next']) if 'keyboard' not in kind else (';', '.')
@@ -344,9 +284,7 @@ def usage(variant):
         if mode == 'six':
             lines.append(READ_STEPS[code])
         lines.append(REGISTER_STEP[code])
-        if params['reset']:
-            lines += [TEXT[code][22].format(**labels)]
-        lines += [TEXT[code][13 if method == 'touch-hold-3s' else 14 if method == 'head-touch-hold-3s' else 12].format(**labels)]
+        lines.append(TEXT[code][12])
         localized_steps[code] = lines
     displays, trees = guide_tree(screen, touch, localized_steps, mode)
     result = {'schema_version': 1, 'board': variant, 'page_mode': mode, 'controls': {'kind': kind, **{key: value for key, value in localized['en'].items() if value}}, 'steps': localized_steps, 'display': displays, 'tree': trees}

@@ -60,19 +60,6 @@ bool install_cancelled() {
     install_error = "Installation cancelled";
     return true;
 }
-template <size_t N>
-bool manifest_supports(const char (&values)[N][17], uint8_t count, const char *want)
-{
-    if (!count) return true;
-    for (uint8_t i = 0; i < count; ++i) if (!strcmp(values[i], want)) return true;
-    return false;
-}
-bool manifest_supports_theme(const ManifestApp &app, const char *want)
-{
-    if (!app.theme_count) return true;
-    for (uint8_t i = 0; i < app.theme_count; ++i) if (!strcmp(app.themes[i], want)) return true;
-    return false;
-}
 constexpr uint32_t kPartitionTableOffset = partition_table::kOffset;
 constexpr uint32_t kAppAlignment = 0x10000;
 constexpr uint32_t kSector = 0x1000;
@@ -1074,16 +1061,32 @@ bool http_manifest_account_required() { return manifest_account_required; }
 
 static bool legacy_storage_complete();
 
-bool http_check_ota(ManifestApp *ota, const InstallTask *task)
+static constexpr uint8_t kTransitionCleanupProof[] = {'X', 'K', '2'};
+static constexpr bool kTransitionLauncher = XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY;
+
+static bool matches_cleaned_transition(const ManifestApp &app, const PendingLayout &pending)
+{
+    return app.is_base && app.ota_identity == XIAOKE_OTA_LAUNCHER_CODE &&
+           pending.version == PendingLayout::Staged && !pending.install_user && !pending.install_device &&
+           !memcmp(pending.transition_cleanup_proof, kTransitionCleanupProof, sizeof(kTransitionCleanupProof)) &&
+           same_install_release(app, pending.app_id, pending.release_version, pending.artifact_sha256);
+}
+
+static bool fetch_ota(ManifestApp *ota, const InstallTask *task, bool resume_cleaned_transition)
 {
     using query_value::encode;
-    const bool transition = XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY;
-    if (transition && (!legacy_storage_complete() || !wifi_manager_update_storage_ready() ||
-                       !market_auth_update_storage_ready())) return false;
+    if (kTransitionLauncher && ((!legacy_storage_complete() && !resume_cleaned_transition) ||
+                               !wifi_manager_update_storage_ready() ||
+                               !market_auth_update_storage_ready())) return false;
     const std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
         "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme()) +
-        (transition ? "&ota_identity=1%2C2&ota_cleanup=1" : "&ota_identity=2");
+        (kTransitionLauncher ? "&ota_identity=1%2C2&ota_cleanup=1" : "&ota_identity=2");
     return fetch_manifest(url.c_str(), nullptr, nullptr, task, ota);
+}
+
+bool http_check_ota(ManifestApp *ota, const InstallTask *task)
+{
+    return fetch_ota(ota, task, false);
 }
 
 uint8_t http_wifi_share_notice(const ManifestNVS &rule)
@@ -1093,13 +1096,18 @@ uint8_t http_wifi_share_notice(const ManifestNVS &rule)
     return fields && app_nvs::read_wifi(ssid, password, fields & kShareWifiPassword) ? fields : 0;
 }
 
-bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon, const InstallTask *task)
+bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon, const InstallTask *task,
+                           const AppManager *manager)
 {
     if (!artifact) return false;
     if (artifact->is_base) {
+        PendingLayout pending{};
+        const bool resume_cleaned_transition = kTransitionLauncher && manager &&
+            manager->load_pending_layout(&pending) && matches_cleaned_transition(*artifact, pending);
         std::unique_ptr<ManifestApp> current(new (std::nothrow) ManifestApp{});
-        if (!current || !http_check_ota(current.get(), task) || !current->is_base ||
-            !same_install_release(*current, *artifact)) return false;
+        if (!current || !fetch_ota(current.get(), task, resume_cleaned_transition) || !current->is_base ||
+            !same_install_release(*current, *artifact) ||
+            (resume_cleaned_transition && !matches_cleaned_transition(*current, pending))) return false;
         *artifact = *current;
         return true;
     }
@@ -1528,6 +1536,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         return complete_app_install(manager, pending, recovery, restart, progress, context);
     }
 
+    const bool transitioning = kTransitionLauncher && core && app.ota_identity == XIAOKE_OTA_LAUNCHER_CODE;
+    if (transitioning && (staged ? !matches_cleaned_transition(app, pending) : !legacy_storage_complete()))
+        return false;
     InstallPackageCache package(app, kPartitionTableOffset);
     package.encrypted = recovery && recovery->encrypted;
     const bool online = !local_install_read;
@@ -1677,9 +1688,12 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     if (needs_table) {
         if (progress) progress("Prepare storage", 0, context);
         if (install_cancelled() || !current_binding()) return false;
-        if (!plan.replaced.empty() && !app_registry_forget_display(pending.app_label)) return false;
         pending.write_started = !plan.replaced.empty();
         pending.version = pending.write_started ? PendingLayout::Replacing : PendingLayout::Staged;
+        // The source is verified and the legacy sweep finished before this task acquired storage.
+        // Keep that proof only in this OTA layout, which factory promotion purges.
+        if (transitioning)
+            memcpy(pending.transition_cleanup_proof, kTransitionCleanupProof, sizeof(kTransitionCleanupProof));
         if (!manager->save_pending_layout(pending)) {
             install_error = "Cannot save download request";
             return false;
@@ -1687,6 +1701,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         for (const auto &entry : plan.replaced)
             if (!erase_installed_partition(entry)) return false;
         if (pending.version == PendingLayout::Replacing) {
+            // The replacement journal must own the old slot before invalidating its cache.
+            if (!app_registry_forget_display(pending.app_label)) return false;
             pending.version = PendingLayout::Staged;
             if (!manager->save_pending_layout(pending)) return false;
         }

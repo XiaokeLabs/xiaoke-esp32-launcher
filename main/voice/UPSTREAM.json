@@ -654,5 +654,5 @@
     "main/audio/codecs/dummy_audio_codec.h": "1cca52d668a1e441d145e78127b8d8d1c2caba5907da2533f6b10e2640656e2f"
   },
   "adaptation": "Native codec reset/duplex clock and exact board pins adapted for bounded 16kHz PCM push-to-talk; no wake word, VAD, voiceprint or AI model.",
-  "scope": "Hardware configuration and native codec/power/clock sequencing adapted for bounded PCM PTT only; no wake word/VAD/voiceprint/AEC."
+  "scope": "Hardware configuration and native codec/power/clock sequencing adapted for bounded PCM recording only, no wake word/VAD/voiceprint/AEC."
 }

@@ -30,10 +30,9 @@ public:
   }
 
  HardwareBoard():PackedSpiBoard(kConfig){}
- const char *NavigationHint() const override{return "Up/down: choose; BOOT: open; hold BOOT: return";}
+ const char *NavigationHint() const override{return "Up/down: choose; BOOT: open";}
  bool ButtonRead(BoardButton b) override{return keys_.Read(b);}
  bool ButtonPressed(BoardButton b) override{return keys_.Pressed(b);}
- bool ButtonLongPress(BoardButton b,uint32_t ms) override{return keys_.LongPress(b,ms);}
 protected:
  void InitializePower() override{
   // GPIO hold 会跨软件重启保留；App 退出后先解除，预置后再使能输出。

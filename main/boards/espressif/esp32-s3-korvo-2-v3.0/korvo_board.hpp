@@ -2,11 +2,10 @@
 // Korvo2 V3 默认 ST7789 屏与六键 ADC 电阻梯；不导入摄像头、音频。
 #include "adc_input.hpp"
 #include "adc_keys.hpp"
-#include "debounced_navigation.hpp"
+#include "sampled_navigation.hpp"
 #include "i2c_bus.hpp"
 #include "i2c_registers.hpp"
 #include "spi_board.hpp"
-#include "startup_boot.hpp"
 #include <optional>
 inline SpiBoardConfig KorvoSpiConfig(const char *type) {
   return {
@@ -36,8 +35,8 @@ inline SpiBoardConfig KorvoSpiConfig(const char *type) {
 }
 class KorvoDisplayBoard : public SpiBoard {
 public:
-  explicit KorvoDisplayBoard(const char *type, bool wifi_boot = false)
-      : SpiBoard(KorvoSpiConfig(type), esp_lcd_new_panel_st7789), wifi_boot_(wifi_boot) {}
+  explicit KorvoDisplayBoard(const char *type, bool has_adc_boot = false)
+      : SpiBoard(KorvoSpiConfig(type), esp_lcd_new_panel_st7789), has_adc_boot_(has_adc_boot) {}
   const char *NavigationHint() const override {
     return "VOL scroll / PLAY open / SET back";
   }
@@ -49,14 +48,10 @@ public:
     Poll();
     return keys_.Pressed(b);
   }
-  bool ButtonLongPress(BoardButton b, uint32_t ms) override {
+  bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
     Poll();
-    return keys_.LongPress(b, ms, esp_timer_get_time());
-  }
-  bool TakeStartupWifiGesture() override {
-    if (!wifi_boot_) return false;
-    Poll();
-    return boot_.Take();
+    input = keys_.TakePrimary();
+    return true;
   }
 
 protected:
@@ -88,16 +83,17 @@ private:
       return;
     polled_ = now;
     int mv = 0;
-    const bool valid = adc_.ReadMillivolts(mv);
-    if (valid) keys_.Update(Korvo3AdcKeys(mv), now);
-    else keys_.Reset();
-    if (wifi_boot_) boot_.Sample(valid, mv, now);
+    if (!adc_.ReadMillivolts(mv)) {
+      keys_.Reset();
+      return;
+    }
+    const bool boot = has_adc_boot_ && Korvo3AdcBoot(mv);
+    keys_.Update(boot ? 4 : Korvo3AdcKeys(mv), now, boot ? 1 : 2);
   }
   BoardI2cBus bus_{17, 18};
   std::optional<I2cRegisters> io_;
   AdcInput adc_{5}; // BOOT 与电阻梯共用 GPIO5，由同一 ADC 读取。
-  DebouncedNavigation keys_;
-  KorvoStartupBoot boot_;
-  const bool wifi_boot_;
+  SampledNavigation keys_;
+  const bool has_adc_boot_;
   int64_t polled_ = 0;
 };

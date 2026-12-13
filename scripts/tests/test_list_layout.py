@@ -34,7 +34,7 @@ class Board{public:
  const char*name()const{return "test";}
  const char*PrimaryControlLabel()const{return nullptr;}
  const char*NextControlLabel()const{return nullptr;}
- int w=160,h=80,inset=0;bool pointer=false,round=false,animated=true;std::string hint="上下键选择；确认键打开；长按确认返回";std::vector<Draw>draws;
+ int w=160,h=80,inset=0;bool pointer=false,round=false,animated=true;std::string hint="上下键选择；确认键打开；双击返回，长按对话";std::vector<Draw>draws;
  std::vector<Shape> rects,rounded,rings;
  int last_ring_percent=-1;
  int DisplayWidth()const{return w;}int DisplayHeight()const{return h;}
@@ -564,7 +564,7 @@ int main(){
    assert(back.width>0&&back.height>0);
    assert(base_ui::provisioning_back({PointerAction::Back,0,0},back));
    assert(!base_ui::provisioning_back({PointerAction::Next,mid_x,mid_y},back));
-   assert(!base_ui::provisioning_back({PointerAction::Settings,mid_x,mid_y},back));
+   assert(!base_ui::provisioning_back({PointerAction::None,mid_x,mid_y},back));
    for(const auto &point:{std::pair{back.x,mid_y},{right-1,mid_y},{mid_x,back.y},{mid_x,bottom-1}})
     assert(base_ui::provisioning_back({PointerAction::Tap,point.first,point.second},back));
    for(const auto &point:{std::pair{back.x-1,mid_y},{right,mid_y},{mid_x,back.y-1},{mid_x,bottom}})
@@ -623,7 +623,7 @@ int main(){
    }
   }
   for(const char*name:{"Xiaozhi","中文应用","日本語アプリ"}){
-   b.hint=std::string(name)=="Xiaozhi"?"Up/down: choose; confirm: open; hold confirm: return":std::string(name)=="日本語アプリ"?"上下で選択、決定で開く、確認キーを長押しして戻る":"上下键选择；确认键打开；长按确认返回";
+   b.hint=std::string(name)=="Xiaozhi"?"Up/down: choose; confirm: open":std::string(name)=="日本語アプリ"?"上下で選択、決定で開く、ダブルクリックで戻る":"上下键选择；确认键打开；双击返回，长按对话";
    l=base_ui::layout(b);std::string expected_hint=base_ui::navigation_hint(b,false);
    base_ui::render(b,"小壳","",0,8,0,[&](int,base_ui::Row*r){snprintf(r->title,sizeof(r->title),"%s",name);snprintf(r->subtitle,sizeof(r->subtitle),"v2.5.3 / 已安装");r->selected=true;});check(b);
    const bool cards=l.draws_cards(b.MonochromeDisplay());

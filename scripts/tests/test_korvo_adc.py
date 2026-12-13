@@ -16,7 +16,10 @@ class KorvoAdcTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix='xiaoke-korvo-adc-') as directory:
             path = Path(directory)
             (path/'board.h').write_text('#pragma once\nenum class BoardButton { Up, Down, Ok, Back };\n')
-            (path/'test.cc').write_text(r'''#include "startup_boot.hpp"
+            (path/'test.cc').write_text(r'''#include "adc_keys.hpp"
+#include "sampled_navigation.hpp"
+#include "primary_click.hpp"
+#include <vector>
 #include <cassert>
 int main() {
     // The oracle lists physical native key windows, not rounded nearest keys.
@@ -34,38 +37,43 @@ int main() {
     assert(Korvo3AdcKeys(1980) == 0);
     assert(Korvo3AdcKeys(3300) == 0);
 
-    const auto feed = [](KorvoStartupBoot &boot, int mv, int from, int until) {
-        for (int t = from; t < until; t += 10000) boot.Sample(true, mv, t);
+    using Action = base_ui::PrimaryAction;
+    SampledNavigation keys;
+    base_ui::PrimaryClick click;
+    std::vector<Action> actions;
+    std::vector<uint8_t> sources;
+    const auto feed = [&](int mv, int from, int until) {
+        for (int t = from; t < until; t += 10000) {
+            if (mv < 0) keys.Reset();
+            else {
+                const bool boot = Korvo3AdcBoot(mv);
+                keys.Update(boot ? 4 : Korvo3AdcKeys(mv), t, boot ? 1 : 2);
+            }
+            click.Replay(keys.TakePrimary(), t, true, [&](bool, Action a, uint8_t source) {
+                if (a != Action::None) { actions.push_back(a); sources.push_back(source); }
+            });
+        }
     };
-    KorvoStartupBoot click;
-    feed(click, 1115, 0, 120000); // SET uses only its own ADC ladder window.
-    feed(click, 3300, 120000, 500000);
-    assert(!click.Take());
-    feed(click, 20, 500000, 560000);
-    feed(click, 3300, 560000, 940000);
-    assert(!click.Take());
-    click.Sample(true, 3300, 940000);
-    assert(click.Take() && !click.Take());
-
-    KorvoStartupBoot failed;
-    feed(failed, 20, 100000, 160000);
-    failed.Sample(false, 0, 160000);
-    feed(failed, 20, 170000, 300000);
-    feed(failed, 3300, 300000, 1000000);
-    assert(!failed.Take());
-    feed(failed, 20, 1000000, 1060000);
-    feed(failed, 3300, 1060000, 1470000);
-    assert(failed.Take());
-
-    KorvoStartupBoot double_press, hold;
-    feed(double_press, 20, 100000, 160000);
-    feed(double_press, 3300, 160000, 260000);
-    feed(double_press, 20, 260000, 320000);
-    feed(double_press, 3300, 320000, 1000000);
-    assert(!double_press.Take());
-    feed(hold, 20, 100000, 900000);
-    feed(hold, 3300, 900000, 1400000);
-    assert(!hold.Take());
+    feed(1115, 0, 120000);
+    assert(keys.Read(BoardButton::Back) && !keys.Read(BoardButton::Ok));
+    feed(3300, 120000, 500000);
+    feed(20, 500000, 580000); feed(3300, 580000, 1000000);
+    feed(1650, 1000000, 1080000); feed(3300, 1080000, 1500000);
+    feed(20, 1500000, 2300000);
+    assert(keys.Read(BoardButton::Ok) && !keys.Read(BoardButton::Back));
+    feed(3300, 2300000, 2700000);
+    assert((actions == std::vector<Action>{Action::Execute, Action::Execute, Action::Hold}));
+    assert((sources == std::vector<uint8_t>{1, 2, 1}));
+    actions.clear();
+    feed(20, 2700000, 2780000); feed(-1, 2780000, 2820000);
+    feed(20, 2820000, 3700000); feed(3300, 3700000, 4100000);
+    assert(actions.empty());
+    feed(20, 4100000, 4180000); feed(1650, 4180000, 4900000);
+    feed(3300, 4900000, 5350000);
+    assert(actions.empty());
+    feed(20, 5350000, 5430000); feed(3300, 5430000, 5530000);
+    feed(20, 5530000, 5610000); feed(3300, 5610000, 6010000);
+    assert((actions == std::vector<Action>{Action::Back}));
 }
 ''')
             subprocess.run([compiler, '-std=c++17', '-Wall', '-Wextra', '-Werror',

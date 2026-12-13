@@ -113,13 +113,20 @@ void coexistence_and_restart(int fault, bool remove_first) {
 }
 void card_icon_states_survive_reopen() {
   reset();
-  const auto original = initial().apps[0];
+  auto original = initial().apps[0];
+  original.install_id[0] = 7;
   CardIcon stored;
   app_registry_icon(original, stored);
   assert(stored.state == CardIcon::Unspecified);
   CardIcon missing;
   missing.state = CardIcon::Missing;
+  // Pending OTA boot can refresh the market before the startup sweep runs.
+  assert(app_registry_save_summary(original, "Resume", "Author"));
   app_registry_save_icon(original, missing);
+  assert(!durable.count("app-info/app") && !durable.count("icon/app"));
+  assert(durable.count("display/app"));
+  char text[32];
+  assert(app_registry_summary(original, text, sizeof(text)) && !strcmp(text, "Resume"));
   app_registry_icon(original, stored);
   assert(stored.state == CardIcon::Missing && !stored.data);
   app_registry_save_icon(original, {});
@@ -137,7 +144,9 @@ void card_icon_states_survive_reopen() {
   available.data[bytes - 1] = 0xed;
   write_budget = 1024;
   app_registry_save_icon(updated, available);
+  assert(app_registry_save_summary(updated, "Updated", "Author"));
   app_registry_save_icon(updated, missing);
+  assert(!durable.count("app-info/app") && !durable.count("icon/app"));
   app_registry_icon(updated, stored);
   assert(stored.state == CardIcon::Available && stored.side == available.side && stored.data[bytes - 1] == 0xed);
   app_registry_icon(original, stored);
@@ -210,7 +219,12 @@ int main(){
  reset();
  assert(app_registry_load(&r));
  write_budget=1024;
- assert(app_registry_save_summary(r.apps[0],"Saved preview","Author"));
+ // Only the migration fixture may manufacture old-format records.
+ Bytes legacy(64 + 32 + 128 + 64);
+ strcpy(reinterpret_cast<char*>(legacy.data()), r.apps[0].id);
+ strcpy(reinterpret_cast<char*>(legacy.data() + 64), r.apps[0].version);
+ strcpy(reinterpret_cast<char*>(legacy.data() + 96), "Saved preview");
+ durable["app-info/app"]=legacy;
  durable["app-info/removed"]={1,2};
  durable["icon/removed"]={3,4};
  durable["unrelated-setting"]={5,6};
@@ -221,6 +235,10 @@ int main(){
  assert((durable.at("unrelated-setting")==Bytes{5,6}));
  char migrated[64];
  assert(app_registry_summary(r.apps[0],migrated,sizeof(migrated))&&!strcmp(migrated,"Saved preview"));
+ assert(app_registry_save_summary(r.apps[0],"After migration","Author"));
+ assert(app_registry_retire_legacy_display());
+ assert(!durable.count("app-info/app") && !durable.count("icon/app"));
+ assert(app_registry_summary(r.apps[0],migrated,sizeof(migrated))&&!strcmp(migrated,"After migration"));
  assert(app_registry_remove("xiaozhi")&&!durable.count("display/app"));
 }
 ''')

@@ -133,7 +133,80 @@ void complete(){
     for(size_t i=0;i<flash.size();++i) assert(flash[i]==(allowed[i/kSector]?255:before[i]));
     const auto count=reads;run();assert(reads==count);
 }
+#define XIAOKE_OTA_IMAGE_IDENTITY XIAOKE_OTA_LEGACY
+constexpr char DEVICE_OTA_URL[] = "https://test.invalid/ota";
+struct InstallTask {};
+struct Board {
+    static Board GetInstance() { return {}; }
+    const char *name() const { return "board"; }
+};
+namespace query_value {
+std::string encode(const char *value) { return value; }
+}
+const char *http_base_code() { return "launcher-code"; }
+const char *i18n_current_lang() { return "en"; }
+const char *http_ui_theme() { return "light"; }
+bool wifi_ready = true;
+bool account_ready = true;
+int ota_requests = 0;
+bool wifi_manager_update_storage_ready() { return wifi_ready; }
+bool market_auth_update_storage_ready() { return account_ready; }
+bool fetch_manifest(const char *url, void *, void *, const InstallTask *, ManifestApp *) {
+    assert(std::string(url).find("&ota_identity=1%2C2&ota_cleanup=1") != std::string::npos);
+    ++ota_requests;
+    return true;
+}
+#include "ota_resume.inc"
+
+void verify_ota_gate() {
+    ManifestApp app{};
+    app.is_base = true;
+    app.ota_identity = XIAOKE_OTA_LAUNCHER_CODE;
+    strcpy(app.id, "launcher");
+    strcpy(app.version, "9.0.2");
+    strcpy(app.sha256, "hash");
+    PendingLayout pending{};
+    strcpy(pending.app_id, app.id);
+    strcpy(pending.release_version, app.version);
+    strcpy(pending.artifact_sha256, app.sha256);
+
+    setup();
+    assert(!http_check_ota(&app, nullptr));
+    assert(!matches_cleaned_transition(app, pending));
+    complete();
+    assert(http_check_ota(&app, nullptr));
+
+    memcpy(pending.transition_cleanup_proof, kTransitionCleanupProof, sizeof(kTransitionCleanupProof));
+    legacy_pool::completed = false;  // Factory restarted to load the staging partition.
+    assert(!http_check_ota(&app, nullptr));
+    assert(matches_cleaned_transition(app, pending));
+    assert(fetch_ota(&app, nullptr, matches_cleaned_transition(app, pending)));
+    wifi_ready = false;
+    assert(!fetch_ota(&app, nullptr, true));
+    wifi_ready = true;
+    account_ready = false;
+    assert(!fetch_ota(&app, nullptr, true));
+    account_ready = true;
+
+    pending.version = PendingLayout::Downloading;
+    assert(!matches_cleaned_transition(app, pending));
+    pending.version = PendingLayout::Staged;
+    pending.install_user = 1;
+    assert(!matches_cleaned_transition(app, pending));
+    pending.install_user = 0;
+    app.is_base = false;
+    assert(!matches_cleaned_transition(app, pending));
+    app.is_base = true;
+    app.ota_identity = XIAOKE_OTA_LEGACY;
+    assert(!matches_cleaned_transition(app, pending));
+    app.ota_identity = XIAOKE_OTA_LAUNCHER_CODE;
+    app.sha256[0] = 'c';
+    assert(!fetch_ota(&app, nullptr, matches_cleaned_transition(app, pending)));
+    assert(ota_requests == 2);
+}
+
 int main() {
+    verify_ota_gate();
     for(auto size:{4u,8u,16u,32u}){setup(size<<20);complete();}
     reset();namespace_exists=false;add("app",0,16,0x180000,0x100000);complete();
     reset();std::fill(flash.begin(),flash.end(),255);complete();assert(!erases);

@@ -1,3 +1,4 @@
+#include "primary_button_input.hpp"
 #include "voice/audio.hpp"
 #include <cstring>
 #pragma once
@@ -64,20 +65,14 @@ public:
   }
 
  HardwareBoard() : I80Board(kConfig, esp_lcd_new_panel_st7789) {}
- const char *NavigationHint() const override { return "Up/down: choose; confirm: open; hold confirm: return"; }
+ const char *NavigationHint() const override { return "Up/down: choose; confirm: open"; }
  bool ButtonRead(BoardButton b) override {
   PollKeys();
   const bool middle = keys_.Read(b), fallback = I80Board::ButtonRead(b);
-  if (b == BoardButton::Ok) {
-   if (!middle && !fallback)
-    primary_source_ = 0;
-   else if (!primary_source_)
-    primary_source_ = middle ? 1 : 2;
-   return primary_source_ == 1 ? middle : fallback;
-  }
+  if (b == BoardButton::Ok) return primary_.ReadDebounced(middle, fallback);
   return middle || fallback;
  }
- uint8_t PrimaryButtonSource() const override { return primary_source_; }
+ uint8_t PrimaryButtonSource() const override { return primary_.Source(); }
  bool ButtonPressed(BoardButton button) override {
   PollKeys();
   const bool native = keys_.Pressed(button);
@@ -135,7 +130,7 @@ protected:
   ESP_ERROR_CHECK(esp_lcd_panel_io_tx_param(PanelIo(), 0xB7, data19, sizeof(data19)));
  }
 private:
- uint8_t primary_source_ = 0;
+ PrimaryButtonSources primary_;
  void PollKeys() {
   const int64_t now = esp_timer_get_time();
   if (now - polled_ < 10000) return;
