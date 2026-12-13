@@ -52,7 +52,8 @@ public:
     HardwareBoard() : SpiBoard(kConfig, esp_lcd_new_panel_st7789) {}
 protected:
     void InitializePower() override {
-        SetOutput(3, true);
+        SetOutput(47, true);  // Power_Control
+        SetOutput(3, false);  // Vibration motor stays off until requested.
     }
 };
 DECLARE_BOARD(HardwareBoard)

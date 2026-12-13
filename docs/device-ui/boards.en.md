@@ -10,17 +10,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -41,17 +41,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -75,14 +75,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 2. Insert a working SIM card. Wait for the mobile network to connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -103,17 +103,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -134,17 +134,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -165,17 +165,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -196,17 +196,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -230,14 +230,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 2. Insert a working SIM card. Wait for the mobile network to connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -258,17 +258,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. confirm button: next; double: execute
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -289,17 +289,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -320,17 +320,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -351,17 +351,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -385,14 +385,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 2. Insert a working SIM card. Wait for the mobile network to connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -413,17 +413,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -444,17 +444,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -478,14 +478,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 2. Insert a working SIM card. Wait for the mobile network to connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -506,17 +506,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -537,17 +537,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -568,17 +568,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -599,17 +599,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -630,17 +630,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -661,19 +661,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -703,17 +703,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -734,17 +734,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -765,17 +765,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -796,17 +796,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -827,17 +827,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -858,17 +858,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -889,19 +889,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -931,19 +931,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -973,17 +973,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1004,17 +1004,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1035,17 +1035,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1066,19 +1066,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1108,19 +1108,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1150,17 +1150,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1181,19 +1181,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1223,17 +1223,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1254,19 +1254,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1301,14 +1301,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1338,19 +1338,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1380,19 +1380,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1422,17 +1422,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1453,17 +1453,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1484,17 +1484,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1515,19 +1515,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1557,17 +1557,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1588,17 +1588,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1624,14 +1624,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1661,19 +1661,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1703,17 +1703,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. ;/.: choose; Enter: open; Delete: return · Enter ×2 ↩
 4. Hold Enter to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1734,17 +1734,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. ;/.: choose; Enter: open; Delete: return · Enter ×2 ↩
 4. Hold Enter to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1765,17 +1765,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1796,17 +1796,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1827,17 +1827,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1858,17 +1858,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1889,17 +1889,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1920,17 +1920,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -1951,19 +1951,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -1998,14 +1998,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2035,17 +2035,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2066,17 +2066,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2097,17 +2097,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2128,17 +2128,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2159,17 +2159,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2193,14 +2193,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 2. Insert a working SIM card. Wait for the mobile network to connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2221,17 +2221,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. selection button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2252,19 +2252,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2294,17 +2294,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2325,17 +2325,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2356,17 +2356,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2387,17 +2387,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2418,19 +2418,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2460,17 +2460,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2491,19 +2491,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2533,19 +2533,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2575,17 +2575,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2606,17 +2606,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2637,19 +2637,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2679,17 +2679,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2710,17 +2710,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2741,19 +2741,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. A: choose; B: execute; double: back
 4. Hold A to switch pages
 5. Hold B to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2783,17 +2783,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2814,17 +2814,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -2845,19 +2845,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: open; confirm button: return · confirm button ×2 ↩
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2887,19 +2887,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2934,14 +2934,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold up button/down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
   - Insert a working SIM card. Wait for the mobile network to connect.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -2971,19 +2971,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3013,19 +3013,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: open; confirm button: return · BOOT ×2 ↩
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3055,19 +3055,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3097,19 +3097,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3139,19 +3139,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3181,19 +3181,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3223,19 +3223,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3265,19 +3265,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3307,19 +3307,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3349,19 +3349,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3391,19 +3391,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3433,19 +3433,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3475,19 +3475,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3517,19 +3517,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3559,19 +3559,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3601,19 +3601,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3643,19 +3643,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3685,19 +3685,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3727,19 +3727,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3769,19 +3769,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3811,19 +3811,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3853,19 +3853,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3895,19 +3895,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3937,19 +3937,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -3979,19 +3979,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4021,19 +4021,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4063,19 +4063,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4105,19 +4105,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4147,19 +4147,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4189,19 +4189,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4231,19 +4231,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4273,19 +4273,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4315,19 +4315,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4357,19 +4357,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4399,19 +4399,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: open; confirm button: return · BOOT ×2 ↩
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4441,19 +4441,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4483,19 +4483,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4525,17 +4525,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4565,17 +4565,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4605,19 +4605,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4647,19 +4647,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4689,19 +4689,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4731,19 +4731,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4773,19 +4773,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4815,19 +4815,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4857,19 +4857,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4899,19 +4899,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4941,19 +4941,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -4983,19 +4983,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5025,19 +5025,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5067,19 +5067,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5109,19 +5109,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5151,19 +5151,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5193,19 +5193,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5235,19 +5235,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5277,19 +5277,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5319,19 +5319,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5361,19 +5361,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5403,19 +5403,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5445,19 +5445,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5487,19 +5487,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5529,19 +5529,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5571,19 +5571,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5613,19 +5613,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5655,19 +5655,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5697,19 +5697,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5739,19 +5739,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5781,19 +5781,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5823,19 +5823,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. confirm button: next; double: execute
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -5865,17 +5865,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -5896,17 +5896,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -5927,17 +5927,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -5958,19 +5958,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6000,19 +6000,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: open; back button: return · BOOT ×2 ↩
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6042,19 +6042,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. PWR: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6084,19 +6084,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. PWR: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6126,19 +6126,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6168,17 +6168,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -6199,19 +6199,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6241,19 +6241,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6283,18 +6283,18 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Turn: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a list, tap the voice button once to start and again to end the conversation.
-6. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+6. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 7. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -6315,18 +6315,18 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Turn: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a list, tap the voice button once to start and again to end the conversation.
-6. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+6. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 7. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -6347,19 +6347,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6389,19 +6389,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6431,19 +6431,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6473,19 +6473,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6515,19 +6515,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6557,17 +6557,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6597,17 +6597,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6637,17 +6637,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6677,19 +6677,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. down button: choose; confirm button: execute; double: back
 4. Hold down button to switch pages
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6719,19 +6719,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. Turn: choose; knob: execute; double: back
 4. Hold knob to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6761,19 +6761,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6803,19 +6803,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6845,19 +6845,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6887,19 +6887,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6929,19 +6929,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -6971,19 +6971,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -7013,17 +7013,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -7044,17 +7044,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -7075,17 +7075,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -7106,19 +7106,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -7148,17 +7148,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
@@ -7179,19 +7179,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -7221,19 +7221,19 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold up button/down button to switch pages
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
-7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+7. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order
   - XiaoKe — installed firmware; available offline
@@ -7263,17 +7263,17 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 ### Controls and basics
 
 1. Connect power. Wait for the device to start.
-2. On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
+2. If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
-5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
+5. Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm. Installed firmware remains usable offline.
 6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
 - Start → installed firmware is ready
-  - On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open 192.168.4.1, choose your Wi-Fi and enter its password.
-  - Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device
+  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+  - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.

@@ -198,7 +198,9 @@ bool market_auth_is_current(const char *token) {
 }
 
 static int registration_request(char code[7], bool watch, bool bound,
-                                const std::atomic<bool> *interrupt, uint32_t *valid_ms = nullptr) {
+                                const std::atomic<bool> *interrupt, uint32_t *valid_ms = nullptr,
+                                uint32_t *expires_at = nullptr) {
+  if (expires_at) *expires_at = 0;
   if (valid_ms) *valid_ms = 0;
   if (!code)
     return -1;
@@ -343,20 +345,28 @@ static int registration_request(char code[7], bool watch, bool bound,
   if (reply.state == State::Code) {
     memcpy(code, reply.value, 7);
     if (valid_ms) *valid_ms = reply.valid_ms;
+    if (expires_at) *expires_at = reply.expires_at;
   }
   hub_date.use_if_unset();
+  // Older Hubs send only the remaining lifetime, never a fresh ten minutes.
+  // SNTP can set a valid clock before the Hub Date fallback runs.
+  if (expires_at && !*expires_at && reply.valid_ms) {
+    const auto now = std::time(nullptr);
+    if (now >= hub_clock::kFirstValidUtc && now <= UINT32_MAX - reply.valid_ms / 1000)
+      *expires_at = uint32_t(now) + reply.valid_ms / 1000;
+  }
   return reply.state == State::Bound ? 1 : 0;
 }
 
 extern "C" int market_auth_pair(char code[7]) {
   return registration_request(code, false, false, nullptr);
 }
-int market_auth_pair(char code[7], uint32_t &valid_ms) {
-  return registration_request(code, false, false, nullptr, &valid_ms);
+int market_auth_pair(char code[7], uint32_t &valid_ms, uint32_t *expires_at) {
+  return registration_request(code, false, false, nullptr, &valid_ms, expires_at);
 }
 int market_auth_wait(char code[7], bool bound,
-                     const std::atomic<bool> &interrupt, uint32_t *valid_ms) {
-  return registration_request(code, true, bound, &interrupt, valid_ms);
+                     const std::atomic<bool> &interrupt, uint32_t *valid_ms, uint32_t *expires_at) {
+  return registration_request(code, true, bound, &interrupt, valid_ms, expires_at);
 }
 
 extern "C" bool market_auth_identity(char *out, size_t capacity) {

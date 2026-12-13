@@ -34,6 +34,8 @@ class BoardUsageTest(unittest.TestCase):
     self.assertEqual(d['steps']['en'][-1],'Restart the device to return to the launcher.')
     self.assertTrue(guides[board['name']]==d,'regenerate the published board guide')
     for code,steps in d['steps'].items():
+     self.assertEqual(d['tree'][code][1]['text'], steps[1])
+     self.assertTrue(steps[-2].startswith(d['tree'][code][2]['text']))
      self.assertEqual(d['tree'][code][-1]['text'],steps[-1])
      self.assertNotIn('BOOT',steps[-1])
      self.assertNotIn('RST',steps[-1])

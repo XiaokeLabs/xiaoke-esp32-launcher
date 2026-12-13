@@ -206,6 +206,9 @@
     "Turn: choose; tap item: open": "旋钮选择；点选打开",
     ";/.: choose; Enter: open; Delete: return": "分号或句号键选择；回车打开；删除键返回",
     "Offline: My apps": "未联网，可用已安装固件",
+    "Scan to join": "扫码连接热点",
+    "My devices > Register device": "我的设备 → 登记设备",
+    "Scan to register": "扫码登记设备",
     "Connect your phone": "请用手机连接热点",
     "Connection failed. Try again": "连接失败，请重试",
     "Connected": "已连接",
@@ -241,7 +244,7 @@
     "Remove": "移除",
     "Update app": "更新固件",
     "Remove an app to free space": "移除固件以释放空间",
-    "Community > My devices > Add device": "社区 → 我的设备 → 添加设备",
+    "Community > My devices > Register device": "社区 → 我的设备 → 登记设备",
     "Enter registration code": "输入登记码",
     "Base version": "启动器版本",
     "Network": "网络",
@@ -339,6 +342,7 @@
     "Voice ended / hold to reconnect": "语音已结束，长按重新连接"
   },
   "ui_compact": {
+    "My devices > Register device": "我的设备",
     "Wi-Fi name": "网名",
     "Wi-Fi password": "密码",
     "Language": "语言",

@@ -1007,7 +1007,7 @@ void ManagerUI::work() {
     }
     bool ok = false, cancelled = false, committed = false, restart = false;
     int registration = -1;
-    uint32_t pair_valid_ms = 0;
+    uint32_t pair_valid_ms = 0, pair_expires_at = 0;
     char code[7] = {};
     const char *error = "Market unavailable";
     if (job == Job::Network) {
@@ -1021,10 +1021,10 @@ void ManagerUI::work() {
         lab_clock_sync_ = synchronized ? 1 : -1;
 #endif
       }
-      registration = market_auth_pair(code, pair_valid_ms);
+      registration = market_auth_pair(code, pair_valid_ms, &pair_expires_at);
       ok = registration >= 0;
     } else if (job == Job::Watch) {
-      registration = market_auth_wait(code, watch_bound_, interrupt_watch_, &pair_valid_ms);
+      registration = market_auth_wait(code, watch_bound_, interrupt_watch_, &pair_valid_ms, &pair_expires_at);
       ok = registration >= 0;
     } else if (job == Job::CheckOTA) {
       ok = http_check_ota(&reply_app_);
@@ -1190,6 +1190,7 @@ void ManagerUI::work() {
       reply_restart_ = restart;
       reply_auth_ = registration;
       reply_pair_valid_ms_ = pair_valid_ms;
+      reply_pair_expires_at_ = pair_expires_at;
       snprintf(reply_code_, sizeof(reply_code_), "%s", code);
       format_display(reply_error_, sizeof(reply_error_), "%s", i18n_text(error));
       finished_ = job;
@@ -1357,6 +1358,7 @@ void ManagerUI::background_tick() {
   const bool restart_install = done == Job::Install && ok && reply_restart_;
   const int auth = reply_auth_;
   const uint32_t pair_valid_ms = reply_pair_valid_ms_;
+  const uint32_t pair_expires_at = reply_pair_expires_at_;
   char reply_code[sizeof(reply_code_)];
   memcpy(reply_code, reply_code_, sizeof(reply_code));
   const bool idle = active_ == Job::None && queued_ == Job::None;
@@ -1461,6 +1463,7 @@ void ManagerUI::background_tick() {
       } else if (reply_code[0] && strcmp(expired_pair_code_, reply_code)) {
         snprintf(pair_code_, sizeof(pair_code_), "%s", reply_code);
         snprintf(expired_pair_code_, sizeof(expired_pair_code_), "%s", reply_code);
+        pair_expires_at_ = pair_expires_at;
         pair_expiry_ = pair_valid_ms ?
             esp_timer_get_time() + int64_t(pair_valid_ms) * 1000 : 0;
         if (screen_ == Screen::Registration)
@@ -2346,7 +2349,7 @@ void ManagerUI::redraw() {
     const char *second = app ? app_identity : confirmation ? confirmation_summary
         : wifi_notice && !compact_notice ? wifi_notice
         : !registering || !pair_code_[0] ? nullptr
-        : i18n_text("Community > My devices > Add device");
+        : i18n_text("Community > My devices > Register device");
     base_ui::InfoField information[6];
     int info_count = 0;
     if (info) {
@@ -2441,7 +2444,10 @@ void ManagerUI::redraw() {
                             reader_link && selected_ == 1 && (!board.HasPointer() || physical_focus_),
                             registering, root_view() && !network_after_job_, &layout,
                             transfer && install_running_ && install_handoff_ && !notice, -1,
-                            transfer ? installation_tone : replace ? Tone::Warning : status_tone_);
+                            transfer ? installation_tone : replace ? Tone::Warning : status_tone_,
+                            registering && access_ == terminal::Access::Unregistered &&
+                                board.NetworkConnected() && (!pair_expiry_ || esp_timer_get_time() < pair_expiry_)
+                                ? PLATFORM_BASE_URL : nullptr, pair_expires_at_);
 #ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
     if (capture)
       lab_finish_transfer_frame();

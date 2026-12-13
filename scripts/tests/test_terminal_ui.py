@@ -238,7 +238,7 @@ inline bool http_cancel_install(AppManager*,bool* =nullptr){return true;}
 inline void http_recover_committed_install(AppManager*){}
 inline bool http_uninstall_artifact(const char*,AppManager*){registry.count=0;return true;}
 inline int market_auth_favorite(const char*,bool){return 1;}
-inline int market_auth_pair(char code[7],uint32_t& ms){strcpy(code,"123456");ms=600000;return 0;}
+inline int market_auth_pair(char code[7],uint32_t& ms,uint32_t* expires){*expires=1767225600;strcpy(code,"123456");ms=600000;return 0;}
 inline bool portal_active=false,portal_done=false,wifi_connecting=false;
 inline unsigned portal_shown=0,startup_wifi_requests=0;
 inline bool wifi_manager_portal_active(){return portal_active;}
@@ -256,7 +256,7 @@ inline bool wifi_manager_request_startup_setup(){
 }
 inline uint64_t auth_user=1,auth_device=1;
 inline bool market_auth_binding(uint64_t& user,uint64_t& device){user=auth_user;device=auth_device;return user&&device;}
-inline int market_auth_wait(char[7],bool,const std::atomic<bool>&,uint32_t*){return 2;}
+inline int market_auth_wait(char[7],bool,const std::atomic<bool>&,uint32_t*,uint32_t*){return 2;}
 namespace text_metrics{inline void trim_invalid_tail(char*){}}
 #include "theme.hpp"
 namespace base_ui{
@@ -309,7 +309,7 @@ inline int reading_limit(){return 4;}
 inline int reading_page_step(){return 3;}
 inline void read_text(Board&,const char*,const char*body,int,bool,const Layout*,const char*,const CardIcon*){detail_body=body;}
 inline void render_actions(Board&,const char*title,const char*first,const char*body,const char*status,
-                           const ActionLabel *actions,int count,int selected,bool,bool,const char*,int,const InfoField*fields,int field_count,TaskView task,bool loading,const CardIcon*,const char*,bool,bool,bool,const Layout* provided=nullptr,bool handoff=false,int=-1,StatusTone=StatusTone::Notice){
+                           const ActionLabel *actions,int count,int selected,bool,bool,const char*,int,const InfoField*fields,int field_count,TaskView task,bool loading,const CardIcon*,const char*,bool,bool,bool,const Layout* provided=nullptr,bool handoff=false,int=-1,StatusTone=StatusTone::Notice,const char* =nullptr,uint32_t=0){
  list_title=title;detail_first=first?first:"";detail_body=body?body:"";detail_action=selected>=0&&selected<count?actions[selected].text:"";
  rendered_height=provided?provided->height:0;
  rendered_notice_in_footer=provided&&provided->notice_replaces_navigation;

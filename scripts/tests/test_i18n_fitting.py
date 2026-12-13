@@ -41,6 +41,23 @@ int main(){
  const char* keys[]={KEYS};
  for(const char* locale:{LANGUAGES}){
   i18n_set_lang(locale);
+  for(auto size:{std::pair{128,160},std::pair{240,135},std::pair{240,240},std::pair{480,320}}){
+   Board b;b.w=size.first;b.h=size.second;b.pointer=true;
+   auto check_scan=[&](const char* value){
+    assert(std::any_of(b.draws.begin(),b.draws.end(),[&](const Draw& d){return d.text==value;}));
+    assert(std::any_of(b.rects.begin(),b.rects.end(),[](const Shape& r){
+     return r.color==0xffff&&r.width==r.height&&r.width>=base_ui::SetupQR::min_side;
+    }));
+   };
+   base_ui::wifi_setup(b,"Xiaoke-1234",i18n_text("Connect your phone"),"",true,0,true,
+                       false,base_ui::StatusTone::Notice,true);
+   check_scan("Xiaoke-1234");check_scan("192.168.4.1");
+   const base_ui::ActionLabel back{"BACK",base_ui::ActionStyle::Back};
+   base_ui::render_actions(b,i18n_text("Register device"),"001927","Community",nullptr,&back,1,0,
+      false,false,nullptr,-1,nullptr,0,base_ui::TaskView::None,false,nullptr,nullptr,false,true,
+      false,nullptr,false,-1,base_ui::StatusTone::Notice,"https://hub.test",1767225600);
+   check_scan("001927");
+  }
   // On short displays the update notice shares one header row with progress.
   // Exercise the widest percentage even when a preview uses 0 or 42.
   {
@@ -190,6 +207,7 @@ int main(){
                                      '-I'+str(folder), '-I'+str(ROOT/'main/ui'),
                                      '-I'+str(ROOT/'main/boards/common'), '-I'+str(ROOT/'main/i18n'),
                                      '-x', 'c++', str(source), str(ROOT/'main/i18n/i18n_strings.c'),
+                                     str(ROOT/'main/ui/qr/qrcodegen.c'),
                                      '-o', str(binary)], capture_output=True, text=True)
             self.assertEqual(result.returncode, 0, result.stderr)
             ran = subprocess.run([str(binary)], capture_output=True, text=True)

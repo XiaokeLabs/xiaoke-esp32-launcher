@@ -206,6 +206,9 @@
     "Turn: choose; tap item: open": "Tourner : choisir ; toucher l’élément : ouvrir",
     ";/.: choose; Enter: open; Delete: return": ";/.: choisir ; Entrée : ouvrir ; Suppr : retour",
     "Offline: My apps": "Hors ligne : mes micrologiciels",
+    "Scan to join": "Scannez pour vous connecter",
+    "My devices > Register device": "Mes appareils > Enregistrer l’appareil",
+    "Scan to register": "Scannez pour enregistrer",
     "Connect your phone": "Connectez votre téléphone",
     "Connection failed. Try again": "Échec de connexion. Réessayez",
     "Connected": "Connecté",
@@ -241,7 +244,7 @@
     "Remove": "Désinstaller",
     "Update app": "Mettre à jour le micrologiciel",
     "Remove an app to free space": "Désinstallez un micrologiciel pour libérer de l’espace",
-    "Community > My devices > Add device": "Communauté > Mes appareils > Ajouter un appareil",
+    "Community > My devices > Register device": "Communauté > Mes appareils > Enregistrer l’appareil",
     "Enter registration code": "Saisir le code d’enregistrement",
     "Base version": "Version du lanceur",
     "Network": "Réseau",
@@ -339,6 +342,7 @@
     "Voice ended / hold to reconnect": "Session vocale terminée. Maintenez pour vous reconnecter"
   },
   "ui_compact": {
+    "My devices > Register device": "Mes appareils",
     "Wi-Fi name": "SSID",
     "Wi-Fi password": "Clé",
     "Language": "Langue",

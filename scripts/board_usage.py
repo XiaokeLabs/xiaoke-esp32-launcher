@@ -1,7 +1,7 @@
 """Operating guide for each board configuration."""
 import json,re
 from pathlib import Path
-from board_ui_tree import guide_tree
+from board_ui_tree import guide_tree, COLUMNS, IDS
 from ui_screen_class import page_mode
 ROOT=Path(__file__).resolve().parents[1]
 LANGS = ('en', 'zh-CN', 'zh-TW', 'ja', 'ko', 'de', 'fr', 'es', 'pt-BR', 'ru')
@@ -28,68 +28,56 @@ KNOWN_CONTROLS = frozenset({'adc-keypad-and-button',
            'two-button'})
 
 TEXT = {'en': {0: 'Connect power. Wait for the device to start.',
-        1: 'On your phone, connect to the hotspot shown on the screen. No hotspot password is needed. Open '
-           '192.168.4.1, choose your Wi-Fi and enter its password.',
+        1: 'If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.',
         2: 'Insert a working SIM card. Wait for the mobile network to connect.',
         12: 'Restart the device to return to the launcher.'},
  'zh-CN': {0: '接通电源，等待启动。',
-           1: '用手机连接屏幕显示的热点，无需热点密码。打开192.168.4.1，选择家中Wi-Fi并输入它的密码。',
+           1: '屏幕上有配网二维码时，可用手机扫码加入热点。也可手动加入屏幕显示的免密热点。若配网页未弹出，打开 http://192.168.4.1/。选择家里的 Wi-Fi，输入密码并连接。',
            2: '插入可用SIM卡，等待移动网络连接。',
            12: '重启设备即可返回启动器。'},
  'zh-TW': {0: '接通電源，等待啟動。',
-           1: '用手機連接螢幕顯示的熱點，無需熱點密碼。開啟192.168.4.1，選擇家中Wi-Fi並輸入它的密碼。',
+           1: '若畫面顯示配網 QR 碼，可用手機掃碼加入熱點。也可手動加入畫面顯示的免密碼熱點。若未自動開啟設定頁，請開啟 http://192.168.4.1/。選擇家中的 Wi-Fi，輸入密碼並連線。',
            2: '插入可用SIM卡，等待行動網路連線。',
            12: '重新啟動裝置即可返回啟動器。'},
  'ja': {0: '電源を接続し、起動を待ちます。',
-        1: 'スマートフォンを画面のアクセスポイントに接続します。接続パスワードは不要です。192.168.4.1を開き、自宅のWi-Fiとそのパスワードを設定します。',
+        1: 'Wi-Fi 設定用の QR コードが表示されたら、スマートフォンで読み取ります。画面のアクセスポイントにパスワードなしで手動接続することもできます。設定画面が開かない場合は http://192.168.4.1/ を開きます。自宅の Wi-Fi を選び、パスワードを入力して接続します。',
         2: '有効なSIMカードを挿入し、モバイル回線の接続を待ちます。',
         12: 'デバイスを再起動するとランチャーに戻ります。'},
  'ko': {0: '전원을 연결하고 시작을 기다리세요.',
-        1: '휴대폰을 화면에 표시된 핫스팟에 연결하세요. 핫스팟 비밀번호는 없습니다. 192.168.4.1에서 집의 Wi-Fi를 선택하고 해당 비밀번호를 입력하세요.',
+        1: 'Wi-Fi 설정 QR 코드가 보이면 휴대폰으로 스캔하세요. 화면에 표시된 핫스팟에 비밀번호 없이 직접 연결해도 됩니다. 설정 페이지가 열리지 않으면 http://192.168.4.1/ 을 여세요. 집의 Wi-Fi를 선택하고 비밀번호를 입력해 연결하세요.',
         2: '사용 가능한 SIM을 넣고 이동통신 연결을 기다리세요.',
         12: '기기를 다시 시작하면 런처로 돌아갑니다.'},
  'de': {0: 'Strom anschließen und den Start abwarten.',
-        1: 'Das Handy mit dem angezeigten Hotspot verbinden. Dafür ist kein Passwort nötig. Unter '
-           '192.168.4.1 das eigene WLAN wählen und dessen Passwort eingeben.',
+        1: 'Falls ein WLAN-QR-Code erscheint, scanne ihn mit dem Handy. Du kannst dich auch ohne Passwort mit dem angezeigten Hotspot verbinden. Falls sich die Einrichtung nicht öffnet, rufe http://192.168.4.1/ auf. Wähle dein WLAN, gib das Passwort ein und verbinde dich.',
         2: 'Eine aktive SIM einsetzen und die Mobilfunkverbindung abwarten.',
         12: 'Starte das Gerät neu, um zum Launcher zurückzukehren.'},
  'fr': {0: 'Branchez l’alimentation et attendez le démarrage.',
-        1: 'Connectez le téléphone au point d’accès affiché, sans mot de passe. Ouvrez 192.168.4.1, '
-           'choisissez votre Wi-Fi et saisissez son mot de passe.',
+        1: 'Si un QR code Wi-Fi apparaît, scannez-le avec votre téléphone. Vous pouvez aussi rejoindre le point d’accès affiché sans mot de passe. Si la page ne s’ouvre pas, ouvrez http://192.168.4.1/. Choisissez votre Wi-Fi, saisissez son mot de passe et connectez-vous.',
         2: 'Insérez une carte SIM active et attendez la connexion mobile.',
         12: 'Redémarrez l’appareil pour revenir au lanceur.'},
  'es': {0: 'Conecta la alimentación y espera al inicio.',
-        1: 'Conecta el móvil al punto de acceso indicado, sin contraseña. Abre 192.168.4.1, elige tu Wi-Fi e '
-           'introduce su contraseña.',
+        1: 'Si aparece un código QR de Wi-Fi, escanéalo con el móvil. También puedes conectarte al punto de acceso indicado sin contraseña. Si la página no se abre, entra en http://192.168.4.1/. Elige tu red Wi-Fi, introduce su contraseña y conéctate.',
         2: 'Inserta una SIM activa y espera la conexión móvil.',
         12: 'Reinicia el dispositivo para volver al lanzador.'},
  'pt-BR': {0: 'Ligue a alimentação e aguarde a inicialização.',
-           1: 'Conecte o celular ao ponto de acesso mostrado, sem senha. Abra 192.168.4.1, escolha seu Wi-Fi '
-              'e informe a senha dele.',
+           1: 'Se aparecer um QR code de Wi-Fi, escaneie-o com o celular. Você também pode se conectar ao ponto de acesso exibido sem senha. Se a página não abrir, acesse http://192.168.4.1/. Escolha o Wi-Fi de casa, digite a senha e conecte-se.',
            2: 'Insira um SIM ativo e aguarde a conexão móvel.',
            12: 'Reinicie o dispositivo para voltar ao launcher.'},
  'ru': {0: 'Подключите питание и дождитесь запуска.',
-        1: 'Подключите телефон к точке доступа с экрана. Пароль точки не нужен. Откройте 192.168.4.1, '
-           'выберите домашнюю сеть Wi-Fi и введите её пароль.',
+        1: 'Если на экране есть QR-код Wi-Fi, отсканируйте его телефоном. Можно также подключиться к указанной точке доступа без пароля. Если страница настройки не открылась, перейдите на http://192.168.4.1/. Выберите домашнюю сеть Wi-Fi, введите пароль и подключитесь.',
         2: 'Вставьте активную SIM-карту и дождитесь мобильного подключения.',
         12: 'Перезагрузите устройство, чтобы вернуться в лаунчер.'}}
 
-REGISTER_STEP = {'en': 'After connecting, enter the server-issued registration code in Community → My devices → Add device. '
-       'Installed firmware remains usable offline.',
- 'zh-CN': '联网后，在社区“我的设备 → 添加设备”输入服务器下发的登记码。离线仍可使用已安装固件。',
- 'zh-TW': '連線後，在社群「我的裝置 → 新增裝置」輸入伺服器下發的登記碼。離線仍可用已安裝韌體。',
- 'ja': '接続後、コミュニティのマイデバイス→追加でサーバー発行の登録コードを入力。既存ファームウェアはオフラインでも使用可能。',
- 'ko': '연결 후 커뮤니티 → 내 기기 → 기기 추가에서 서버의 등록 코드를 입력합니다. 설치된 펌웨어는 오프라인에서도 사용 가능합니다.',
- 'de': 'Nach dem Verbinden den Servercode unter Community → Meine Geräte → Hinzufügen eingeben. Installierte '
-       'Die Firmware bleibt offline verfügbar.',
- 'fr': 'Une fois connecté, saisir le code du serveur dans Communauté → Mes appareils → Ajouter. micrologiciels '
-       'installées utilisables hors ligne.',
- 'es': 'Tras conectar, introducir el código del servidor en Comunidad → Mis dispositivos → Añadir. Las '
-       'firmwares instalados funcionan sin conexión según sus requisitos.',
- 'pt-BR': 'Após conectar, informe o código do servidor em Comunidade → Meus dispositivos → Adicionar. '
-          'firmwares instalados continuam disponíveis offline.',
- 'ru': 'После подключения введите код сервера: Сообщество → Мои устройства → Добавить. Установленные '
-       'прошивки доступны без сети.'}
+OFFLINE_STEP = {'en': 'Installed firmware remains usable offline.',
+                'zh-CN': '离线仍可使用已安装固件。',
+                'zh-TW': '離線仍可使用已安裝的韌體。',
+                'ja': 'インストール済みのファームウェアはオフラインでも使用できます。',
+                'ko': '설치된 펌웨어는 오프라인에서도 사용할 수 있습니다.',
+                'de': 'Installierte Firmware bleibt offline verfügbar.',
+                'fr': 'Les micrologiciels installés restent utilisables hors ligne.',
+                'es': 'Los firmwares instalados se pueden usar sin conexión.',
+                'pt-BR': 'Os firmwares instalados continuam disponíveis offline.',
+                'ru': 'Установленные прошивки доступны без сети.'}
 
 VOICE_STEPS = {'en': 'Hold {key} to start a conversation. Release and speak after Listening. '
        'Keep talking after each reply. Hold again to end; 30 seconds of '
@@ -283,7 +271,9 @@ def usage(variant):
             lines.append(' '.join(filter(None, chunks)))
         if mode == 'six':
             lines.append(READ_STEPS[code])
-        lines.append(REGISTER_STEP[code])
+        registration = COLUMNS[code][IDS.index('registration')][1]
+        separator = '' if code in ('zh-CN', 'zh-TW', 'ja') else ' '
+        lines.append(registration + separator + OFFLINE_STEP[code])
         lines.append(TEXT[code][12])
         localized_steps[code] = lines
     displays, trees = guide_tree(screen, touch, localized_steps, mode)

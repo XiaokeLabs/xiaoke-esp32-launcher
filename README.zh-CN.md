@@ -19,7 +19,7 @@
 
 1. 打开[刷机页](https://xiaoke.click/tools/web-flasher/)，选择与实物匹配的设备型号、启动器、语言和主题。
 2. 用 USB 连接板卡，刷入完整镜像。全量刷机会清除板上已有固件和设置。
-3. 连接设备显示的热点，打开 `http://192.168.4.1/` 配置 Wi-Fi。到小壳 Hub 的「我的设备」填写设备登记码。
+3. 用手机加入屏幕显示的热点。如有配网二维码，可直接扫码。若配网页没有弹出，打开 `http://192.168.4.1/`。连上 Wi-Fi 后，如有登记二维码，可扫码登记。也可登录小壳 Hub，在「我的设备 → 登记设备」手动输入六位登记码。核对账号和登记码后确认。
 4. 在设备上浏览并安装固件。按键操作和局域网安装见[使用教程](https://xiaoke.click/docs/)。
 
 ## 从源码构建
@@ -28,7 +28,7 @@
 
 ```sh
 python3 scripts/build_board.py --list
-python3 scripts/build_board.py bread-compact-wifi --language zh-CN --theme mono --release-version 1.3.43
+python3 scripts/build_board.py bread-compact-wifi --language zh-CN --theme mono --release-version 1.3.44
 ./host_test/run.sh
 python3 scripts/validate_base_board_matrix.py
 ```

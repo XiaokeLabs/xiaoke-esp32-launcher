@@ -19,7 +19,7 @@ Before flashing, use the exact board code to check the display, hardware revisio
 
 1. Open the [web flasher](https://xiaoke.click/tools/web-flasher/) and select the exact device model, launcher, language, and theme.
 2. Connect the board over USB and write the launcher flash package. Full flashing erases existing firmware and settings.
-3. Join the device's setup hotspot and open `http://192.168.4.1/` to set up Wi-Fi. Enter the device registration code in **My devices** on XiaoKe Hub.
+3. Join the displayed hotspot with your phone. Scan the Wi-Fi QR code if shown. If the setup page does not appear, open `http://192.168.4.1/`. Once online, scan the registration QR code if shown, or sign in to XiaoKe Hub and enter the six-digit code under **My devices → Register device**. Check the account and code before confirming.
 4. Browse and install firmware from the device. For on-device controls and local installation, see the [user guide](https://xiaoke.click/docs/).
 
 ## Build from source
@@ -28,7 +28,7 @@ Install and activate the ESP-IDF revision in [the SDK lock](contracts/sdk-lock.j
 
 ```sh
 python3 scripts/build_board.py --list
-python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --release-version 1.3.43
+python3 scripts/build_board.py bread-compact-wifi --language en --theme mono --release-version 1.3.44
 ./host_test/run.sh
 python3 scripts/validate_base_board_matrix.py
 ```

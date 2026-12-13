@@ -10,7 +10,7 @@
     ],
     [
       1,
-      "Online → registration starts automatically. Enter the displayed code in Community → My devices → Add device"
+      "Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm."
     ],
     [
       1,
@@ -104,7 +104,7 @@
     ],
     [
       1,
-      "联网后自动登记。在社区“我的设备 → 添加设备”输入设备显示的登记码"
+      "联网后，若屏幕显示登记二维码，可扫码登记。登录后核对账号和 6 位登记码，确认登记。也可在「我的设备 → 登记设备」手动输入屏幕上的 6 位登记码，再点「确认登记」。"
     ],
     [
       1,
@@ -198,7 +198,7 @@
     ],
     [
       1,
-      "連線後自動登記。在社群「我的裝置 → 新增裝置」輸入裝置顯示的登記碼"
+      "連線後，若畫面顯示登記 QR 碼，可掃碼登記。登入後核對帳號和 6 位數登記碼，再確認登記。也可在「我的裝置 → 登記裝置」手動輸入畫面上的 6 位數登記碼，再點「確認登記」。"
     ],
     [
       1,
@@ -292,7 +292,7 @@
     ],
     [
       1,
-      "接続後に登録が自動で始まる。コミュニティ→マイデバイス→追加で表示されたコードを入力"
+      "接続後、登録用 QR コードが表示されたら読み取ります。ログインしてアカウントと6桁のコードを確認し、登録を確定します。手動の場合は「自分のデバイス → デバイスを登録」で画面の6桁のコードを入力して確定します。"
     ],
     [
       1,
@@ -386,7 +386,7 @@
     ],
     [
       1,
-      "연결 후 자동으로 등록 시작. 커뮤니티 → 내 기기 → 추가에 표시된 코드 입력"
+      "연결 후 등록 QR 코드가 보이면 스캔하세요. 로그인한 뒤 계정과 6자리 등록 코드를 확인하고 등록을 확정하세요. 직접 등록하려면 내 기기 → 기기 등록에서 화면의 6자리 코드를 입력하고 확인하세요."
     ],
     [
       1,
@@ -480,7 +480,7 @@
     ],
     [
       1,
-      "Online: Die Registrierung startet automatisch. Angezeigten Code unter Community → Meine Geräte → Hinzufügen eingeben"
+      "Wenn nach dem Verbinden ein QR-Code zur Registrierung erscheint, scanne ihn. Melde dich an, prüfe Konto und sechsstelligen Code und bestätige. Alternativ gib unter „Meine Geräte → Gerät registrieren“ den sechsstelligen Code vom Display ein und bestätige."
     ],
     [
       1,
@@ -574,7 +574,7 @@
     ],
     [
       1,
-      "En ligne, l’inscription démarre automatiquement. Saisir le code affiché dans Communauté → Mes appareils → Ajouter"
+      "Une fois en ligne, scannez le QR code d’enregistrement s’il apparaît. Connectez-vous, vérifiez le compte et le code à six chiffres, puis confirmez. Pour un enregistrement manuel, ouvrez « Mes appareils → Enregistrer l’appareil », saisissez les six chiffres affichés et confirmez."
     ],
     [
       1,
@@ -668,7 +668,7 @@
     ],
     [
       1,
-      "En línea, el registro empieza automáticamente. Introduce el código mostrado en Comunidad → Mis dispositivos → Añadir"
+      "Una vez en línea, escanea el QR de registro si aparece. Inicia sesión, comprueba la cuenta y el código de seis cifras y confirma. Para el registro manual, abre Mis dispositivos → Registrar dispositivo, introduce las seis cifras de la pantalla y confirma."
     ],
     [
       1,
@@ -762,7 +762,7 @@
     ],
     [
       1,
-      "Online, o registro começa automaticamente. Digite o código exibido em Comunidade → Meus dispositivos → Adicionar"
+      "Após conectar, escaneie o QR code de registro se ele aparecer. Entre na sua conta, confira a conta e o código de seis dígitos e confirme. Para registrar manualmente, abra Meus dispositivos → Registrar dispositivo, digite os seis dígitos da tela e confirme."
     ],
     [
       1,
@@ -856,7 +856,7 @@
     ],
     [
       1,
-      "В сети регистрация начинается автоматически. Введите показанный код в разделе Сообщество → Мои устройства → Добавить"
+      "Если после подключения появится QR-код регистрации, отсканируйте его. Войдите, проверьте аккаунт и шестизначный код и подтвердите регистрацию. Для ручной регистрации откройте «Мои устройства → Зарегистрировать устройство», введите шесть цифр с экрана и подтвердите."
     ],
     [
       1,

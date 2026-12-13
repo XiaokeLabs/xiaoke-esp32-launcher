@@ -20,7 +20,7 @@ LICENSE_NAMES = {'license', 'license.txt', 'notice', 'notice.txt', 'copying', 'c
 UI_LICENSE_FILES = (
     'LICENSE', 'main/ui/fonts/LICENSE.txt', 'licenses/Adafruit-GFX-BSD.txt',
     'main/network/wifi_portal/LICENSE', 'licenses/Feather-MIT.txt', 'licenses/NotoSansSC-OFL.txt', 'licenses/NotoSans-OFL.txt',
-    'licenses/xiaozhi-MIT.txt',
+    'licenses/xiaozhi-MIT.txt', 'licenses/qrcodegen-MIT.txt',
 )
 REQUIRED = (*UI_LICENSE_FILES, 'NOTICE', 'main/ui/fonts/SOURCE.json',
             'main/ui/fonts/ASCII-SOURCE.json', 'licenses/Adafruit-GFX-README.md',

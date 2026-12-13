@@ -13,6 +13,7 @@ struct Registration {
   RegistrationState state = RegistrationState::Invalid;
   const char *value = nullptr;
   uint32_t valid_ms = 0;
+  uint32_t expires_at = 0;
 };
 
 inline Registration registration(const cJSON *json) {
@@ -27,8 +28,11 @@ inline Registration registration(const cJSON *json) {
   if (!cJSON_IsFalse(bound) || !code || std::strlen(code) != 6 ||
       std::strspn(code, "0123456789") != 6) return {};
   const auto *ttl = cJSON_GetObjectItemCaseSensitive(json, "timeout_ms");
+  const auto *expires = cJSON_GetObjectItemCaseSensitive(json, "expires_at");
+  const double utc = cJSON_IsNumber(expires) ? expires->valuedouble : 0;
   return {RegistrationState::Code, code,
-          cJSON_IsNumber(ttl) && ttl->valueint > 0 ? uint32_t(ttl->valueint) : 0};
+          cJSON_IsNumber(ttl) && ttl->valueint > 0 ? uint32_t(ttl->valueint) : 0,
+          utc >= 1000000000 && utc <= UINT32_MAX && utc == uint32_t(utc) ? uint32_t(utc) : 0};
 }
 
 inline bool favorite(const char *body, const char *id, bool expected) {

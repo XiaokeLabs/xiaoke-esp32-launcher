@@ -443,6 +443,9 @@ def main():
         cjson = scratch / 'cjson.o'
         subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-O1', '-c',
                         'components/cjson/cJSON.c', '-o', str(cjson)], cwd=ROOT, check=True)
+        qr = scratch / 'qrcodegen.o'
+        subprocess.run([os.environ.get('CC', 'cc'), '-std=c11', '-O1', '-c',
+                        'main/ui/qr/qrcodegen.c', '-o', str(qr)], cwd=ROOT, check=True)
         targets = {(key[-1], native_heading(key), key[3],
                     artwork_enabled(key, board['preview_input']))
                    for key, boards in cases.items() if not args.profile or profile_name(key) in args.profile
@@ -480,7 +483,7 @@ def main():
                                'host_test/ui_preview.cpp', 'main/ui/manager_ui.cpp',
                                'main/manifest/manifest_parser.cpp',
                                'main/boards/common/base_display.cpp', 'main/boards/common/board.cc',
-                               str(i18n / 'i18n_strings.c'), str(cjson), '-lz', '-o', str(executable)]
+                               str(i18n / 'i18n_strings.c'), str(cjson), str(qr), '-lz', '-o', str(executable)]
                     compiling.append(pool.submit(subprocess.run, command, cwd=ROOT, check=True))
                     executables[locale, small_flash, heading_size, round_screen, artwork] = executable
             for task in compiling:

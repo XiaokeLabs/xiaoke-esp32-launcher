@@ -24,7 +24,7 @@ int market_auth_favorite(const char *id, bool favorite);
 #ifdef __cplusplus
 #include <atomic>
 #include <cstdint>
-int market_auth_pair(char code[7], uint32_t &valid_ms);
+int market_auth_pair(char code[7], uint32_t &valid_ms, uint32_t *expires_at = nullptr);
 // Local task association only. Hub still verifies the complete device token.
 bool market_auth_binding(uint64_t &user, uint64_t &device);
 bool market_auth_token_binding(const char *token, uint64_t &user, uint64_t &device);
@@ -33,5 +33,6 @@ bool market_auth_is_current(const char *token);
 // A single server-driven registration session. 2: interrupted/reconnect;
 // -2: explicitly revoked, -1: network/service error. No periodic status poll.
 int market_auth_wait(char code[7], bool bound,
-                     const std::atomic<bool> &interrupt, uint32_t *valid_ms = nullptr);
+                     const std::atomic<bool> &interrupt, uint32_t *valid_ms = nullptr,
+                     uint32_t *expires_at = nullptr);
 #endif

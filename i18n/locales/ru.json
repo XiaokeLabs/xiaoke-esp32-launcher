@@ -206,6 +206,9 @@
     "Turn: choose; tap item: open": "Поворот: выбор; нажатие на пункт: открыть",
     ";/.: choose; Enter: open; Delete: return": ";/.: выбор; Enter: открыть; Delete: назад",
     "Offline: My apps": "Без сети: Мои прошивки",
+    "Scan to join": "Сканируйте для подключения",
+    "My devices > Register device": "Мои устройства > Зарегистрировать устройство",
+    "Scan to register": "Сканируйте для регистрации",
     "Connect your phone": "Подключите телефон",
     "Connection failed. Try again": "Ошибка подключения. Повторите",
     "Connected": "Подключено",
@@ -241,7 +244,7 @@
     "Remove": "Удалить",
     "Update app": "Обновить прошивку",
     "Remove an app to free space": "Удалите прошивку для освобождения памяти",
-    "Community > My devices > Add device": "Сообщество > Мои устройства > Добавить устройство",
+    "Community > My devices > Register device": "Сообщество > Мои устройства > Зарегистрировать устройство",
     "Enter registration code": "Введите код регистрации",
     "Base version": "Версия лаунчера",
     "Network": "Сеть",
@@ -339,6 +342,7 @@
     "Voice ended / hold to reconnect": "Голосовой сеанс завершён. Удерживайте кнопку для повторного подключения"
   },
   "ui_compact": {
+    "My devices > Register device": "Мои устройства",
     "Wi-Fi name": "SSID",
     "Wi-Fi password": "Ключ",
     "Language": "Язык",

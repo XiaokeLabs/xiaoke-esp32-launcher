@@ -6,6 +6,7 @@
 #include "esp_timer.h"
 #include "footer_marquee.hpp"
 #include "heading.hpp"
+#include "setup_qr.hpp"
 #include "text_metrics.hpp"
 #include "theme.hpp"
 #include <algorithm>
@@ -1660,9 +1661,87 @@ inline void message(Board &b, const char *heading, const char *first,
   b.DisplayFlush();
 }
 inline constexpr char wifi_setup_address[] = "192.168.4.1";
+// Use one uninterrupted QR and complete manual instructions in the available
+// body. Keep the original text/paging flow when neither arrangement fits.
+[[gnu::noinline]] inline bool setup_qr_guide(Board &b, const Layout &layout, int bottom, int anchor, Typography type,
+                                            const Palette &colors, const char *value,
+                                            const char *origin, const char *hint,
+                                            const char *error, StatusTone tone, bool paint, uint32_t expires_at = 0) {
+  const int gap = type.gap;
+  const int margin = gap / 2;
+  // The list header can reserve more rows than the actual page heading.
+  // On short displays this difference can be an entire row of QR modules.
+  const int start = std::max(layout.y, anchor) + margin;
+  const Box area = layout.span(start, bottom - start - margin);
+  if (area.height < SetupQR::min_side || area.width < SetupQR::min_side) return false;
+  SetupQR qr;
+  if (!(origin ? qr.registration(origin, value, expires_at) : qr.wifi(value))) return false;
+  const int modules = qr.modules();
+  const char *prompt = error ? error : i18n_text(origin ? "Scan to register" : "Scan to join");
+  const int main_size = origin ? type.title : type.body;
+  const int fixed = std::max(styled_width(value, main_size),
+                             origin ? 0 : styled_width(wifi_setup_address, type.body));
+  if (fixed > area.width) return false;
+  const char *labels[] = {prompt, value, origin ? nullptr : wifi_setup_address,
+                          origin ? i18n_text("My devices > Register device") : hint};
+  const int sizes[] = {type.body, main_size, type.body, type.caption};
+  const uint16_t inks[] = {status_ink(colors, tone), colors.text, colors.muted, colors.muted};
+  int preferred = 10 * type.body;
+  for (int i = 0; i < 4; ++i)
+    if (labels[i]) preferred = std::max(preferred, styled_width(labels[i], sizes[i]));
+  for (int pitch = std::min(9, std::min(area.width, area.height) / modules);
+       pitch >= SetupQR::min_pitch; --pitch) {
+    const int side = modules * pitch;
+    for (bool across : {false, true}) {
+      const int available = area.width - 2 * gap - (across ? side + 2 * gap : 0);
+      const int width = across ? std::min(available, preferred) : available;
+      if (width < fixed || width < 6 * type.body) continue;
+      StatusCopy copy[4]{};
+      int height = 0;
+      for (int i = 0; i < 4; ++i) {
+        if (!labels[i] || !*labels[i]) continue;
+        copy[i] = {labels[i], sizes[i], VerticalReader::line_count(labels[i], width, sizes[i])};
+        height += (height ? gap : 0) + copy[i].height();
+      }
+      // A tight display may omit the scan prompt, never a code, address,
+      // hardware key hint or error. A larger pitch must not force this trade.
+      const int room = across ? area.height : area.height - side - gap;
+      if (pitch == SetupQR::min_pitch && !error && height > room) {
+        if (origin && copy[3].lines > 1) {
+          const char *short_path = i18n_compact(labels[3]);
+          height -= copy[3].height();
+          copy[3] = {short_path, type.caption, VerticalReader::line_count(short_path, width, type.caption)};
+          height += copy[3].height();
+        }
+        if (height > room) {
+          height -= copy[0].height() + gap;
+          copy[0].lines = 0;
+        }
+      }
+      const int group = across ? std::max(height, side) : side + gap + height;
+      if (group > area.height) continue;
+      if (!paint) return true;
+      const int top = status_group_top(area, group, b.DisplayHeight(), anchor);
+      const int left = area.x + gap + (available - width) / 2;
+      qr.draw(b, across ? left : area.x + (area.width - side) / 2,
+              top + (across ? (group - side) / 2 : 0), pitch);
+      const Box text{left + (across ? side + 2 * gap : 0), top, width, height};
+      int y = top + (across ? (group - height) / 2 : side + gap);
+      for (int i = 0; i < 4; ++i) {
+        if (!copy[i].lines) continue;
+        draw_status_copy(b, text, y, copy[i], inks[i]);
+        y += copy[i].height() + gap;
+      }
+      return true;
+    }
+  }
+  return false;
+}
+
 inline int wifi_setup(Board &b, const char *ssid, const char *note,
                       const char *hint, bool back_action, unsigned phase = 0,
-                      bool paint = true, bool connecting = false, StatusTone tone = StatusTone::Notice) {
+                      bool paint = true, bool connecting = false, StatusTone tone = StatusTone::Notice,
+                      bool offer_scan = false) {
   const auto l = layout(b);
   const auto c = display_palette(b);
   const auto back = message_back_box(l);
@@ -1674,6 +1753,24 @@ inline int wifi_setup(Board &b, const char *ssid, const char *note,
   const int inset = compact ? 2 : 2 * l.spacing();
   const int width = area.width - 2 * inset;
   const auto type = l.type();
+  const auto chrome = page_header(b);
+  if (paint) {
+    begin_text_frame();
+    line_background = c.background;
+    b.DisplayClear(c.background);
+    if (header) draw_page_heading(b, chrome, i18n_text("WIFI SETUP"), c);
+  }
+  const auto finish = [&]() {
+    if (back_action) draw_action(b, back, i18n_text("BACK"), ActionStyle::Back, c);
+    finish_text_frame();
+    b.DisplayFlush();
+  };
+  if (offer_scan && !connecting && header && tone != StatusTone::Success &&
+      setup_qr_guide(b, l, bottom, status_header_bottom(chrome), type, c, ssid, nullptr, hint,
+                     tone == StatusTone::Notice ? nullptr : note, tone, paint)) {
+    if (paint) finish();
+    return 1;
+  }
   const bool animated = connecting && !b.MonochromeDisplay() && b.AllowsTextAnimation();
   const int indicator_gap = 2 * type.gap;
   const auto indicator_for = [&](int height) {
@@ -1704,14 +1801,8 @@ inline int wifi_setup(Board &b, const char *ssid, const char *note,
   if (!paint)
     return pages;
   const int start = int(phase % pages) * capacity;
-  begin_text_frame();
-  line_background = c.background;
-  b.DisplayClear(c.background);
-  const auto chrome = page_header(b);
   int top = status_group_top(area, reserved + std::min(capacity, lines - start) * line_height,
                              b.DisplayHeight(), header ? status_header_bottom(chrome) : 0);
-  if (header)
-    draw_page_heading(b, chrome, i18n_text("WIFI SETUP"), c);
   if (indicator) {
     status_ring(b, area, top, indicator, c);
     top += reserved;
@@ -1737,10 +1828,7 @@ inline int wifi_setup(Board &b, const char *ssid, const char *note,
     }
     row += count;
   }
-  if (back_action)
-    draw_action(b, back, i18n_text("BACK"), ActionStyle::Back, c);
-  finish_text_frame();
-  b.DisplayFlush();
+  finish();
   return pages;
 }
 inline int reading_limit() {
@@ -2136,7 +2224,8 @@ inline void render_actions(Board &b, const char *title, const char *first,
                            bool registration = false, bool root_view = false,
                            const Layout *provided_layout = nullptr,
                            bool install_handoff = false, int reading_offset = -1,
-                           StatusTone tone = StatusTone::Notice) {
+                           StatusTone tone = StatusTone::Notice, const char *registration_origin = nullptr,
+                           uint32_t registration_expires_at = 0) {
   const auto l = provided_layout ? *provided_layout : layout(b);
   const bool mono = b.MonochromeDisplay(), touch = b.HasPointer();
   const bool reading = reading_offset >= 0;
@@ -2323,6 +2412,10 @@ inline void render_actions(Board &b, const char *title, const char *first,
     if (head == title && body_height >= 12)
       render_action_status(b, body, status_header_bottom(chrome), native_layout(b).type(), colors, title, first, status, second,
                            task, progress, install_handoff, tone);
+  } else if (registration && registration_origin && first && *first && (!status || !*status) &&
+             !pin_micro_code && setup_qr_guide(b, l, bottom, status_header_bottom(chrome),
+                 type, colors, first, registration_origin, nullptr, nullptr, StatusTone::Notice, true, registration_expires_at)) {
+    // Keep the normal action rail and back gesture below the scan guide.
   } else if (pin_code) {
     const int width = text_metrics::width(first);
     const int code_height = std::min(14, body_height);

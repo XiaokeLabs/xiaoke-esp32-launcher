@@ -206,6 +206,9 @@
     "Turn: choose; tap item: open": "Turn: choose; tap item: open",
     ";/.: choose; Enter: open; Delete: return": ";/.: choose; Enter: open; Delete: return",
     "Offline: My apps": "Offline: My firmware",
+    "Scan to join": "Scan to join",
+    "My devices > Register device": "My devices > Register device",
+    "Scan to register": "Scan to register",
     "Connect your phone": "Connect your phone",
     "Connection failed. Try again": "Connection failed. Retry",
     "Connected": "Connected",
@@ -241,7 +244,7 @@
     "Remove": "Remove",
     "Update app": "Update firmware",
     "Remove an app to free space": "Remove firmware to free space",
-    "Community > My devices > Add device": "Community > My devices > Add device",
+    "Community > My devices > Register device": "Community > My devices > Register device",
     "Enter registration code": "Enter registration code",
     "Base version": "Launcher version",
     "Network": "Network",
@@ -339,6 +342,7 @@
     "Voice ended / hold to reconnect": "Voice ended / hold to reconnect"
   },
   "ui_compact": {
+    "My devices > Register device": "My devices",
     "Wi-Fi name": "SSID",
     "Wi-Fi password": "Key",
     "Language": "Lang",

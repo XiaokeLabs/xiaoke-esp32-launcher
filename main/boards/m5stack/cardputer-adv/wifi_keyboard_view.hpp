@@ -15,7 +15,8 @@ struct Network {
 
 inline void Draw(Board &board, const Setup &setup, const std::vector<Network> &networks,
                  bool scan_complete, bool save_failed, const char *hotspot,
-                 const char *phone_note, base_ui::StatusTone phone_tone = base_ui::StatusTone::Notice) {
+                 const char *phone_note, base_ui::StatusTone phone_tone = base_ui::StatusTone::Notice,
+                 bool offer_scan = false) {
   using Tone = base_ui::StatusTone;
   const auto heading = i18n_text("WIFI SETUP");
   const auto layout = base_ui::layout(board);
@@ -104,6 +105,16 @@ inline void Draw(Board &board, const Setup &setup, const std::vector<Network> &n
                      save_failed ? Tone::Warning : Tone::Failure);
     return;
   case Page::Phone:
+    if (offer_scan) {
+      start(heading);
+      if (base_ui::setup_qr_guide(board, layout, footer_y,
+                                  base_ui::status_header_bottom(header), layout.type(), colors,
+                                  hotspot, nullptr, nullptr, phone_tone == Tone::Notice ? nullptr : phone_note,
+                                  phone_tone, true)) {
+        finish(i18n_text("W scans / S shows saved Wi-Fi"));
+        return;
+      }
+    }
     base_ui::message(board, heading, phone_note, hotspot, base_ui::wifi_setup_address,
                      i18n_text("W scans / S shows saved Wi-Fi"), false, false, false, phone_tone);
     return;

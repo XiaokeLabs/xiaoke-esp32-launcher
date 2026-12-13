@@ -10,7 +10,7 @@ ELEMENT_KINDS = frozenset((
     'notice', 'startup-countdown', 'description-reader', 'description-reader-target', 'information',
     'favorite', 'page', 'header-back', 'column-key-hint', 'row', 'back-key-hint', 'list-back',
     'list-network', 'list-register', 'list-transfer', 'list-information', 'launcher-update', 'confirm-dialog', 'navigation-hint', 'task-status',
-    'status-placement', 'header-divider',
+    'status-placement', 'header-divider', 'setup-qr',
 ))
 VARIANT_SUFFIX = re.compile(r' (?:page \d+|focus (?:reader|\d+))$')
 PROGRESS_TEXT = re.compile(r'(?<!\d)(\d+)%')
@@ -129,6 +129,16 @@ def check_elements(trace, width, height):
                     errors.add('empty-control-label')
             roles[kind] += 1
     titles = roles['title']
+    for kind, x, y, right, bottom, pitch, *_ in elements:
+        if kind != 'setup-qr':
+            continue
+        side = right - x
+        if (roles[kind] != 1 or side != bottom - y or pitch < 2 or side % pitch or
+                side // pitch not in range(29, 50, 4)):
+            errors.add('invalid-setup-qr')
+        if any(max(x, l) < min(right, r) and max(y, t) < min(bottom, b)
+               for l, t, r, b in controls + text_boxes):
+            errors.add('overlapping-setup-qr')
     header_role = 'title' if roles['confirm-dialog'] else 'header-divider'
     if roles['status-placement'] and roles[header_role]:
         header_bottom = next(element[4] for element in elements if element[0] == header_role)

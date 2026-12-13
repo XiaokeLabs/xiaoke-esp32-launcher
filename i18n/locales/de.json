@@ -206,6 +206,9 @@
     "Turn: choose; tap item: open": "Drehen: wählen; Eintrag antippen: öffnen",
     ";/.: choose; Enter: open; Delete: return": ";/.: wählen; Eingabe: öffnen; Entf: zurück",
     "Offline: My apps": "Offline: Meine Firmware",
+    "Scan to join": "Zum Verbinden scannen",
+    "My devices > Register device": "Meine Geräte > Gerät registrieren",
+    "Scan to register": "Zum Registrieren scannen",
     "Connect your phone": "Smartphone verbinden",
     "Connection failed. Try again": "Verbindung fehlgeschlagen. Erneut versuchen",
     "Connected": "Verbunden",
@@ -241,7 +244,7 @@
     "Remove": "Deinstallieren",
     "Update app": "Firmware aktualisieren",
     "Remove an app to free space": "Firmware deinstallieren, um Speicher freizugeben",
-    "Community > My devices > Add device": "Community > Meine Geräte > Gerät hinzufügen",
+    "Community > My devices > Register device": "Community > Meine Geräte > Gerät registrieren",
     "Enter registration code": "Registrierungscode eingeben",
     "Base version": "Launcher-Version",
     "Network": "Netzwerk",
@@ -339,6 +342,7 @@
     "Voice ended / hold to reconnect": "Sprachsitzung beendet. Zum erneuten Verbinden gedrückt halten"
   },
   "ui_compact": {
+    "My devices > Register device": "Meine Geräte",
     "Wi-Fi name": "SSID",
     "Wi-Fi password": "Code",
     "Language": "Spr.",

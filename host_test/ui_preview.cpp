@@ -308,7 +308,7 @@ void http_recover_committed_install(AppManager *) {}
 const char *market_index_url() { return ""; }
 const char *http_install_error() { return ""; }
 int market_auth_pair(char[7]) { return -1; }
-int market_auth_pair(char[7], uint32_t &) { return -1; }
+int market_auth_pair(char[7], uint32_t &, uint32_t *) { return -1; }
 extern "C" bool wifi_manager_portal_active() { return false; }
 extern "C" bool wifi_manager_trying_saved_networks() { return false; }
 extern "C" bool wifi_manager_request_startup_setup() { return false; }
@@ -316,7 +316,7 @@ extern "C" bool wifi_manager_show_setup() { return false; }
 extern "C" bool wifi_manager_finish_setup() { return false; }
 bool market_auth_binding(uint64_t &, uint64_t &) { return false; }
 int market_auth_favorite(const char *, bool) { return -1; }
-int market_auth_wait(char[7], bool, const std::atomic<bool> &, uint32_t *) { return -1; }
+int market_auth_wait(char[7], bool, const std::atomic<bool> &, uint32_t *, uint32_t *) { return -1; }
 VoiceClient &VoiceClient::Instance() { static VoiceClient client; return client; }
 bool VoiceClient::Available() const { return voice_available; }
 bool VoiceClient::CloseAndWait(uint32_t) { return true; }
@@ -853,6 +853,7 @@ struct PreviewScenes {
         ui.pair_checking_ = false;
         ui.access_ = Access::Unregistered;
         snprintf(ui.pair_code_, sizeof(ui.pair_code_), "123456");
+        ui.pair_expires_at_ = 1767225600; // Fixed, expired example for public screenshots.
         show("Register device");
         action_focus("Register device");
         ui.pair_checking_ = true;
@@ -1020,12 +1021,12 @@ struct PreviewScenes {
             char hint[96];
             base_ui::back_key_hint(board, hint, sizeof(hint));
             const int count = base_ui::wifi_setup(board, setup_ssid, i18n_text(note),
-                                                  hint, pointer || single, 0, false, connecting, tone);
+                                                  hint, pointer || single, 0, false, connecting, tone, true);
             for (int part = 0; part < count; ++part) {
                 const std::string frame = part ? std::string(name) + " page " + std::to_string(part + 1) : name;
                 if (scene(frame.c_str()))
                     base_ui::wifi_setup(board, setup_ssid, i18n_text(note),
-                                        hint, pointer || single, part, true, connecting, tone);
+                                        hint, pointer || single, part, true, connecting, tone, true);
             }
         }
         }

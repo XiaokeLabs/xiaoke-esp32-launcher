@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 
+COLUMNS = json.loads((Path(__file__).resolve().parents[1]/'catalog/device-columns.json').read_text())
 IDS=['startup','network','registration','offline','columns','installed','mine','latest','curated','downloads','system','browse','details','install','progress','space','voice','conversation','scope','results','favorite','update','exit']
 DEPTHS=(0,1,1,1,0,1,1,1,1,1,1,0,1,1,2,2,0,1,1,1,1,0,0)
 SIX_PAGE_ONLY = {'columns', 'mine', 'latest', 'curated', 'downloads', 'system', 'browse', 'details', 'results'}
@@ -40,8 +41,7 @@ def family(screen, touch):
 
 def guide_tree(screen,touch,steps,mode):
  group=family(screen,touch);trees={};displays={}
- copy=json.loads((Path(__file__).resolve().parents[1]/'catalog/device-columns.json').read_text())
- for code,labels in copy.items():
+ for code,labels in COLUMNS.items():
   nodes=[dict(depth=d,text=t) for d,t in labels]
   nodes[1]['text']=steps[code][1]
   nodes[-1]['text']=steps[code][-1]

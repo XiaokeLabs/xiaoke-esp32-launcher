@@ -345,6 +345,7 @@ idf_component_register(
         "network/http_client.cpp"
         "network/lan_install.cpp"
         "ui/manager_ui.cpp"
+        "ui/qr/qrcodegen.c"
         ${LAB_UI_SRCS}
         "voice/client.cpp"
         "manifest/manifest_parser.cpp"

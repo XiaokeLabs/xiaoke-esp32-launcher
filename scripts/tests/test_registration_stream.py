@@ -62,6 +62,7 @@ inline int esp_http_client_read(esp_http_client*,char*out,int n){
 #include "sdk.hpp"
 #include "CredentialStorage.hpp"
 #include "market_auth.h"
+#include "HubClock.hpp"
 #include <cassert>
 esp_err_t credential_storage::Read(nvs_handle_t h,const char *key,size_t limit,std::string &value,
                                     Domain domain){
@@ -99,9 +100,20 @@ int main(){std::atomic<bool>interrupt{false};char code[7];
  saved_token="new-device-token";
  assert(!market_auth_clear_if("old-device-token")&&saved_token=="new-device-token");
  assert(market_auth_clear_if("new-device-token")&&saved_token.empty());
- uint32_t ttl=0;
- reset(R"({"bound":false,"code":"012345","timeout_ms":1234})");
- assert(market_auth_pair(code,ttl)==0&&!strcmp(code,"012345")&&ttl==1234);
+ uint32_t ttl=0,expires=0;
+ reset(R"({"bound":false,"code":"012345","timeout_ms":1234,"expires_at":1767225600})");
+ assert(market_auth_pair(code,ttl,&expires)==0&&!strcmp(code,"012345")&&ttl==1234&&expires==1767225600);
+ // SNTP already set the clock. The Hub Date fallback has never set it.
+ assert(!hub_clock::synchronized);
+ const auto start=std::time(nullptr);
+ reset(R"({"bound":false,"code":"012345","timeout_ms":37250})");
+ assert(market_auth_pair(code,ttl,&expires)==0&&ttl==37250);
+ assert(expires>=start+37&&expires<=std::time(nullptr)+37);
+ reset(R"({"bound":false,"code":"001234","timeout_ms":8120})" "\n");
+ assert(market_auth_wait(code,false,interrupt,&ttl,&expires)==0&&ttl==8120);
+ assert(expires>=start+8&&expires<=std::time(nullptr)+8);
+ reset(R"({"bound":false,"code":"012345"})");
+ assert(market_auth_pair(code,ttl,&expires)==0&&!ttl&&!expires);
  saved_token="old-device-token";
  reset("");status=401;replacement_token="replacement";
  assert(market_auth_wait(code,false,interrupt)==2&&saved_token=="replacement");

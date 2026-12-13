@@ -141,10 +141,11 @@
     {
       "id": "P0-09",
       "title": "手机配网",
-      "positive": "启动热点，手机保存正确网络，退出并继续登记。",
+      "positive": "启动热点，手机扫码或按热点名加入，保存正确网络，退出并继续登记。",
       "negative": "错误密码、连接超时、保存失败由手机表单继续重试。",
-      "boundary": "Wi-Fi 列表为空、长或同名 SSID。设备收起提示后，手机仍能在同一热点提交。",
+      "boundary": "屏幕放不下完整二维码时仍可按热点名和地址配网。Wi-Fi 列表为空、长或同名 SSID。设备收起提示后，手机仍能在同一热点提交。",
       "host_tests": [
+        "test_list_layout",
         "test_wifi_reconnect",
         "test_terminal_ui",
         "test_wifi_portal"
@@ -177,10 +178,11 @@
     {
       "id": "P0-11",
       "title": "登记码及复查",
-      "positive": "联网后自动显示有效码，社区提交后自动检测并回来源。",
+      "positive": "联网后显示有效码，扫码登录并核对账号和登记码，确认提交后自动检测并回来源。也可手动输入登记码。",
       "negative": "过期自动取码、请求失败自动重试，断线保留本机功能。",
-      "boundary": "前导零，有效码在等待期间继续显示，返回后晚到结果不夺焦点。",
+      "boundary": "保留前导零，屏幕放不下完整二维码时仍可读码。有效码在等待期间继续显示，返回后晚到结果不夺焦点。",
       "host_tests": [
+        "test_list_layout",
         "test_registration_stream",
         "test_terminal_ui"
       ],

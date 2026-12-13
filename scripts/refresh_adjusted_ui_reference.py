@@ -31,7 +31,7 @@ def reference_state(code, page_mode, input_name, network, examples):
         '06-connecting': ('WIFI SETUP', ['Xiaoke-1234', '192.168.4.1', 'Connecting...'], back),
         '08-cellular': ('Mobile network', ['Connecting...'], []),
         '09-registration-check': ('Register device', ['Checking registration'], back),
-        '10-registration': ('Register device', ['123456', 'Community > My devices > Add device'],
+        '10-registration': ('Register device', ['123456', 'Community > My devices > Register device'],
                             back),
         '28-full-description': ('小智 AI', [examples['summary']], back),
         '34-installed-success': ('Installed', ['小智 AI'], ['Open', *back]),

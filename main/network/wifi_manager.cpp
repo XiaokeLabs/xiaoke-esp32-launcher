@@ -718,9 +718,9 @@ public:
   }
   ~CardputerProvisioning() { cardputer_setup::CaptureKeys(false); }
   bool Active() const { return setup_.page != Page::Phone; }
-  void DrawPhone(const char *note) {
+  void DrawPhone(const char *note, bool offer_scan) {
     cardputer_setup::Draw(board_, setup_, networks_, scan_complete_, false,
-                          s_ap_ssid.c_str(), note, portal_tone());
+                          s_ap_ssid.c_str(), note, portal_tone(), offer_scan);
   }
 
   void Refresh(bool entering = false) {
@@ -867,11 +867,13 @@ bool wifi_manager_show_setup(void) {
   int pages = 1;
   int64_t next_frame = esp_timer_get_time() + 4500000;
   const auto draw = [&](const char *note) {
+    const bool offer_scan = !s_connecting.load() && esp_timer_get_time() >= voice_notice_until &&
+                            s_portal_notice.load() != PortalNotice::Connected;
 #ifdef XIAOKE_CARDPUTER_WIFI_SETUP
-    keyboard.DrawPhone(note);
+    keyboard.DrawPhone(note, offer_scan);
 #else
     pages = base_ui::wifi_setup(board, s_ap_ssid.c_str(), note, key_hint,
-                                touch || single, phase, true, s_connecting.load(), portal_tone());
+                                touch || single, phase, true, s_connecting.load(), portal_tone(), offer_scan);
 #endif
   };
   draw(last_note);

@@ -260,6 +260,7 @@ private:
   bool pair_checking_ = false;
   bool registration_shown_ = false, wifi_setup_pending_ = false;
   uint32_t reply_pair_valid_ms_ = 0;
+  uint32_t reply_pair_expires_at_ = 0, pair_expires_at_ = 0;
   int64_t pair_expiry_ = 0;
   char expired_pair_code_[7] = {};
   uint32_t input_target_ = 0;

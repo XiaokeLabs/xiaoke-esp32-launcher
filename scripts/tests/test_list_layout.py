@@ -79,6 +79,35 @@ class Board{public:
 #include "pointer_gestures.hpp"
 #include "wifi_keyboard_view.hpp"
 struct Surface{int w,h,round,pointer,inset;int animated=1;};
+bool has_qr(const Board& b) {
+ return std::any_of(b.rects.begin(),b.rects.end(),[](const Shape& r){
+  return r.width==r.height&&r.width>=base_ui::SetupQR::min_side&&r.color==0xffff;
+ });
+}
+void verify_qr(const Board& b,const char* expected) {
+ uint8_t data[qrcodegen_BUFFER_LEN_FOR_VERSION(6)],matrix[sizeof(data)];
+ assert(qrcodegen_encodeText(expected,data,matrix,qrcodegen_Ecc_MEDIUM,1,6,qrcodegen_Mask_AUTO,true));
+ const auto qr=std::find_if(b.rects.begin(),b.rects.end(),[](const Shape& r){
+  return r.width==r.height&&r.width>=base_ui::SetupQR::min_side&&r.color==0xffff;
+ });
+ assert(qr!=b.rects.end());
+ const auto span=base_ui::layout(b).span(qr->y,qr->height);
+ assert(qr->x>=span.x&&qr->x+qr->width<=span.x+span.width&&qr->y>=0&&qr->y+qr->height<=b.h);
+ const int modules=qrcodegen_getSize(matrix)+8,pitch=qr->width/modules;
+ assert(pitch>=2&&modules*pitch==qr->width);
+ std::vector<bool> ink(modules*modules);
+ for(auto i=qr+1;i!=b.rects.end();++i){
+  if(i->x>=qr->x+qr->width||i->y>=qr->y+qr->height||i->x+i->width<=qr->x||i->y+i->height<=qr->y)continue;
+  int x=i->x-qr->x,y=i->y-qr->y;
+  assert(i->color==0&&x>=0&&y>=0&&x+i->width<=qr->width&&y+i->height<=qr->height);
+  assert(x%pitch==0&&y%pitch==0&&i->width%pitch==0&&i->height==pitch);
+  for(int col=x;col<x+i->width;col+=pitch)ink[y/pitch*modules+col/pitch]=true;
+ }
+ for(int row=0;row<modules;++row)for(int col=0;col<modules;++col)
+  assert(ink[row*modules+col]==qrcodegen_getModule(matrix,col-4,row-4));
+ for(const auto& d:b.draws)
+  assert(d.x+d.width<=qr->x||d.x>=qr->x+qr->width||d.y+d.height<=qr->y||d.y>=qr->y+qr->height);
+}
 void check(const Board&b){for(size_t i=1;i<b.draws.size();++i)if(b.h<=80&&b.draws[i-1].x+b.draws[i-1].width>b.draws[i].x&&b.draws[i].x+b.draws[i].width>b.draws[i-1].x)assert(b.draws[i-1].y+b.draws[i-1].height<=b.draws[i].y);}
 void gaps(const Board& b,int x,int top,int height,bool app=false){
  std::vector<Draw> lines;for(auto d:b.draws)if(d.x==x&&d.y>=top&&d.y+d.height<=top+height)lines.push_back(d);
@@ -92,6 +121,42 @@ void gaps(const Board& b,int x,int top,int height,bool app=false){
  minimum=std::min(minimum,tail);maximum=std::max(maximum,tail);assert(maximum-minimum<=1);
 }
 int main(){
+ for(auto s:{Surface{240,240,0,0,0},Surface{240,240,1,1,0},Surface{240,135,0,0,0},
+             Surface{296,128,0,0,0,0},Surface{480,320,0,1,0},Surface{128,64,0,0,0},
+             Surface{64,64,0,0,0},Surface{160,80,0,0,0}}){
+  Board b;b.w=s.w;b.h=s.h;b.round=s.round;b.pointer=s.pointer;b.animated=s.animated;
+  const auto wifi=[&](bool offer,bool paint,bool connecting=false){
+   return base_ui::wifi_setup(b,"Xiaoke-1234","Connect your phone","Back",true,0,paint,
+                              connecting,base_ui::StatusTone::Notice,offer);
+  };
+  int pages=wifi(true,false);assert(b.draws.empty()&&b.rects.empty());
+  assert(wifi(true,true)==pages);
+  if(s.h<=80){
+   assert(!has_qr(b)&&pages==wifi(false,false));
+   auto before=b.draws;wifi(false,true);
+   assert(before.size()==b.draws.size());
+   for(size_t i=0;i<before.size();++i)assert(before[i].text==b.draws[i].text);
+  }else{
+   assert(pages==1);verify_qr(b,"WIFI:T:nopass;S:Xiaoke-1234;;");
+   wifi(true,true,true);assert(!has_qr(b));
+  }
+  const auto registration=[&](const char* code,const char* origin,uint32_t expiry=1767225600){
+   base_ui::ActionLabel back{"BACK",base_ui::ActionStyle::Back};
+   base_ui::render_actions(b,"Register device",code,"Community",nullptr,&back,1,0,false,false,
+     nullptr,-1,nullptr,0,base_ui::TaskView::None,false,nullptr,nullptr,false,true,false,
+     nullptr,false,-1,base_ui::StatusTone::Notice,origin,expiry);
+  };
+  registration("001927","https://hub.test");
+  if(s.h<=80)assert(!has_qr(b));
+  else verify_qr(b,"https://hub.test/account/?view=devices#r=001927.1767225600");
+  registration("002028","https://hub.test");
+  if(s.h>80)verify_qr(b,"https://hub.test/account/?view=devices#r=002028.1767225600");
+  for(const char* invalid:{"","12345","12345x","1234567"}){
+   registration(invalid,"https://hub.test");assert(!has_qr(b));
+  }
+  registration("001927","https://hub.test",0);assert(!has_qr(b));
+  registration("001927","http://hub.test");assert(!has_qr(b));
+ }
  for(const auto surface:{Surface{240,240,0,0,0},Surface{240,240,1,1,0},
                          Surface{240,135,0,0,0},Surface{128,64,0,0,0},Surface{128,32,0,0,0}}){
   Board b;b.w=surface.w;b.h=surface.h;b.round=surface.round;b.pointer=surface.pointer;
@@ -205,6 +270,10 @@ int main(){
   };
   std::vector<cardputer_setup::Network> networks;
   draw(networks);
+  assert(contains("Xiaoke-1234")&&contains("192.168.4.1")&&contains("W scans"));
+  cardputer_setup::Draw(b,setup,networks,true,false,"Xiaoke-1234","Connect your phone",
+                        base_ui::StatusTone::Notice,true);
+  verify_qr(b,"WIFI:T:nopass;S:Xiaoke-1234;;");
   assert(contains("Xiaoke-1234")&&contains("192.168.4.1")&&contains("W scans"));
   setup.page=saved?cardputer_setup::Page::Saved:cardputer_setup::Page::Scan;
   if(!saved){draw(networks,false);assert(contains("Scanning Wi-Fi"));}
@@ -463,13 +532,13 @@ int main(){
  {Board b;b.w=b.h=128;
   base_ui::ActionLabel buttons[2];
   strcpy(buttons[0].text,"检查登记");strcpy(buttons[1].text,"返回");
-  base_ui::render_actions(b,"登记设备","123456","社区 → 我的设备 → 添加设备",
+  base_ui::render_actions(b,"登记设备","123456","社区 → 我的设备 → 登记设备",
                           "检查登记中…",buttons,2,0,false,false,nullptr,-1,
                           nullptr,0,base_ui::TaskView::None,false,nullptr,
                           nullptr,false,true);
   std::string shown;
   for(const auto& draw:b.draws)shown+=draw.text;
-  assert(shown.find("123456")!=std::string::npos&&shown.find("添加设备")!=std::string::npos);
+  assert(shown.find("123456")!=std::string::npos&&shown.find("登记设备",shown.find("123456"))!=std::string::npos);
  }
  {Board b;b.w=b.h=240;b.round=true;
   const auto l=base_ui::layout(b);
@@ -1068,5 +1137,5 @@ int main(){
 '''
    (p/'test.cc').write_text(code.replace('__SURFACES__',','.join(cases)).replace(
     '__STATUSES__',','.join(json.dumps(phase,ensure_ascii=False) for phase in statuses)))
-   compile=subprocess.run(shlex.split(os.environ.get('CXX','c++'))+['-std=c++17','-Wall','-Wextra','-Werror','-I'+str(p),'-I'+str(ROOT/'main/ui'),'-I'+str(ROOT/'main/boards/common'),'-I'+str(ROOT/'main/boards/m5stack/cardputer-adv'),str(p/'test.cc'),'-o',str(p/'test')],capture_output=True,text=True)
+   compile=subprocess.run(shlex.split(os.environ.get('CXX','c++'))+['-std=c++17','-Wall','-Wextra','-Werror','-I'+str(p),'-I'+str(ROOT/'main/ui'),'-I'+str(ROOT/'main/boards/common'),'-I'+str(ROOT/'main/boards/m5stack/cardputer-adv'),str(p/'test.cc'),'-x','c++',str(ROOT/'main/ui/qr/qrcodegen.c'),'-o',str(p/'test')],capture_output=True,text=True)
    self.assertEqual(compile.returncode,0,compile.stderr);subprocess.run([str(p/'test')],check=True)

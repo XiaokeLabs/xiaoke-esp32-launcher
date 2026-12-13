@@ -4,6 +4,13 @@ Copyright (c) 2026 XiaoKe ESP32 Core contributors
 This product includes third-party software:
 
 -------------------------------------------------------------------------------
+QR Code generator library (C) for Wi-Fi setup and device registration
+Copyright (c) Project Nayuki. License: MIT (licenses/qrcodegen-MIT.txt)
+Source: https://github.com/nayuki/QR-Code-generator
+Commit: bcfe1b018cec5f1f91b5705eca5bb4cdd34e9f8d
+Files: c/qrcodegen.c and c/qrcodegen.h in main/ui/qr/ (trailing whitespace removed)
+
+-------------------------------------------------------------------------------
 Xiaoke Pixel CJK and regional language assets (derived from Source Han Sans SC, TC and K)
 Copyright 2014-2021 Adobe (http://www.adobe.com/)
 License: SIL Open Font License 1.1 (main/ui/fonts/LICENSE.txt)
