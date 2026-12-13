@@ -189,8 +189,10 @@ inline bool app_registry_save_display(const InstalledAppRecord&,const char*,cons
 inline void manifest_clear(ManifestIndex* value) {
  if(value){value->~ManifestIndex();::new (value) ManifestIndex{};}
 }
+inline void (*during_search)()=nullptr;
 inline bool http_search_manifest(const char* filter,unsigned,uint64_t,ManifestIndex* output,unsigned page_size=5){
  search_filter=filter;
+ if(during_search) during_search();
  if(lookup_failures){--lookup_failures;return false;}
  if(!lookup_release.id[0] || (page_size!=1 && !lookup_installed_catalog))return false;
  output->count=1;output->apps[0]=lookup_release;
@@ -202,7 +204,8 @@ inline bool http_search_manifest(const char* filter,unsigned,uint64_t,ManifestIn
 }
 inline std::string manifest_url;
 inline bool http_check_ota(ManifestApp*){return false;}
-inline bool http_fetch_manifest(const char*url,ManifestIndex*){manifest_url=url;return false;}
+inline bool (*catalog_fetch)(ManifestIndex*)=nullptr;
+inline bool http_fetch_manifest(const char*url,ManifestIndex*out){manifest_url=url;return catalog_fetch&&catalog_fetch(out);}
 struct CardIcon;
 inline const ManifestApp *refresh_release = nullptr;
 inline bool http_refresh_artifact(ManifestApp *app,CardIcon *icon = nullptr,const InstallTask* = nullptr){
@@ -2029,6 +2032,157 @@ int main(){
   assert(search_filter==search.voice_.filter&&search.request_epoch_==17);
  }
 
+ // Drive the production worker and its UI handoff separately. A queued
+ // intermediate column never goes on the wire, a running one cannot retry.
+ {
+  using C=terminal::Column;
+  using J=ManagerUI::Job;
+  static ManagerUI *switch_during_fetch=nullptr;
+  static int switch_direction=1;
+  static int calls=0;
+  static bool partial=true;
+  catalog_fetch=[](ManifestIndex *out){
+   ++calls;
+   if(switch_during_fetch) switch_during_fetch->switch_page(switch_direction);
+   out->page=1;out->total=out->count=3;out->epoch=21;
+   for(int i=0;i<3;++i){
+    auto &a=out->apps[i];
+    snprintf(a.id,sizeof(a.id),"item-%d",i);strcpy(a.name,a.id);strcpy(a.version,"1.0");
+    memset(a.sha256,'a',64);a.sha256[64]=0;
+    out->card_icons[i].state=(partial&&i==1)?CardIcon::Unspecified:CardIcon::Missing;
+   }
+   return true;
+  };
+  ManagerUI list(&m);list.worker_mutex_=(void*)1;list.access_=terminal::Access::Registered;
+  list.network_was_up_=list.auto_checked_=true;
+  const auto finish=[&](){try{list.work();}catch(const Stop&){} list.background_tick();};
+  list.select_column(C::Curated);list.switch_page(1);
+  assert(list.request_column_==C::Downloads&&list.queued_==J::Catalog);
+  finish();
+  assert(calls==1&&manifest_url.find("&column=downloads")!=std::string::npos);
+  assert(manifest_url.find("&include_categories=0")!=std::string::npos);
+  assert(list.index_.count==3&&!list.catalog_loading_&&list.queued_==J::None);
+  list.selected_=2;list.redraw();const int scroll=list.scroll_;
+  lookup_release=list.index_.apps[1];lookup_installed_catalog=true;
+  lookup_icon.state=CardIcon::Available;lookup_icon.side=48;
+  lookup_icon.data.reset(new uint8_t[CardIcon::bytes(48)]{});
+  list.background_tick();
+  assert(list.queued_==J::CatalogIcons&&!list.catalog_loading_);
+  finish();
+  assert(calls==1&&search_filter==R"({"ids":["item-1"]})");
+  assert(list.index_.card_icons[1].state==CardIcon::Available&&list.index_.card_icons[0].state==CardIcon::Missing);
+  assert(list.selected_==2&&list.scroll_==scroll&&list.index_.epoch==21&&!list.status_[0]);
+  for(int mismatch=0;mismatch<3;++mismatch){
+   list.select_column(C::Downloads);finish();list.background_tick();
+   assert(list.queued_==J::CatalogIcons);
+   lookup_release=list.index_.apps[1];
+   if(mismatch==0)lookup_release.sha256[0]='b';
+   if(mismatch==1)strcpy(lookup_release.version,"2.0");
+   if(mismatch==2)lookup_failures=1;
+   finish();list.background_tick();
+   assert(list.index_.card_icons[1].state==CardIcon::Unspecified&&list.queued_==J::None&&!list.status_[0]);
+  }
+  list.select_column(C::Curated);finish();list.background_tick();
+  assert(list.queued_==J::CatalogIcons);
+  list.switch_page(1);assert(list.queued_==J::Catalog&&list.request_column_==C::Downloads);
+  list.select_column(C::System);assert(list.queued_==J::None&&!list.catalog_loading_);
+  // A reply that crosses a column change cannot patch an identically
+  // named release in the new column. The next page still gets priority.
+  list.select_column(C::Latest);finish();list.background_tick();
+  lookup_release=list.index_.apps[1];
+  try{list.work();}catch(const Stop&){}
+  assert(list.finished_==J::CatalogIcons);
+  list.select_column(C::Downloads);list.background_tick();
+  assert(!list.index_.count&&list.catalog_needed_&&!list.reply_index_);
+  list.refresh_list();finish();
+  list.fetch_page(2,false);
+  assert(list.queued_==J::Catalog&&!list.request_display_);
+  list.fetch_page(2,true);
+  assert(list.request_display_&&list.request_page_==2&&!list.catalog_needed_);
+  calls=0;switch_during_fetch=&list;
+  list.select_column(C::Curated);finish();switch_during_fetch=nullptr;
+  assert(calls==1&&list.column_==C::Downloads&&list.catalog_needed_&&list.index_.count==0);
+  list.auto_checked_=false;list.background_tick();assert(list.queued_==J::None);
+  partial=false;list.refresh_list();finish();list.auto_checked_=true;list.background_tick();
+  assert(calls==2&&list.index_.count==3&&list.queued_==J::None);
+  // A late market reply must leave the installed display refresh pending.
+  list.installed_registry_loaded_=true;
+  list.installed_.count=1;
+  strcpy(list.installed_.apps[0].id,"local-item");
+  strcpy(list.installed_.apps[0].version,"1.0");
+  switch_direction=-1;switch_during_fetch=&list;
+  list.select_column(C::Mine);finish();switch_during_fetch=nullptr;
+  assert(list.screen_==ManagerUI::Screen::Installed&&list.catalog_needed_&&!list.index_.count);
+  list.refresh_list();
+  assert(list.queued_==J::Catalog&&list.request_column_==C::Installed&&!list.catalog_needed_);
+  strcpy(lookup_release.id,"local-item");
+  strcpy(lookup_release.description,"Updated introduction");
+  finish();
+  assert(search_filter==R"({"ids":["local-item"]})");
+  assert(!strcmp(list.installed_summaries_[0],"Updated introduction")&&!list.catalog_needed_);
+  // Opening and immediately closing a detail must not lose a queued list refresh.
+  list.select_column(C::Installed);
+  assert(list.queued_==J::Catalog);
+  list.choose();assert(list.screen_==ManagerUI::Screen::App);
+  list.back();
+  assert(list.screen_==ManagerUI::Screen::Installed&&list.catalog_needed_&&!list.catalog_loading_);
+  strcpy(lookup_release.description,"Refreshed after back");
+  list.refresh_list();finish();
+  assert(!strcmp(list.installed_summaries_[0],"Refreshed after back")&&!list.catalog_needed_);
+  // The original column can still be waiting for its first page when speech ends.
+  list.select_column(C::Downloads);
+  assert(list.queued_==J::Catalog&&!list.total_known_);
+  voice.active_=true;voice.state_=VoiceSnapshot{};
+  voice.state_.changed=voice.state_.results_changed=1;
+  voice.state_.generation=list.view_generation_;voice.state_.revision=1;voice.state_.count=1;
+  list.voice_tick();assert(list.voice_view_);
+  list.back();voice.Close();voice.state_=VoiceSnapshot{};
+  assert(!list.voice_view_&&list.column_==C::Downloads&&list.catalog_needed_&&!list.catalog_loading_);
+  list.refresh_list();finish();
+  assert(list.index_.count==3&&list.total_known_&&!list.catalog_needed_);
+  // An abandoned speculative page must not trigger a foreground refresh.
+  list.fetch_page(2,false);list.voice_view_=true;list.leave_results();
+  assert(!list.catalog_needed_&&list.queued_==J::None&&list.page_==1);
+  // Confirm installation during a missing-icon lookup and at its UI handoff.
+  partial=true;
+  for(bool running:{true,false}){
+   AppManager installer;installer.save_requests=true;
+   ManagerUI installing(&installer);installing.worker_mutex_=(void*)1;
+   installing.access_=terminal::Access::Registered;
+   installing.network_was_up_=installing.auto_checked_=true;
+   installing.select_column(C::Downloads);
+   try{installing.work();}catch(const Stop&){}
+   installing.background_tick();installing.background_tick();
+   assert(installing.queued_==J::CatalogIcons);
+   installing.selected_=1;installing.choose();
+   assert(installing.action(installing.selected_)==ManagerUI::Action::Install);
+   static ManagerUI *confirm=nullptr;
+   confirm=&installing;
+   if(running) during_search=[](){
+    assert(confirm->active_==J::CatalogIcons);
+    confirm->choose();
+   };
+   try{installing.work();}catch(const Stop&){}
+   during_search=nullptr;confirm=nullptr;
+   assert(installing.finished_==J::CatalogIcons);
+   if(!running) installing.choose();
+   assert(installing.queued_==J::Install&&installing.install_running_&&installing.pending_valid_);
+   assert(!strcmp(installing.request_.id,"item-1")&&installing.screen_==ManagerUI::Screen::Transfer);
+   installing.background_tick();
+   assert(installing.queued_==J::Install&&!installing.reply_index_);
+   const auto attempts=install_attempts;
+   if(!running) installing.cancel_install();
+   try{installing.work();}catch(const Stop&){}
+   assert(installing.finished_==J::Install&&installing.queued_==J::None);
+   assert(!strcmp(installer.saved_app.id,"item-1")&&installer.saved_task.belongs_to(auth_user,auth_device));
+   assert(install_attempts==attempts+unsigned(running)&&installing.reply_cancelled_!=running);
+  }
+  list.queued_=J::CheckOTA;list.select_column(C::Latest);assert(list.queued_==J::Catalog);
+  list.queued_=J::CheckOTA;list.ota_check_requested_=true;list.select_column(C::Downloads);
+  assert(list.queued_==J::CheckOTA&&list.catalog_needed_);
+  list.queued_=J::Install;list.select_column(C::Latest);assert(list.queued_==J::Install);
+  catalog_fetch=nullptr;lookup_installed_catalog=false;lookup_release={};lookup_icon={};
+ }
  // Final columns are independent lazy scopes. No cloud data is fetched for
  // system information; the permanent home remains the local inventory.
  b.hint="Up/down: choose; confirm: open";

@@ -1873,7 +1873,7 @@ bool http_finish_core_update(AppManager *manager)
 
 bool http_search_manifest(const char *filter,unsigned page,uint64_t epoch,ManifestIndex *out,unsigned page_size) {
     char url[MANIFEST_URL_LEN]{};
-    const int n = snprintf(url, sizeof(url), PLATFORM_BASE_URL "/api/v1/device/search?board_type=%s&page=%u&page_size=%u&language=%s&epoch=%llu",
+    const int n = snprintf(url, sizeof(url), PLATFORM_BASE_URL "/api/v1/device/search?board_type=%s&page=%u&page_size=%u&language=%s&epoch=%llu&include_categories=0",
         Board::GetInstance().name(), page, page_size, i18n_current_lang(), static_cast<unsigned long long>(page > 1 ? epoch : 0));
     return n > 0 && size_t(n) < sizeof(url) && filter && *filter && http_fetch_manifest(url, out, filter);
 }

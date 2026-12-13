@@ -106,7 +106,8 @@ IDF 6.0.x 要求 OTA 编号连续，不能在删除中间槽后直接使用有�
 
 `GET /index.json` 提供公开固件目录。设备登记后，通过 `GET /api/v1/device/ota` 查询启动器更新。Hub 核对登记账号、板型、启动器 code、语言和主题，返回该账号可访问的最高 OTA 版本。固件目录和搜索独立于 OTA。
 设备绑定后，启动器使用 HTTPS `Authorization: Bearer <device-token>` 请求
-`/api/v1/device/index.json`，Hub 返回公开条目与该账号拥有/获授权的私有或未发布条目并集；
+`/api/v1/device/index.json`，Hub 返回公开条目与该账号拥有/获授权的私有或未发布条目并集。
+启动器请求目录列表和 `POST /api/v1/device/search` 时使用查询参数 `include_categories=0`。Hub 可跳过分类清单查询并将 `categories` 返回为空数组。固件条目仍带分类，筛选和分页规则不变。未传该参数时返回完整分类清单。
 固件下载票据有效期为 30 分钟，绑定具体安装包和身份。Hub 复核权限后将启动器重定向到该包的 COS 签名地址或作者填写的免认证 HTTPS 链接。启动器直接下载文件，设备令牌仅用于向 Hub 验证身份。
 首次连接账户：在启动器设置选择“Connect account”，设备经 HTTPS `/api/v1/device/pair`
 提交本机随机密钥，屏幕显示十分钟有效的六位码。用户在 Hub 设备页输入该码，再在启动器

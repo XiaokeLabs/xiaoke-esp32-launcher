@@ -52,6 +52,7 @@ private:
     Register,
     Watch,
     Catalog,
+    CatalogIcons,
     TitleGlyphs,
     AppDetail,
     CheckOTA,
@@ -102,7 +103,11 @@ private:
   void invalidate_cloud();
   void favorite_committed(const char *id, bool add);
   void fetch_page(unsigned page, bool display);
+  void advance_view();
   void clear_adjacent_pages();
+#if XIAOKE_CARD_ARTWORK
+  bool retry_catalog_icons();
+#endif
   struct CachedPage {
     struct Entry {
       char id[64], name[64], version[32], description[128], publisher[64], sha[65];
@@ -114,8 +119,8 @@ private:
     uint32_t page = 0, total = 0;
     uint64_t epoch = 0;
     int count = 0;
-    bool more = false;
-    void save(const ManifestIndex &source);
+    bool more = false, retry_icons = false;
+    void save(const ManifestIndex &source, bool retry = true);
     void load(ManifestIndex &target) const;
   };
   CachedPage adjacent_[2];
@@ -129,7 +134,10 @@ private:
   bool request_result_ = false, favorites_changed_ = false,
        conversation_was_on_ = false;
   bool catalog_needed_ = false, total_known_ = false, catalog_loading_ = false,
-       catalog_refreshing_ = false;
+       catalog_refreshing_ = false, icon_retry_pending_ = false;
+#ifdef XIAOKE_CATALOG_TIMING
+  int64_t column_started_ = 0;
+#endif
   int64_t background_draw_at_ = 0;
   int result_origin_selected_ = 0, app_origin_selected_ = 0;
   bool request_display_ = true;

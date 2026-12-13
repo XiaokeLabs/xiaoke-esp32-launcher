@@ -35,6 +35,21 @@ namespace {
 constexpr int64_t kDirectionPageHoldUs = 450000;
 constexpr int kAutoOpenSeconds = 15;
 constexpr int64_t kSecondUs = 1000000;
+#if XIAOKE_CARD_ARTWORK
+void fill_missing_icons(ManifestIndex &page, const ManifestIndex &reply) {
+  for (int i = 0; i < page.count; ++i) {
+    if (page.card_icons[i].state != CardIcon::Unspecified)
+      continue;
+    for (int j = 0; j < reply.count; ++j) {
+      if (same_install_release(page.apps[i], reply.apps[j])) {
+        page.card_icons[i] = reply.card_icons[j];
+        break;
+      }
+    }
+  }
+}
+#endif
+
 constexpr BoardButton kAutoOpenKeys[] = {BoardButton::Ok, BoardButton::Back, BoardButton::Up,
                                         BoardButton::Down, BoardButton::Left, BoardButton::Right};
 
@@ -113,7 +128,8 @@ unsigned device_card_icon_side() {
 }
 #endif
 
-void ManagerUI::CachedPage::save(const ManifestIndex &s) {
+void ManagerUI::CachedPage::save(const ManifestIndex &s, bool retry) {
+  retry_icons = retry;
 #if XIAOKE_CARD_ARTWORK
   for (int i = s.count; i < MANIFEST_MAX_APPS; ++i)
     card_icons[i] = {};
@@ -226,7 +242,7 @@ void ManagerUI::leave_results() {
     return;
   network_after_job_ = false;
   voice_view_ = false;
-  ++view_generation_;
+  advance_view();
   const auto root = column_ == terminal::Column::Installed ? Screen::Installed
                    : column_ == terminal::Column::System  ? Screen::Info
                                                           : Screen::Store;
@@ -245,6 +261,24 @@ void ManagerUI::leave_results() {
   }
   publish_context();
 }
+void ManagerUI::advance_view() {
+  if (worker_mutex_)
+    xSemaphoreTake(worker_mutex_, portMAX_DELAY);
+  ++view_generation_;
+  // Requests already on the wire retain their own inputs until completion.
+  if (queued_ == Job::Catalog || queued_ == Job::CatalogIcons) {
+    // A detail or voice overlay can return to this list. Preserve its
+    // foreground refresh until a column change or sign-out replaces it.
+    if (queued_ == Job::Catalog && request_display_ && !request_result_)
+      catalog_needed_ = true;
+    queued_ = Job::None;
+    catalog_loading_ = false;
+  }
+  icon_retry_pending_ = false;
+  if (worker_mutex_)
+    xSemaphoreGive(worker_mutex_);
+}
+
 void ManagerUI::clear_adjacent_pages() {
   failed_prefetch_page_ = 0;
   for (auto &cached : adjacent_) {
@@ -256,9 +290,13 @@ void ManagerUI::clear_adjacent_pages() {
 void ManagerUI::select_column(terminal::Column c) {
   if (local_only() && c != terminal::Column::Installed)
     return;
+#ifdef XIAOKE_CATALOG_TIMING
+  column_started_ = esp_timer_get_time();
+#endif
   network_after_job_ = false;
   column_ = c;
-  ++view_generation_;
+  advance_view();
+  catalog_needed_ = false;
   voice_view_ = false;
   cleanup_ = false;
   page_ = desired_page_ = 1;
@@ -290,7 +328,7 @@ void ManagerUI::select_column(terminal::Column c) {
 }
 void ManagerUI::invalidate_cloud() {
   voice_start_pending_ = false;
-  ++view_generation_;
+  advance_view();
   cloud_user_ = cloud_device_ = 0;
   auto_checked_ = false;
   retry_ota_at_ = 0;
@@ -378,8 +416,10 @@ void ManagerUI::fetch_page(unsigned target, bool display) {
     if (display && !voice_view_ && screen_ == Screen::Store &&
         cached.page == target) {
       CachedPage old;
-      old.save(index_);
+      old.save(index_, icon_retry_pending_);
       cached.load(index_);
+      icon_retry_pending_ = cached.retry_icons;
+      catalog_needed_ = false;
       cached = old;
       page_ = desired_page_ = target;
       selected_ =
@@ -678,20 +718,32 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
   xSemaphoreTake(worker_mutex_, portMAX_DELAY);
   const bool idle = (active_ == Job::None || active_ == Job::Watch) &&
                     finished_ == Job::None;
+  // A foreground page takes precedence over work that can be requested
+  // again on the next idle tick. Leave explicit updates and installs alone.
+  if (job == Job::Catalog && display &&
+      ((queued_ == Job::Catalog && !request_display_) || queued_ == Job::TitleGlyphs ||
+       (queued_ == Job::CheckOTA && !ota_check_requested_)))
+    queued_ = Job::None;
+  if (queued_ == Job::CatalogIcons && job != Job::CatalogIcons &&
+      job != Job::TitleGlyphs && (job != Job::Catalog || display)) {
+    queued_ = Job::None;
+    icon_retry_pending_ = true;
+  }
   // These background jobs do not consume request_. A confirmed local
   // removal can wait for their completion without overwriting another action.
   const auto allows_removal = [](Job background) {
     return background == Job::Network || background == Job::Register ||
-           background == Job::Watch || background == Job::Catalog || background == Job::TitleGlyphs ||
+           background == Job::Watch || background == Job::Catalog ||
+           background == Job::CatalogIcons || background == Job::TitleGlyphs ||
            background == Job::CheckOTA;
   };
-  const bool after_background = (job == Job::Remove || job == Job::Cancel) &&
-      ((finished_ == Job::None && allows_removal(active_)) ||
-       (active_ == Job::None && allows_removal(finished_)));
-  const bool after_glyphs = job != Job::TitleGlyphs &&
-      ((active_ == Job::TitleGlyphs && finished_ == Job::None) ||
-       (active_ == Job::None && finished_ == Job::TitleGlyphs));
-  const bool accepted = queued_ == Job::None && (idle || after_background || after_glyphs);
+  // The worker waits for the UI to consume its reply before starting the
+  // next job. Icon searches use request_filter_, leaving the install input free.
+  const Job preceding = active_ == Job::None ? finished_ : active_;
+  const bool can_wait = ((job == Job::Remove || job == Job::Cancel) && allows_removal(preceding)) ||
+                        (job == Job::Install && preceding == Job::CatalogIcons) ||
+                        (job != Job::TitleGlyphs && preceding == Job::TitleGlyphs);
+  const bool accepted = queued_ == Job::None && (idle || can_wait);
   if (accepted) {
     if (app)
       request_ = *app;
@@ -708,6 +760,12 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
     if (job == Job::TitleGlyphs)
       request_title_glyphs_ = title_glyphs::cache.pending();
 #endif
+    if (job == Job::CatalogIcons) {
+      request_generation_ = view_generation_;
+      request_column_ = column_;
+      request_page_ = page_;
+      request_epoch_ = index_.epoch;
+    }
     if (job == Job::Catalog) {
       catalog_loading_ = true;
       request_page_ = page ? page : desired_page_;
@@ -751,7 +809,7 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
     watch_enabled_ = false;
   }
   xSemaphoreGive(worker_mutex_);
-  if (!accepted)
+  if (!accepted && job != Job::CatalogIcons && !(job == Job::Catalog && screen_ == Screen::Store && !voice_view_))
     set_status(i18n_text("Please wait"));
   return accepted;
 }
@@ -773,6 +831,30 @@ void ManagerUI::refresh_list() {
     return;
   fetch_page(desired_page_, true);
 }
+#if XIAOKE_CARD_ARTWORK
+bool ManagerUI::retry_catalog_icons() {
+  // Called only on an idle worker, after the page has been drawn. Reuse the
+  // authenticated search and request only the IDs with transient misses.
+  icon_retry_pending_ = false;
+  const char *ids[MANIFEST_MAX_APPS];
+  int count = 0;
+  for (int i = 0; i < index_.count; ++i)
+    if (index_.card_icons[i].state == CardIcon::Unspecified)
+      ids[count++] = index_.apps[i].id;
+  if (!count)
+    return false;
+  auto *query = cJSON_CreateObject();
+  auto *list = cJSON_CreateStringArray(ids, count);
+  if (!query || !list || !cJSON_AddItemToObject(query, "ids", list)) {
+    cJSON_Delete(list);
+    cJSON_Delete(query);
+    return false;
+  }
+  const bool ready = cJSON_PrintPreallocated(query, request_filter_, sizeof(request_filter_), false);
+  cJSON_Delete(query);
+  return ready && submit(Job::CatalogIcons);
+}
+#endif
 void ManagerUI::install(const ManifestApp &app, bool replace, bool background, uint8_t share_choice) {
   if (!market_ready()) {
     pair_account();
@@ -951,6 +1033,9 @@ void ManagerUI::work() {
       reply_title_glyphs_.reset(new (std::nothrow) title_glyphs::Reply{});
       ok = reply_title_glyphs_ && http_fetch_title_glyphs(request_title_glyphs_, *reply_title_glyphs_);
 #endif
+    } else if (job == Job::CatalogIcons) {
+      reply_index_.reset(new (std::nothrow) ManifestIndex{});
+      ok = reply_index_ && http_search_manifest(request_filter_, 1, 0, reply_index_.get(), catalog_page_size());
     } else if (job == Job::Catalog || job == Job::AppDetail) {
       reply_index_.reset(new (std::nothrow) ManifestIndex{});
       const auto fetch_page = [&](ManifestIndex *index) {
@@ -966,7 +1051,7 @@ void ManagerUI::work() {
                                       request_result_ ? voice_page_size() : catalog_page_size());
         char url[MANIFEST_URL_LEN];
         const int n = snprintf(url, sizeof(url),
-            "%s?board_type=%s&page=%u&page_size=%u&column=%s&language=%s&epoch=%llu",
+            "%s?board_type=%s&page=%u&page_size=%u&column=%s&language=%s&epoch=%llu&include_categories=0",
             market_index_url(), query_value::encode(Board::GetInstance().name()).c_str(),
             request_page_, catalog_page_size(), terminal::column_id(request_column_), i18n_current_lang(),
             static_cast<unsigned long long>(request_page_ > 1 ? request_epoch_ : 0));
@@ -975,30 +1060,24 @@ void ManagerUI::work() {
       ok = reply_index_ && fetch_page(reply_index_.get());
       const bool installed_display = job == Job::AppDetail ||
           (request_column_ == terminal::Column::Installed && !request_result_);
+      const auto still_current = [&]() {
+        xSemaphoreTake(worker_mutex_, portMAX_DELAY);
+        const bool current = request_generation_ == view_generation_;
+        xSemaphoreGive(worker_mutex_);
+        return current;
+      };
       const bool retried_request = installed_display && reply_index_ && !ok &&
-          !http_manifest_account_required() && !http_manifest_catalog_changed();
+          !http_manifest_account_required() && !http_manifest_catalog_changed() && still_current();
       if (retried_request)
         ok = fetch_page(reply_index_.get());
 #if XIAOKE_CARD_ARTWORK
-      if (ok && !retried_request &&
+      if (ok && (installed_display || request_result_) && !retried_request && still_current() &&
           std::any_of(reply_index_->card_icons, reply_index_->card_icons + reply_index_->count,
                       [](const CardIcon &icon) { return icon.state == CardIcon::Unspecified; })) {
         // Retry a partial icon response once, keeping the original page and release identities.
         std::unique_ptr<ManifestIndex> retry(new (std::nothrow) ManifestIndex{});
-        if (retry && fetch_page(retry.get())) {
-          for (int i = 0; i < reply_index_->count; ++i) {
-            auto &icon = reply_index_->card_icons[i];
-            if (icon.state != CardIcon::Unspecified) continue;
-            const auto &app = reply_index_->apps[i];
-            for (int j = 0; j < retry->count; ++j) {
-              const auto &fresh = retry->apps[j];
-              if (same_install_release(fresh, app)) {
-                icon = std::move(retry->card_icons[j]);
-                break;
-              }
-            }
-          }
-        }
+        if (retry && fetch_page(retry.get()))
+          fill_missing_icons(*reply_index_, *retry);
       }
       if (ok && http_manifest_account_required())
         ok = false;
@@ -1257,7 +1336,7 @@ void ManagerUI::background_tick() {
       xSemaphoreGive(worker_mutex_);
     }
     VoiceClient::Instance().Close();
-    ++view_generation_;
+    advance_view();
     clear_adjacent_pages();
     if (screen_ == Screen::Store) {
       column_ = terminal::Column::Installed;
@@ -1272,6 +1351,9 @@ void ManagerUI::background_tick() {
   Job done = finished_;
   finished_ = Job::None;
   const bool ok = reply_ok_;
+  // A queued install can start its own HTTP request as soon as we unlock.
+  const bool account_required = !ok && (done == Job::Install || done == Job::CheckOTA ||
+      done == Job::AppDetail || done == Job::CatalogIcons) && http_manifest_account_required();
   const bool restart_install = done == Job::Install && ok && reply_restart_;
   const int auth = reply_auth_;
   const uint32_t pair_valid_ms = reply_pair_valid_ms_;
@@ -1444,11 +1526,27 @@ void ManagerUI::background_tick() {
       }
     }
     reply_index_.reset();
+  } else if (done == Job::CatalogIcons) {
+#if XIAOKE_CARD_ARTWORK
+    if (ok && market_ready() && !voice_view_ && request_generation_ == view_generation_ &&
+        request_column_ == column_ && request_page_ == page_ && request_epoch_ == index_.epoch) {
+      fill_missing_icons(index_, *reply_index_);
+      if (screen_ == Screen::App && origin_ == Screen::Store && detail_icon_.state == CardIcon::Unspecified) {
+        for (int i = 0; i < index_.count; ++i)
+          if (same_install_release(detail_, index_.apps[i]))
+            detail_icon_ = index_.card_icons[i];
+      }
+    }
+#endif
+    reply_index_.reset();
   } else if (done == Job::Catalog) {
     catalog_loading_ = false;
     if (request_generation_ != view_generation_) {
-      catalog_needed_ = screen_ == Screen::Store ||
-                        (request_column_ == terminal::Column::Installed && column_ == terminal::Column::Installed);
+      // The new view may already be waiting for the worker, including
+      // an installed-list refresh requested while a market page was in flight.
+      if (screen_ == Screen::Store ||
+          (request_column_ == terminal::Column::Installed && column_ == terminal::Column::Installed))
+        catalog_needed_ = true;
     } else if (ok && connected && access_ == terminal::Access::Registered) {
       if (!request_result_ && failed_prefetch_page_ == request_page_)
         failed_prefetch_page_ = 0;
@@ -1510,9 +1608,10 @@ void ManagerUI::background_tick() {
                   break;
                 }
           } else if (index_.count) {
-            adjacent_[page_ < request_page_ ? 0 : 1].save(index_);
+            adjacent_[page_ < request_page_ ? 0 : 1].save(index_, icon_retry_pending_);
           }
           index_ = *reply_index_;
+          icon_retry_pending_ = true;
           page_ = desired_page_ = request_page_;
           total_known_ = true;
           selected_ = focus;
@@ -1634,8 +1733,7 @@ void ManagerUI::background_tick() {
     set_status(ok ? i18n_text("Removed") : reply_error_,
                ok ? base_ui::StatusTone::Success : base_ui::StatusTone::Failure);
   }
-  if ((done == Job::Install || done == Job::CheckOTA || done == Job::AppDetail) &&
-      !ok && http_manifest_account_required()) {
+  if (account_required) {
     access_ = terminal::Access::Unregistered;
     invalidate_cloud();
     pair_account();
@@ -1646,7 +1744,7 @@ void ManagerUI::background_tick() {
       catalog_needed_ = true;
     if (pending_valid_ && !install_running_) {
       uint64_t user = 0, device = 0;
-      if (done == Job::Install || done == Job::Catalog || done == Job::Register ||
+      if (done == Job::Install || done == Job::Catalog || done == Job::CatalogIcons || done == Job::Register ||
           done == Job::Watch || done == Job::Favorite) {
         if (market_ready())
           install_binding_changed_ = !market_auth_binding(user, device) ||
@@ -1657,6 +1755,15 @@ void ManagerUI::background_tick() {
     }
     selected_ = std::min(selected_, std::max(0, item_count() - 1));
     redraw();
+#ifdef XIAOKE_CATALOG_TIMING
+    if (done == Job::Catalog && column_started_ && request_display_ && !request_result_ &&
+        request_generation_ == view_generation_ && request_page_ == 1 &&
+        screen_ == Screen::Store && !voice_view_ && !catalog_needed_) {
+      printf("catalog column=%s ok=%d render_ms=%lld\n", terminal::column_id(column_), int(ok),
+             static_cast<long long>((esp_timer_get_time() - column_started_) / 1000));
+      column_started_ = 0;
+    }
+#endif
   }
   // A link can recover while an install or another worker job is still active.
   // Offline remains pending until the worker accepts the registration check.
@@ -1733,6 +1840,15 @@ void ManagerUI::background_tick() {
       submit(Job::AppDetail, &detail_)) {
     detail_refresh_pending_ = false;
     return;
+  }
+  if (market_ready() && screen_ == Screen::Store && !voice_view_ && !ota_check_requested_) {
+    if (catalog_needed_)
+      return;
+#if XIAOKE_CARD_ARTWORK
+    if (icon_retry_pending_ && !pending_valid_ && !voice_held_ && !input_in_progress() &&
+        !VoiceClient::Instance().Conversing() && retry_catalog_icons())
+      return;
+#endif
   }
   if (market_ready() && !pending_valid_ && !install_running_ && !wifi_manager_portal_active() &&
       !VoiceClient::Instance().Conversing() && !voice_held_ &&
@@ -2492,7 +2608,7 @@ void ManagerUI::choose() {
       snprintf(detail_.description, sizeof(detail_.description), "%s", installed_summaries_[app_index]);
       snprintf(detail_.publisher, sizeof(detail_.publisher), "%s", installed_publishers_[app_index]);
       navigate(Screen::App);
-      ++view_generation_;
+      advance_view();
       detail_refresh_pending_ = true;
     } else if (voice_view_) {
       const auto &v = voice_.entries[app_index];
