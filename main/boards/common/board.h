@@ -98,11 +98,15 @@ public:
     virtual void FlushDisplayRows(const uint16_t *, int, int) {}
     virtual bool ButtonRead(BoardButton button);
     virtual bool ButtonPressed(BoardButton button);
-    virtual bool ButtonLongPress(BoardButton button, uint32_t milliseconds);
+    virtual void DiscardDirectionEdges() {
+        ButtonPressed(BoardButton::Up);
+        ButtonPressed(BoardButton::Down);
+    }
+    // A lost navigation sample must not be interpreted as a key release.
+    virtual bool TakeNavigationCancellation(BoardButton) { return false; }
     virtual bool TakePrimaryButtonInput(PrimaryButtonInput &) { return false; }
     virtual bool TakeDirectionButtonInput(PrimaryButtonInput &, PrimaryButtonInput &) { return false; }
     virtual uint8_t PrimaryButtonSource() const { return 0; }
-    virtual bool TakeStartupWifiGesture() { return false; }
 
     static Board &GetInstance();
 };

@@ -17,7 +17,7 @@
 
 
 struct PendingLayout {
-    // Keep the v3 payload size so pre-existing staged installs can finish.
+    // The persisted phase determines which ranges recovery may erase.
     enum : uint32_t { Staged = 3, Downloading = 4, Removing = 5, Replacing = 6 };
     uint32_t version = Staged;
     char app_id[64] = {};
@@ -74,7 +74,7 @@ public:
     bool app_startable(const char *label) const;
     bool record_install(const ManifestApp &manifest, const char *label, uint8_t subtype,
                         uint32_t address, uint32_t size, const char *const *data_labels,
-                        size_t data_count, const uint8_t *install_id);
+                        size_t data_count, const uint8_t *install_id, const CardIcon *icon);
 
 private:
     std::mutex install_phase_mutex_;

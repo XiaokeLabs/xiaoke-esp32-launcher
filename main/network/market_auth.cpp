@@ -67,13 +67,10 @@ static esp_err_t read_credential(const char *key, char *out, size_t limit,
   const esp_err_t opened = nvs_open(kNamespace, NVS_READONLY, &handle);
   if (opened != ESP_OK) return opened;
   std::string value;
-  bool legacy = false;
-  auto err = credential_storage::Read(handle, key, limit, value, &legacy, credential_storage::Domain::Hub);
+  auto err = credential_storage::Read(handle, key, limit, value, credential_storage::Domain::Hub);
   nvs_close(handle);
   if (err == ESP_OK && (value.find('\0') != std::string::npos || !valid(value.c_str())))
     err = ESP_ERR_INVALID_CRC;
-  if (err == ESP_OK && legacy)
-    err = store_credential(key, value);
   if (err == ESP_OK)
     memcpy(out, value.c_str(), value.size() + 1);
   credential_storage::Wipe(value.data(), value.size());

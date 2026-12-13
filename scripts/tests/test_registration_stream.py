@@ -20,7 +20,7 @@ constexpr int ESP_OK=0,ESP_ERR_NVS_NOT_FOUND=1,ESP_ERR_INVALID_CRC=3,ESP_ERR_HTT
 #define PLATFORM_BASE_URL "https://local.test"
 #define MAC2STR(m) (m)[0],(m)[1],(m)[2],(m)[3],(m)[4],(m)[5]
 inline std::string saved_token;inline bool proof_exists=false;inline int64_t clock_us=0;
-inline bool legacy_token=false,corrupt_proof=false;
+inline bool corrupt_proof=false;
 inline bool network_connected=true;
 inline int nvs_open(const char*,int,int*out){*out=1;return 0;}inline void nvs_close(int){}
 inline int nvs_get_str(int,const char*key,char*out,size_t*len){
@@ -64,27 +64,25 @@ inline int esp_http_client_read(esp_http_client*,char*out,int n){
 #include "market_auth.h"
 #include <cassert>
 esp_err_t credential_storage::Read(nvs_handle_t h,const char *key,size_t limit,std::string &value,
-                                    bool *legacy,Domain domain){
+                                    Domain domain){
  assert(domain==Domain::Hub);
  if(std::string_view(key)=="pair_key"&&corrupt_proof)return ESP_ERR_INVALID_CRC;
  std::string data(limit+1,'\0');
  size_t size=data.size();
  const auto err=nvs_get_str(h,key,data.data(),&size);
- if(legacy)*legacy=std::string_view(key)=="device_token"&&legacy_token;
  if(err==ESP_OK)value.assign(data.data(),strlen(data.c_str()));
  return err;
 }
 esp_err_t credential_storage::Write(nvs_handle_t h,const char *key,std::string_view value,Domain domain){
  assert(domain==Domain::Hub);
- if(std::string_view(key)=="device_token")legacy_token=false;
  return nvs_set_str(h,key,std::string(value).c_str());
 }
 void credential_storage::Wipe(void *buffer,size_t size){memset(buffer,0,size);}
 void reset(const char*s){wire=s;cursor=0;timeouts=0;status=200;reads=0;complete=true;replacement_token=nullptr;cancel_on_timeout=nullptr;clock_us=0;}
 int main(){std::atomic<bool>interrupt{false};char code[7];
  char token[513];
- saved_token="old-plaintext-token";legacy_token=true;
- assert(market_auth_get(token,sizeof(token))&&!strcmp(token,"old-plaintext-token")&&!legacy_token);
+ saved_token="stored-token";
+ assert(market_auth_get(token,sizeof(token))&&!strcmp(token,"stored-token"));
  assert(market_auth_clear()&&saved_token.empty());
  corrupt_proof=true;
  assert(market_auth_pair(code)==-1&&!proof_exists);

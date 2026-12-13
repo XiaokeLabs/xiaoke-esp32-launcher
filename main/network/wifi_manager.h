@@ -13,6 +13,7 @@ extern "C" {
  */
 bool wifi_manager_start(void);
 bool wifi_manager_configure(void);
+bool wifi_manager_trying_saved_networks(void);
 bool wifi_manager_request_startup_setup(void);
 bool wifi_manager_show_setup(void);
 bool wifi_manager_finish_setup(void);

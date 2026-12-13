@@ -8,7 +8,7 @@ Online updates may consume existing headroom but must fit the actual factory bou
 
 ## Automatic update
 
-1. An authenticated catalogue request discovers a newer exact-board Core; update only while idle without another installation.
+1. The registered launcher checks for updates in the background when connected. Installed firmware stays available to open immediately. Open System information → Launcher update to check manually. A dot marks an available update. Automatic installation waits until there is no countdown, user activity or ongoing installation.
 2. Check actual factory capacity and contiguous staging space before download. Never delete Apps automatically.
 3. Download through HTTPS/Range and verify board/chip, lengths and package/native-image digests.
 4. Validate the image identity, version and source geometry. Commit the prepared update record and boot staging.
@@ -18,11 +18,11 @@ Online updates may consume existing headroom but must fit the actual factory bou
 
 Staging is temporary, never a permanent second Core slot. Running staging cannot be reclaimed. Download-container source offsets describe package geometry, not a request to move the device boundary.
 
-## Upgrade identity migration
+## Initial flash and subsequent updates
 
-Deploy a Hub that recognizes `ota_identity` before uploading migration packages. Older devices omit the parameter and receive packages that use the legacy check. Build the transition package with `--ota-identity transition` using `build_board.py` or `build_ui_matrix.py`. This image retains the ESP-IDF project name required by existing installations and advertises modes `1,2`.
+Unregister an existing device under My Devices. On the flashing page, select the matching board model, launcher, language and theme. The launcher flash package covers the configured flash capacity from address 0. This removes installed firmware, saves, network settings and device credentials. Set up Wi-Fi, register the device again and reinstall the firmware you need.
 
-Once the transition package passes device testing, build the next package with `--ota-identity launcher-code`. The updater verifies the launcher code in the image descriptor. This build advertises mode `2`. Keep `ota_identity` from the generated manifest when publishing an update package. Hub filters by the supported modes before comparing versions.
+Online updates require `ota_identity=2` in the device request, package metadata and image descriptor. Hub selects accessible updates for the launcher code, board, language and theme. The device checks the embedded launcher code, version and digest. The ESP-IDF project name is a build detail.
 
 ## Persistence and failures
 

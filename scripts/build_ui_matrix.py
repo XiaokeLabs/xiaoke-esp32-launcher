@@ -15,8 +15,9 @@ from zipfile import BadZipFile, ZipFile
 
 from build_board import LANGUAGE_SYMBOLS, ROOT
 from build_voice_matrix import source_files
-from artifact import launcher_image_identity, validate_complete_recovery, validate_image, validate_partition_table
-from layout import FACTORY_GROWTH_RESERVE, layout_id, partition_csv
+from artifact import (launcher_image_identity, validate_clean_recovery, validate_complete_recovery,
+                      validate_image, validate_partition_table)
+from layout import FACTORY_GROWTH_RESERVE, base_update_source_csv, layout_id, partition_csv
 from package_ui_licenses import payload, verify_embedded
 
 
@@ -73,8 +74,7 @@ def verify_packages(folder, row, target, core_kind='both'):
                     raise ValueError('Recovery image does not cover the exact flash capacity')
                 validate_complete_recovery(meta, len(image))
                 app = archive.read('factory.bin')
-                if image[0x20000:0x20000 + len(app)] != app:
-                    raise ValueError('Recovery contains a different app')
+                validate_clean_recovery(image, app)
                 csv = partition_csv(row['flash_mb'], meta['factory_size'])
                 if meta['layout_id'] != layout_id(csv):
                     raise ValueError('Recovery partition table differs from its metadata')
@@ -85,11 +85,17 @@ def verify_packages(folder, row, target, core_kind='both'):
             capacity = int(partition[4], 0)
             if meta.get('factory_size', capacity) != capacity:
                 raise ValueError('Factory capacity differs from the partition table')
+            if kind == 'ota':
+                source = base_update_source_csv(row['flash_mb'], len(app), capacity)
+                if (meta.get('layout_id') != layout_id(source) or offset != 0x20000 + capacity
+                        or archive.read('base-source-partitions.csv') != source.encode()):
+                    raise ValueError('Update source layout differs from the configured factory')
+                validate_partition_table(image[0x8000:0x9000], source)
             validate_image(app, target, capacity)
-            ota_identity = meta.get('ota_identity', 1)
-            if ota_identity != row.get('ota_identity', 1):
+            ota_identity = meta.get('ota_identity')
+            if ota_identity != 2 or row.get('ota_identity', 2) != 2:
                 raise ValueError('Package uses a different Launcher OTA identity')
-            if 'ota_identity' in meta and launcher_image_identity(app, meta.get('base_code', '')) != ota_identity:
+            if launcher_image_identity(app, meta.get('base_code', '')) != ota_identity:
                 raise ValueError('Package manifest differs from the Launcher image identity')
             remaining = capacity - len(app)
             if remaining < (0 if row['flash_mb'] == 4 else FACTORY_GROWTH_RESERVE):
@@ -129,7 +135,7 @@ def verify_receipt(record, row, source, core_kind='both'):
     """Use the same receipt contract for release collection and Hub import."""
     if not isinstance(record, dict) or any(record.get(k) != row[k] for k in ('board', 'language', 'theme')):
         raise ValueError('receipt identity differs from the requested variant')
-    if record.get('ota_identity', 1) != row.get('ota_identity', 1):
+    if record.get('ota_identity') != 2 or row.get('ota_identity', 2) != 2:
         raise ValueError('receipt uses a different Launcher OTA identity')
     if record.get('source_sha256') != source:
         raise ValueError('source fingerprint differs')
@@ -179,8 +185,6 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('boards', nargs='*', help='Exact boards to build (default: all)')
     parser.add_argument('--core-kind', choices=('factory', 'ota', 'both'), default='both')
-    parser.add_argument('--ota-identity', choices=('transition', 'launcher-code'),
-                        help='Build or collect packages using the selected Launcher upgrade identity')
     parser.add_argument('--output', required=True, type=Path)
     parser.add_argument('--build-dir', type=Path, default=ROOT / '.cache/ui-matrix')
     parser.add_argument('--language', action='append', choices=LANGUAGE_SYMBOLS)
@@ -206,10 +210,7 @@ def main():
             and (not args.language or row['language'] in args.language)
             and (not args.theme or row['theme'] in args.theme)
             and (not args.target or targets[row['board']] in args.target)]
-    if args.ota_identity == 'launcher-code':
-        rows = [{**row, 'ota_identity': 2} for row in rows]
-    if args.ota_identity:
-        builder.extend(['--ota-identity', args.ota_identity])
+    rows = [{**row, 'ota_identity': 2} for row in rows]
     if args.boards:
         order = {board: index for index, board in enumerate(args.boards)}
         rows.sort(key=lambda row: order[row['board']])

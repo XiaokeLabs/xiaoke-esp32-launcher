@@ -27,7 +27,6 @@
 #include "esp_flash_partitions.h"
 #include "esp_http_client.h"
 #include "esp_log.h"
-#include "nvs.h"
 #include "esp_partition.h"
 #include "esp_random.h"
 #include "esp_system.h"
@@ -58,19 +57,6 @@ bool install_cancelled() {
     if (!install_cancel || !install_cancel->load()) return false;
     install_error = "Installation cancelled";
     return true;
-}
-template <size_t N>
-bool manifest_supports(const char (&values)[N][17], uint8_t count, const char *want)
-{
-    if (!count) return true;
-    for (uint8_t i = 0; i < count; ++i) if (!strcmp(values[i], want)) return true;
-    return false;
-}
-bool manifest_supports_theme(const ManifestApp &app, const char *want)
-{
-    if (!app.theme_count) return true;
-    for (uint8_t i = 0; i < app.theme_count; ++i) if (!strcmp(app.themes[i], want)) return true;
-    return false;
 }
 constexpr uint32_t kPartitionTableOffset = partition_table::kOffset;
 constexpr uint32_t kAppAlignment = 0x10000;
@@ -654,7 +640,8 @@ bool normalize_ota_subtypes(std::vector<esp_partition_info_t> *entries)
  * 其它应用的分区始终保留原址。
  */
 bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPlan *plan,
-                         bool keep_previous, uint32_t display_bytes, bool separate_display) {
+                         bool keep_previous, uint32_t display_bytes, bool separate_display,
+                         [[maybe_unused]] bool compact = false) {
     if (!plan || app.install_partition_count < 0 ||
         app.install_partition_count > MANIFEST_MAX_INSTALL_PARTITIONS) return false;
     std::vector<esp_partition_info_t> current;
@@ -707,7 +694,7 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
     // IDF partition mapping. Secure Boot v1 retains its 64 KiB size rule.
     uint32_t size_alignment = kAppAlignment;
 #if !defined(CONFIG_SECURE_BOOT_V1_ENABLED) || !CONFIG_SECURE_BOOT_V1_ENABLED
-    if (flash_size == 0x400000 || display_bytes) size_alignment = kSector;
+    if (flash_size == 0x400000 || display_bytes || compact) size_alignment = kSector;
 #endif
     uint32_t occupied = app.app_image_size;
     if (display_bytes && !separate_display && (!align_up(occupied, kSector, &occupied) ||
@@ -889,21 +876,54 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
     return true;
 }
 
+static uint32_t layout_crc(const std::vector<esp_partition_info_t> &entries) {
+    return esp_crc32_le(0, reinterpret_cast<const uint8_t *>(entries.data()),
+                        entries.size() * sizeof(entries.front()));
+}
+
+struct LayoutRequirements {
+    const PendingLayout *resume = nullptr;
+    InstallPackageCache *download = nullptr;
+    uint32_t pool_begin = 0;
+};
+
 bool build_dynamic_table(const ManifestApp &app, uint32_t flash_size, DynamicPlan *plan,
-                         bool keep_previous = false, uint32_t display_bytes = 0) {
+                         bool keep_previous = false, uint32_t display_bytes = 0,
+                         const LayoutRequirements &requirements = LayoutRequirements()) {
+    if (!plan) return false;
+    // A layout is usable only if we can also stage the download or reproduce
+    // the recorded table. A rejected split-cache attempt must not mutate the next one.
+    const auto attempt = [&](bool separate, bool compact) {
+        *plan = DynamicPlan{};
+        if (!plan_app_partitions(app, flash_size, plan, keep_previous, display_bytes, separate, compact))
+            return false;
+        if (requirements.resume)
+            return layout_crc(plan->entries) == requirements.resume->planned_table_crc;
+        if (!requirements.download) return true;
+        auto scratch = *requirements.download;
+        if (!requirements.pool_begin || !find_install_cache(*plan, requirements.pool_begin, flash_size, scratch)) {
+            install_error = "Not enough space. Remove app";
+            return false;
+        }
+        *requirements.download = scratch;
+        return true;
+    };
     const char *previous_error = install_error;
-    uint32_t legacy_alignment = kAppAlignment;
+    uint32_t slot_alignment = kAppAlignment;
 #if !defined(CONFIG_SECURE_BOOT_V1_ENABLED) || !CONFIG_SECURE_BOOT_V1_ENABLED
-    if (flash_size == 0x400000) legacy_alignment = kSector;
+    if (flash_size == 0x400000) slot_alignment = kSector;
 #endif
     // Both alignments are powers of two. The low bits give the remaining bytes
     // in the original slot. Use a separate gap first if the cards would spill over.
-    const uint32_t padding = (0u - app.app_image_size) & (legacy_alignment - 1);
+    const uint32_t padding = (0u - app.app_image_size) & (slot_alignment - 1);
     const bool separate_first = display_bytes > padding;
-    if (plan_app_partitions(app, flash_size, plan, keep_previous, display_bytes, separate_first)) return true;
-    if (!plan || !display_bytes) return false;
-    *plan = DynamicPlan{};
-    if (!plan_app_partitions(app, flash_size, plan, keep_previous, display_bytes, !separate_first)) return false;
+    if (attempt(separate_first, false)) return true;
+    // Retry with another display location, or a sector-rounded program slot.
+    bool compact = false;
+#if !defined(CONFIG_SECURE_BOOT_V1_ENABLED) || !CONFIG_SECURE_BOOT_V1_ENABLED
+    compact = !display_bytes && !app.is_base && slot_alignment != kSector && padding >= kSector;
+#endif
+    if ((!display_bytes && !compact) || !attempt(display_bytes && !separate_first, compact)) return false;
     install_error = previous_error;
     return true;
 }
@@ -1010,7 +1030,6 @@ static bool fetch_manifest(const char *url, ManifestIndex *out, const char *body
     if (ota) {
         const ManifestCoreProfile profile{http_base_code(), i18n_current_lang(), http_ui_theme()};
         if (!manifest_parse_ota(json.get(), flash_size, board, CONFIG_IDF_TARGET, XIAOKE_LAYOUT_ID, &profile, ota)) return false;
-        if (ota->is_base && ota->ota_identity == XIAOKE_OTA_LEGACY && XIAOKE_OTA_IMAGE_IDENTITY != XIAOKE_OTA_LEGACY) return false;
     } else if (!manifest_parse(json.get(), flash_size, board, CONFIG_IDF_TARGET, XIAOKE_LAYOUT_ID, out)) {
         return false;
     }
@@ -1076,7 +1095,7 @@ bool http_check_ota(ManifestApp *ota, const InstallTask *task)
     using query_value::encode;
     const std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
         "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme()) +
-        "&ota_identity=" + (XIAOKE_OTA_IMAGE_IDENTITY == XIAOKE_OTA_LEGACY ? "1%2C2" : "2");
+        "&ota_identity=2";
     return fetch_manifest(url.c_str(), nullptr, nullptr, task, ota);
 }
 
@@ -1119,11 +1138,6 @@ bool http_refresh_artifact(ManifestApp *artifact, CardIcon *icon, const InstallT
         return true;
     }
     return false;
-}
-
-static uint32_t layout_crc(const std::vector<esp_partition_info_t> &entries) {
-    return esp_crc32_le(0, reinterpret_cast<const uint8_t *>(entries.data()),
-                        entries.size() * sizeof(entries.front()));
 }
 
 static bool planned_layout_pending(const PendingLayout &pending,
@@ -1193,155 +1207,6 @@ static bool claimed_by_app(const esp_partition_info_t &entry, const AppRegistry 
             if (same_label(entry, app.data_labels[j])) return true;
     }
     return false;
-}
-
-// One offline migration for releases that retired slots and download buffers
-// without erasing them. Run before any worker can acquire space in the pool.
-namespace legacy_pool {
-constexpr char marker[] = "pool_clean_v1";
-constexpr char handoff[] = "xiaoke_handoff";
-
-bool ready() {
-    if (core_update_active()) return false;
-    nvs_handle_t h;
-    const auto opened = nvs_open(handoff, NVS_READONLY, &h);
-    if (opened == ESP_ERR_NVS_NOT_FOUND) return true;
-    if (opened != ESP_OK) return false;
-    // Only an explicit NOT_FOUND is safe, including for malformed/partial jobs.
-    bool idle = true;
-    for (const char *key : {marker, "layout_v3", "pending_v3", "install_phase"})
-        if (nvs_find_key(h, key, nullptr) != ESP_ERR_NVS_NOT_FOUND) { idle = false; break; }
-    nvs_close(h);
-    return idle;
-}
-
-bool confirmed(const std::vector<esp_partition_info_t> &entries, uint32_t begin) {
-    // IDF caches the boot table. Reject stale, additional or missing ranges,
-    // even if the on-flash table has a valid checksum.
-    size_t count = 0;
-    for (auto it = esp_partition_find(ESP_PARTITION_TYPE_ANY, ESP_PARTITION_SUBTYPE_ANY, nullptr);
-         it; it = esp_partition_next(it)) {
-        const auto *p = esp_partition_get(it);
-        if (!p || p->flash_chip != esp_flash_default_chip ||
-            std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
-                return same_label(e, p->label) && e.type == p->type && e.subtype == p->subtype &&
-                       e.pos.offset == p->address && e.pos.size == p->size;
-            })) {
-            esp_partition_iterator_release(it);
-            return false;
-        }
-        ++count;
-    }
-    if (count != entries.size()) return false;
-    auto registry = std::unique_ptr<AppRegistry>(new (std::nothrow) AppRegistry{});
-    if (!registry || !app_registry_load(registry.get())) return false;
-    // Every live program and resource must have exactly one owner. The only
-    // unregistered slot in a fresh factory layout is the initial placeholder.
-    size_t owned = 0;
-    for (size_t i = 0; i < registry->count; ++i) {
-        const auto &app = registry->apps[i];
-        if (std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
-                return dynamic_app(e) && same_label(e, app.label) && e.pos.offset == app.address &&
-                       e.pos.size == app.size && e.subtype == app.subtype;
-            })) return false;
-        ++owned;
-        for (size_t j = 0; j < app.data_count; ++j) {
-            if (std::none_of(entries.begin(), entries.end(), [&](const auto &e) {
-                    return e.type == ESP_PARTITION_TYPE_DATA && e.pos.offset >= begin &&
-                           same_label(e, app.data_labels[j]) && e.subtype != app_display_partition::subtype;
-                })) return false;
-            ++owned;
-        }
-        for (const auto &e : entries)
-            if (app_display_partition::belongs_to(e, app.address)) ++owned;
-    }
-    const size_t dynamic = std::count_if(entries.begin(), entries.end(),
-                                        [&](const auto &e) { return e.pos.offset >= begin; });
-    return dynamic == owned || (!registry->count && dynamic == 1 &&
-        std::any_of(entries.begin(), entries.end(), [&](const auto &e) {
-            return dynamic_app(e) && same_label(e, APP_PARTITION_NAME) && e.pos.offset == begin;
-        }));
-}
-
-bool sweep(std::vector<esp_partition_info_t> &entries, uint32_t begin, uint32_t end,
-           void (*progress)(unsigned)) {
-    std::sort(entries.begin(), entries.end(), [](const auto &a, const auto &b) {
-        return a.pos.offset < b.pos.offset;
-    });
-    uint32_t free_bytes = end - begin;
-    for (const auto &e : entries) if (e.pos.offset >= begin) free_bytes -= e.pos.size;
-    if (!free_bytes) return true;
-    std::unique_ptr<uint8_t[]> buffer(new (std::nothrow) uint8_t[kSector]);
-    if (!buffer) return false;
-    const auto read = [&](uint32_t at) {
-        return esp_flash_read(nullptr, buffer.get(), at, kSector) == ESP_OK;
-    };
-    const auto blank = [&] {
-        return std::all_of(buffer.get(), buffer.get() + kSector, [](uint8_t b) { return b == 0xff; });
-    };
-    uint32_t cursor = begin, scanned = 0, next_percent = 0;
-    bool changed = false;
-    const auto gap = [&](uint32_t limit) {
-        while (cursor < limit) {
-            // Group adjacent dirty sectors within one 64 KiB erase block.
-            const uint32_t stop = cursor + std::min(limit - cursor, kAppAlignment - cursor % kAppAlignment);
-            uint32_t dirty = cursor;
-            while (cursor < stop) {
-                if (!read(cursor)) return false;
-                const bool clean = blank();
-                const uint32_t past = cursor + kSector;
-                if (clean || past == stop) {
-                    const uint32_t last = clean ? cursor : past;
-                    if (dirty < last) {
-                        changed = true;
-                        if (esp_flash_erase_region(nullptr, dirty, last - dirty) != ESP_OK) return false;
-                        for (uint32_t at = dirty; at < last; at += kSector)
-                            if (!read(at) || !blank()) return false;
-                    }
-                    dirty = past;
-                }
-                cursor = past;
-                scanned += kSector;
-            }
-            const unsigned percent = uint64_t(scanned) * 100 / free_bytes;
-            if (changed && progress && (percent >= next_percent || percent == 100)) {
-                progress(percent);
-                next_percent = percent + 5;
-            }
-            vTaskDelay(1);
-        }
-        return true;
-    };
-    for (const auto &e : entries) {
-        if (e.pos.offset < begin) continue;
-        if (!gap(e.pos.offset)) return false;
-        cursor = e.pos.offset + e.pos.size;
-    }
-    return gap(end) && scanned == free_bytes;
-}
-} // namespace legacy_pool
-
-void http_reclaim_legacy_storage(AppManager *manager, void (*progress)(unsigned)) {
-    if (!manager || !manager->running_from_factory() || !legacy_pool::ready()) return;
-    const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, "factory");
-    uint32_t size = 0, physical = 0;
-    std::vector<esp_partition_info_t> entries;
-    if (!factory || factory != esp_ota_get_running_partition() ||
-        esp_flash_get_size(nullptr, &size) != ESP_OK || !size || size % kSector ||
-        esp_flash_get_physical_size(nullptr, &physical) != ESP_OK || size > physical ||
-        !read_current_table(&entries, size)) return;
-    const uint32_t begin = factory->address + factory->size;
-    if (!legacy_pool::confirmed(entries, begin) || !legacy_pool::sweep(entries, begin, size, progress)) {
-        ESP_LOGW(TAG, "Legacy storage cleanup deferred");
-        return;
-    }
-    // Never evict installation state to write the marker. If interrupted or
-    // out of NVS space, the next idle boot rebuilds the gaps and skips blank sectors.
-    nvs_handle_t h;
-    if (nvs_open(legacy_pool::handoff, NVS_READWRITE, &h) != ESP_OK) return;
-    if (nvs_set_u8(h, legacy_pool::marker, 1) != ESP_OK || nvs_commit(h) != ESP_OK)
-        ESP_LOGW(TAG, "Legacy storage cleanup marker unavailable");
-    nvs_close(h);
 }
 
 static bool remove_previous_layout(const PendingLayout &pending, bool &changed) {
@@ -1538,21 +1403,16 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         CardIcon slot;
         slot.state = CardIcon::Missing;
         const uint32_t display_bytes = core ? 0 : local_display::required_space(app, install_icon ? &slot : nullptr);
+        LayoutRequirements requirements;
+        if (staged) {
+            requirements.resume = &pending;
+        } else if (online) {
+            if (!recovery) return false;
+            requirements.download = &package;
+            requirements.pool_begin = recovery->address + recovery->size;
+        }
         const auto try_layout = [&](bool keep_previous, uint32_t bytes) {
-            DynamicPlan candidate;
-            if (!build_dynamic_table(app, flash_size, &candidate, keep_previous, bytes)) return false;
-            if (staged) {
-                if (layout_crc(candidate.entries) != pending.planned_table_crc) return false;
-            } else if (online) {
-                auto scratch = package;
-                if (!recovery || !find_install_cache(candidate, recovery->address + recovery->size, flash_size, scratch)) {
-                    install_error = "Not enough space. Remove app";
-                    return false;
-                }
-                package = scratch;
-            }
-            plan = std::move(candidate);
-            return true;
+            return build_dynamic_table(app, flash_size, &plan, keep_previous, bytes, requirements);
         };
         const auto planned = [&](bool keep_previous) {
             // Artwork must never force destructive replacement or prevent an install.
@@ -1655,7 +1515,6 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     if (needs_table) {
         if (progress) progress("Prepare storage", 0, context);
         if (install_cancelled() || !current_binding()) return false;
-        if (!plan.replaced.empty() && !app_registry_forget_display(pending.app_label)) return false;
         pending.write_started = !plan.replaced.empty();
         pending.version = pending.write_started ? PendingLayout::Replacing : PendingLayout::Staged;
         if (!manager->save_pending_layout(pending)) {
@@ -1665,6 +1524,8 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         for (const auto &entry : plan.replaced)
             if (!erase_installed_partition(entry)) return false;
         if (pending.version == PendingLayout::Replacing) {
+            // The journal owns the old slot. A failed preparation must leave its cache intact.
+            if (!app_registry_forget_display(pending.app_label)) return false;
             pending.version = PendingLayout::Staged;
             if (!manager->save_pending_layout(pending)) return false;
         }
@@ -1766,7 +1627,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         ESP_LOGW(TAG, "Installed artwork unavailable; allow catalog backfill");
     if (!manager->record_install(app, pending.app_label, pending.subtype,
                                   pending.address, pending.size, data_labels,
-                                  static_cast<size_t>(app.install_partition_count), pending.receipt_nonce)) {
+                                  static_cast<size_t>(app.install_partition_count), pending.receipt_nonce, install_icon)) {
         ESP_LOGE(TAG, "installed image validation succeeded but registry could not be saved");
         return false;
     }

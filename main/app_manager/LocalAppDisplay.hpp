@@ -12,8 +12,8 @@ bool stage_icon(const esp_partition_t *storage, const ManifestApp &app,
                 const uint8_t *install_id, const CardIcon &icon);
 bool save(const esp_partition_t *partition, const ManifestApp &app,
           const uint8_t *install_id, const CardIcon *icon, bool repair);
-bool save_icon(const InstalledAppRecord &app, const CardIcon &icon);
-bool summary(const InstalledAppRecord &app, char *out, size_t size,
-             char *publisher, size_t publisher_size);
-bool icon(const InstalledAppRecord &app, CardIcon &out);
+bool read(const InstalledAppRecord &app, InstalledDisplay &out);
+// Only a verified image with unavailable display storage may use the NVS fallback.
+enum class WriteResult { Invalid, Unavailable, Saved };
+WriteResult repair(const InstalledAppRecord &app, const InstalledDisplay &display, uint32_t image_size);
 }

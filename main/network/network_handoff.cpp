@@ -10,11 +10,8 @@ constexpr uint8_t kSchema = 1;
 
 esp_err_t clear_password(nvs_handle_t handle)
 {
-    size_t legacy_size = 0;
-    const bool was_plaintext = nvs_get_str(handle, "pass", nullptr, &legacy_size) == ESP_OK;
     const auto err = nvs_erase_key(handle, "pass");
-    if (err == ESP_ERR_NVS_NOT_FOUND) return ESP_OK;
-    return err == ESP_OK && was_plaintext ? nvs_purge_all(handle) : err;
+    return err == ESP_ERR_NVS_NOT_FOUND ? ESP_OK : err;
 }
 }
 

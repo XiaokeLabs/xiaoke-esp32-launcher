@@ -1,3 +1,4 @@
+#include "primary_button_input.hpp"
 #include "voice/audio.hpp"
 #include <cstring>
 // 屏幕与键盘电路来自锁定的小智上游；Base 不链接录音、聊天或升级逻辑。
@@ -57,23 +58,14 @@ public:
         PollKeyboard();
         const bool physical = SpiBoard::ButtonRead(b);
         const bool key = keyboard_.Read(b);
-        if (b == BoardButton::Ok) {
-            if (!physical && !key)
-                primary_source_ = 0;
-            else if (!primary_source_)
-                primary_source_ = physical ? 1 : 2;
-            return primary_source_ == 1 ? physical : key;
-        }
+        if (b == BoardButton::Ok) return primary_.ReadDebounced(physical, key);
         return physical || key;
     }
-    uint8_t PrimaryButtonSource() const override { return primary_source_; }
+    uint8_t PrimaryButtonSource() const override { return primary_.Source(); }
     bool ButtonPressed(BoardButton b) override {
         PollKeyboard();
         const bool key = keyboard_.Pressed(b), physical = SpiBoard::ButtonPressed(b);
         return key || physical;
-    }
-    bool ButtonLongPress(BoardButton b, uint32_t ms) override {
-        PollKeyboard(); return keyboard_.LongPress(b, ms, esp_timer_get_time()) || SpiBoard::ButtonLongPress(b, ms);
     }
 protected:
     void InitializeInputs() override {
@@ -88,7 +80,7 @@ protected:
         ESP_ERROR_CHECK(gpio_config(&columns));
     }
 private:
-    uint8_t primary_source_ = 0;
+    PrimaryButtonSources primary_;
     void PollKeyboard() {
         const int64_t now = esp_timer_get_time();
         if (now - last_poll_ < 10000) return;
@@ -108,7 +100,7 @@ private:
         if (now - changed_ >= 20000) stable_keys_ = raw;
         // Cardputer 的 ; / .、Enter、Del 或左上角反引号。
         keyboard_.Update(stable_keys_ & (1ULL << 39), stable_keys_ & (1ULL << 53),
-                         stable_keys_ & (1ULL << 41), stable_keys_ & ((1ULL << 13) | 1), now);
+                         stable_keys_ & (1ULL << 41), stable_keys_ & ((1ULL << 13) | 1));
     }
     KeyboardNavigation keyboard_;
     uint64_t stable_keys_ = 0;

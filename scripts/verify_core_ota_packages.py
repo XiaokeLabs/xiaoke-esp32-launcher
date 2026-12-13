@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check real Core recovery/OTA artifacts and both legacy/new target geometries.
+"""Check real Core recovery/OTA artifacts and current target geometries.
 
 Run in the locked IDF environment. This does not access Hub or flash a device.
 Allocation checks use an otherwise empty pool; installed Apps may need removal.
@@ -17,7 +17,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'contracts'))
-from artifact import validate_image, validate_partition_table
+from artifact import launcher_image_identity, validate_image, validate_partition_table
 from layout import recommended_factory_size
 from sdk import verify_sdk
 from verify_voice_packages import verify
@@ -59,6 +59,7 @@ def main():
             source = (directory/'base.bin').read_bytes()
             raw = source[meta['install']['app']['source_offset']:][:meta['install']['app']['image_size']]
             raw_version, _ = validate_image(raw, profile['target'], row['factory_size'])
+            assert launcher_image_identity(raw, meta['base_code']) == meta['ota_identity'] == recovery['ota_identity'] == 2, name
             assert raw_version == meta['version'] == recovery['version'] == version, name
             assert meta['id'] == 'xiaoke-base' and meta['install']['partitions'] == [], name
             assert evidence['core_update_version'] == recovery['core_update_version'] == 1, name
@@ -74,8 +75,8 @@ def main():
             table = official.PartitionTable.from_binary(source[0x8000:0x9000])
             table.verify()
             source_factory = next(p for p in table if p.name == 'factory')
-            assert source_factory.offset == 0x20000 and source_factory.size == 0x200000, name
-            assert meta['install']['app']['source_offset'] == 0x220000, name
+            assert source_factory.offset == 0x20000 and source_factory.size == row['factory_size'], name
+            assert meta['install']['app']['source_offset'] == 0x20000 + row['factory_size'], name
             full = (directory/'factory/full.bin').read_bytes()
             official.PartitionTable.from_binary(full[0x8000:0x9000]).verify()
             index = folder/'ota.json'; index.write_text(json.dumps({'version': 2, 'base': meta}))
@@ -86,14 +87,11 @@ def main():
                     str(accepted),str(factory),str(align),str(source_table),meta['sha256'],
                     meta['base_code'],meta['language'],meta['theme']],check=True,stdout=subprocess.DEVNULL)
             run(row['factory_size'], alignment)
-            # Older Core required its source factory to equal the live 2MiB
-            # factory. Preserve that exact envelope and its 64KiB allocation.
-            run(0x200000, 0x10000)
             run(row['factory_size'], alignment, board='wrong-board', accepted=0)
             run(row['factory_size'], alignment, target='esp32c3' if profile['target']!='esp32c3' else 'esp32s3', accepted=0)
-            row.update(core_version=version,core_update_version=1,factory_growth_reserve=reserve,
+            row.update(core_version=version,core_update_version=evidence['core_update_version'],ota_identity=2,factory_growth_reserve=reserve,
                 factory_headroom=row['factory_size']-len(raw),source_layout_sha256=meta['layout_id'],
-                current_target_source_and_allocation_checked=True,legacy_2m_envelope_and_allocation_checked=True,
+                current_target_source_and_allocation_checked=True,
                 sdk_partition_md5_checked=True,temporary_slot_bytes=(len(raw)+alignment-1)&~(alignment-1),
                 build_evidence_sha256=sha((build/'base-build.json').read_bytes()))
         # Ensure the actual locked SDK reader rejects a damaged checksum.
@@ -110,13 +108,13 @@ def main():
         'factory_policy_sha256':sha((ROOT/'catalog/factory-budgets.json').read_bytes()),
         'checks':['actual recovery/raw/merged digests and image match','frozen readable factory tier and initial growth reserve',
                   'locked SDK source/recovery partition MD5 validation and damaged-MD5 rejection',
-                  'production manifest and source geometry for current factory and legacy 2MiB factory',
+                  'production manifest and source geometry for the configured factory',
                   'production empty-pool temporary OTA allocation','wrong-board and wrong-target rejection'],
         'allocation_scope':'Otherwise empty dynamic pool; no automatic App deletion and no claim that an occupied device always has OTA space',
         'hardware_verified':False,'live_cloud_verified':False,'flashed':False,'hub_modified':False}
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+'\n')
-    print('Verified',len(results),'Core recovery/OTA packages and current/legacy source envelopes')
+    print('Verified',len(results),'Core recovery/OTA packages and source layouts')
 
 
 if __name__ == '__main__':

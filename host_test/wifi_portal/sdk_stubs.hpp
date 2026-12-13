@@ -13,9 +13,8 @@
 #include <map>
 
 // The portal fixture simulates storage and commit failures. The storage test
-// links Mbed TLS to exercise the encryption and migration separately.
-esp_err_t credential_storage::Read(nvs_handle_t, const char *key, size_t limit, std::string &value, bool *legacy, Domain) {
-    if (legacy) *legacy = false;
+// links Mbed TLS to exercise the encryption and tamper detection separately.
+esp_err_t credential_storage::Read(nvs_handle_t, const char *key, size_t limit, std::string &value, Domain) {
     const auto entry = db.find(key);
     if (entry == db.end()) return ESP_ERR_NVS_NOT_FOUND;
     if (entry->second.size() > limit) return ESP_FAIL;

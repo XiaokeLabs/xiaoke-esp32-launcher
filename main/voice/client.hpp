@@ -52,13 +52,11 @@ class VoiceClient {
 public:
   static VoiceClient &Instance();
   bool Available() const;
-  bool Open();
   void Close();
   bool CloseAndWait(uint32_t timeout_ms = 12000);
   void AnnounceRegistrationCode(const char *);
-  void Hold(bool);
   bool ToggleConversation();
-  bool Conversing() const { return active_ && automatic_; }
+  bool Conversing() const { return active_; }
   void Context(uint32_t free_bytes, const char *version,
                const char *installation, const char *app_id,
                const char *progress);
@@ -67,11 +65,9 @@ public:
             uint64_t external = 0, const VoiceEntry *visible = nullptr,
             int count = 0, const char *focus_name = "",
             const char *focus_version = "", const char *focus_sha = "",
-            bool app_detail = false);
+            bool app_detail = false, int screen_first = 0, int screen_last = 0);
   bool Favorite(const char *id, bool add);
   void Browse(int page) { browse_ = page; }
-  void Cancel();
-  void Select(int number, uint64_t revision);
   void Displayed(uint64_t revision) { displayed_ = revision; }
   void AudioResults(bool enabled) { audio_results_ = enabled; }
   void Snapshot(VoiceSnapshot &out);
@@ -79,6 +75,7 @@ public:
   bool TakeAction(VoiceAction &);
 
 private:
+  bool Open();
   static void Task(void *);
 #ifdef XIAOKE_VOICE_AUDIO
   static void RegistrationTask(void *);
@@ -92,9 +89,9 @@ private:
   void CommitPlayedResults();
   bool Event(const char *text, const char *credential = nullptr);
   SemaphoreHandle_t mutex_ = nullptr;
-  std::atomic<bool> active_{false}, held_{false}, cancel_{false};
-  std::atomic<bool> automatic_{false}, next_turn_{false}, playback_ack_{false};
-  std::atomic<int> selection_{0}, browse_{0}, favorite_{0};
+  std::atomic<bool> active_{false};
+  std::atomic<bool> next_turn_{false}, playback_ack_{false};
+  std::atomic<int> browse_{0}, favorite_{0};
   char favorite_id_[64]{};
   uint64_t favorite_generation_ = 0;
   std::atomic<bool> context_dirty_{false}, focus_dirty_{false};
@@ -103,11 +100,12 @@ private:
   uint64_t generation_ = 1, view_revision_ = 0;
   VoiceIdentity visible_[VOICE_RESULT_MAX_APPS]{};
   int visible_count_ = 0;
+  int screen_first_ = 0, screen_last_ = 0;
   char search_[1536]{};
   bool at_root_ = false, app_detail_ = false;
   int result_page_ = 0;
   uint64_t result_epoch_ = 0, external_revision_ = 0;
-  std::atomic<uint64_t> revision_{0}, turn_{0}, displayed_{0};
+  std::atomic<uint64_t> turn_{0}, displayed_{0};
   std::atomic<bool> audio_results_{false};
   uint64_t spoken_revision_ = 0;
   std::atomic<bool> allow_actions_{false}, playback_allowed_{false};

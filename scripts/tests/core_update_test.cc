@@ -79,6 +79,7 @@ int nvs_open(const char* ns,int,nvs_handle_t* h){*h=static_cast<int>(handles.siz
 std::string key(nvs_handle_t h,const char* k){return handles.at(h)+"/"+k;}
 int nvs_get_blob(nvs_handle_t h,const char* k,void* out,size_t* size){
     auto found=persisted.find(key(h,k));if(found==persisted.end())return ESP_ERR_NVS_NOT_FOUND;
+    if(!out){*size=found->second.size();return ESP_OK;}
     if(*size<found->second.size())return ESP_FAIL;
     *size=found->second.size();std::memcpy(out,found->second.data(),*size);return ESP_OK;
 }
@@ -136,7 +137,7 @@ std::string hash(const Bytes& b,size_t size){
     for(auto c:out){s+=hex[c>>4];s+=hex[c&15];}return s;
 }
 ManifestApp manifest(){
-    ManifestApp m{};m.is_base=true;std::strcpy(m.version,"2.0");
+    ManifestApp m{};m.is_base=true;m.ota_identity=XIAOKE_OTA_LAUNCHER_CODE;std::strcpy(m.version,"2.0");
     m.app_image_size=image_size;std::strcpy(m.app_sha256,hash(good,image_size).c_str());return m;
 }
 void reset(){
@@ -147,6 +148,10 @@ void reset(){
     install_layout={}; handoff_unreadable=scratch_erased=scratch_erase_fail=stage_erase_fail=false;
     stage.address=0x1a0000;stage.size=0x20000;factory.size=0x180000;
     good.assign(image_size,0xa5);std::memcpy(good.data(),&current,sizeof(current));
+    constexpr size_t pos=sizeof(esp_image_header_t)+sizeof(esp_image_segment_header_t)+sizeof(esp_app_desc_t);
+    std::memcpy(good.data()+pos,"XKOTA001",8);
+    good[pos+8]=XIAOKE_OTA_LAUNCHER_CODE;
+    std::strcpy(reinterpret_cast<char*>(good.data()+pos+9),"test-launcher");
     auto previous=current;std::strcpy(previous.version,"1.0");old=good;std::memcpy(old.data(),&previous,sizeof(previous));
     flash.clear();flash[factory.address]=Bytes(factory.size,0xff);flash[stage.address]=Bytes(stage.size,0xff);flash[other.address]=Bytes(other.size,0xff);
     std::copy(old.begin(),old.end(),flash[factory.address].begin());std::copy(good.begin(),good.end(),flash[stage.address].begin());
@@ -173,6 +178,10 @@ int main(){
     auto other_code=set_identity("another-launcher");
     assert(!core_update_prepare(other_code,&stage)&&!core_update_active());
     auto new_identity=set_identity("test-launcher");
+    for (uint8_t version : {0,1,3}) {
+        auto rejected=new_identity;rejected.ota_identity=version;
+        assert(!core_update_prepare(rejected,&stage)&&!core_update_active());
+    }
     assert(core_update_prepare(new_identity,&stage)&&core_update_active());
     assert(core_update_resume(nullptr)==CoreUpdateAction::Restart&&boot==&stage);
     current=staged;running=boot;
@@ -200,8 +209,9 @@ int main(){
     running=boot;CoreUpdateRecord completed;
     assert(core_update_resume(&completed)==CoreUpdateAction::Reclaim&&completed.address==stage.address);
     AppManager manager;
+    const uint8_t instance[16]={1};
     auto game=m;std::strcpy(game.id,"game");std::strcpy(game.version,"1.0");
-    assert(app_registry_upsert(game,other.label,other.subtype,other.address,other.size,nullptr,0));
+    assert(app_registry_upsert(game,other.label,other.subtype,other.address,other.size,nullptr,0,instance));
     handoff_unreadable=true;
     assert(!http_finish_core_update(&manager) && !scratch_erased && core_update_active());
     handoff_unreadable=false;
@@ -248,7 +258,7 @@ int main(){
     assert(core_update_resume(nullptr)==CoreUpdateAction::Failed&&!copies);
     // A registered App is never adopted as an authorized Core update.
     reset();m=manifest();m.is_base=false;std::strcpy(m.id,"xiaoke-base");std::strcpy(m.name,"Core");
-    assert(app_registry_upsert(m,stage.label,stage.subtype,stage.address,stage.size,nullptr,0));
+    assert(app_registry_upsert(m,stage.label,stage.subtype,stage.address,stage.size,nullptr,0,instance));
     running=boot=&stage;assert(core_update_resume(nullptr)==CoreUpdateAction::Failed&&!copies&&!boot_writes);
     reset();m=manifest();assert(core_update_prepare(m,&stage));running=&stage;
     assert(core_update_resume(nullptr)==CoreUpdateAction::Restart);running=boot;

@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class CredentialStorageTest(unittest.TestCase):
-    def test_legacy_migration_and_encrypted_reconnect_data(self):
+    def test_only_encrypted_reconnect_data(self):
         pkg_config = shutil.which("pkg-config")
         if not pkg_config or subprocess.run([pkg_config, "--exists", "mbedcrypto"]).returncode:
             self.skipTest("host Mbed TLS development files are unavailable")
@@ -92,17 +92,19 @@ int nvs_erase_all(int h){namespaces[h].clear();return ESP_OK;}
 int main(){
     assert(nvs_set_str(0,"profiles",R"({"networks":[{"ssid":"home","password":"old-password","bssid":""}],"max_tx_power":62,"remember_bssid":false,"sleep_mode":true})")==ESP_OK);
     wifi_settings::Settings saved;
-    bool legacy=false;
-    assert(wifi_settings::Load(saved,&legacy)&&legacy);
-    assert(saved.networks.size()==1&&saved.networks[0].password=="old-password");
-    assert(wifi_settings::Save(saved)&&purges==1);
+    assert(!wifi_settings::Load(saved) && saved.networks.empty());
+    namespaces[0].clear();
+    saved.networks.push_back({"home","old-password",""});
+    assert(wifi_settings::Save(saved));
     const auto first=namespaces[0].at("profiles");
     assert(first.blob&&first.data.find("old-password")==std::string::npos);
-    assert(wifi_settings::Load(saved,&legacy)&&!legacy&&saved.networks[0].password=="old-password");
+    assert(wifi_settings::Load(saved)&&saved.networks[0].password=="old-password");
     assert(wifi_settings::Save(saved)&&namespaces[0].at("profiles").data!=first.data);
 
     assert(nvs_set_str(1,"pass","old-password")==ESP_OK);
-    assert(network_handoff_publish("wifi","home","old-password",nullptr)&&purges==2);
+    std::string rejected;
+    assert(credential_storage::Read(1,"pass",64,rejected)!=ESP_OK&&rejected.empty());
+    assert(network_handoff_publish("wifi","home","old-password",nullptr));
     const auto handoff=namespaces[1].at("pass");
     assert(handoff.blob&&handoff.data.find("old-password")==std::string::npos);
     std::string password;
@@ -123,11 +125,11 @@ int main(){
     const auto credential=namespaces[1].at("device_token");
     assert(credential.blob&&credential.data.find("first-hub-token")==std::string::npos);
     assert(credential_storage::Read(1,"device_token",64,password)==ESP_ERR_INVALID_CRC);
-    assert(credential_storage::Read(1,"device_token",64,password,nullptr,hub)==ESP_OK&&password=="first-hub-token");
+    assert(credential_storage::Read(1,"device_token",64,password,hub)==ESP_OK&&password=="first-hub-token");
     assert(credential_storage::Write(1,"device_token","updated-hub-token",hub)==ESP_OK);
-    assert(credential_storage::Read(1,"device_token",64,password,nullptr,hub)==ESP_OK&&password=="updated-hub-token");
+    assert(credential_storage::Read(1,"device_token",64,password,hub)==ESP_OK&&password=="updated-hub-token");
     assert(nvs_erase_key(1,"device_token")==ESP_OK);
-    assert(credential_storage::Read(1,"device_token",64,password,nullptr,hub)==ESP_ERR_NVS_NOT_FOUND);
+    assert(credential_storage::Read(1,"device_token",64,password,hub)==ESP_ERR_NVS_NOT_FOUND);
     assert(network_handoff_publish("rndis","","",nullptr)&&!namespaces[1].count("pass"));
     assert(network_handoff_clear()&&namespaces[1].empty());
 }

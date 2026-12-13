@@ -11,10 +11,10 @@
 5. 写入资源、校验资源摘要、登记安装后切启动指针。失败保留 factory 和重试/取消入口。
 
 Base bootloader 和 App 均不启用 OTA 回滚状态机，不要求 App 确认启动。
-Core 1.1.0更新先下载到暂存OTA槽，校验并持久记录复制请求后启动暂存Core。
+启动器更新包先下载到暂存 OTA 槽，校验启动器 code、版本和摘要并持久记录复制请求后启动暂存程序。
 暂存Core在外设/界面启动前使用SDK复制API更新非运行factory，校验成功才切回factory；
 新factory回收暂存槽并清除请求，不把新版Core长期当作普通App。
-旧安装器登记的Core槽有迁移路径。App返回factory因此返回已更新Core。
+固件返回 factory 时进入已更新的启动器。
 没有更新请求的正常factory启动不额外依赖更新模块的加密初始化成功，保留离线入口。
 普通App安装仍由factory执行，不能覆盖正在运行的代码。
 详见[Core更新与容量预算](../../docs/core-update.zh-CN.md)。

@@ -66,7 +66,7 @@ int main(){
    p=Path(t);(p/'test.cc').write_text(stub+body+scenarios);subprocess.run(['clang++','-std=c++17',str(p/'test.cc'),'-o',str(p/'test')],check=True);subprocess.run([str(p/'test')],check=True)
  def test_setup_signal_and_phone_completion_use_live_portal(self):
   source=(ROOT/'main/network/wifi_manager.cpp').read_text()
-  start=source.index("bool wifi_manager_request_startup_setup(void) {")
+  start=source.index("bool wifi_manager_trying_saved_networks(void) {")
   request=source[start:source.index("bool wifi_manager_start(void)",start)]
   finish=source[source.index("bool wifi_manager_finish_setup(void) {"):
                 source.index("bool wifi_manager_show_setup(void) {")]
@@ -112,7 +112,7 @@ int main(){
    subprocess.run([str(p/'test')],check=True)
  def test_startup_saved_networks_timeout_and_manual_setup(self):
   source=(ROOT/'main/network/wifi_manager.cpp').read_text()
-  startup=source[source.index('bool wifi_manager_request_startup_setup(void) {'):
+  startup=source[source.index('bool wifi_manager_trying_saved_networks(void) {'):
                  source.index('bool wifi_manager_sync_time(void) {')]
   sdk=r'''
 #include <atomic>
@@ -142,9 +142,9 @@ struct Settings {
   bool sleep_mode=true;
 };
 Settings saved;
-bool readable=true,legacy=false;
+bool readable=true;
 int rewrites=0;
-bool Load(Settings &out,bool *old) { out=saved; *old=legacy; return readable; }
+bool Load(Settings &out) { out=saved; return readable; }
 bool Save(const Settings &out) { saved=out; ++rewrites; return true; }
 }
 wifi_settings::Settings s_settings;
@@ -211,7 +211,6 @@ void reset(){
   portal_available=handoff_ok=wifi_settings::readable=true;
   attempts.clear();available.clear();published_ssid.clear();published_password.clear();
   wifi_settings::saved={};
-  wifi_settings::legacy=false;
   wifi_settings::rewrites=0;
 }
 '''
@@ -225,14 +224,13 @@ int main() {
   reset();
   wifi_settings::saved.networks={{"work","old"},{"home","new"}};
   wifi_settings::saved.sleep_mode=false;
-  wifi_settings::legacy=true;
   available="home";
   assert(wifi_manager_start() && wifi_manager_is_connected());
   assert(attempts.size()==2 && attempts[0].ssid=="work" && attempts[1].ssid=="home");
   assert(attempts[1].start==8000000 && attempts[1].timeout==8000);
   assert(portals==0 && initialized==1 && starts==1 && tx_power==62 && power_save==WIFI_PS_NONE);
   assert(published_ssid=="home" && published_password=="new" && s_reconnect_allowed);
-  assert(wifi_settings::rewrites==1);
+  assert(wifi_settings::rewrites==0);
 
   reset();
   wifi_settings::saved.networks={{"home","new"}};

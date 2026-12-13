@@ -3,7 +3,7 @@
 // 显示与 ADC 电阻键盘来自锁定上游；Base 不初始化聊天、音频或电量业务。
 #include "spi_board.hpp"
 #include "adc_input.hpp"
-#include "three_key_navigation.hpp"
+#include "sampled_navigation.hpp"
 #include "adc_keys.hpp"
 
 namespace {
@@ -53,10 +53,14 @@ public:
   }
 
     HardwareBoard() : SpiBoard(kConfig, esp_lcd_new_panel_st7789) {}
-    const char *NavigationHint() const override { return "Up/down: choose; confirm: open; hold confirm: return"; }
+    const char *NavigationHint() const override { return "Up/down: choose; confirm: open"; }
     bool ButtonPressed(BoardButton b) override { Poll(); return keys_.Pressed(b); }
+    bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
+        Poll();
+        input = keys_.TakePrimary();
+        return true;
+    }
     bool ButtonRead(BoardButton b) override { Poll(); return keys_.Read(b); }
-    bool ButtonLongPress(BoardButton b, uint32_t ms) override { Poll(); return keys_.LongPress(b, ms); }
 protected:
     void InitializeInputs() override {
         // 本板没有备用数字键；没有真实标定时停止初始化，禁止伪造电压导航。
@@ -72,7 +76,7 @@ private:
         keys_.Update(PassportAdcKeys(mv), now);
     }
     AdcInput adc_{0}; // 独占一个 unit，三个逻辑键复用同一采样结果。
-    ThreeKeyNavigation keys_;
+    SampledNavigation keys_;
     int64_t polled_ = 0;
 };
 DECLARE_BOARD(HardwareBoard)

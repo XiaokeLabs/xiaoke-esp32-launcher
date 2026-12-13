@@ -71,8 +71,7 @@
     "input_verified": false,
     "control_labels": {
       "confirm": "BOOT",
-      "back": "BOOT",
-      "exit": "BOOT"
+      "back": "BOOT"
     }
   },
   "network": {

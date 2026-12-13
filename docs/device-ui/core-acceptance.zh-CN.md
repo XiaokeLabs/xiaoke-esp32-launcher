@@ -81,14 +81,14 @@ python3 scripts/device_style.py --capture build/core-acceptance/light/* build/co
 | --- | --- | --- | --- | --- |
 | 启动联网 | 按保存顺序尝试网络，连接后交接当前凭据。空配置自动打开热点。 | 无法读取配置时不报告成功。目标路由器不可用时等到启动时限，再打开热点。 | 截止于 60 秒。手势与 IP 到达同时发生时只进入配网，不保存旧链路。 | `test_wifi_reconnect` |
 | 手机配网页 | 错误密码提示后可重试，保存正确配置并保留成功页，手机请求退出后才结束配网。 | 保存失败、超出 SSID 或密码字节上限、已关闭会话的晚到提交均不可回报成功。 | 存储失败保留已有记录，重新加载可取得原顺序。设备端收起提示后热点仍继续。 | `test_wifi_portal`、`test_terminal_ui` |
-| 原板快捷入口 | 用生产 CMake 选择板型后，分别验证主键双击、三击、长按、方向键、触控、PWR、SET 及适用板型的语音入口。 | 错误点击次数、普通版副键和无该入口的语音动作不应触发配网。登记检查中不应再次切到配网。 | 核对 500 ms 触控、600 ms 长按、3 秒触控及主副键的识别边界。 | `test_terminal_ui`、`test_input_gestures` |
+| 按键、语音与配网 | 按各板的输入能力验证导航、主键与副键语音、触控麦克风和启动配网手势。 | 联网、检查登记和语音不可用时，普通导航与长按均须保持网络状态。 | 核对 600 ms 长按、持续按住、跨页松手及副键。 | `test_terminal_ui`、`test_input_gestures` |
 | 后台登记 | 联网后自动检查。配网结束与已有安装任务结束后均能继续登记。 | 断线时应忽略迟到的登记响应。等待中的配网动作返回后应取消。 | PIN 前导零、到期自动换码、旧码不能续期、按住键或触摸中不抢画面、后台释放时只提交一次检查。 | `test_terminal_ui`、`test_registration_stream` |
 
 | 上游专用路径 | 正向 | 反向 | 边界 | 宿主执行入口 |
 | --- | --- | --- | --- | --- |
 | 登记码语音播报 | 在登记页按顺序播报六位有效码，音频沿用锁定上游的十种语言。 | 空码、无效码、后台登记响应及已登记状态不播报码。 | 前导零、重码抑制、过期换码、离线或退出及时停止。 | `test_upstream_provisioning`、`test_terminal_ui` |
 | Cardputer ADV 板载键盘配网 | 保留 W 扫描、S 已保存、方向键位、Enter、Tab 和 Del，新线路复用手机配网的凭据验证、保存与交接。 | 密码全程遮挡，错误密码可重试，取消不提交。 | 空扫描、保存失败、列表末项、32 字节 SSID、64 字节密码及保存项删除。键盘编辑时用 Ctrl 加反引号取消。 | `test_upstream_provisioning`、`test_wifi_portal`、`test_list_layout` |
-| Korvo‑2 V3 Wi-Fi 实体 BOOT | 启动关联中识别共用 GPIO5 ADC 的实体 BOOT 单击。保留 SET 的独立入口。 | BOOT 与 SET 分离，普通运行及 RNDIS 变体不进入该配网路径。 | ADC 判定窗口为 0–100 mV，板上实际电平留待测量。 | `test_korvo_adc`、`test_terminal_ui` |
+| Korvo‑2 V3 Wi-Fi 实体 BOOT | 尝试已保存网络时，实体 BOOT 或 SET 可请求配网。SET 在常规页面返回。 | BOOT 与 SET 分离，普通运行及 RNDIS 变体不进入该配网路径。 | ADC 判定窗口为 0–100 mV，板上实际电平留待测量。 | `test_korvo_adc`、`test_terminal_ui` |
 
 DoIt S3 AIBox 的上游型号为无屏，已列入 启动器 [板型排除清单](../../catalog/base-board-reviews.json)，组合键不适用。
 

@@ -139,5 +139,5 @@ def check_native_exit(source, profile):
     code = '\n'.join(p.read_text(errors='replace') for p in directory.glob('*.cc'))
     # The actual board owner must consume its native input, never attach a
     # second digital reader to an ADC/touch/RGB pin.
-    if not any(token in code for token in ('xiaoke_return_to_base(', 'XiaokeTouchExit ', 'XiaokeAdcExitButton(')):
-        raise ValueError('No native exit-to-Base implementation for '+profile['name'])
+    if not any(token in code for token in ('esp_restart(', 'XiaokeTouchExit ', 'XiaokeAdcExitButton(')):
+        raise ValueError('No native reboot handler for '+profile['name'])

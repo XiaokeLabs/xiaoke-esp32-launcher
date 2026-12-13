@@ -14,7 +14,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -24,14 +24,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-esp32-128x32"></a>
 ## bread-compact-esp32-128x32
@@ -45,7 +45,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -55,14 +55,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-ml307"></a>
 ## bread-compact-ml307
@@ -76,7 +76,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -86,14 +86,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-nt26"></a>
 ## bread-compact-nt26
@@ -107,7 +107,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -117,14 +117,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-wk-esp32s3-dev"></a>
 ## wk-esp32s3-dev
@@ -138,7 +138,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -148,14 +148,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-128x64"></a>
 ## bread-compact-wifi-128x64
@@ -169,7 +169,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -179,14 +179,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-esp32"></a>
 ## bread-compact-esp32
@@ -200,7 +200,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -210,14 +210,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-ml307-128x64"></a>
 ## bread-compact-ml307-128x64
@@ -231,7 +231,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT / auxiliary button: execute; double: back
 4. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -241,14 +241,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT / auxiliary button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-hu-087"></a>
 ## hu-087
@@ -262,7 +262,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. confirm button: next; double: execute
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold confirm button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -272,14 +272,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-kevin-box-2"></a>
 ## kevin-box-2
@@ -293,7 +293,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -303,14 +303,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-eda-robot-pro"></a>
 ## eda-robot-pro
@@ -324,7 +324,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -334,14 +334,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-0.96oled-wifi"></a>
 ## xingzhi-cube-0.96oled-wifi
@@ -355,7 +355,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -365,14 +365,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-0.96oled-ml307"></a>
 ## xingzhi-cube-0.96oled-ml307
@@ -386,7 +386,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -396,14 +396,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xmini-c3"></a>
 ## xmini-c3
@@ -417,7 +417,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -427,14 +427,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xmini-c3-v3"></a>
 ## xmini-c3-v3
@@ -448,7 +448,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -458,14 +458,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xmini-c3-4g"></a>
 ## xmini-c3-4g
@@ -479,7 +479,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -489,14 +489,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-rgb-matrix"></a>
 ## esp32-s3-rgb-matrix
@@ -510,7 +510,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -520,14 +520,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-hi"></a>
 ## esp-hi
@@ -541,7 +541,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -551,14 +551,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-lcd-st7735-80x160"></a>
 ## bread-compact-wifi-lcd-st7735-80x160
@@ -572,7 +572,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -582,14 +582,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-lcd-st7735-80x160-3key"></a>
 ## bread-compact-wifi-lcd-st7735-80x160-3key
@@ -603,8 +603,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. RST: press once to restart the current program. To return to the launcher from firmware, hold BOOT for three seconds instead.
-7. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -614,14 +613,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-lcd"></a>
 ## bread-compact-wifi-lcd
@@ -635,7 +634,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -645,14 +644,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-esp32-lcd"></a>
 ## bread-compact-esp32-lcd
@@ -668,7 +667,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -686,15 +685,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-s3cam"></a>
 ## bread-compact-wifi-s3cam
@@ -708,7 +707,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -718,14 +717,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-chd-esp32s3-eye"></a>
 ## chd-esp32s3-eye
@@ -739,7 +738,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -749,14 +748,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-du-chatx"></a>
 ## du-chatx
@@ -770,7 +769,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -780,14 +779,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-sparkbot"></a>
 ## esp-sparkbot
@@ -801,7 +800,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -811,14 +810,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-box"></a>
 ## esp-box
@@ -832,7 +831,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -842,14 +841,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-box-3"></a>
 ## esp-box-3
@@ -863,7 +862,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -873,14 +872,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-box-lite"></a>
 ## esp-box-lite
@@ -896,7 +895,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -914,15 +913,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-genjutech-s3-1.54tft"></a>
 ## genjutech-s3-1.54tft
@@ -938,7 +937,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -956,15 +955,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-kevin-sp-v4-dev"></a>
 ## kevin-sp-v4-dev
@@ -978,7 +977,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -988,14 +987,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-labplus-ledong-v2"></a>
 ## labplus-ledong-v2
@@ -1009,7 +1008,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1019,14 +1018,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-labplus-mpython-v3"></a>
 ## labplus-mpython-v3
@@ -1040,7 +1039,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1050,14 +1049,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lc-s3-wifi-1.54tft"></a>
 ## lc-s3-wifi-1.54tft
@@ -1073,7 +1072,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1091,15 +1090,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-eda-tv-pro"></a>
 ## eda-tv-pro
@@ -1115,7 +1114,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1133,15 +1132,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lichuang-c3-dev"></a>
 ## lichuang-c3-dev
@@ -1155,7 +1154,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1165,14 +1164,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-minsi-k08-dual"></a>
 ## minsi-k08-dual
@@ -1188,7 +1187,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1206,15 +1205,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-mixgo-nova"></a>
 ## mixgo-nova
@@ -1228,7 +1227,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1238,14 +1237,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-abs-2.0"></a>
 ## xingzhi-abs-2.0
@@ -1261,7 +1260,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1279,15 +1278,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-1.54tft-ml307"></a>
 ## xingzhi-cube-1.54tft-ml307
@@ -1303,7 +1302,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1321,15 +1320,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-1.54tft-wifi"></a>
 ## xingzhi-cube-1.54tft-wifi
@@ -1345,7 +1344,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1363,15 +1362,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-nulllab-ai-vox-v3"></a>
 ## nulllab-ai-vox-v3
@@ -1387,7 +1386,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1405,15 +1404,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-quandong-s3-dev"></a>
 ## quandong-s3-dev
@@ -1427,7 +1426,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1437,14 +1436,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-surfer-c3-1.14tft"></a>
 ## surfer-c3-1.14tft
@@ -1458,7 +1457,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1468,14 +1467,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-lcd-0.85"></a>
 ## esp32-c6-lcd-0.85
@@ -1489,7 +1488,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1499,14 +1498,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-lcd-1.69"></a>
 ## esp32-c6-lcd-1.69
@@ -1522,7 +1521,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1540,15 +1539,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-cgc"></a>
 ## esp32-cgc
@@ -1562,7 +1561,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1572,14 +1571,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-cgc-144"></a>
 ## esp32-cgc-144
@@ -1593,7 +1592,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1603,14 +1602,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-zhengchen-1.54tft-ml307"></a>
 ## zhengchen-1.54tft-ml307
@@ -1626,7 +1625,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1644,15 +1643,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-zhengchen-1.54tft-wifi"></a>
 ## zhengchen-1.54tft-wifi
@@ -1668,7 +1667,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1686,15 +1685,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-cardputer"></a>
 ## m5stack-cardputer
@@ -1708,7 +1707,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. ;/.: choose; Enter: open; Delete: return · Enter ×2 ↩
 4. Hold Enter to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1718,14 +1717,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-cardputer-adv"></a>
 ## m5stack-cardputer-adv
@@ -1739,7 +1738,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. ;/.: choose; Enter: open; Delete: return · Enter ×2 ↩
 4. Hold Enter to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1749,14 +1748,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-magiclick-c3-v2"></a>
 ## magiclick-c3-v2
@@ -1770,7 +1769,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1780,14 +1779,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-lcd-0.85"></a>
 ## esp32-s3-lcd-0.85
@@ -1801,7 +1800,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold back button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1811,14 +1810,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold back button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3"></a>
 ## atk-dnesp32s3
@@ -1832,7 +1831,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1842,14 +1841,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atoms3-echo-base"></a>
 ## atoms3-echo-base
@@ -1863,7 +1862,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1873,14 +1872,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atoms3r-echo-base"></a>
 ## atoms3r-echo-base
@@ -1894,7 +1893,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1904,14 +1903,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atoms3r-echo-pyramid"></a>
 ## atoms3r-echo-pyramid
@@ -1925,7 +1924,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1935,14 +1934,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-zhengchen-cam"></a>
 ## zhengchen-cam
@@ -1958,7 +1957,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -1976,15 +1975,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-zhengchen-cam-ml307"></a>
 ## zhengchen-cam-ml307
@@ -2000,7 +1999,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2018,15 +2017,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-stick-s3"></a>
 ## m5stack-stick-s3
@@ -2040,7 +2039,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. down button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2050,14 +2049,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-yunliao-s3"></a>
 ## yunliao-s3
@@ -2071,7 +2070,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2081,14 +2080,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-magiclick-2p4"></a>
 ## magiclick-2p4
@@ -2102,7 +2101,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold confirm button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2112,14 +2111,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-magiclick-c3"></a>
 ## magiclick-c3
@@ -2133,7 +2132,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2143,14 +2142,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-0.85tft-wifi"></a>
 ## xingzhi-cube-0.85tft-wifi
@@ -2164,7 +2163,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2174,14 +2173,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-cube-0.85tft-ml307"></a>
 ## xingzhi-cube-0.85tft-ml307
@@ -2195,7 +2194,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2205,14 +2204,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-aipi-lite"></a>
 ## aipi-lite
@@ -2226,7 +2225,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. selection button: choose; BOOT: execute; double: back
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2236,14 +2235,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3-box0"></a>
 ## atk-dnesp32s3-box0
@@ -2259,7 +2258,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2277,15 +2276,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-cam-1.83"></a>
 ## esp32-s3-cam-1.83
@@ -2299,7 +2298,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2309,14 +2308,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-cam-2"></a>
 ## esp32-s3-cam-2
@@ -2330,7 +2329,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2340,14 +2339,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-cam-2.8"></a>
 ## esp32-s3-cam-2.8
@@ -2361,7 +2360,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2371,14 +2370,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-cam-3.5"></a>
 ## esp32-s3-cam-3.5
@@ -2392,7 +2391,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2402,14 +2401,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-jiuchuan-s3"></a>
 ## jiuchuan-s3
@@ -2425,7 +2424,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2443,15 +2442,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3-box"></a>
 ## atk-dnesp32s3-box
@@ -2465,7 +2464,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2475,14 +2474,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3-box2-wifi"></a>
 ## atk-dnesp32s3-box2-wifi
@@ -2498,7 +2497,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2516,15 +2515,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3-box2-4g"></a>
 ## atk-dnesp32s3-box2-4g
@@ -2540,7 +2539,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2558,15 +2557,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-otto-robot"></a>
 ## otto-robot
@@ -2580,7 +2579,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2590,14 +2589,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-magiclick-2p5"></a>
 ## magiclick-2p5
@@ -2611,7 +2610,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. up button/down button: choose; confirm button: execute; double: back
 4. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold confirm button for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2621,14 +2620,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-ai-passport"></a>
 ## ai-passport
@@ -2644,7 +2643,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2662,15 +2661,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-s3-lcd-ev-board-1p4"></a>
 ## esp-s3-lcd-ev-board-1p4
@@ -2684,7 +2683,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2694,14 +2693,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-s3-lcd-ev-board-1p5"></a>
 ## esp-s3-lcd-ev-board-1p5
@@ -2715,7 +2714,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2725,14 +2724,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-df-k10"></a>
 ## df-k10
@@ -2748,7 +2747,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold B to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2766,15 +2765,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-kevin-yuying-313lcd"></a>
 ## kevin-yuying-313lcd
@@ -2788,7 +2787,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2798,14 +2797,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-audio-board"></a>
 ## esp32-s3-audio-board
@@ -2819,7 +2818,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2829,14 +2828,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32s3-korvo2-v3"></a>
 ## esp32s3-korvo2-v3
@@ -2852,7 +2851,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2870,15 +2869,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-atk-dnesp32s3-box3"></a>
 ## atk-dnesp32s3-box3
@@ -2894,7 +2893,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2912,15 +2911,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32s3-korvo2-v3-rndis"></a>
 ## esp32s3-korvo2-v3-rndis
@@ -2936,7 +2935,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2954,15 +2953,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-bread-compact-wifi-s3cam-st7789-240x240-4key"></a>
 ## bread-compact-wifi-s3cam-st7789-240x240-4key
@@ -2978,8 +2977,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT / auxiliary button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. RST: press once to restart the current program. To return to the launcher from firmware, hold confirm button / auxiliary button for three seconds instead.
-9. While running firmware, hold confirm button / auxiliary button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -2997,15 +2995,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button / auxiliary button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-chd-esp32s3-box"></a>
 ## chd-esp32s3-box
@@ -3021,7 +3019,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3039,15 +3037,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-freenove-esp32s3-display-2.8-lcd"></a>
 ## freenove-esp32s3-display-2.8-lcd
@@ -3063,7 +3061,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3081,15 +3079,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lichuang-dev"></a>
 ## lichuang-dev
@@ -3105,7 +3103,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3123,15 +3121,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-xingzhi-metal-1.54-wifi"></a>
 ## xingzhi-metal-1.54-wifi
@@ -3147,7 +3145,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3165,15 +3163,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-rymcu-bigsmart"></a>
 ## rymcu-bigsmart
@@ -3189,7 +3187,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3207,15 +3205,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-sp-esp32-s3-1.54-muma"></a>
 ## sp-esp32-s3-1.54-muma
@@ -3231,7 +3229,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3249,15 +3247,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c5-touch-lcd-1.69"></a>
 ## esp32-c5-touch-lcd-1.69
@@ -3273,7 +3271,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3291,15 +3289,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-lcd-1.54"></a>
 ## esp32-c6-touch-lcd-1.54
@@ -3315,7 +3313,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3333,15 +3331,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-lcd-1.83"></a>
 ## esp32-c6-touch-lcd-1.83
@@ -3357,7 +3355,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3375,15 +3373,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.83"></a>
 ## esp32-s3-touch-lcd-1.83
@@ -3399,7 +3397,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3417,15 +3415,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-3.5"></a>
 ## esp32-s3-touch-lcd-3.5
@@ -3441,7 +3439,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3459,15 +3457,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-touch-lcd-3.5"></a>
 ## esp32-touch-lcd-3.5
@@ -3483,7 +3481,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3501,15 +3499,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.54"></a>
 ## esp32-s3-touch-lcd-1.54
@@ -3525,7 +3523,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold back button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3543,15 +3541,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold back button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-sensairshuttle"></a>
 ## esp-sensairshuttle
@@ -3567,7 +3565,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3585,15 +3583,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lilygo-t-cameraplus-s3"></a>
 ## lilygo-t-cameraplus-s3
@@ -3609,7 +3607,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3627,15 +3625,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lilygo-t-cameraplus-s3-v1.2"></a>
 ## lilygo-t-cameraplus-s3-v1.2
@@ -3651,7 +3649,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3669,15 +3667,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-spi-4.0"></a>
 ## esp32-s3-spi-4.0
@@ -3693,7 +3691,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3711,15 +3709,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-1.8"></a>
 ## esp32-c6-touch-amoled-1.8
@@ -3735,7 +3733,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3753,15 +3751,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.8"></a>
 ## esp32-s3-touch-amoled-1.8
@@ -3777,7 +3775,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3795,15 +3793,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-2.06"></a>
 ## esp32-s3-touch-amoled-2.06
@@ -3819,7 +3817,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3837,15 +3835,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-2.06"></a>
 ## esp32-c6-touch-amoled-2.06
@@ -3861,7 +3859,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3879,15 +3877,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-2.16"></a>
 ## esp32-c6-touch-amoled-2.16
@@ -3903,7 +3901,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3921,15 +3919,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-1.8-v2"></a>
 ## esp32-c6-touch-amoled-1.8-v2
@@ -3945,7 +3943,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -3963,15 +3961,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.8-v2"></a>
 ## esp32-s3-touch-amoled-1.8-v2
@@ -3987,7 +3985,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4005,15 +4003,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-2.16"></a>
 ## esp32-s3-touch-amoled-2.16
@@ -4029,7 +4027,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4047,15 +4045,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lcdwiki-es3c35p"></a>
 ## lcdwiki-es3c35p
@@ -4071,7 +4069,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4089,15 +4087,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-qspi-3.5"></a>
 ## esp32-s3-qspi-3.5
@@ -4113,7 +4111,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4131,15 +4129,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-guition-jc4827w543"></a>
 ## guition-jc4827w543
@@ -4155,7 +4153,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4173,15 +4171,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-guition-jc4827w543-ext-amp"></a>
 ## guition-jc4827w543-ext-amp
@@ -4197,7 +4195,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4215,15 +4213,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c5-touch-lcd-2.8"></a>
 ## esp32-c5-touch-lcd-2.8
@@ -4239,7 +4237,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4257,15 +4255,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-lcd-2.8"></a>
 ## esp32-c6-touch-lcd-2.8
@@ -4281,7 +4279,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4299,15 +4297,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-3.49"></a>
 ## esp32-s3-touch-lcd-3.49
@@ -4323,7 +4321,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4341,15 +4339,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-3.49-v2"></a>
 ## esp32-s3-touch-lcd-3.49-v2
@@ -4365,7 +4363,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4383,15 +4381,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-chd-esp32s3-box-lcd35"></a>
 ## chd-esp32s3-box-lcd35
@@ -4407,7 +4405,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4425,15 +4423,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-core-s3"></a>
 ## m5stack-core-s3
@@ -4449,7 +4447,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4467,15 +4465,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-stackchan"></a>
 ## stackchan
@@ -4491,7 +4489,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4509,15 +4507,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-4.3c"></a>
 ## esp32-s3-touch-lcd-4.3c
@@ -4531,7 +4529,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, touch and hold the screen for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4549,15 +4547,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, touch and hold the screen for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-7c"></a>
 ## esp32-s3-touch-lcd-7c
@@ -4571,7 +4569,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, touch and hold the screen for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4589,15 +4587,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, touch and hold the screen for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-s3-lcd-ev-board-2"></a>
 ## esp-s3-lcd-ev-board-2
@@ -4613,7 +4611,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4631,15 +4629,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-4b"></a>
 ## esp32-s3-touch-lcd-4b
@@ -4655,7 +4653,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4673,15 +4671,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c5-touch-lcd-3.5"></a>
 ## esp32-c5-touch-lcd-3.5
@@ -4697,7 +4695,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4715,15 +4713,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-3.5b"></a>
 ## esp32-s3-touch-lcd-3.5b
@@ -4739,7 +4737,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4757,15 +4755,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lilygo-t-display-s3-pro-mvsrlora"></a>
 ## lilygo-t-display-s3-pro-mvsrlora
@@ -4781,7 +4779,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4799,15 +4797,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-function-ev-board"></a>
 ## esp32-p4-function-ev-board
@@ -4823,7 +4821,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4841,15 +4839,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-function-ev-board"></a>
 ## esp32-p4x-function-ev-board
@@ -4865,7 +4863,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4883,15 +4881,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-3.5"></a>
 ## esp32-p4-wifi6-touch-lcd-3.5
@@ -4907,7 +4905,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4925,15 +4923,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-3.5"></a>
 ## esp32-p4x-wifi6-touch-lcd-3.5
@@ -4949,7 +4947,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -4967,15 +4965,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-nano-10.1-a"></a>
 ## esp32-p4-nano-10.1-a
@@ -4991,7 +4989,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5009,15 +5007,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-nano-10.1-a"></a>
 ## esp32-p4x-nano-10.1-a
@@ -5033,7 +5031,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5051,15 +5049,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-7b"></a>
 ## esp32-p4-wifi6-touch-lcd-7b
@@ -5075,7 +5073,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5093,15 +5091,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-7b"></a>
 ## esp32-p4x-wifi6-touch-lcd-7b
@@ -5117,7 +5115,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5135,15 +5133,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-8"></a>
 ## esp32-p4-wifi6-touch-lcd-8
@@ -5159,7 +5157,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5177,15 +5175,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-8"></a>
 ## esp32-p4x-wifi6-touch-lcd-8
@@ -5201,7 +5199,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5219,15 +5217,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-10.1"></a>
 ## esp32-p4-wifi6-touch-lcd-10.1
@@ -5243,7 +5241,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5261,15 +5259,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-10.1"></a>
 ## esp32-p4x-wifi6-touch-lcd-10.1
@@ -5285,7 +5283,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5303,15 +5301,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-4b"></a>
 ## esp32-p4-wifi6-touch-lcd-4b
@@ -5327,7 +5325,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5345,15 +5343,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-4b"></a>
 ## esp32-p4x-wifi6-touch-lcd-4b
@@ -5369,7 +5367,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5387,15 +5385,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-4.3"></a>
 ## esp32-p4-wifi6-touch-lcd-4.3
@@ -5411,7 +5409,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5429,15 +5427,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-4.3"></a>
 ## esp32-p4x-wifi6-touch-lcd-4.3
@@ -5453,7 +5451,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5471,15 +5469,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-5"></a>
 ## esp32-p4-wifi6-touch-lcd-5
@@ -5495,7 +5493,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5513,15 +5511,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-5"></a>
 ## esp32-p4x-wifi6-touch-lcd-5
@@ -5537,7 +5535,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5555,15 +5553,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-7"></a>
 ## esp32-p4-wifi6-touch-lcd-7
@@ -5579,7 +5577,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5597,15 +5595,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-7"></a>
 ## esp32-p4x-wifi6-touch-lcd-7
@@ -5621,7 +5619,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5639,15 +5637,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-corep4x"></a>
 ## m5stack-corep4x
@@ -5663,7 +5661,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5681,15 +5679,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-tab5"></a>
 ## m5stack-tab5
@@ -5705,7 +5703,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5723,15 +5721,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-tab5-p4x"></a>
 ## m5stack-tab5-p4x
@@ -5747,7 +5745,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5765,15 +5763,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s31-korvo-1"></a>
 ## esp32-s31-korvo-1
@@ -5789,7 +5787,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5807,15 +5805,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-mosaico"></a>
 ## esp-mosaico
@@ -5831,7 +5829,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5849,15 +5847,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-movecall-cuican-esp32s3"></a>
 ## movecall-cuican-esp32s3
@@ -5871,7 +5869,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5881,14 +5879,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-movecall-moji-esp32s3"></a>
 ## movecall-moji-esp32s3
@@ -5902,7 +5900,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5912,14 +5910,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-electron-bot"></a>
 ## electron-bot
@@ -5933,7 +5931,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5943,14 +5941,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-sp-esp32-s3-1.28-box"></a>
 ## sp-esp32-s3-1.28-box
@@ -5966,7 +5964,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -5984,15 +5982,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-1.43"></a>
 ## esp32-c6-touch-amoled-1.43
@@ -6008,7 +6006,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6026,15 +6024,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-touch-amoled-1.32"></a>
 ## esp32-c6-touch-amoled-1.32
@@ -6050,7 +6048,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6068,15 +6066,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.32"></a>
 ## esp32-s3-touch-amoled-1.32
@@ -6092,7 +6090,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6110,15 +6108,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.43c"></a>
 ## esp32-s3-touch-amoled-1.43c
@@ -6134,7 +6132,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6152,15 +6150,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-movecall-moji2-esp32c5"></a>
 ## movecall-moji2-esp32c5
@@ -6174,7 +6172,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6184,14 +6182,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.75"></a>
 ## esp32-s3-touch-amoled-1.75
@@ -6207,7 +6205,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6225,15 +6223,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-amoled-1.75c"></a>
 ## esp32-s3-touch-amoled-1.75c
@@ -6249,7 +6247,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6267,15 +6265,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lilygo-t-circle-s3"></a>
 ## lilygo-t-circle-s3
@@ -6290,7 +6288,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a list, tap the voice button once to start and again to end the conversation.
 6. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-7. While running firmware, hold BOOT for three seconds to return to the launcher.
+7. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6300,14 +6298,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-lilygo-t-circle-s3-v11"></a>
 ## lilygo-t-circle-s3-v11
@@ -6322,7 +6320,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a list, tap the voice button once to start and again to end the conversation.
 6. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-7. While running firmware, hold BOOT for three seconds to return to the launcher.
+7. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6332,14 +6330,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.46"></a>
 ## esp32-s3-touch-lcd-1.46
@@ -6355,7 +6353,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6373,15 +6371,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.85"></a>
 ## esp32-s3-touch-lcd-1.85
@@ -6397,7 +6395,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6415,15 +6413,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.85b"></a>
 ## esp32-s3-touch-lcd-1.85b
@@ -6439,7 +6437,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6457,15 +6455,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-touch-lcd-1.85c"></a>
 ## esp32-s3-touch-lcd-1.85c
@@ -6481,7 +6479,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6499,15 +6497,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-cyber-vocat-v2.0"></a>
 ## cyber-vocat-v2.0
@@ -6523,7 +6521,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6541,15 +6539,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-taiji-pi-s3"></a>
 ## taiji-pi-s3
@@ -6563,7 +6561,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, touch and hold the screen for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6581,15 +6579,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, touch and hold the screen for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-taiji-pi-s3-pdm"></a>
 ## taiji-pi-s3-pdm
@@ -6603,7 +6601,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, touch and hold the screen for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6621,15 +6619,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, touch and hold the screen for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-cyber-vocat-v2.1"></a>
 ## cyber-vocat-v2.1
@@ -6643,7 +6641,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 4. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, touch and hold the head sensor for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6661,15 +6659,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, touch and hold the head sensor for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-m5stack-stopwatch"></a>
 ## m5stack-stopwatch
@@ -6685,7 +6683,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold confirm button to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold confirm button for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6703,15 +6701,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold confirm button for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-sensecap-watcher"></a>
 ## sensecap-watcher
@@ -6727,7 +6725,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6745,15 +6743,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-3.4c"></a>
 ## esp32-p4-wifi6-touch-lcd-3.4c
@@ -6769,7 +6767,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6787,15 +6785,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-3.4c"></a>
 ## esp32-p4x-wifi6-touch-lcd-3.4c
@@ -6811,7 +6809,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6829,15 +6827,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4-wifi6-touch-lcd-4c"></a>
 ## esp32-p4-wifi6-touch-lcd-4c
@@ -6853,7 +6851,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6871,15 +6869,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-p4x-wifi6-touch-lcd-4c"></a>
 ## esp32-p4x-wifi6-touch-lcd-4c
@@ -6895,7 +6893,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6913,15 +6911,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-vocat"></a>
 ## esp-vocat
@@ -6937,7 +6935,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6955,15 +6953,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp-vocat-v1.0"></a>
 ## esp-vocat-v1.0
@@ -6979,7 +6977,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Tap a firmware entry to open it. Swipe to browse or go back. On a section page, swipe left for the next page or right for the previous page. On a list, tap the voice button once to start and again to end the conversation.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -6997,15 +6995,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-epaper-1.54-v1"></a>
 ## esp32-s3-epaper-1.54-v1
@@ -7019,7 +7017,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7029,14 +7027,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-epaper-1.54-v2"></a>
 ## esp32-s3-epaper-1.54-v2
@@ -7050,7 +7048,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7060,14 +7058,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-c6-epaper-1.54"></a>
 ## esp32-c6-epaper-1.54
@@ -7081,7 +7079,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7091,14 +7089,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-maza-ai-esp32-s3"></a>
 ## maza-ai-esp32-s3
@@ -7114,7 +7112,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7132,15 +7130,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-epaper-3.97"></a>
 ## esp32-s3-epaper-3.97
@@ -7154,7 +7152,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7164,14 +7162,14 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-zectrix-s3-epaper-4.2"></a>
 ## zectrix-s3-epaper-4.2
@@ -7187,7 +7185,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7205,15 +7203,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-maza-ai-esp32-s31"></a>
 ## maza-ai-esp32-s31
@@ -7229,7 +7227,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 5. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 6. Open About to read all text. Long descriptions scroll up slowly; direction keys adjust the position. E-paper stays static and uses the keys.
 7. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-8. While running firmware, hold BOOT for three seconds to return to the launcher.
+8. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7247,15 +7245,15 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 - Browse firmware. More entries load automatically. The top right shows your position.
   - Choose → open if installed, otherwise install; read the full description
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - System information → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
-  - Results are temporary; details preserve them; switching column or leaving results clears the search
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
+  - Ask for details by number in the current results. Switching columns or leaving results clears the list.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- System information → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 
 <a id="board-esp32-s3-rlcd-4.2"></a>
 ## esp32-s3-rlcd-4.2
@@ -7269,7 +7267,7 @@ Trees reflect current firmware code. Device language is compiled; changing websi
 3. BOOT: next; double: execute
 4. Hold BOOT to start a conversation. Release and speak after Listening. Keep talking after each reply. Hold again to end; 30 seconds of silence also ends it.
 5. After connecting, enter the server-issued registration code in Community → My devices → Add device. Installed firmware remains usable offline.
-6. While running firmware, hold BOOT for three seconds to return to the launcher.
+6. Restart the device to return to the launcher.
 
 ### Screen interaction tree
 
@@ -7279,12 +7277,12 @@ Trees reflect current firmware code. Device language is compiled; changing websi
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
   - Install or update → confirm the firmware. One installation can run at a time.
-    - Progress → cancel, retry or open after completion; Back does not cancel
+    - XiaoKe → View installation · Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish.
     - Not enough space → choose firmware to remove, confirm, then retry
-- Voice is available on every launcher screen
-  - Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it
-  - From any page, search installed firmware and the accessible market together by name. Narrow the search when asked.
+- Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation.
+  - You can keep talking after releasing the control. The conversation ends after 30 seconds of silence.
+  - Search installed firmware and the available market by name. Ask to refine the results.
   - Save/unsave only by voice or touch; show success only after the server confirms
-- Launcher updates automatically while idle; recover by USB on the website
-- While running firmware, hold BOOT for three seconds to return to the launcher.
+- XiaoKe → Launcher update · A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery.
+- Restart the device to return to the launcher.
 

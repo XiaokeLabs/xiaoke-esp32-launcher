@@ -249,17 +249,18 @@ int run_manifest_parser_tests() {
     const auto paged = "{\"version\":2,\"page\":2,\"total\":33,\"has_more\":true,\"categories\":[\"games\",\"tools\",\"bad&x\"],\"apps\":[]}";
     EXPECT(&s, parse(paged, &out));
     EXPECT(&s, out.page == 2 && out.total == 33 && out.has_more && out.category_count == 2);
-    const auto update = "{\"version\":2,\"base\":" + ota + "}";
+    const auto missing_identity = "{\"version\":2,\"base\":" + ota + "}";
+    const auto update = replace(missing_identity, "\"id\":\"xiaoke-base\"", "\"id\":\"xiaoke-base\",\"ota_identity\":2");
     ManifestApp candidate{};
     const ManifestCoreProfile profile{"test-core", "en", "light"};
     auto check_ota = [&](const std::string &raw) {
         return manifest_parse_ota(raw.c_str(),16777216,board,target,layout,&profile,&candidate);
     };
-    EXPECT(&s, check_ota(update) && candidate.is_base && candidate.ota_identity == XIAOKE_OTA_LEGACY
+    EXPECT(&s, !check_ota(missing_identity));
+    EXPECT(&s, check_ota(update) && candidate.is_base && candidate.ota_identity == XIAOKE_OTA_LAUNCHER_CODE
                && !strcmp(candidate.version, "2.5.3"));
-    const auto new_identity = replace(update, "\"id\":\"xiaoke-base\"", "\"id\":\"xiaoke-base\",\"ota_identity\":2");
-    EXPECT(&s, check_ota(new_identity) && candidate.ota_identity == XIAOKE_OTA_LAUNCHER_CODE);
-    EXPECT(&s, !check_ota(replace(new_identity, "\"ota_identity\":2", "\"ota_identity\":3")));
+    EXPECT(&s, !check_ota(replace(update, "\"ota_identity\":2", "\"ota_identity\":1")));
+    EXPECT(&s, !check_ota(replace(update, "\"ota_identity\":2", "\"ota_identity\":3")));
     const auto update_for_32m = replace(update, "\"id\":\"xiaoke-base\"",
                                         "\"id\":\"xiaoke-base\",\"min_flash_size\":33554432");
     EXPECT(&s, !check_ota(update_for_32m));
@@ -269,7 +270,9 @@ int run_manifest_parser_tests() {
     EXPECT(&s, !parse(update, &out) && !check_ota(paged));
     EXPECT(&s, !manifest_parse(nullptr, 0, board, target, layout, &out));
     for (const auto &bad : {replace(update, "test-core", "other-core"), replace(update, "base_code", "other_key"),
-                            replace(update, "\"theme\":\"light\"", "\"theme\":\"dark\""), replace(update, "\"language\":\"en\"", "\"language\":\"ja\"")}) {
+                            replace(update, "\"theme\":\"light\"", "\"theme\":\"dark\""),
+                            replace(update, "\"themes\":[\"light\"]", "\"themes\":[\"dark\"]"),
+                            replace(update, "\"language\":\"en\"", "\"language\":\"ja\"")}) {
         EXPECT(&s, !check_ota(bad));
     }
     for (const auto &pair : {std::pair<const char *, const char *>{"1.10.0", "1.9.0"},

@@ -58,7 +58,7 @@
     ],
     [
       2,
-      "Progress → cancel, retry or open after completion; Back does not cancel"
+      "Back hides progress. To stop an installation, choose Cancel installation when available. Wait for removal or restart to finish."
     ],
     [
       2,
@@ -66,19 +66,19 @@
     ],
     [
       0,
-      "Voice is available on every launcher screen"
+      "Voice requires a connection and registration. Wait for installation or removal to finish before starting a conversation."
     ],
     [
       1,
-      "Hold to start or end; release keeps the conversation open; 30 seconds of silence ends it"
+      "You can keep talking after releasing the control. The conversation ends after 30 seconds of silence."
     ],
     [
       1,
-      "From any page, search installed firmware and the accessible market together by name. Narrow the search when asked."
+      "Search installed firmware and the available market by name. Ask to refine the results."
     ],
     [
       1,
-      "Results are temporary; details preserve them; switching column or leaving results clears the search"
+      "Ask for details by number in the current results. Switching columns or leaving results clears the list."
     ],
     [
       1,
@@ -86,7 +86,7 @@
     ],
     [
       0,
-      "Launcher updates automatically while idle; recover by USB on the website"
+      "A dot indicates an update. Finish or cancel the current installation first. Updates also run when idle. Use the website for USB recovery."
     ],
     [
       0,
@@ -152,7 +152,7 @@
     ],
     [
       2,
-      "安装进度：取消、重试、完成后打开；返回不取消安装"
+      "返回可收起进度。要停止安装，请在可取消时选「取消安装」。移除或重启时请等待完成。"
     ],
     [
       2,
@@ -160,19 +160,19 @@
     ],
     [
       0,
-      "启动器的所有页面都可对话"
+      "联网并登记后可使用语音。安装或移除期间，请等任务结束再开启对话。"
     ],
     [
       1,
-      "长按开始或结束；松开后继续多轮对话；静默30秒自动结束"
+      "松手后可以继续对话。静默 30 秒后自动结束。"
     ],
     [
       1,
-      "在任意页面按名称同时查本机和可访问市场，按用户指定条件筛选"
+      "按名称查找本机和市场中可用的固件，可以继续说出筛选条件。"
     ],
     [
       1,
-      "结果临时显示；查看详情后保留；切栏或退出结果后清除搜索"
+      "按当前结果的序号查看详情。切换栏目或退出结果后，原序号失效。"
     ],
     [
       1,
@@ -180,7 +180,7 @@
     ],
     [
       0,
-      "空闲时自动更新启动器；无法启动时在网站用USB恢复"
+      "圆点表示有新版。请先完成或取消当前安装。启动器也会在空闲时自动更新，无法启动时可在网站用 USB 恢复。"
     ],
     [
       0,
@@ -246,7 +246,7 @@
     ],
     [
       2,
-      "安裝進度：取消、重試、完成後開啟；返回不取消安裝"
+      "返回可收起進度。若要停止安裝，請在可取消時選「取消安裝」。移除或重新啟動時請等候完成。"
     ],
     [
       2,
@@ -254,19 +254,19 @@
     ],
     [
       0,
-      "啟動器所有頁面都可對話"
+      "連線並登記後可使用語音。安裝或移除期間，請等工作結束再開啟對話。"
     ],
     [
       1,
-      "長按開始或結束；放開後繼續多輪對話；靜默30秒自動結束"
+      "放開後可繼續對話。靜默 30 秒後自動結束。"
     ],
     [
       1,
-      "預設依目前欄目查找；明確要求才更換範圍；限本人社群權限與本裝置"
+      "依名稱尋找本機和市集中可用的韌體，可繼續說出篩選條件。"
     ],
     [
       1,
-      "結果暫時顯示；查看詳情後保留；切欄或退出結果後清除搜尋"
+      "依目前結果的編號查看詳情。切換欄目或離開結果後，原編號失效。"
     ],
     [
       1,
@@ -274,7 +274,7 @@
     ],
     [
       0,
-      "閒置時自動更新啟動器；無法啟動時在網站用USB還原"
+      "圓點表示有新版本。請先完成或取消目前的安裝。啟動器也會在閒置時自動更新，無法啟動時可在網站使用 USB 復原。"
     ],
     [
       0,
@@ -340,7 +340,7 @@
     ],
     [
       2,
-      "進捗：中止、再試行、完了後に開く。戻っても中止しません"
+      "戻ると進行状況を閉じます。中止するには「インストール取消」が表示されたときに選びます。削除中や再起動中は完了までお待ちください。"
     ],
     [
       2,
@@ -348,19 +348,19 @@
     ],
     [
       0,
-      "ランチャーのどの画面でも会話可能"
+      "接続と登録が済むと音声を使えます。インストールや削除が終わってから会話を始めてください。"
     ],
     [
       1,
-      "長押しで開始・終了。離しても会話継続。無言30秒で終了"
+      "指を離しても会話を続けられます。30 秒間発話がないと終了します。"
     ],
     [
       1,
-      "現在の画面が検索範囲。別の範囲は明示。利用権限と機種は常に適用"
+      "端末とマーケットで利用できるファームウェアを名前で検索し、条件を追加して絞り込めます。"
     ],
     [
       1,
-      "検索結果は一時表示。詳細では保持。画面変更や結果から戻ると検索解除"
+      "現在の検索結果の番号で詳細を確認できます。欄を切り替えるか結果を閉じると番号は無効になります。"
     ],
     [
       1,
@@ -368,7 +368,7 @@
     ],
     [
       0,
-      "待機中に自動更新。起動できなければサイトからUSB復旧"
+      "点は更新のお知らせです。先に現在のインストールを完了または取り消してください。待機中は自動更新されます。起動できない場合はウェブサイトから USB で復旧できます。"
     ],
     [
       0,
@@ -434,7 +434,7 @@
     ],
     [
       2,
-      "진행: 취소, 재시도, 완료 후 열기. 뒤로 가도 설치 유지"
+      "뒤로 가면 진행 화면이 닫힙니다. 중단하려면 설치 취소가 표시될 때 선택하세요. 삭제 또는 재시작이 끝날 때까지 기다리세요."
     ],
     [
       2,
@@ -442,19 +442,19 @@
     ],
     [
       0,
-      "모든 기본 화면에서 대화"
+      "연결하고 등록하면 음성을 사용할 수 있습니다. 설치나 삭제가 끝난 뒤 대화를 시작하세요."
     ],
     [
       1,
-      "길게 눌러 시작/종료, 놓아도 대화 계속. 30초 무음 시 종료"
+      "손을 떼도 대화를 계속할 수 있습니다. 30초간 말하지 않으면 대화가 종료됩니다."
     ],
     [
       1,
-      "현재 화면에서 검색, 다른 범위는 명시. 계정 권한과 기기 호환 범위 유지"
+      "기기와 마켓에서 사용 가능한 펌웨어를 이름으로 찾고 조건을 추가해 보세요."
     ],
     [
       1,
-      "임시 검색 결과: 상세 보기에서는 유지, 화면 전환이나 결과 종료 시 해제"
+      "현재 결과의 번호로 상세 정보를 확인하세요. 메뉴를 바꾸거나 결과를 닫으면 기존 번호는 무효가 됩니다."
     ],
     [
       1,
@@ -462,7 +462,7 @@
     ],
     [
       0,
-      "대기 중 자동 업데이트, 부팅 불가 시 웹에서 USB 복구"
+      "점은 새 업데이트를 뜻합니다. 현재 설치를 먼저 완료하거나 취소하세요. 대기 중에도 자동으로 업데이트됩니다. 시작할 수 없으면 웹사이트에서 USB로 복구하세요."
     ],
     [
       0,
@@ -528,7 +528,7 @@
     ],
     [
       2,
-      "Fortschritt: abbrechen, wiederholen, nach Abschluss öffnen. Zurück bricht nicht ab"
+      "Zurück blendet den Fortschritt aus. Zum Abbrechen „Installation abbrechen“ wählen, wenn verfügbar. Beim Entfernen oder Neustarten das Ende abwarten."
     ],
     [
       2,
@@ -536,19 +536,19 @@
     ],
     [
       0,
-      "Gespräch in jeder Basisansicht"
+      "Die Sprachfunktion erfordert Verbindung und Registrierung. Gespräche erst nach der Installation oder dem Entfernen starten."
     ],
     [
       1,
-      "Halten startet/beendet; Loslassen setzt Gespräch fort. Ende nach 30 Sekunden Stille"
+      "Nach dem Loslassen können Sie weitersprechen. Nach 30 Sekunden Stille endet das Gespräch."
     ],
     [
       1,
-      "Suche in aktueller Ansicht; anderen Bereich ausdrücklich nennen. Kontorechte und Gerät gelten immer"
+      "Installierte und im Markt verfügbare Firmware nach Namen suchen und die Suche per Sprache eingrenzen."
     ],
     [
       1,
-      "Ergebnisse vorübergehend; Details behalten sie. Ansicht wechseln oder Ergebnisse verlassen löscht Suche"
+      "Die Nummer im aktuellen Ergebnis öffnet die Details. Beim Wechsel der Rubrik oder Verlassen der Ergebnisse verfallen die Nummern."
     ],
     [
       1,
@@ -556,7 +556,7 @@
     ],
     [
       0,
-      "Automatisches Update im Leerlauf; USB-Wiederherstellung auf der Website"
+      "Ein Punkt zeigt ein Update an. Zuerst die laufende Installation abschließen oder abbrechen. Im Leerlauf erfolgen Updates automatisch. Bei Startproblemen ist die USB-Wiederherstellung über die Website möglich."
     ],
     [
       0,
@@ -622,7 +622,7 @@
     ],
     [
       2,
-      "Progression : annuler, réessayer, ouvrir après réussite. Retour n’annule pas"
+      "Retour masque la progression. Pour arrêter, choisissez « Annuler l’installation » si disponible. Attendez la fin de la suppression ou du redémarrage."
     ],
     [
       2,
@@ -630,19 +630,19 @@
     ],
     [
       0,
-      "Conversation dans toutes les vues de la base"
+      "La voix nécessite une connexion et un enregistrement. Attendez la fin de l’installation ou de la suppression pour lancer une conversation."
     ],
     [
       1,
-      "Maintenir pour démarrer/terminer ; relâcher garde la conversation. Fin après 30 s de silence"
+      "Vous pouvez continuer à parler après avoir relâché la commande. La conversation se termine après 30 secondes de silence."
     ],
     [
       1,
-      "Recherche dans la vue actuelle ; autre périmètre sur demande explicite. Droits du compte et appareil toujours respectés"
+      "Recherchez par nom les firmwares installés et ceux accessibles sur le marché. Précisez vos critères à voix haute."
     ],
     [
       1,
-      "Résultats temporaires ; conservés dans les détails ; effacés en quittant ou changeant de vue"
+      "Utilisez le numéro du résultat actuel pour voir ses détails. Les numéros expirent en changeant de rubrique ou en quittant les résultats."
     ],
     [
       1,
@@ -650,7 +650,7 @@
     ],
     [
       0,
-      "Mise à jour automatique au repos ; récupération USB sur le site"
+      "Un point indique une mise à jour. Terminez ou annulez d’abord l’installation en cours. La mise à jour est automatique au repos. En cas de panne au démarrage, utilisez la restauration USB du site."
     ],
     [
       0,
@@ -716,7 +716,7 @@
     ],
     [
       2,
-      "Progreso: cancelar, reintentar, abrir al terminar. Volver no cancela"
+      "Volver oculta el progreso. Para detener la instalación, elige «Cancelar instalación» si aparece. Espera a que termine la eliminación o el reinicio."
     ],
     [
       2,
@@ -724,19 +724,19 @@
     ],
     [
       0,
-      "Conversación desde cualquier vista de la base"
+      "La voz requiere conexión y registro. Espera a que termine la instalación o la eliminación para iniciar una conversación."
     ],
     [
       1,
-      "Mantener para iniciar/terminar; soltar mantiene la conversación. Fin tras 30 s de silencio"
+      "Puedes seguir hablando después de soltar el control. La conversación termina tras 30 segundos de silencio."
     ],
     [
       1,
-      "Buscar en la vista actual; pedir otro ámbito explícitamente. Siempre se respetan permisos y dispositivo"
+      "Busca por nombre el firmware instalado y el disponible en el mercado. Puedes precisar los criterios por voz."
     ],
     [
       1,
-      "Resultados temporales; se conservan en detalles; cambiar de vista o salir borra la búsqueda"
+      "Usa el número del resultado actual para ver sus detalles. Los números caducan al cambiar de sección o salir de los resultados."
     ],
     [
       1,
@@ -744,7 +744,7 @@
     ],
     [
       0,
-      "Actualización automática en reposo; recuperación USB en la web"
+      "Un punto indica una actualización. Primero termina o cancela la instalación actual. El lanzador se actualiza automáticamente en reposo. Si no arranca, usa la recuperación USB del sitio web."
     ],
     [
       0,
@@ -810,7 +810,7 @@
     ],
     [
       2,
-      "Progresso: cancelar, repetir, abrir ao concluir. Voltar não cancela"
+      "Voltar oculta o progresso. Para interromper, escolha “Cancelar instalação” quando disponível. Aguarde o fim da remoção ou da reinicialização."
     ],
     [
       2,
@@ -818,19 +818,19 @@
     ],
     [
       0,
-      "Conversa em todas as telas da base"
+      "A voz exige conexão e registro. Aguarde a conclusão da instalação ou remoção antes de iniciar uma conversa."
     ],
     [
       1,
-      "Segurar inicia/encerra; soltar mantém conversa. Fim após 30 s de silêncio"
+      "Você pode continuar falando após soltar o controle. A conversa termina após 30 segundos de silêncio."
     ],
     [
       1,
-      "Busca na tela atual; outro escopo deve ser explícito. Permissões e dispositivo sempre respeitados"
+      "Busque pelo nome o firmware instalado e o disponível no mercado. Refine a busca por voz."
     ],
     [
       1,
-      "Resultados temporários; detalhes preservam; mudar tela ou sair limpa busca"
+      "Use o número do resultado atual para ver os detalhes. Os números expiram ao mudar de seção ou sair dos resultados."
     ],
     [
       1,
@@ -838,7 +838,7 @@
     ],
     [
       0,
-      "Atualização automática em repouso; recuperação USB no site"
+      "Um ponto indica uma atualização. Primeiro conclua ou cancele a instalação atual. O launcher também é atualizado automaticamente em repouso. Se não iniciar, use a recuperação USB no site."
     ],
     [
       0,
@@ -904,7 +904,7 @@
     ],
     [
       2,
-      "Ход: отмена, повтор, открытие после завершения. Назад не отменяет"
+      "«Назад» скрывает ход установки. Чтобы остановить установку, выберите «Отменить установку», если кнопка доступна. Дождитесь завершения удаления или перезагрузки."
     ],
     [
       2,
@@ -912,19 +912,19 @@
     ],
     [
       0,
-      "Разговор на любом экране лаунчера"
+      "Для голосового управления нужны подключение и регистрация. Начните разговор после завершения установки или удаления."
     ],
     [
       1,
-      "Удержание начинает/завершает разговор; отпускание не завершает. Конец после 30 с тишины"
+      "После отпускания кнопки можно говорить дальше. Разговор закончится через 30 секунд тишины."
     ],
     [
       1,
-      "Поиск в текущем разделе; другой диапазон задаётся явно. Права и совместимость всегда соблюдаются"
+      "Ищите по названию установленные и доступные в магазине прошивки. Уточняйте условия голосом."
     ],
     [
       1,
-      "Временные результаты сохраняются в деталях; уход или смена раздела сбрасывает поиск"
+      "Назовите номер в текущем списке для просмотра сведений. После смены раздела или выхода из результатов номера недействительны."
     ],
     [
       1,
@@ -932,7 +932,7 @@
     ],
     [
       0,
-      "Автообновление в покое; USB-восстановление на сайте"
+      "Точка означает наличие обновления. Сначала завершите или отмените текущую установку. Лаунчер обновляется автоматически в режиме ожидания. Если он не запускается, используйте восстановление по USB на сайте."
     ],
     [
       0,

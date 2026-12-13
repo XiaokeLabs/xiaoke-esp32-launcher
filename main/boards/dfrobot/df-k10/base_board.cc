@@ -4,7 +4,7 @@
 #include "spi_board.hpp"
 #include "i2c_bus.hpp"
 #include "tca9555.hpp"
-#include "three_key_navigation.hpp"
+#include "sampled_navigation.hpp"
 #include "esp_lcd_ili9341.h"
 #include <optional>
 namespace {
@@ -55,12 +55,16 @@ public:
   }
 
     HardwareBoard() : SpiBoard(kConfig, esp_lcd_new_panel_ili9341) {}
-    const char *NavigationHint() const override { return "Next: choose; confirm: open; hold confirm: return"; }
+    const char *NavigationHint() const override { return "Next: choose; confirm: open"; }
     const char *PrimaryControlLabel() const override { return "B"; }
     const char *NextControlLabel() const override { return "A"; }
     bool ButtonPressed(BoardButton b) override { Poll(); return keys_.Pressed(b); }
+    bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
+        Poll();
+        input = keys_.TakePrimary();
+        return true;
+    }
     bool ButtonRead(BoardButton b) override { Poll(); return keys_.Read(b); }
-    bool ButtonLongPress(BoardButton b, uint32_t ms) override { Poll(); return keys_.LongPress(b, ms); }
 protected:
     void InitializePower() override {
         io_.emplace(bus_.Get(), 0x20);
@@ -82,7 +86,7 @@ private:
     }
     BoardI2cBus bus_{47, 48, I2C_NUM_1};
     std::optional<Tca9555> io_; // 唯一持久句柄先于总线销毁，轮询不重复分配。
-    ThreeKeyNavigation keys_;
+    SampledNavigation keys_;
     int64_t polled_ = 0;
 };
 DECLARE_BOARD(HardwareBoard)

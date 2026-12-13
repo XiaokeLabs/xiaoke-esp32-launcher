@@ -6,24 +6,7 @@ class RegistryStorageTest(unittest.TestCase):
     def test_compact_current_format_capacity_and_failure_boundaries(self):
         with tempfile.TemporaryDirectory()as folder:
             p=Path(folder)
-            (p/'nvs.h').write_text(r'''#pragma once
-#include <cstddef>
-using nvs_handle_t=int;
-constexpr int ESP_OK=0,ESP_ERR_NO_MEM=1,ESP_ERR_NVS_NOT_FOUND=2,NVS_READONLY=0,NVS_READWRITE=1,NVS_READWRITE_PURGE=2;
-using esp_err_t=int;
-int nvs_open(const char*,int,nvs_handle_t*);
-int nvs_get_blob(nvs_handle_t,const char*,void*,size_t*);
-int nvs_set_blob(nvs_handle_t,const char*,const void*,size_t);
-int nvs_erase_key(nvs_handle_t,const char*);
-int nvs_purge_all(nvs_handle_t);
-int nvs_commit(nvs_handle_t);
-void nvs_close(nvs_handle_t);
-constexpr int ESP_ERR_NVS_NOT_ENOUGH_SPACE = 4357;
-struct nvs_stats_t { size_t available_entries; };
-inline size_t cache_available = 630;
-inline int nvs_get_stats(const char*, nvs_stats_t* stats) { stats->available_entries=cache_available; return ESP_OK; }
-inline int nvs_erase_all(nvs_handle_t) { return ESP_ERR_NVS_NOT_FOUND; }
-''')
+            shutil.copyfile(ROOT/'scripts/tests/registry_nvs_fixture.hpp', p/'nvs.h')
             (p/'esp_partition.h').write_text(r'''#pragma once
 #include <cstdint>
 constexpr int ESP_PARTITION_TYPE_APP=0,ESP_PARTITION_SUBTYPE_APP_FACTORY=0;
@@ -41,22 +24,10 @@ const esp_partition_t*esp_partition_find_first(int,int,const char*);
 #include <map>
 #include <string>
 #include <vector>
-using Bytes=std::vector<unsigned char>;
-std::map<std::string,Bytes> durable,pending;
-size_t write_budget=512,last_write=0;
-int commits=0,fail_commit=0,open_error=0,erase_error=0,purge_error=0,write_error=0,erases=0;
 esp_partition_t factory{0x20000,0x1c0000,0},app{0x1e0000,0x240000,16};
 const esp_partition_t*esp_partition_find_first(int,int subtype,const char*){return subtype==0?&factory:&app;}
-int nvs_open(const char*ns,int,nvs_handle_t*h){*h=!strcmp(ns,"xiaoke_apps")?1:!strcmp(ns,"xk_card_icons")?3:2;return open_error;}
-std::string key(nvs_handle_t h,const char*k){return h==1?k:std::string(h==3?"icon/":"app-info/")+k;}
-int nvs_get_blob(nvs_handle_t h,const char*k,void*out,size_t*size){auto it=durable.find(key(h,k));if(it==durable.end())return ESP_ERR_NVS_NOT_FOUND;if(*size<it->second.size())return 3;*size=it->second.size();memcpy(out,it->second.data(),*size);return 0;}
-int nvs_set_blob(nvs_handle_t h,const char*k,const void*in,size_t size){last_write=size;if(write_error)return write_error;if(size>write_budget)return 4357;auto*b=(const unsigned char*)in;pending[key(h,k)]=Bytes(b,b+size);return 0;}
-int nvs_erase_key(nvs_handle_t h,const char*k){++erases;if(erase_error)return erase_error;if(!durable.count(key(h,k)))return ESP_ERR_NVS_NOT_FOUND;pending[key(h,k)]={};return 0;}
-int nvs_purge_all(nvs_handle_t){return purge_error;}
-int nvs_commit(nvs_handle_t){if(++commits==fail_commit){pending.clear();return 7;}for(auto&[k,v]:pending){if(v.empty())durable.erase(k);else durable[k]=v;}pending.clear();return 0;}
-void nvs_close(nvs_handle_t){pending.clear();}
 unsigned device_card_icon_side(){return 16;}
-AppRegistry initial(){AppRegistry r;r.count=1;auto&a=r.apps[0];a.valid=1;a.subtype=16;a.address=app.address;a.size=app.size;strcpy(a.id,"xiaozhi");strcpy(a.name,"Xiaozhi");strcpy(a.label,"app");strcpy(a.version,"2.5.3");return r;}
+AppRegistry initial(){AppRegistry r;r.count=1;auto&a=r.apps[0];a.valid=1;a.install_id[0]=1;a.subtype=16;a.address=app.address;a.size=app.size;strcpy(a.id,"xiaozhi");strcpy(a.name,"Xiaozhi");strcpy(a.label,"app");strcpy(a.version,"2.5.3");return r;}
 void reset(){
   durable.clear();pending.clear();write_budget=512;last_write=0;
   commits=fail_commit=open_error=erase_error=purge_error=write_error=erases=0;
@@ -73,12 +44,13 @@ void coexistence_and_restart(int fault, bool remove_first) {
   strcpy(release.version, "1.0.0");
   strcpy(release.name, "Counter");
   strcpy(release.description, "Offline test counter");
+  uint8_t install_id[16]{0xa3};
   const auto prior = durable;
   const uint32_t address = app.address + app.size;
   if (fault == 1) write_error = 4357;
   if (fault == 2) fail_commit = 1;
   if (fault) {
-    assert(!app_registry_upsert(release, "counter-slot", 17, address, 0x40000, nullptr, 0));
+    assert(!app_registry_upsert(release, "counter-slot", 17, address, 0x40000, nullptr, 0, install_id));
     assert(durable == prior);
     write_budget = 1024;
     write_error = 0;
@@ -86,7 +58,6 @@ void coexistence_and_restart(int fault, bool remove_first) {
   } else {
     write_budget = 1024;
   }
-  uint8_t install_id[16]{0xa3};
   assert(app_registry_upsert(release, "counter-slot", 17, address, 0x40000, nullptr, 0, install_id));
   AppRegistry after_restart;
   assert(app_registry_load(&after_restart) && after_restart.count == 2);
@@ -110,19 +81,27 @@ void card_icon_states_survive_reopen() {
   reset();
   const auto original = initial().apps[0];
   CardIcon stored;
-  app_registry_icon(original, stored);
+  const auto read = [](const InstalledAppRecord &app, CardIcon &icon) {
+    InstalledDisplay display;
+    app_registry_display(app, display);
+    icon = display.icon;
+  };
+  const auto save = [](const InstalledAppRecord &app, const CardIcon &icon) {
+    app_registry_save_display(app, "", "", &icon);
+  };
+  read(original, stored);
   assert(stored.state == CardIcon::Unspecified);
   CardIcon missing;
   missing.state = CardIcon::Missing;
-  app_registry_save_icon(original, missing);
-  app_registry_icon(original, stored);
+  save(original, missing);
+  read(original, stored);
   assert(stored.state == CardIcon::Missing && !stored.data);
-  app_registry_save_icon(original, {});
-  app_registry_icon(original, stored);
+  save(original, {});
+  read(original, stored);
   assert(stored.state == CardIcon::Missing);
   auto updated = original;
   strcpy(updated.version, "2.5.4");
-  app_registry_icon(updated, stored);
+  read(updated, stored);
   assert(stored.state == CardIcon::Unspecified);
   CardIcon available;
   available.state = CardIcon::Available;
@@ -131,50 +110,57 @@ void card_icon_states_survive_reopen() {
   available.data.reset(new uint8_t[bytes]{});
   available.data[bytes - 1] = 0xed;
   write_budget = 1024;
-  app_registry_save_icon(updated, available);
-  app_registry_save_icon(updated, missing);
-  app_registry_icon(updated, stored);
+  save(updated, available);
+  save(updated, missing);
+  read(updated, stored);
   assert(stored.state == CardIcon::Available && stored.side == available.side && stored.data[bytes - 1] == 0xed);
-  app_registry_icon(original, stored);
+  auto reinstall=updated;
+  ++reinstall.install_id[0];
+  read(reinstall, stored);
+  assert(stored.state==CardIcon::Unspecified);
+  read(original, stored);
   assert(stored.state == CardIcon::Unspecified);
   assert(app_registry_remove(original.id));
-  app_registry_icon(updated, stored);
+  read(updated, stored);
   assert(stored.state == CardIcon::Unspecified);
 }
 void removal_retries_display_cleanup() {
   reset();
-  durable["app-info/app"] = {1};
   durable["icon/app"] = {2};
   durable["icon/other"] = {3};
   erase_error = 7;
   AppRegistry registry;
   assert(!app_registry_remove("xiaozhi"));
   assert(app_registry_load(&registry) && registry.count == 1);
-  assert(durable.count("app-info/app") && durable.count("icon/app"));
+  assert(durable.count("icon/app"));
   erase_error = 0;
   purge_error = 7;
   assert(!app_registry_remove("xiaozhi"));
   assert(app_registry_load(&registry) && registry.count == 1);
-  assert(durable.count("app-info/app") && durable.count("icon/app"));
+  assert(durable.count("icon/app"));
   purge_error = 0;
-  fail_commit = commits + 2;
+  fail_commit = commits + 1;
   assert(!app_registry_remove("xiaozhi"));
   assert(app_registry_load(&registry) && registry.count == 1);
-  assert(!durable.count("app-info/app") && durable.count("icon/app"));
+  assert(durable.count("icon/app"));
   fail_commit = 0;
   assert(app_registry_remove("xiaozhi"));
   assert(app_registry_load(&registry) && registry.count == 0);
-  assert(!durable.count("app-info/app") && !durable.count("icon/app") && durable.count("icon/other"));
+  assert(!durable.count("icon/app") && durable.count("icon/other"));
 }
 int main(){
  removal_retries_display_cleanup();
- reset();AppRegistry r;assert(app_registry_load(&r)&&r.count==1&&r.version==XIAOKE_APP_REGISTRY_VERSION);assert(app_registry_save(r));assert(last_write==45);assert(erases==0);
+ reset();AppRegistry r;assert(app_registry_load(&r)&&r.count==1&&r.version==XIAOKE_APP_REGISTRY_VERSION);assert(app_registry_save(r));assert(last_write==61);assert(erases==0);
  assert(app_registry_load(&r)&&r.count==1&&!strcmp(r.apps[0].name,"Xiaozhi"));
  for(int failure:{1,2}){
   reset();assert(app_registry_load(&r));auto prior=durable["registry_v2"];strcpy(r.apps[0].name,"Changed");if(failure==1)write_error=4357;else fail_commit=1;
   assert(!app_registry_save(r));assert(durable["registry_v2"]==prior&&erases==0);
   assert(app_registry_load(&r)&&!strcmp(r.apps[0].name,"Xiaozhi"));write_error=fail_commit=0;assert(app_registry_save(r));
  }
+ reset();auto missing_id=initial();memset(missing_id.apps[0].install_id,0,16);
+ assert(!app_registry_save(missing_id) && commits==0);
+ auto& missing=durable["registry_v2"];missing[17]&=0x7f;missing.resize(missing.size()-16);
+ assert(!app_registry_load(&r)&&!r.count);
  // Unsupported formats cannot change current NVS contents.
  reset();auto old=initial();old.version=1;auto*oldBytes=(const unsigned char*)&old;
  durable["registry_v1"]=Bytes(oldBytes,oldBytes+sizeof(old));durable.erase("registry_v2");
@@ -189,7 +175,7 @@ int main(){
  reset();open_error=7;assert(!app_registry_load(&r));open_error=ESP_ERR_NVS_NOT_FOUND;assert(app_registry_load(&r)&&r.count==0);
  reset();assert(app_registry_load(&r));assert(app_registry_remove("xiaozhi"));assert(last_write==8);assert(app_registry_load(&r)&&r.count==0);
  reset();assert(app_registry_load(&r));r.count=16;for(size_t i=0;i<16;++i){r.apps[i]=r.apps[0];snprintf(r.apps[i].id,sizeof(r.apps[i].id),"a%u",unsigned(i));snprintf(r.apps[i].label,sizeof(r.apps[i].label),"a%u",unsigned(i));r.apps[i].address=0x1e0000+i*0x10000;r.apps[i].size=0x10000;}
- write_budget=600;assert(app_registry_save(r));assert(last_write<600);assert(app_registry_load(&r)&&r.count==16);
+ write_budget=900;assert(app_registry_save(r));assert(last_write<900);assert(app_registry_load(&r)&&r.count==16);
  reset();assert(app_registry_load(&r));r.apps[0].data_count=2;strcpy(r.apps[0].data_labels[0],"roms");strcpy(r.apps[0].data_labels[1],"settings");
  assert(app_registry_save(r));const auto encoded=durable["registry_v2"];
  assert(app_registry_load(&r)&&r.apps[0].data_count==2&&!strcmp(r.apps[0].data_labels[1],"settings"));

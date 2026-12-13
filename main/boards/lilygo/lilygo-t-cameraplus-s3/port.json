@@ -79,7 +79,7 @@
     "controller": "sy6970",
     "sd_cs": 21
   },
-  "notes": "KEY1 下一项、BOOT 确认/长按返回，触摸直达统一菜单；两个硬件修订分别构建。",
+  "notes": "KEY1 下一项、BOOT 确认，触摸直达统一菜单；两个硬件修订分别构建。",
   "touch": {
     "driver": "cst816s",
     "sda": 1,

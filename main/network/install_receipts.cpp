@@ -20,8 +20,6 @@ constexpr char kTag[] = "install_receipts";
 constexpr int kReceiptTimeoutMs = 5000;
 std::mutex receipt_mutex;
 constexpr char kNamespace[] = "xiaoke_market";
-// NVS keys are limited to 15 characters. The old 16-character key could never
-// be persisted by the real SDK, so there is no stored legacy key to migrate.
 constexpr char kKey[] = "receipts_v1";
 static_assert(sizeof(kKey) - 1 <= 15, "NVS receipt key exceeds SDK limit");
 using install_receipts::Queue;
@@ -44,6 +42,7 @@ bool save(nvs_handle_t handle, Queue &queue, AppManager *committed_manager = nul
   // NVS needs room for the replacement before reclaiming the previous blob.
   // Store only occupied slots, and release the whole blob after the last ACK.
   const size_t size = queue.count ? queue.pack() : 0;
+  if (queue.count && !size) return false;
   esp_err_t err = size ? nvs_cache::write_required(handle, kKey, &queue, size)
                        : nvs_erase_key(handle, kKey);
   if (err == ESP_ERR_NVS_NOT_ENOUGH_SPACE && size && committed_manager &&
@@ -129,9 +128,18 @@ bool process(const PendingLayout *install, AppManager *committed_manager = nullp
   const esp_err_t read_result = nvs_get_blob(handle, kKey, &queue, &size);
   if (read_result != ESP_OK && read_result != ESP_ERR_NVS_NOT_FOUND &&
       read_result != ESP_ERR_NVS_INVALID_LENGTH) return false;
-  if (read_result != ESP_OK || !queue.unpack(size)) queue = Queue{};
+  if (read_result != ESP_OK || !queue.unpack(size)) {
+    if (read_result != ESP_ERR_NVS_NOT_FOUND) {
+      if (nvs_erase_key(handle, kKey) != ESP_OK || nvs_commit(handle) != ESP_OK) return false;
+    }
+    queue = Queue{};
+  }
   // With no current token keep an already persisted queue for another binding.
   if (install && !bound && queue.valid() && std::strcmp(queue.scope, scope)) return true;
+  if (!install && queue.count && std::strcmp(queue.scope, scope)) {
+    queue = Queue{};
+    return save(handle, queue);
+  }
   queue.bind(scope);
   if (install) {
     Receipt receipt{};

@@ -1,3 +1,4 @@
+#include "primary_button_input.hpp"
 #include "voice/audio.hpp"
 #include <cstring>
 // 引脚和屏幕参数来自锁定上游 espressif/esp32-s3-box-lite；只保留 Base 显示、输入和电源。
@@ -62,22 +63,21 @@ public:
         if (calibration_) adc_cali_delete_scheme_curve_fitting(calibration_);
         if (adc_) adc_oneshot_del_unit(adc_);
     }
-    const char *NavigationHint() const override { return calibrated_ ? "Previous/next: choose; confirm: open; hold BOOT: return" : SpiBoard::NavigationHint(); }
+    const char *NavigationHint() const override { return calibrated_ ? "Previous/next: choose; confirm: open" : SpiBoard::NavigationHint(); }
     const char *PrimaryControlLabel() const override { return "BOOT"; }
     bool ButtonRead(BoardButton b) override {
         PollAdc();
-        if (b == BoardButton::Back) return false;
         if (b == BoardButton::Ok && calibrated_) {
             const bool boot = SpiBoard::ButtonRead(b);
             const bool alias = keys_.Read(b);
-            if (!primary_source_ && (boot || alias)) primary_source_ = boot ? 1 : 2;
-            const bool down = primary_source_ == 2 ? alias : boot;
-            if (!boot && !alias) primary_source_ = 0;
-            return down;
+            return primary_.ReadDebounced(boot, alias);
         }
         return keys_.Read(b) || SpiBoard::ButtonRead(b);
     }
-    uint8_t PrimaryButtonSource() const override { return primary_source_; }
+    uint8_t PrimaryButtonSource() const override { return primary_.Source(); }
+    bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
+        return primary_.TakeCancellation(input);
+    }
     bool ButtonPressed(BoardButton b) override {
         PollAdc();
         const bool native = keys_.Pressed(b), backup = SpiBoard::ButtonPressed(b);
@@ -108,14 +108,19 @@ private:
         int raw = 0, mv = 0;
         if (adc_oneshot_read(adc_, ADC_CHANNEL_0, &raw) != ESP_OK ||
             adc_cali_raw_to_voltage(calibration_, raw, &mv) != ESP_OK) mv = -1;
+        if (mv < 0 && keys_.Read(BoardButton::Ok)) {
+            // Only a valid release can rearm a held ADC key.
+            primary_.CancelKey();
+            return;
+        }
         const auto key = decoder_.Update(mv, now);
         keys_.Update(key == BoxLiteAdcKeys::Key::Previous, key == BoxLiteAdcKeys::Key::Next,
-                     key == BoxLiteAdcKeys::Key::Confirm, false, now);
+                     key == BoxLiteAdcKeys::Key::Confirm, false);
     }
     adc_oneshot_unit_handle_t adc_ = nullptr;
     adc_cali_handle_t calibration_ = nullptr;
     bool calibrated_ = false;
-    uint8_t primary_source_ = 0;
+    KeypadPrimary primary_;
     int64_t polled_ = 0;
     BoxLiteAdcKeys decoder_;
     KeyboardNavigation keys_;

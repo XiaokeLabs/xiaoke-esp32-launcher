@@ -22,7 +22,7 @@ constexpr int XIAOKE_LAYOUT_ID = 1;
 enum class Fault {
     None, WrongBoard, CancelInitially, CoreUpdate, UncheckedTable, SourceFetch, SourceTable,
     PackageTransfer, PackageHashSetup, PackageHashUpdate, PackageHashFinish, MergedHash,
-    CancelDuringVerification, RebindDuringVerification, FactorySelection, Allocate, TableWrite, SaveLayout,
+    CancelDuringVerification, RebindDuringVerification, FactorySelection, Allocate, TableWrite, SaveLayout, SaveReplacement,
     MissingApp, BeginApp, StreamApp, AppHash, MissingResource, ResourceErase,
     ResourceHashSetup, StreamResource, ResourceHash, CancelAtEnd, Registry,
     ReturnToFactory, ReceiptPersistence, ClearRequest, ForeignPending,
@@ -43,6 +43,7 @@ struct State {
     bool display_saved = false;
     unsigned boots = 0, boot_selections = 0, aborts = 0, receipts = 0, whole_package_reads = 0;
     bool requires_replacement = false;
+    bool display_forgotten = false;
     std::atomic<bool> cancelled{false};
     PendingLayout pending;
 };
@@ -105,7 +106,8 @@ public:
         return true;
     }
     bool save_pending_layout(const PendingLayout &pending) {
-        if (fails(Fault::SaveLayout)) return false;
+        if (fails(Fault::SaveLayout) ||
+            (fails(Fault::SaveReplacement) && pending.version == PendingLayout::Replacing)) return false;
         state.pending = pending;
         return true;
     }
@@ -125,7 +127,7 @@ public:
     void abort_write() { ++state.aborts; }
     bool record_install(const ManifestApp &app, const char *label, uint8_t subtype,
                         uint32_t address, uint32_t size, const char *const *labels,
-                        size_t count, const uint8_t *install_id) {
+                        size_t count, const uint8_t *install_id, const CardIcon *) {
         assert(state.app_verified && (!app.install_partition_count || state.resource_verified));
         assert(std::strcmp(label, candidate.label) == 0 && subtype == candidate.subtype);
         assert(address == candidate.address && size == candidate.size);
@@ -201,9 +203,8 @@ struct DynamicPlan {
     std::vector<esp_partition_info_t> replaced;
     uint32_t unused_app_offset = 0;
 };
-#include "cache_allocation.inc"
-bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool keep_previous = false,
-                         uint32_t display_bytes = 0) {
+bool plan_app_partitions(const ManifestApp &app, uint32_t, DynamicPlan *plan, bool keep_previous,
+                         uint32_t display_bytes, bool, bool) {
     if (fails(Fault::Allocate) || (keep_previous && state.requires_replacement)) return false;
     if (display_bytes && no_display_space && keep_previous) {
         install_error = "Not enough space. Remove app";
@@ -215,6 +216,7 @@ bool build_dynamic_table(const ManifestApp &app, uint32_t, DynamicPlan *plan, bo
     plan->app.subtype = candidate.subtype;
     plan->app.pos = {candidate.address, candidate.size};
     std::strcpy(reinterpret_cast<char *>(plan->app.label), candidate.label);
+    if (!keep_previous && state.requires_replacement) plan->replaced.push_back(plan->app);
     if (display_bytes) plan->display = plan->app;
     plan->entries.push_back(plan->app);
     if (app.install_partition_count) {
@@ -353,7 +355,7 @@ bool stream(const char *, uint32_t offset, size_t size, bool (*writer)(const uin
 }
 #include "production_verify.inc"
 void esp_restart() { ++state.boots; }
-bool app_registry_forget_display(const char*) { return true; }
+bool app_registry_forget_display(const char*) { state.display_forgotten = true; return true; }
 bool market_stage_install_receipt(const PendingLayout &pending, AppManager*) {
     assert(state.registered && state.pending.app_id[0] && state.queued);
     if (!pending.install_user) return true;
@@ -373,6 +375,8 @@ void market_retry_install_receipt() {
 static uint32_t layout_crc(const std::vector<esp_partition_info_t> &entries) {
     return entries.empty() ? 0 : entries.front().label[0];
 }
+
+#include "cache_allocation.inc"
 
 static bool read_current_table(std::vector<esp_partition_info_t> *entries, uint32_t) {
     entries->resize(1);
@@ -448,7 +452,7 @@ void reset() {
     state.fault = Fault::None;
     staged_display = {};
     fail_display_write = no_display_space = false;
-    state.requires_replacement = false;
+    state.requires_replacement = state.display_forgotten = false;
     state.table_committed = state.queued = state.registered = false;
     state.app_verified = state.resource_verified = false;
     state.receipt_pending = false;
@@ -627,6 +631,23 @@ static void cache_power_cut(bool split) {
 }
 
 int main() {
+    // Refusing the replacement journal must leave the old program and its cache intact.
+    for (bool lan : {false, true}) {
+        reset();
+        AppManager manager;
+        const auto app = release(true);
+        state.queued = state.requires_replacement = true;
+        state.fault = Fault::SaveReplacement;
+        bool reboot = false;
+        InstallTask task{1, 2};
+        auto start = scratch.begin() + candidate.address;
+        std::fill_n(start, candidate.size, 0xa7);
+        const bool ok = lan ? local_install_artifact(app, &manager,
+            [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, nullptr, true)
+            : http_install_artifact(app, &manager, reboot, nullptr, nullptr, &state.cancelled, true, &task, nullptr, nullptr);
+        assert(!ok && !state.registered && !state.table_committed && !reboot && !state.display_forgotten);
+        assert(std::all_of(start, start + candidate.size, [](auto b) { return b == 0xa7; }));
+    }
     cache_power_cut(false);
     cache_power_cut(true);
     unsigned failures = 0, cases = 0;

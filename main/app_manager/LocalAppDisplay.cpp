@@ -57,7 +57,7 @@ bool read_record(const esp_partition_t *p, uint32_t offset, const char *id, cons
         checksum(h) != h.header_crc || memcmp(h.install_id, nonce, 16) ||
         strncmp(h.id, id, sizeof(h.id)) || strncmp(h.version, version, sizeof(h.version)) ||
         !memchr(h.description, 0, sizeof(h.description)) || !memchr(h.publisher, 0, sizeof(h.publisher)) ||
-        h.icon_state > CardIcon::Available || (h.icon_state == CardIcon::Available && h.side != side())) return false;
+        h.icon_state > CardIcon::Available || (h.icon_state == CardIcon::Available ? !h.side || h.side != side() : h.side != 0)) return false;
     std::shared_ptr<uint8_t[]> pixels;
     if (h.icon_state == CardIcon::Available) {
         const size_t bytes = CardIcon::bytes(h.side);
@@ -98,7 +98,7 @@ static bool store_record(const esp_partition_t *p, const char *id, const char *v
     bool found = newest(p, id, version, nonce, old);
     // A later lookup may omit artwork or report it missing. Keep the
     // verified pixels already supplied for this exact installation.
-    if (found && mode == RecordWrite::Install && old.h.icon_state == CardIcon::Available &&
+    if (found && old.h.icon_state == CardIcon::Available &&
         icon && icon->state != CardIcon::Available) icon = nullptr;
     Header h{};
     h.tag = magic;
@@ -129,24 +129,15 @@ static bool store_record(const esp_partition_t *p, const char *id, const char *v
     const bool second = found ? old.offset == p->size - space : mode == RecordWrite::Stage;
     uint32_t offset = second ? p->size - bank : p->size - space;
     if (mode == RecordWrite::Repair) {
-        // A legacy image may own extra data beyond its verified executable.
-        // Reuse only erased sectors or our own previous (possibly interrupted) record.
+        // Only blank sectors and records owned by this installation may be repaired.
         const auto available = [&](uint32_t at) {
             Header prior;
             if (esp_partition_read(p, at, &prior, sizeof(prior)) != ESP_OK) return false;
-            uint32_t used = 0;
             if (prior.tag == magic && prior.header_crc == checksum(prior) &&
-                !strncmp(prior.id, id, sizeof(prior.id))) {
-                if (!memcmp(prior.install_id, nonce, 16) &&
-                    !strncmp(prior.version, version, sizeof(prior.version))) return true;
-                // In-place upgrades can leave an intact older version's display bank.
-                // Verify its pixels and require erased padding before reclaiming it.
-                Record previous;
-                if (!memchr(prior.version, 0, sizeof(prior.version)) || !prior.version[0] ||
-                    !strcmp(prior.version, version) || !memcmp(prior.install_id, nonce, 16) ||
-                    !read_record(p, at, id, prior.version, prior.install_id, previous)) return false;
-                used = header_bytes + (previous.pixels ? CardIcon::bytes(prior.side) : 0);
-            }
+                !strncmp(prior.id, id, sizeof(prior.id)) &&
+                !memcmp(prior.install_id, nonce, 16) &&
+                !strncmp(prior.version, version, sizeof(prior.version))) return true;
+            uint32_t used = 0;
             uint8_t buffer[128];
             while (used < bank) {
                 const size_t count = std::min<size_t>(sizeof(buffer), bank - used);
@@ -189,53 +180,47 @@ bool stage_icon(const esp_partition_t *storage, const ManifestApp &app,
     return store_record(storage, app.id, app.version, app.description, app.publisher, nonce, &icon, RecordWrite::Stage);
 }
 
-static bool save_record(const esp_partition_t *p, const char *id, const char *version,
-                        const char *description, const char *publisher, uint32_t image_size,
-                        const uint8_t *nonce, const CardIcon *icon, bool repair) {
+static WriteResult save_record(const esp_partition_t *p, const char *id, const char *version,
+                               const char *description, const char *publisher, uint32_t image_size,
+                               const uint8_t *nonce, const CardIcon *icon, bool repair) {
     const uint32_t space = (description[0] || publisher[0] ||
                             (icon && icon->state != CardIcon::Unspecified)) ? 2 * bank_bytes() : 0;
-    if (!space) return !repair;
-    if (!nonce || std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; })) return false;
-    if (!p || p->type != ESP_PARTITION_TYPE_APP || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
+    if (!space) return repair ? WriteResult::Invalid : WriteResult::Saved;
+    if (!nonce || std::all_of(nonce, nonce + 16, [](uint8_t b) { return b == 0; }) ||
+        !p || p->type != ESP_PARTITION_TYPE_APP || p->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN ||
         p->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
-        (!image_size && !repair) || image_size > p->size) return false;
+        (!image_size && !repair) || image_size > p->size) return WriteResult::Invalid;
     esp_image_metadata_t image{};
     const esp_partition_pos_t position{p->address, p->size};
     if (esp_image_verify(ESP_IMAGE_VERIFY_SILENT, &position, &image) != ESP_OK ||
-        !image.image_len || (image_size && image.image_len > image_size)) return false;
+        !image.image_len || image.image_len > (image_size ? image_size : p->size)) return WriteResult::Invalid;
     if (!image_size) image_size = image.image_len;
     const auto *storage = display_storage(p);
-    if (storage->size < space || (storage == p && image_size > p->size - space)) return false;
+    if (storage->size < space || (storage == p && image_size > p->size - space)) return WriteResult::Unavailable;
     return store_record(storage, id, version, description, publisher, nonce, icon,
-                        repair ? RecordWrite::Repair : RecordWrite::Install);
+                        repair ? RecordWrite::Repair : RecordWrite::Install)
+           ? WriteResult::Saved : WriteResult::Unavailable;
 }
 
 bool save(const esp_partition_t *p, const ManifestApp &app, const uint8_t *nonce,
           const CardIcon *icon, bool repair) {
     return save_record(p, app.id, app.version, app.description, app.publisher,
-                       app.app_image_size, nonce, icon, repair);
+                       app.app_image_size, nonce, icon, repair) == WriteResult::Saved;
 }
 
-bool save_icon(const InstalledAppRecord &app, const CardIcon &icon) {
-    return save_record(installed_partition(app), app.id, app.version, "", "", 0, app.install_id, &icon, true);
+WriteResult repair(const InstalledAppRecord &app, const InstalledDisplay &display, uint32_t image_size) {
+    return save_record(installed_partition(app), app.id, app.version, display.description, display.publisher,
+                       image_size, app.install_id, &display.icon, true);
 }
 
-bool summary(const InstalledAppRecord &app, char *out, size_t size, char *publisher, size_t publisher_size) {
+bool read(const InstalledAppRecord &app, InstalledDisplay &out) {
     Record r;
-    if (!newest(display_storage(installed_partition(app)), app.id, app.version, app.install_id, r) ||
-        (!r.h.description[0] && !r.h.publisher[0])) return false;
-    snprintf(out, size, "%s", r.h.description);
-    if (publisher && publisher_size) snprintf(publisher, publisher_size, "%s", r.h.publisher);
+    if (!newest(display_storage(installed_partition(app)), app.id, app.version, app.install_id, r)) return false;
+    memcpy(out.description, r.h.description, sizeof(out.description));
+    memcpy(out.publisher, r.h.publisher, sizeof(out.publisher));
+    out.icon.state = static_cast<CardIcon::State>(r.h.icon_state);
+    out.icon.side = r.h.side;
+    out.icon.data = std::move(r.pixels);
     return true;
 }
-
-bool icon(const InstalledAppRecord &app, CardIcon &out) {
-    Record r;
-    if (!newest(display_storage(installed_partition(app)), app.id, app.version, app.install_id, r) ||
-        r.h.icon_state == CardIcon::Unspecified) return false;
-    out.state = static_cast<CardIcon::State>(r.h.icon_state);
-    out.side = r.h.side;
-    out.data = std::move(r.pixels);
-    return true;
-}
-}
+} // namespace local_display

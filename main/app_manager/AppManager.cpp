@@ -142,8 +142,8 @@ void AppManager::switch_to_factory() {
 }
 bool AppManager::record_install(const ManifestApp &manifest, const char *label, uint8_t subtype,
                                 uint32_t address, uint32_t size, const char *const *data_labels,
-                                size_t data_count, const uint8_t *install_id) {
-    return app_registry_upsert(manifest, label, subtype, address, size, data_labels, data_count, install_id);
+                                size_t data_count, const uint8_t *install_id, const CardIcon *icon) {
+    return app_registry_upsert(manifest, label, subtype, address, size, data_labels, data_count, install_id, icon);
 }
 
 bool AppManager::queue_install(const ManifestApp &app, const InstallTask &task) {
@@ -204,6 +204,7 @@ bool AppManager::take_pending_install(ManifestApp *app, InstallTask *task, bool 
         *app = record->app;
         if (task) {
             *task = record->task;
+            if (!task->has_share_choice()) task->settings_share = 0;
             uint8_t phase;
             const auto read = nvs_get_u8(h, "install_phase", &phase);
             if (read == ESP_OK && phase <= uint8_t(InstallPhase::ShareSettings))

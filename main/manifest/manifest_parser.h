@@ -15,7 +15,7 @@
 #define MANIFEST_MAX_LANGUAGES 16
 #define MANIFEST_MAX_THEMES 4
 #define MANIFEST_URL_LEN 512
-enum { XIAOKE_OTA_LEGACY = 1, XIAOKE_OTA_LAUNCHER_CODE = 2 };
+enum { XIAOKE_OTA_LAUNCHER_CODE = 2 };
 
 typedef struct {
     char type[8];

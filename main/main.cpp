@@ -129,12 +129,6 @@ extern "C" void app_main(void) {
   // Ordinary boot keeps the existing display-before-manager allocation
   // order. Only a pending Core update runs before peripheral/UI startup.
   AppManager mgr;
-  http_reclaim_legacy_storage(&mgr, [](unsigned percent) {
-    char value[8];
-    snprintf(value, sizeof(value), "%u%%", percent);
-    base_ui::message(Board::GetInstance(), i18n_text("XIAOKE"),
-                     i18n_text("Prepare storage"), value, "", "", false, true);
-  });
   const esp_partition_t *running = esp_ota_get_running_partition();
   ESP_LOGI(TAG, "running partition: %s subtype=%d",
            running ? running->label : "?", running ? running->subtype : -1);

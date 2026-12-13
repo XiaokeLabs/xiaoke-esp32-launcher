@@ -49,35 +49,14 @@ struct StorageKey {
     }
 };
 
-esp_err_t ReadLegacy(nvs_handle_t handle, const char *key, size_t limit, std::string &value) {
-    size_t size = 0;
-    auto err = nvs_get_str(handle, key, nullptr, &size);
-    if (err != ESP_OK) return err;
-    if (!size || size - 1 > limit) return ESP_ERR_NVS_INVALID_LENGTH;
-    value.resize(size);
-    err = nvs_get_str(handle, key, value.data(), &size);
-    if (err == ESP_OK) {
-        value.resize(size - 1);
-    } else {
-        Wipe(value.data(), value.size());
-        value.clear();
-    }
-    return err;
-}
 } // namespace
 
 esp_err_t Read(nvs_handle_t handle, const char *key, size_t limit, std::string &value,
-               bool *legacy, Domain domain) {
+               Domain domain) {
     value.clear();
-    if (legacy) *legacy = false;
     if (limit > kMaxValue) return ESP_ERR_INVALID_ARG;
     size_t size = 0;
     auto err = nvs_get_blob(handle, key, nullptr, &size);
-    if (err == ESP_ERR_NVS_NOT_FOUND || err == ESP_ERR_NVS_TYPE_MISMATCH) {
-        err = ReadLegacy(handle, key, limit, value);
-        if (legacy) *legacy = err == ESP_OK;
-        return err;
-    }
     if (err != ESP_OK) return err;
     if (size < kOverhead || size - kOverhead > limit) return ESP_ERR_NVS_INVALID_LENGTH;
     std::string record(size, '\0');
@@ -120,9 +99,6 @@ esp_err_t Write(nvs_handle_t handle, const char *key, std::string_view value, Do
                          &ciphertext_size) != PSA_SUCCESS || ciphertext_size != record.size() - kPrefixSize)
         return ESP_FAIL;
 
-    size_t legacy_size = 0;
-    const bool was_plaintext = nvs_get_str(handle, key, nullptr, &legacy_size) == ESP_OK;
-    const auto err = nvs_set_blob(handle, key, record.data(), record.size());
-    return err == ESP_OK && was_plaintext ? nvs_purge_all(handle) : err;
+    return nvs_set_blob(handle, key, record.data(), record.size());
 }
 } // namespace credential_storage

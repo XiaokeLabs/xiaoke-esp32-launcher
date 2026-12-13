@@ -17,7 +17,8 @@ def compile_layout_test(path):
     declarations = ["bool align_up(", "esp_partition_subtype_t data_subtype(",
                     "bool valid_table_geometry(", "bool protected_entry(",
                     "struct DynamicPlan", "bool same_label(", "bool dynamic_app(",
-                    "bool normalize_ota_subtypes(", "bool plan_app_partitions(", "bool build_dynamic_table(",
+                    "bool normalize_ota_subtypes(", "bool plan_app_partitions(", "bool find_install_cache(",
+                    "uint32_t layout_crc(", "struct LayoutRequirements", "bool build_dynamic_table(",
                     "bool claimed_by_app(", "bool erase_installed_partition(", "bool http_uninstall_artifact("]
     functions = [function(source, signature) + (";" if signature.startswith("struct") else "")
                  for signature in declarations]
@@ -34,7 +35,7 @@ def compile_layout_test(path):
         "-Wno-unused-const-variable", "-fsanitize=address,undefined",
         "-I" + str(path), "-I" + str(ROOT / "main"), "-I" + str(ROOT / "main/manifest"),
         "-I" + str(cjson), str(ROOT / "scripts/tests/dynamic_layout.cc"),
-        str(ROOT / "main/manifest/manifest_parser.cpp"), str(path / "cjson.o"), "-o", str(executable),
+        str(ROOT / "main/manifest/manifest_parser.cpp"), str(path / "cjson.o"), "-lz", "-o", str(executable),
     ], check=True)
     return executable
 

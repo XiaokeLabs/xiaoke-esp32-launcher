@@ -226,7 +226,7 @@ public:
     const char *NavigationHint() const override {
         if (const auto *hint = std::getenv("XIAOKE_PREVIEW_NAVIGATION"))
             return hint;
-        return "Up/down: choose; confirm: open; hold confirm: return";
+        return "Up/down: choose; confirm: open";
     }
     const char *PrimaryControlLabel() const override { return std::getenv("XIAOKE_PREVIEW_PRIMARY"); }
     const char *NextControlLabel() const override { return std::getenv("XIAOKE_PREVIEW_NEXT"); }
@@ -267,8 +267,15 @@ bool Board::NetworkConnected() const { return connected; }
 bool Board::SynchronizeClock() { return false; }
 
 bool app_registry_load(AppRegistry *) { return false; }
-bool app_registry_summary(const InstalledAppRecord &, char *, size_t, char *, size_t) { return false; }
-bool app_registry_save_summary(const InstalledAppRecord &, const char *, const char *) { return false; }
+void app_registry_display(const InstalledAppRecord &app, InstalledDisplay &out, bool) {
+#if XIAOKE_CARD_ARTWORK
+    preview_app_icon(app.id, out.icon);
+#else
+    (void)app;
+    out = {};
+#endif
+}
+bool app_registry_save_display(const InstalledAppRecord &, const char *, const char *, const CardIcon *, uint32_t) { return false; }
 bool app_registry_last_id(char *, size_t) { return false; }
 const InstalledAppRecord *app_registry_find(const AppRegistry &registry, const char *id) {
     for (unsigned i = 0; i < registry.count; ++i)
@@ -291,10 +298,6 @@ const char *http_ui_theme() {
 }
 bool http_refresh_artifact(ManifestApp *, CardIcon *, const InstallTask *) { return false; }
 uint8_t http_wifi_share_notice(const ManifestNVS &) { return 0; }
-#if XIAOKE_CARD_ARTWORK
-void app_registry_icon(const InstalledAppRecord &app, CardIcon &out) { preview_app_icon(app.id, out); }
-void app_registry_save_icon(const InstalledAppRecord &, const CardIcon &) {}
-#endif
 bool http_install_artifact(const ManifestApp &, AppManager *, bool &, InstallProgress, void *,
                            const std::atomic<bool> *, bool, const InstallTask *, bool *,
                            const CardIcon *) { return false; }
@@ -307,6 +310,7 @@ const char *http_install_error() { return ""; }
 int market_auth_pair(char[7]) { return -1; }
 int market_auth_pair(char[7], uint32_t &) { return -1; }
 extern "C" bool wifi_manager_portal_active() { return false; }
+extern "C" bool wifi_manager_trying_saved_networks() { return false; }
 extern "C" bool wifi_manager_request_startup_setup() { return false; }
 extern "C" bool wifi_manager_show_setup() { return false; }
 extern "C" bool wifi_manager_finish_setup() { return false; }
@@ -318,18 +322,17 @@ bool VoiceClient::Available() const { return voice_available; }
 bool VoiceClient::CloseAndWait(uint32_t) { return true; }
 void VoiceClient::AnnounceRegistrationCode(const char *) {}
 bool VoiceClient::ToggleConversation() {
-    active_ = automatic_ = !Conversing();
+    active_ = !Conversing();
     return true;
 }
-void VoiceClient::Close() { active_ = automatic_ = false; }
-void VoiceClient::Cancel() {}
+void VoiceClient::Close() { active_ = false; }
 void VoiceClient::Snapshot(VoiceSnapshot &out) { out.Reset(); }
 void VoiceClient::StatusText(char *out, size_t capacity) { if (capacity) out[0] = 0; }
 bool VoiceClient::TakeAction(VoiceAction &) { return false; }
 bool VoiceClient::Favorite(const char *, bool) { return false; }
 void VoiceClient::Context(uint32_t, const char *, const char *, const char *, const char *) {}
 void VoiceClient::View(const char *, uint64_t, bool, const char *, const char *, int, uint64_t, uint64_t,
-                       const VoiceEntry *, int, const char *, const char *, const char *, bool) {}
+                       const VoiceEntry *, int, const char *, const char *, const char *, bool, int, int) {}
 
 #ifdef XIAOKE_PREVIEW_DEVICE_FIXTURES
 static const char *local_install_address = "";
@@ -511,7 +514,7 @@ struct PreviewScenes {
             auto &local = ui.installed_.apps[i];
             snprintf(local.id, sizeof(local.id), "%s", sample.id);
 #if XIAOKE_CARD_ARTWORK
-            app_registry_icon(local, ui.installed_icons_[i]);
+            preview_app_icon(local.id, ui.installed_icons_[i]);
 #endif
             snprintf(local.name, sizeof(local.name), "%s", name_of(sample));
             snprintf(local.version, sizeof(local.version), "2.5.2");
@@ -598,6 +601,19 @@ struct PreviewScenes {
                     show((std::string("System information focus ") +
                           std::to_string(index - ui.first_action())).c_str());
                 }
+                std::snprintf(ui.ota_version_, sizeof(ui.ota_version_), "%s", "1.3.42");
+                ui.selected_ = 0;
+                show("Launcher update available");
+                ui.ota_version_[0] = 0;
+                show("Launcher update idle");
+                snprintf(ui.ota_version_, sizeof(ui.ota_version_), "%s", "1.3.42");
+                ui.pending_ = ui.index_.apps[0];
+                ui.pending_valid_ = ui.install_running_ = true;
+                ui.displayed_percent_ = 25;
+                show("Installation and launcher update");
+                ui.pending_valid_ = ui.install_running_ = false;
+                ui.displayed_percent_ = -1;
+                ui.ota_version_[0] = 0;
                 continue;
             }
             view(Screen::Store);

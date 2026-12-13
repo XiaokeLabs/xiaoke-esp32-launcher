@@ -52,11 +52,11 @@ def profiles():
                   'boot-alias' if 'primary_alias_gpio' in controls or controls.get('input_fallback') == 'single-key' else
                   'return-key' if flags['dedicated_back'] and not flags['back_direction'] else
                   'direction-keys')
-        hint = ('Click: next; double-click: open; hold: return' if one_key else
-                'Turn: choose; press knob: open; hold knob: return' if inputs == 'rotary' else
+        hint = ('Click: next; double-click: open' if one_key else
+                'Turn: choose; press knob: open' if inputs == 'rotary' else
                 ';/.: choose; Enter: open; Delete: return' if inputs == 'keyboard' else
-                'Next: choose; confirm: open; hold confirm: return' if inputs == 'two-key' else
-                'Up/down: choose; confirm: open; hold confirm: return')
+                'Next: choose; confirm: open' if inputs == 'two-key' else
+                'Up/down: choose; confirm: open')
         labels = flags['labels']
         env = {f'XIAOKE_PREVIEW_{role.upper()}_KEY': labels.get(role, '')
                for role in ('confirm', 'back', 'previous', 'next')}
@@ -529,7 +529,7 @@ def main():
                             fallback_env = dict(fixture_env)
                             if board.get('input_fallback') == 'single-key':
                                 fallback_key = key
-                                fallback_env['XIAOKE_PREVIEW_NAVIGATION'] = 'Click: next; double-click: open; hold: return'
+                                fallback_env['XIAOKE_PREVIEW_NAVIGATION'] = 'Click: next; double-click: open'
                             elif board.get('input_fallback') == 'no-pointer':
                                 fallback_key = (*key[:2], False, *key[3:])
                             else:

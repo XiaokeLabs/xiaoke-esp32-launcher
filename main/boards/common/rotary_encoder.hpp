@@ -42,6 +42,10 @@ public:
         ESP_ERROR_CHECK(pcnt_unit_clear_count(unit_));
         ESP_ERROR_CHECK(pcnt_unit_start(unit_));
     }
+    void Discard() {
+        if (unit_) ESP_ERROR_CHECK(pcnt_unit_get_count(unit_, &last_));
+        pending_ = remainder_ = 0;
+    }
     bool Pressed(bool forward) {
         if (!unit_) return false;
         int raw = 0;

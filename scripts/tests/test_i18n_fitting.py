@@ -41,6 +41,22 @@ int main(){
  const char* keys[]={KEYS};
  for(const char* locale:{LANGUAGES}){
   i18n_set_lang(locale);
+  // On short displays the update notice shares one header row with progress.
+  // Exercise the widest percentage even when a preview uses 0 or 42.
+  {
+   Board b;b.w=128;b.h=32;
+   const auto header=base_ui::page_header(b);
+   auto fits=[&](const std::string &copy){
+    const int width=base_ui::styled_width(copy.c_str(),header.size);
+    if(width>header.row.width)
+     fprintf(stderr,"%s update header: %s (%d > %d)\n",locale,copy.c_str(),width,header.row.width);
+    assert(width<=header.row.width);
+   };
+   for(const char *key:{"Keep power on","Apps kept","Pairing kept"})
+    fits(i18n_text(key));
+   for(const char *key:{"Downloading / verifying","Verify package","Prepare storage","Install app"})
+    fits(std::string(i18n_compact(i18n_text(key)))+" 100%");
+  }
   if(std::string(locale)=="de"){
    for(const auto &dimensions:{std::pair<int,int>{64,64},{128,32},{160,80}}){
     Board b;

@@ -1,7 +1,6 @@
 import argparse
 import importlib.util
 from pathlib import Path
-import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -11,21 +10,17 @@ spec.loader.exec_module(build)
 
 
 class ReleaseVersionTest(unittest.TestCase):
-    def test_release_image_preserves_the_installed_update_family(self):
-        from artifact import validate_image
-        from scripts.package_base import TRANSITION_PROJECT_NAME
+    def test_release_only_accepts_launcher_code_images(self):
+        from artifact import launcher_image_identity
         from test_contracts import image
 
-        cmake = (ROOT / 'CMakeLists.txt').read_text()
-        name = re.search(r'^\s+project\((\w+)\)$', cmake, re.MULTILINE)[1]
-        self.assertEqual(name, 'xiaoke_esp32_core')
         data = image()
-        data[80:80 + len(name)] = name.encode('ascii')
-        self.assertEqual(validate_image(data, 'esp32s3', 512, project_name=TRANSITION_PROJECT_NAME)[0], '1.0.0')
-        renamed = b'xiaoke_esp32_launcher'
-        data[80:80 + len(renamed)] = renamed
-        with self.assertRaisesRegex(ValueError, 'installed update family'):
-            validate_image(data, 'esp32s3', 512, project_name=TRANSITION_PROJECT_NAME)
+        with self.assertRaises(ValueError):
+            launcher_image_identity(data, 'test-launcher')
+        descriptor = b'XKOTA001\x01test-launcher\x00'
+        data[288:288 + len(descriptor)] = descriptor
+        with self.assertRaises(ValueError):
+            launcher_image_identity(data, 'test-launcher')
 
     def test_family_identity_uses_the_launcher_code(self):
         from artifact import launcher_image_identity

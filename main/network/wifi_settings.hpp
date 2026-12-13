@@ -14,7 +14,7 @@ struct Settings {
   bool remember_bssid = false;
   bool sleep_mode = true;
 };
-bool Load(Settings &settings, bool *legacy = nullptr);
+bool Load(Settings &settings);
 bool Save(const Settings &settings);
 bool Add(Settings &settings, const Network &network);
 bool Select(Settings &settings, size_t index);

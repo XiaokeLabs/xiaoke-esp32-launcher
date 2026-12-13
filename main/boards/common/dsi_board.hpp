@@ -41,7 +41,6 @@ public:
     const char *NavigationHint() const override{return HasPointer() ? "Tap: open; swipe: choose; swipe right: return" : input_.Hint();}
     bool ButtonRead(BoardButton b) override{return input_.Read(b);}
     bool ButtonPressed(BoardButton b) override{return input_.Pressed(b);}
-    bool ButtonLongPress(BoardButton b,uint32_t ms) override{return input_.LongPress(b,ms);}
     void FlushDisplay(const uint16_t *pixels) override;
 protected:
     virtual void InitializePower(){}

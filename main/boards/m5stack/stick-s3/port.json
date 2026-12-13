@@ -78,7 +78,7 @@
     "controller": "m5pm1",
     "address": 110
   },
-  "notes": "135×240 窄屏使用统一紧凑卡片；USER 下一项，BOOT 确认/长按返回。PM1 供电寄存器来自上游 M5PM1 文档，不链接音频业务。",
+  "notes": "135×240 窄屏使用统一紧凑卡片；USER 下一项，BOOT 确认。PM1 供电寄存器来自上游 M5PM1 文档，不链接音频业务。",
   "voice": {
     "profiles": {
       "m5stack-stick-s3": {

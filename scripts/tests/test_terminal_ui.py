@@ -69,7 +69,7 @@ struct Board{
  bool use_primary_buffer=false;
  PrimaryButtonInput up_buffer{},down_buffer{};
  bool use_direction_buffer=false;
- const char *hint="Up/down: choose; confirm: open; hold confirm: return";
+ const char *hint="Up/down: choose; confirm: open";
  static Board&GetInstance(){static Board b;return b;}
  const char*name()const{return "board";}
  const char*PhysicalNavigationHint()const{return hint;}
@@ -77,12 +77,6 @@ struct Board{
  const char*NextControlLabel()const{return nullptr;}
  const char*NetworkSetupHint()const{return "Connect or change Wi-Fi";}
  bool NetworkConnected()const{return connected;}bool StartNetwork(){return true;}
- bool startup_wifi_gesture=false;
- bool TakeStartupWifiGesture(){
-  const bool gesture=startup_wifi_gesture;
-  startup_wifi_gesture=false;
-  return gesture;
- }
  int network_configurations=0;
  bool ConfigureNetwork(){++network_configurations;return false;}bool SynchronizeClock(){return true;}
  uint8_t primary_source=0;
@@ -92,10 +86,15 @@ struct Board{
  int DisplayHeight()const{return display_height;}
  int DisplayWidth()const{return display_width;}
  bool AllowsTextAnimation()const{return animated;}
+ bool cancelled[6]{};
+ bool TakeNavigationCancellation(BoardButton key){
+  const bool lost=cancelled[int(key)];cancelled[int(key)]=false;return lost;
+ }
  bool TakePrimaryButtonInput(PrimaryButtonInput& out){
   if(!use_primary_buffer)return false;
   out=primary_buffer;primary_buffer.count=0;return true;
  }
+ void DiscardDirectionEdges(){ButtonPressed(BoardButton::Up);ButtonPressed(BoardButton::Down);}
  bool TakeDirectionButtonInput(PrimaryButtonInput&up,PrimaryButtonInput&down){
   if(!use_direction_buffer)return false;
   up=up_buffer;down=down_buffer;up_buffer.count=down_buffer.count=0;
@@ -165,11 +164,11 @@ inline bool app_registry_last_id(char* out,size_t size){
  if(last_app_id.empty())return false;
  snprintf(out,size,"%s",last_app_id.c_str());return true;
 }
-inline bool app_registry_save_summary(const InstalledAppRecord&,const char*,const char*){return false;}
-inline bool app_registry_summary(const InstalledAppRecord&,char*out,size_t size,char *publisher,size_t capacity){
-  snprintf(out,size,"Voice chat and conversations");
-  if(publisher) snprintf(publisher,capacity,"Test publisher");
-  return true;
+inline unsigned startup_display_reads=0;
+inline void app_registry_display(const InstalledAppRecord&,InstalledDisplay& out,bool reconcile){
+  if(reconcile)++startup_display_reads;
+  strcpy(out.description,"Voice chat and conversations");
+  strcpy(out.publisher,"Test publisher");
 }
 inline std::string search_filter;
 inline ManifestApp lookup_release{};
@@ -180,9 +179,13 @@ inline CardIcon lookup_icon;
 inline CardIcon install_icon;
 inline unsigned persisted_icon_count=0;
 inline unsigned lookup_icon_delay=0;
-inline void app_registry_icon(const InstalledAppRecord&,CardIcon& out){out={};}
-inline void app_registry_save_icon(const InstalledAppRecord&,const CardIcon&){++persisted_icon_count;}
 #endif
+inline bool app_registry_save_display(const InstalledAppRecord&,const char*,const char*,const CardIcon*,uint32_t){
+#if XIAOKE_CARD_ARTWORK
+ ++persisted_icon_count;
+#endif
+ return true;
+}
 inline void manifest_clear(ManifestIndex* value) {
  if(value){value->~ManifestIndex();::new (value) ManifestIndex{};}
 }
@@ -243,8 +246,9 @@ inline bool wifi_manager_finish_setup(){
  return true;
 }
 inline bool wifi_manager_show_setup(){++portal_shown;return false;}
+inline bool wifi_manager_trying_saved_networks(){return wifi_connecting&&!Board::GetInstance().connected;}
 inline bool wifi_manager_request_startup_setup(){
- if(!wifi_connecting)return false;
+ if(!wifi_connecting||Board::GetInstance().connected)return false;
  ++startup_wifi_requests;return true;
 }
 inline uint64_t auth_user=1,auth_device=1;
@@ -255,7 +259,7 @@ namespace text_metrics{inline void trim_invalid_tail(char*){}}
 namespace base_ui{
 enum class AppIcon{Generic};
 inline AppIcon app_icon(const char*){return AppIcon::Generic;}
-struct Row{char title[160]{},subtitle[256]{};bool app=false;bool selected=false;bool localized_title=false;bool interactive=true;bool placeholder=false;bool back_action=false;const CardIcon* art=nullptr;};
+struct Row{char title[160]{},subtitle[256]{};bool app=false;bool selected=false;bool localized_title=false;bool interactive=true;bool placeholder=false;bool back_action=false;const CardIcon* art=nullptr;bool attention=false;};
 struct Layout{int x=0,y=0,width=160,height=80;bool cards=false;struct{int count=1,header=16,footer=32;}items;const char* footer_notice=nullptr;bool notice_replaces_navigation=false,touch_status=false;int countdown_seconds=0;StatusTone inline_tone=StatusTone::Notice;bool round()const{return false;}int row_at(int,int,int,int,bool,bool)const{return 0;}int capacity()const{return items.count;}struct Type{int control=32;};Type type()const{return {};}};
 inline constexpr int kNoticeFooterHeight=24;
 inline bool test_toolbar=false;
@@ -276,7 +280,7 @@ inline DetailReaderLayout detail_reader_layout(const Layout&,int,const char*,boo
 }
 inline Box remove_action_box(const Layout&l,int index){return action_box(l,index,2);}
 enum class ActionStyle { Secondary, Primary, Destructive, ConfirmRemove, Cancel, Back };
-struct ActionLabel { char text[96]{}; ActionStyle style; };
+struct ActionLabel { char text[96]{}; ActionStyle style; bool attention=false; };
 struct TextLine { const char *value; unsigned color; };
 struct InfoField { char label[96]{}; char value[128]{}; bool fit_value=false; const char *supporting=nullptr; StatusTone tone=StatusTone::Notice; };
 inline void render_remove_dialog(Board&,const char*,const char*,const char*,const ActionLabel*,int,StatusTone){}
@@ -349,10 +353,10 @@ void VoiceClient::AnnounceRegistrationCode(const char *code){
  announced_code=code?code:"";
  if(code) ++announcements;
 }
-void VoiceClient::Close(){active_=automatic_=false;announced_code.clear();}void VoiceClient::Hold(bool){}void VoiceClient::Cancel(){}
+void VoiceClient::Close(){active_=false;announced_code.clear();}
 void VoiceClient::Snapshot(VoiceSnapshot &out){out=state_;}
 void VoiceClient::StatusText(char *out,size_t capacity){if(capacity)snprintf(out,capacity,"%s",state_.status);}
-bool VoiceClient::ToggleConversation(){active_=!active_;automatic_=active_.load();return active_;}
+bool VoiceClient::ToggleConversation(){active_=!active_;return active_;}
 inline const char *next_voice_action=nullptr;
 inline const char *next_voice_target="";
 inline uint64_t next_voice_revision=0;
@@ -369,7 +373,9 @@ bool VoiceClient::TakeAction(VoiceAction &out){
 static bool is_voice_root=false;
 static bool voice_app_detail=false;
 static std::string voice_focus;
-void VoiceClient::View(const char*,uint64_t,bool at_root,const char*focus,const char*,int,uint64_t,uint64_t,const VoiceEntry*,int,const char*,const char*,const char*,bool app_detail){
+static int voice_screen_first,voice_screen_last;
+void VoiceClient::View(const char*,uint64_t,bool at_root,const char*focus,const char*,int,uint64_t,uint64_t,const VoiceEntry*,int,const char*,const char*,const char*,bool app_detail,int first,int last){
+ voice_screen_first=first;voice_screen_last=last;
  is_voice_root=at_root;voice_app_detail=app_detail;voice_focus=focus;
 }
 void VoiceClient::Context(uint32_t,const char*,const char*,const char*,const char*){}
@@ -580,7 +586,7 @@ int main(){
    if(scenario==1) {
     board.http=true;
     auto &voice=VoiceClient::Instance();
-    voice.active_=voice.automatic_=true;
+    voice.active_=true;
     installed.background_tick();
     assert(installed.detail_refresh_pending_&&installed.queued_==ManagerUI::Job::None);
     voice.Close();
@@ -692,8 +698,12 @@ int main(){
   last_app_id="remembered-app";
   auto boot=[](ManagerUI &ui){
    create_ui_worker=true;ui_worker_created=false;
+   startup_display_reads=0;
    try{ui.run();}catch(const Stop&){}
    create_ui_worker=false;
+   assert(startup_display_reads==registry.count);
+   ui.refresh_installed();
+   assert(startup_display_reads==registry.count);
   };
   for (int scenario : {0,1,2,3,4,5,6,7,8,9,10}) {
    AppManager manager;
@@ -866,6 +876,9 @@ int main(){
   running.pending_valid_=running.install_running_=true;
   running.active_=ManagerUI::Job::Install;
   running.progress("Restart Core",100);
+  assert(running.action(1)==ManagerUI::Action::Back);
+  running.cancel_install();
+  assert(!running.cancel_install_&&!running.cancel_pending_);
   running.active_=ManagerUI::Job::None;
   running.finished_=ManagerUI::Job::Install;
   running.reply_ok_=running.reply_restart_=true;
@@ -1011,6 +1024,15 @@ int main(){
    assert(ui.remove_pending_&&ui.item_count()==0&&base_ui::rendered_progress&&
           base_ui::selected_status=="Please wait");
    ui.back();ui.choose();
+   const int focus=ui.selected_;
+   auto &board=Board::GetInstance();
+   board.levels[int(BoardButton::Down)]=true;
+   ui.poll_buttons();
+   board.levels[int(BoardButton::Down)]=false;
+   ui.poll_buttons();
+   ui.handle_pointer({base_ui::PointerAction::Back});
+   next_voice_action="back";ui.voice_tick();
+   assert(!next_voice_action&&ui.selected_==focus);
    assert(ui.screen_==ManagerUI::Screen::Remove&&ui.queued_==ManagerUI::Job::Remove);
    assert(!strcmp(ui.request_filter_,"{\"ids\":[\"catalog-request\"]}"));
   }
@@ -1028,7 +1050,7 @@ int main(){
  ui.screen_=ManagerUI::Screen::App;ui.selected_=1;strcpy(ui.detail_.description,"Long application summary to read in full");
  ui.choose();assert(ui.reading_&&ui.reading_offset_==0);ui.move(1);assert(ui.reading_offset_==1);ui.move(-1);assert(ui.reading_offset_==0);
  ui.back();assert(!ui.reading_&&ui.screen_==ManagerUI::Screen::App);ui.choose();assert(ui.reading_);ui.choose();assert(ui.reading_);ui.back();assert(!ui.reading_);
- auto &voice=VoiceClient::Instance();voice.active_=voice.automatic_=true;
+ auto &voice=VoiceClient::Instance();voice.active_=true;
  ui.voice_view_=false;voice.state_.changed=42;voice.state_.revision=0;strcpy(voice.state_.text,"Continue talking");
  ui.voice_tick();assert(ui.voice_.changed==42&&!strcmp(ui.voice_.text,"Continue talking"));
  ui.voice_edge(voice_input::Edge::Begin);assert(!voice.Conversing()); // stop even during another view
@@ -1095,15 +1117,15 @@ int main(){
  }
  {
   b.display_width=b.display_height=64;
-  b.hint="Click: next; double-click: open; hold: return";
+  b.hint="Click: next; double-click: open";
   ManagerUI compact(&m);compact.worker_mutex_=(void*)1;compact.refresh_installed();
   for(bool online:{false,true}){
    b.connected=online;
    compact.access_=online?terminal::Access::Registered:terminal::Access::Offline;
    compact.status_[0]=0;
    compact.navigate(ManagerUI::Screen::Installed);
-   assert(compact.item_count()==5&&compact.action(0)==ManagerUI::Action::App);
-   assert(compact.action(compact.item_count()-1)==ManagerUI::Action::None);
+   assert(compact.item_count()==6&&compact.action(0)==ManagerUI::Action::App);
+   assert(compact.action(compact.item_count()-1)==ManagerUI::Action::LauncherUpdate);
    compact.redraw();
    assert(base_ui::header_status==(online?"":"Available offline"));
    b.levels[int(BoardButton::Ok)]=true;
@@ -1148,7 +1170,7 @@ int main(){
    compact.selected_=0;
    compact.redraw();
    assert(base_ui::list_total==apps);
-   for(int row=std::max(1,apps);row<compact.item_count();row++)
+   for(int row=std::max(1,apps);row<compact.item_count()-1;row++)
     assert(compact.action(row)==ManagerUI::Action::None);
   }
   b.connected=true;
@@ -1162,11 +1184,11 @@ int main(){
   compact.background_tick();
   assert(compact.screen_==ManagerUI::Screen::Installed);
   b.connected=false;b.display_width=b.display_height=320;
-  b.hint="Up/down: choose; confirm: open; hold confirm: return";
+  b.hint="Up/down: choose; confirm: open";
  }
  for(bool buffered:{false,true}){
   b.display_width=b.display_height=64;
-  b.hint="Click: next; double-click: open; hold: return";
+  b.hint="Click: next; double-click: open";
   AppManager manager;ManagerUI compact(&manager);compact.worker_mutex_=(void*)1;
   compact.refresh_installed();
   compact.installed_.apps[1]=compact.installed_.apps[0];
@@ -1191,7 +1213,7 @@ int main(){
   assert(compact.selected_==1&&manager.opened==1);
   b.use_primary_buffer=false;
   b.display_width=b.display_height=320;
-  b.hint="Up/down: choose; confirm: open; hold confirm: return";
+  b.hint="Up/down: choose; confirm: open";
  }
  {
   b.touch=b.connected=true;base_ui::test_list_footer=true;
@@ -1261,10 +1283,12 @@ int main(){
   nav.handle_pointer({base_ui::PointerAction::PreviousColumn});
   assert(nav.screen_==ManagerUI::Screen::Info&&nav.column_==terminal::Column::System);
   assert(nav.pointer_target(8,7).tap==ManagerUI::Tap::None);
-  assert(nav.item_count()==nav.system_field_count());
-  nav.pending_valid_=true;
   assert(nav.item_count()==nav.system_field_count()+1&&
-         nav.action(nav.system_field_count())==ManagerUI::Action::Transfer);
+         nav.action(nav.system_field_count())==ManagerUI::Action::LauncherUpdate);
+  nav.pending_valid_=true;
+  assert(nav.item_count()==nav.system_field_count()+2&&
+         nav.action(nav.system_field_count())==ManagerUI::Action::Transfer&&
+         nav.action(nav.system_field_count()+1)==ManagerUI::Action::LauncherUpdate);
   nav.pending_valid_=false;
   nav.handle_pointer({base_ui::PointerAction::NextColumn});
   assert(nav.screen_==ManagerUI::Screen::Installed);
@@ -1274,6 +1298,30 @@ int main(){
   nav.handle_pointer({base_ui::PointerAction::Tap,120,38});
   assert(nav.screen_==ManagerUI::Screen::Installed);
   b.touch=base_ui::test_toolbar=false;
+ }
+ // A task ending must not turn a press on the progress screen into a retry.
+ {
+  AppManager manager;
+  ManagerUI task(&manager);
+  task.worker_mutex_=(void*)1;
+  task.install_running_=task.pending_valid_=true;
+  task.screen_=ManagerUI::Screen::Transfer;
+  task.selected_=1;
+  task.access_=terminal::Access::Registered;
+  b.touch=b.pointer_valid=true;b.pointer_sample={60,70,true};
+  task.pointer_.Update(b.pointer_sample,now_us);
+  b.levels[int(BoardButton::Ok)]=true;
+  task.poll_buttons();
+  task.finished_=ManagerUI::Job::Install;task.reply_ok_=false;
+  task.background_tick();
+  now_us+=800000;
+  task.poll_buttons();
+  assert(!VoiceClient::Instance().Conversing());
+  b.levels[int(BoardButton::Ok)]=false;
+  task.poll_buttons();
+  assert(task.pointer_.Update({},now_us).action==base_ui::PointerAction::None);
+  assert(!task.primary_click_.InProgress());
+  b.pointer_sample={};b.touch=b.pointer_valid=false;
  }
  // Automatic provisioning and registration stay independent of current local navigation.
  {
@@ -1366,6 +1414,37 @@ int main(){
   reconnect.background_tick();
   assert(reconnect.queued_==ManagerUI::Job::None&&reconnect.screen_==ManagerUI::Screen::Transfer);
  }
+ // Navigation stays on the requested column while registration is being checked.
+ {
+  AppManager manager;
+  ManagerUI checking(&manager);
+  checking.worker_mutex_=(void*)1;
+  b.connected=true;
+  checking.access_=terminal::Access::Checking;
+  checking.switch_page(1);
+  assert(checking.screen_==ManagerUI::Screen::Store&&!checking.registration_shown_);
+ }
+ // Wait for an ongoing direction gesture before presenting a startup prompt.
+ for(bool online:{false,true}){
+  AppManager manager;
+  ManagerUI prompt(&manager);
+  prompt.worker_mutex_=(void*)1;
+  b.connected=online;
+  prompt.access_=online?terminal::Access::Unregistered:terminal::Access::Offline;
+  strcpy(prompt.pair_code_,"012345");
+  portal_active=prompt.wifi_setup_pending_=!online;
+  const auto shown=portal_shown;
+  b.levels[int(BoardButton::Down)]=true;
+  prompt.poll_buttons();
+  now_us+=200000;
+  prompt.background_tick();
+  assert(portal_shown==shown&&!prompt.registration_shown_);
+  b.levels[int(BoardButton::Down)]=false;
+  prompt.poll_buttons();
+  prompt.background_tick();
+  assert(online?prompt.registration_shown_:portal_shown==shown+1);
+  portal_active=false;
+ }
  // A valid code must not interrupt the first half of a local tap or BOOT gesture.
  for(const bool touch:{false,true}){
   AppManager manager;
@@ -1441,6 +1520,7 @@ int main(){
    b.levels[int(BoardButton::Ok)]=false; now_us+=50000; boot.poll_buttons();
    now_us+=350000; boot.poll_buttons();
   };
+  b.connected=false;
   wifi_connecting=true;
   const auto requests=startup_wifi_requests;
   click(1);
@@ -1456,7 +1536,7 @@ int main(){
  // Touch save during an active conversation reuses its WS, including AT
  // boards. No HTTP job, disconnect, or optimistic saved-state update.
  for(bool modem:{false,true}){
-  b.connected=b.touch=true;b.http=modem;voice.active_=voice.automatic_=true;
+  b.connected=b.touch=true;b.http=modem;voice.active_=true;
   ui.access_=terminal::Access::Registered;ui.screen_=ManagerUI::Screen::App;ui.reading_=false;strcpy(ui.detail_.id,"xiaozhi");ui.detail_.favorited=false;
   const int before=favorite_requests;ui.handle_pointer({base_ui::PointerAction::Tap,142,7});
   assert(favorite_requests==before+1&&favorite_target=="xiaozhi"&&favorite_add&&voice.Conversing()&&!ui.detail_.favorited&&ui.queued_==ManagerUI::Job::None);
@@ -1509,13 +1589,75 @@ int main(){
   check.access_=terminal::Access::Unregistered;
   check.background_tick();
   assert(check.queued_!=Job::CheckOTA);
+  ManagerUI early(&m);
+  early.worker_mutex_=(void*)1;
+  early.network_was_up_=true;
+  early.access_=terminal::Access::Registered;
+  early.last_input_=now_us;
+  early.auto_open_seconds_=15;
+  early.background_tick();
+  assert(early.queued_==Job::CheckOTA&&!early.pending_valid_&&early.auto_open_seconds_==15);
+  auto detected = [&](const char* version, const char* digest){
+   early.queued_=Job::None;early.finished_=Job::CheckOTA;early.reply_ok_=true;
+   early.reply_app_={};early.reply_app_.is_base=true;
+   strcpy(early.reply_app_.version,version);strcpy(early.reply_app_.sha256,digest);
+   early.background_tick();
+  };
+  detected("1.4.0","first");
+  assert(early.auto_open_seconds_==15&&!early.pending_valid_&&!strcmp(early.ota_version_,"1.4.0"));
+  early.navigate(ManagerUI::Screen::Info);
+  early.selected_=early.first_action();
+  char title[96], subtitle[32];
+  early.item_text(early.selected_,title,sizeof(title),subtitle,sizeof(subtitle));
+  assert(!strcmp(title,"Launcher update"));
+  early.choose();
+  assert(early.screen_==ManagerUI::Screen::LauncherUpdate&&early.ota_check_requested_);
+  early.background_tick();
+  assert(early.queued_==Job::CheckOTA);
+  detected("1.4.0","first");
+  assert(!early.pending_valid_);
+  early.choose();
+  early.background_tick();
+  detected("1.5.0","second");
+  assert(!early.pending_valid_&&!strcmp(early.ota_version_,"1.5.0"));
+  early.choose();
+  early.background_tick();
+  detected("1.5.0","second");
+  assert(early.pending_valid_&&early.pending_.is_base&&early.queued_==Job::Install);
+  ManagerUI task(&m);
+  task.worker_mutex_=(void*)1;
+  task.navigate(ManagerUI::Screen::Info);
+  task.pending_valid_=true;
+  strcpy(task.pending_.id,"other");
+  task.selected_=task.system_field_count()+1;
+  assert(task.action(task.selected_)==ManagerUI::Action::LauncherUpdate);
+  task.choose();
+  assert(task.screen_==ManagerUI::Screen::LauncherUpdate&&!task.ota_check_requested_);
+  assert(!strcmp(task.ota_status_,"Finish or cancel the current installation"));
+  task.back();
+  assert(task.action(task.selected_)==ManagerUI::Action::LauncherUpdate);
+  task.selected_=task.system_field_count();
+  task.choose();
+  assert(task.screen_==ManagerUI::Screen::Transfer&&!strcmp(task.pending_.id,"other"));
+  ManagerUI offline(&m);
+  offline.worker_mutex_=(void*)1;
+  offline.navigate(ManagerUI::Screen::Info);
+  offline.selected_=offline.first_action();
+  b.connected=false;
+  offline.choose();
+  assert(offline.screen_==ManagerUI::Screen::LauncherUpdate && !strcmp(offline.ota_status_,"Offline"));
+  offline.background_tick();
+  assert(offline.queued_==Job::None && !offline.ota_check_requested_);
+  offline.back();
+  assert(offline.screen_==ManagerUI::Screen::Info &&
+         offline.action(offline.selected_)==ManagerUI::Action::LauncherUpdate);
   now_us=saved_time;b.connected=saved_connection;
  }
  for(bool modem:{false,true}){
   AppManager manager;ManagerUI sharing(&manager);sharing.worker_mutex_=(void*)1;
   sharing.column_=terminal::Column::Latest;sharing.screen_=ManagerUI::Screen::Store;
   sharing.access_=terminal::Access::Registered;
-  b.connected=true;b.http=modem;voice.active_=voice.automatic_=true;
+  b.connected=true;b.http=modem;voice.active_=true;
   sharing.fetch_page(2,true);
   assert(voice.Conversing()&&sharing.desired_page_==2);
   if(modem){
@@ -1643,6 +1785,11 @@ int main(){
  const auto tick=[&](BoardButton key,bool down,int64_t elapsed){now_us+=elapsed;b.levels[int(key)]=down;ui.poll_buttons();};
  tick(BoardButton::Down,true,100000);tick(BoardButton::Down,false,100000);assert(ui.selected_==1);
  ui.column_=terminal::Column::Installed;
+ // A missing key sample is neither a tap nor a long press at release.
+ for(auto key:{BoardButton::Up,BoardButton::Down})for(auto elapsed:{100000,510000}){
+  tick(key,true,100000);b.cancelled[int(key)]=true;tick(key,false,elapsed);
+  assert(ui.selected_==1&&ui.column_==terminal::Column::Installed&&!base_ui::column_key_press_feedback.pressed);
+ }
  tick(BoardButton::Down,true,100000);assert(base_ui::column_key_press_feedback.pressed);
  tick(BoardButton::Down,true,449999);assert(ui.column_==terminal::Column::Installed&&ui.selected_==1);
  tick(BoardButton::Down,true,1);assert(!base_ui::column_key_press_feedback.pressed);
@@ -1672,6 +1819,11 @@ int main(){
   press(BoardButton::Up,false,100000);assert(keypad.selected_==2);
  }
  ui.queued_=ManagerUI::Job::None;
+ // The worker is idle before the UI has consumed the install completion.
+ assert(ui.install_running_);
+ tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,true,610000);tick(BoardButton::Ok,false,100000);
+ assert(!voice.Conversing()&&ui.screen_!=ManagerUI::Screen::Transfer);
+ ui.install_running_=ui.cancel_pending_=false;
  tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,true,610000);assert(voice.Conversing());
  tick(BoardButton::Ok,true,1000000);assert(voice.Conversing());tick(BoardButton::Ok,false,100000);assert(voice.Conversing());
  tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,true,610000);assert(!voice.Conversing());tick(BoardButton::Ok,false,100000);
@@ -1732,7 +1884,7 @@ int main(){
   b.use_direction_buffer=false;b.display_width=b.display_height=320;
  }
  // Single-key native drivers synthesize a Down edge after the short-click delay.
- b.touch=true;b.hint="Click: next; double-click: open; hold: return";ui.index_.count=3;ui.voice_view_=false;ui.screen_=ManagerUI::Screen::Store;ui.selected_=1;
+ b.touch=true;b.hint="Click: next; double-click: open";ui.index_.count=3;ui.voice_view_=false;ui.screen_=ManagerUI::Screen::Store;ui.selected_=1;
  tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,false,100000);b.edges[int(BoardButton::Down)]=true;
  tick(BoardButton::Ok,false,360000);assert(ui.selected_==2);tick(BoardButton::Ok,false,100000);assert(ui.selected_==2);
  tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,false,100000);tick(BoardButton::Ok,true,100000);tick(BoardButton::Ok,false,100000);
@@ -1772,7 +1924,7 @@ int main(){
   small.select_column(terminal::Column::System);
   small.pending_valid_=true;
   assert(small.screen_==ManagerUI::Screen::Installed);
-  small.selected_=small.item_count()-1;
+  small.selected_=std::max(1,int(small.installed_.count))+small.system_field_count();
   assert(small.action(small.selected_)==ManagerUI::Action::Transfer);
   small.choose();
   assert(small.screen_==ManagerUI::Screen::Transfer);
@@ -1780,7 +1932,7 @@ int main(){
  }
  // The six-page profiles share column ordering and app detail.
  {
-  b.hint="Turn: choose; press knob: open; hold knob: return";
+  b.hint="Turn: choose; press knob: open";
   b.display_width=b.display_height=412;b.touch=true;b.physical_columns=false;
   ManagerUI watcher(&m);watcher.access_=terminal::Access::Registered;watcher.navigate(ManagerUI::Screen::Installed);
   assert(!watcher.local_only());
@@ -1794,11 +1946,11 @@ int main(){
  }
  {
   b.connected=true;
-  for(const char *hint:{"Up/down: choose; confirm: open; hold confirm: return",
-                        "Click: next; double-click: open; hold: return",
+  for(const char *hint:{"Up/down: choose; confirm: open",
+                        "Click: next; double-click: open",
                         "Turn: choose; press: open"}){
    b.hint=hint;
-   b.touch=strcmp(hint,"Up/down: choose; confirm: open; hold confirm: return")!=0;
+   b.touch=strcmp(hint,"Up/down: choose; confirm: open")!=0;
    ManagerUI menu(&m);menu.worker_mutex_=(void*)1;menu.access_=terminal::Access::Registered;
    menu.refresh_installed();menu.navigate(ManagerUI::Screen::Installed);
    assert(menu.action(menu.selected_)==ManagerUI::Action::App);
@@ -1851,7 +2003,7 @@ int main(){
    assert(menu.screen_==ManagerUI::Screen::Transfer&&menu.queued_==ManagerUI::Job::Install);
   }
   b.touch=false;
-  for(const char* hint:{"Click: next; double-click: open; hold: return","Turn: choose; press: open"}){
+  for(const char* hint:{"Click: next; double-click: open","Turn: choose; press: open"}){
    b.hint=hint;
    ManagerUI menu(&m);menu.worker_mutex_=(void*)1;menu.access_=terminal::Access::Registered;
    menu.column_=terminal::Column::Mine;menu.index_.count=2;menu.navigate(ManagerUI::Screen::Store);
@@ -1879,11 +2031,11 @@ int main(){
 
  // Final columns are independent lazy scopes. No cloud data is fetched for
  // system information; the permanent home remains the local inventory.
- b.hint="Up/down: choose; confirm: open; hold confirm: return";
+ b.hint="Up/down: choose; confirm: open";
  ManagerUI columns(&m);columns.worker_mutex_=(void*)1;columns.access_=terminal::Access::Registered;columns.network_was_up_=true;columns.auto_checked_=true;
  for(int n=1;n<int(terminal::Column::System);n++) {columns.queued_=ManagerUI::Job::None;columns.select_column(terminal::Column(n));assert(columns.screen_==ManagerUI::Screen::Store);assert(columns.queued_==ManagerUI::Job::Catalog&&columns.request_column_==terminal::Column(n));assert(!columns.total_known_&&columns.index_.count==0);}
  columns.queued_=ManagerUI::Job::None;columns.select_column(terminal::Column::System);assert(columns.queued_==ManagerUI::Job::None&&columns.screen_==ManagerUI::Screen::Info);
- voice.active_=voice.automatic_=true;
+ voice.active_=true;
  for(const char *removed:{"growth","favorites","likes","comments"}){
   next_voice_action="navigate";
   next_voice_target=removed;
@@ -1899,10 +2051,20 @@ int main(){
  auto &batch=*columns.reply_index_;batch.count=8;batch.page=1;batch.total=19;batch.has_more=true;batch.epoch=8;
  for(int n=0;n<8;n++)snprintf(batch.apps[n].id,sizeof(batch.apps[n].id),"first-%d",n);
  columns.background_tick();assert(columns.page_==1&&columns.index_.total==19&&columns.total_known_);
+ // A failed speculative read cannot overwrite an active list or turn the
+ // edge of the list into a tight request loop. A direction press can retry.
+ columns.selected_=6;columns.fetch_page(2,false);
+ assert(columns.queued_==ManagerUI::Job::Catalog&&!columns.request_display_);
+ columns.queued_=ManagerUI::Job::None;columns.finished_=ManagerUI::Job::Catalog;columns.reply_ok_=false;
+ columns.background_tick();
+ assert(columns.page_==1&&columns.selected_==6&&columns.index_.count==8&&!columns.status_[0]);
+ assert(columns.failed_prefetch_page_==2);
+ columns.fetch_page(2,false);
+ assert(columns.queued_==ManagerUI::Job::None);
  columns.selected_=7;columns.move(1);assert(columns.request_page_==2&&columns.page_==1&&columns.selected_==7); // old content remains while loading
  columns.queued_=ManagerUI::Job::None;columns.finished_=ManagerUI::Job::Catalog;columns.reply_ok_=false;columns.background_tick();assert(columns.page_==1&&columns.selected_==7);
  columns.move(1);columns.queued_=ManagerUI::Job::None;columns.finished_=ManagerUI::Job::Catalog;columns.reply_ok_=true;columns.reply_index_.reset(new ManifestIndex{});columns.reply_index_->page=2;columns.reply_index_->count=8;columns.reply_index_->total=19;columns.reply_index_->epoch=8;columns.reply_index_->has_more=true;
- columns.background_tick();assert(columns.page_==2&&columns.selected_==0);
+ columns.background_tick();assert(columns.page_==2&&columns.selected_==0&&!columns.failed_prefetch_page_);
  columns.redraw();
  assert(base_ui::list_total==19&&base_ui::list_position==int(columns.catalog_page_size()+1));
  columns.move(-1);assert(columns.page_==1&&columns.selected_==7&&!strcmp(columns.index_.apps[7].id,"first-7"));
@@ -1969,6 +2131,17 @@ int main(){
   b.display_width=previous_width;b.display_height=previous_height;
  }
  {
+  ManagerUI cache(&m);
+  cache.worker_mutex_=(void*)1;
+  cache.index_.card_icons[0].data.reset(new uint8_t[8]{});
+  cache.adjacent_[1].card_icons[0].data.reset(new uint8_t[8]{});
+  const std::weak_ptr<uint8_t[]> current=cache.index_.card_icons[0].data;
+  const std::weak_ptr<uint8_t[]> adjacent=cache.adjacent_[1].card_icons[0].data;
+  cache.failed_prefetch_page_=3;
+  cache.select_column(terminal::Column::Latest);
+  assert(current.expired()&&adjacent.expired()&&!cache.failed_prefetch_page_);
+ }
+ {
   ManagerUI ranks(&m);
   ranks.worker_mutex_=(void*)1;ranks.access_=terminal::Access::Registered;
   ranks.network_was_up_=true;ranks.auto_checked_=true;
@@ -2025,14 +2198,18 @@ int main(){
   strcpy(launch.installed_.apps[0].label,"app1");
   launch.installed_.apps[0].valid=true;
   launch.voice_.count=1;
+  launch.voice_.revision=7;
   strcpy(launch.voice_.entries[0].id,"clock");
   strcpy(launch.voice_.entries[0].name,"Clock");
-  voice.active_=voice.automatic_=true;
+  voice.active_=true;
   voice.state_=VoiceSnapshot{};
   launch.publish_context();
   assert(!voice_app_detail&&voice_focus=="clock");
-  next_voice_action="detail";next_voice_target="clock";
-  launch.voice_tick();
+  for(auto rev:{0,6,7}){
+   next_voice_action="detail";next_voice_target="clock";next_voice_revision=rev;
+   launch.voice_tick();
+   if(rev!=7)assert(launch.screen_==ManagerUI::Screen::Store);
+  }
   launch.publish_context();
   assert(launch.screen_==ManagerUI::Screen::App&&voice_app_detail&&voice_focus=="clock");
   assert(launch.action(launch.selected_)==ManagerUI::Action::Open);
@@ -2043,11 +2220,95 @@ int main(){
   assert(!voice_app_detail&&voice_focus=="clock");
   voice.Close();
  }
+ // A queued voice start belongs to the current view while the modem stops watching.
+ {
+  ManagerUI waiting(&m);
+  waiting.worker_mutex_=(void*)1;
+  waiting.access_=terminal::Access::Registered;
+  waiting.network_was_up_=waiting.auto_checked_=true;
+  b.connected=b.http=true;
+  voice.Close();
+  waiting.navigate(ManagerUI::Screen::Installed);
+  waiting.active_=ManagerUI::Job::Watch;
+  waiting.voice_edge(voice_input::Edge::Begin);
+  waiting.voice_edge(voice_input::Edge::End);
+  assert(waiting.voice_start_pending_&&!voice.Conversing());
+  waiting.select_column(terminal::Column::System);
+  assert(!waiting.voice_start_pending_);
+  waiting.voice_edge(voice_input::Edge::Begin);
+  assert(waiting.voice_start_pending_);
+  assert(waiting.stop_voice()&&!waiting.voice_start_pending_);
+  waiting.voice_edge(voice_input::Edge::Begin);
+  waiting.voice_edge(voice_input::Edge::End);
+  waiting.active_=ManagerUI::Job::None;
+  waiting.background_tick();
+  assert(voice.Conversing()&&!waiting.voice_start_pending_);
+  voice.Close();
+  b.http=false;
+ }
+ // A late result index must never operate the control at that index on another page.
+ for(auto screen:{ManagerUI::Screen::Transfer,ManagerUI::Screen::Remove,ManagerUI::Screen::Replace,
+                  ManagerUI::Screen::LauncherUpdate,ManagerUI::Screen::Info}){
+  AppManager manager;
+  ManagerUI task(&manager);
+  task.worker_mutex_=(void*)1;
+  task.access_=terminal::Access::Registered;
+  task.screen_=screen;
+  task.voice_view_=true;
+  task.voice_.count=2;task.voice_.revision=9;
+  strcpy(task.voice_.entries[1].id,"second");
+  if(screen==ManagerUI::Screen::Transfer){
+   task.pending_valid_=task.install_running_=true;
+   task.active_=ManagerUI::Job::Install;
+   strcpy(task.pending_.id,"other");
+  }
+  voice.active_=true;voice.state_=VoiceSnapshot{};
+  next_voice_action="detail";next_voice_target="second";next_voice_revision=9;
+  task.voice_tick();
+  assert(task.screen_==screen&&task.selected_==0&&task.queued_==ManagerUI::Job::None);
+  assert(!task.cancel_install_&&!task.remove_pending_&&!task.ota_check_requested_);
+  if(screen!=ManagerUI::Screen::Info){
+   task.redraw();const int focus=task.selected_;
+   // A delayed search response must not take the user out of a protected flow.
+   voice.state_.changed=voice.state_.results_changed=1;
+   voice.state_.generation=task.view_generation_;voice.state_.revision=10;
+   voice.state_.count=1;
+   next_voice_action="navigate";next_voice_target="latest";
+   task.voice_tick();
+   assert(task.screen_==screen&&task.selected_==focus&&task.voice_.revision==9);
+   assert(!next_voice_action);
+  }
+  if(screen==ManagerUI::Screen::Transfer){
+   next_voice_action="back";task.voice_tick();
+   assert(task.screen_==ManagerUI::Screen::Installed&&!task.cancel_install_);
+  }
+  voice.Close();
+ }
  // Accepted tasks cannot be replaced by a different application; completing
  // in the background never steals a reader or an unrelated selected column.
  columns.pending_valid_=true;strcpy(columns.pending_.id,"accepted");strcpy(columns.pending_.version,"1");strcpy(columns.pending_.sha256,"abc");
  ManifestApp other{};strcpy(other.id,"other");columns.queued_=columns.active_=ManagerUI::Job::None;columns.install(other);
  assert(!strcmp(columns.pending_.id,"accepted")&&columns.screen_==ManagerUI::Screen::Transfer&&columns.queued_==ManagerUI::Job::None);
+ // Ending a search during a local flow must preserve that flow until Back.
+ for(bool removing:{false,true}){
+  ManagerUI flow(&m);
+  flow.worker_mutex_=(void*)1;
+  flow.column_=terminal::Column::Installed;
+  flow.screen_=ManagerUI::Screen::Store;
+  flow.result_origin_selected_=1;
+  flow.voice_view_=true;flow.voice_.count=1;
+  strcpy(flow.voice_.entries[0].id,"clock");
+  flow.choose();assert(flow.screen_==ManagerUI::Screen::App);
+  if(removing)flow.navigate(ManagerUI::Screen::Remove);
+  else {flow.reading_=true;flow.reading_offset_=2;}
+  const int selected=flow.selected_;
+  flow.leave_results();
+  assert(!flow.voice_view_&&flow.selected_==selected);
+  if(removing)assert(flow.screen_==ManagerUI::Screen::Remove&&!flow.remove_pending_);
+  else assert(flow.screen_==ManagerUI::Screen::App&&flow.reading_&&flow.reading_offset_==2);
+  flow.back();assert(flow.screen_==ManagerUI::Screen::App&&!flow.reading_);
+  flow.back();assert(flow.screen_==ManagerUI::Screen::Installed&&flow.selected_==1);
+ }
  // A conversation may finish while the accepted installation is still visible.
  columns.voice_view_=true;columns.result_origin_selected_=0;
  columns.leave_results();
@@ -2106,12 +2367,13 @@ int main(){
  {
   ManagerUI results(&m);results.worker_mutex_=(void*)1;results.access_=terminal::Access::Registered;
   results.screen_=ManagerUI::Screen::Store;results.voice_view_=true;
-  results.voice_.count=5;results.voice_.total=5;results.voice_.revision=8;
-  strcpy(results.voice_.filter,R"({"query":"game"})");
+  results.voice_.count=5;results.voice_.total=5;results.voice_.revision=8;results.voice_.epoch=23;
+  strcpy(results.voice_.filter,R"({"query":"game","sort":"downloads"})");
   for(int n=0;n<5;n++)snprintf(results.voice_.entries[n].name,sizeof(results.voice_.entries[n].name),"Game %d",n+1);
   base_ui::test_list_rows=3;
-  voice.active_=voice.automatic_=true;voice.state_=VoiceSnapshot{};
+  voice.active_=true;voice.state_=VoiceSnapshot{};
   results.redraw();
+  results.publish_context();assert(voice_screen_first==1&&voice_screen_last==3);
   auto page=[&](const char *action,uint64_t revision=8){
    next_voice_action=action;next_voice_revision=revision;results.voice_tick();
   };
@@ -2119,6 +2381,7 @@ int main(){
   assert(results.selected_==0&&results.scroll_==0);
   page("next_screen");
   assert(results.selected_==3&&results.scroll_==3&&results.queued_==ManagerUI::Job::None);
+  assert(voice_screen_first==4&&voice_screen_last==5);
   page("next_screen");
   assert(results.selected_==3&&results.scroll_==3&&results.queued_==ManagerUI::Job::None);
   page("prev_screen");
@@ -2134,6 +2397,9 @@ int main(){
   b.connected=true;
   page("next_screen");
   assert(results.queued_==ManagerUI::Job::Catalog&&results.request_page_==2&&results.voice_.page==1);
+  assert(results.request_epoch_==23&&!strcmp(results.request_filter_,results.voice_.filter));
+  page("next_screen");
+  assert(results.queued_==ManagerUI::Job::Catalog&&!results.catalog_needed_&&results.request_page_==2);
   results.voice_.page=2;
   char title[32],subtitle[32];results.item_text(3,title,sizeof(title),subtitle,sizeof(subtitle));
   assert(!strcmp(title,"4. Game 4"));
@@ -2162,11 +2428,11 @@ int main(){
  // Reopening a conversation restores a bounded results batch, without moving
  // the visible detail reader or its scroll position.
  columns.voice_view_=true;columns.screen_=ManagerUI::Screen::App;columns.reading_=true;columns.reading_offset_=2;
- voice.active_=voice.automatic_=true;voice.state_=VoiceSnapshot{};voice.state_.changed=100;voice.state_.generation=columns.view_generation_;voice.state_.results_changed=100;voice.state_.revision=10;voice.state_.restored=true;
+ voice.active_=true;voice.state_=VoiceSnapshot{};voice.state_.changed=100;voice.state_.generation=columns.view_generation_;voice.state_.results_changed=100;voice.state_.revision=10;voice.state_.restored=true;
  columns.voice_tick();assert(columns.screen_==ManagerUI::Screen::App&&columns.reading_&&columns.reading_offset_==2);
  voice.Close();b.connected=false;
  columns.voice_tick();assert(columns.screen_==ManagerUI::Screen::App&&columns.reading_&&columns.reading_offset_==2);
- b.connected=true;voice.active_=voice.automatic_=true;
+ b.connected=true;voice.active_=true;
  voice.state_.changed++;voice.state_.results_changed++;voice.state_.restored=true;
  columns.voice_tick();assert(columns.screen_==ManagerUI::Screen::App&&columns.reading_&&columns.reading_offset_==2);
  columns.handle_pointer({base_ui::PointerAction::NextColumn});
@@ -2180,7 +2446,7 @@ int main(){
  columns.pending_valid_=false;
  columns.select_column(terminal::Column::Latest);
  // Starting conversation does not navigate or replace the visible column.
- voice.active_=voice.automatic_=false;columns.voice_edge(voice_input::Edge::Begin);assert(voice.Conversing()&&columns.column_==terminal::Column::Latest&&!columns.voice_view_);
+ voice.active_=false;columns.voice_edge(voice_input::Edge::Begin);assert(voice.Conversing()&&columns.column_==terminal::Column::Latest&&!columns.voice_view_);
 
 }
 ''')
@@ -2202,7 +2468,7 @@ int main(){
  const auto secondary=swap?BoardButton::Ok:BoardButton::Back;
  const auto tick=[&](BoardButton key,bool down,int64_t elapsed){now_us+=elapsed;b.levels[int(key)]=down;ui.poll_buttons();};
  if(XIAOKE_SELECTION_BACK){
-  b.hint="Next: choose; confirm: open; hold confirm: return";
+  b.hint="Next: choose; confirm: open";
   tick(secondary,true,100000);tick(secondary,false,100000);assert(ui.selected_==1);
   tick(secondary,true,100000);assert(base_ui::column_key_press_feedback.pressed);
   tick(secondary,true,449999);assert(ui.column_==terminal::Column::Installed&&ui.selected_==1);
@@ -2222,6 +2488,8 @@ int main(){
   tick(primary,true,100000);tick(primary,false,100000);tick(primary,true,100000);tick(primary,false,100000);
   assert(ui.screen_==ManagerUI::Screen::Store);
  }else{
+  tick(secondary,true,100000);b.cancelled[int(secondary)]=true;tick(secondary,false,100000);
+  assert(ui.screen_==ManagerUI::Screen::App);
   tick(secondary,true,100000);tick(secondary,false,100000);assert(ui.screen_==ManagerUI::Screen::Store);
   tick(secondary,true,100000);tick(secondary,true,610000);assert(ui.screen_==ManagerUI::Screen::Store);
   tick(secondary,false,100000);
@@ -2291,175 +2559,51 @@ int main(){
       '-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main/network'),*library_flags('cjson','cjson'),str(p/'manager.cpp'),str(p/'three.cc'),'-o',str(binary)],check=True)
     subprocess.run([str(binary)],check=True)
 
-   # Use the same board-specific defines as the firmware, then exercise the
-   # production input paths with timestamped physical and touch events.
-   bindings = {
-    'esp32-c6-lcd-0.85': ('double', 'voice'),
-    'atk-dnesp32s3-box0': ('hold',),
-    'yunliao-s3': ('triple',),
-    'lc-s3-wifi-1.54tft': ('runtime hold',),
-    'zectrix-s3-epaper-4.2': ('directions',),
-    'taiji-pi-s3': ('touch',),
-    'freenove-esp32s3-display-2.8-lcd': ('touch hold',),
-    'jiuchuan-s3': ('aux triple',),
-    'esp32s3-korvo2-v3': ('SET',),
-    'esp32-s3-rgb-matrix': ('no voice setup',),
-   }
+   # Run the production input dispatcher once for every catalog entry, using its
+   # firmware compile flags and its screen/input profile. Identical flags share a binary.
+   import sys
+   sys.path.insert(0, str(ROOT/'scripts'))
+   from render_ui_preview import profiles
+   boards = [(geometry, row) for geometry, rows in profiles().items() for row in rows]
+   adapters = json.loads((ROOT/'main/boards/adapters.json').read_text())
+   self.assertEqual({row['id'] for _, row in boards}, set(adapters))
+   gestures = json.loads((ROOT/'catalog/wifi-startup-gestures.json').read_text())
    cmake_source = (ROOT/'main/CMakeLists.txt').read_text()
-   wifi_defines = cmake_source[
-    cmake_source.index('file(READ "${WIFI_GESTURES_FILE}"'):
-    cmake_source.index('file(GLOB BOARD_SRCS')]
-   cmake_test = p/'wifi_defines.cmake'
+   screen_flags = cmake_source[cmake_source.index('foreach(FIELD width height round'):
+                               cmake_source.index('if(SCREEN_round')].replace(
+                                   '${CMAKE_CURRENT_LIST_DIR}/ui/', str(ROOT/'main/ui')+'/')
+   compile_flags = cmake_source[cmake_source.index('file(READ "${BUTTON_NAMES_FILE}"'):
+                                cmake_source.index('file(GLOB BOARD_SRCS')].replace('${CMAKE_CURRENT_LIST_DIR}/../catalog/', str(ROOT/'catalog')+'/')
+   cmake_test = p/'input_flags.cmake'
    cmake_test.write_text(
     'cmake_minimum_required(VERSION 3.20)\n'
-    f'set(WIFI_GESTURES_FILE "{ROOT / "catalog/wifi-startup-gestures.json"}")\n'
-    f'foreach(BASE_BOARD_NAME {" ".join(bindings)})\n'
-    'set(BOARD_COMPILE_DEFINITIONS "")\n' + wifi_defines +
-    'file(APPEND "${CMAKE_CURRENT_LIST_DIR}/wifi-flags.tsv" '
+    f'set(BUTTON_NAMES_FILE "{ROOT}/catalog/button-names.json")\n'
+    f'file(READ "{ROOT}/main/boards/adapters.json" adapters)\n'
+    f'foreach(BASE_BOARD_NAME {" ".join(adapters)})\n'
+    'string(JSON dir GET "${adapters}" "${BASE_BOARD_NAME}" directory)\n'
+    f'file(READ "{ROOT}/main/boards/${{dir}}/port.json" BOARD_PORT)\n'
+    'set(BOARD_COMPILE_DEFINITIONS "")\n' + screen_flags + compile_flags +
+    'file(APPEND "${CMAKE_CURRENT_LIST_DIR}/flags.tsv" '
     '"${BASE_BOARD_NAME}\\t${BOARD_COMPILE_DEFINITIONS}\\n")\nendforeach()\n')
    subprocess.run(['cmake', '-P', str(cmake_test)], check=True)
-   wifi_flags = dict(line.split('\t', 1) for line in (p/'wifi-flags.tsv').read_text().splitlines())
-   button_names = json.loads((ROOT/'catalog/button-names.json').read_text())['boards']
-   (p/'wifi_keys.cc').write_text(prefix+r'''
-int main(int argc, char **argv) {
-  assert(argc==2);
-  const std::string test=argv[1];
-  auto &board=Board::GetInstance();
-  AppManager manager;
-  ManagerUI ui(&manager);
-  ui.worker_mutex_=(void*)1;
-  ui.refresh_installed();
-  wifi_connecting=true;
-
-  const auto level=[&](BoardButton key,bool down,int64_t elapsed) {
-    now_us+=elapsed;
-    board.levels[int(key)]=down;
-    ui.poll_buttons();
-  };
-  const auto click=[&](BoardButton key) {
-    level(key,true,40000);
-    level(key,false,40000);
-  };
-  auto &requests=startup_wifi_requests;
-
-  if (test=="double") {
-    click(BoardButton::Ok);
-    level(BoardButton::Ok,false,350000);
-    assert(requests==0&&!ui.network_after_job_);
-    ui.navigate(ManagerUI::Screen::Installed);
-    click(BoardButton::Ok);
-    click(BoardButton::Ok);
-    assert(requests==1&&!ui.network_after_job_);
-    wifi_connecting=false;
-    click(BoardButton::Ok);
-    click(BoardButton::Ok);
-    assert(requests==1&&!ui.network_after_job_);
-  } else if (test=="hold"||test=="runtime hold") {
-    if (test=="runtime hold") {
-      // The upstream BOOT owns both startup selection and runtime reset.
-      click(BoardButton::Ok);
-      level(BoardButton::Ok,false,350000);
-      assert(requests==1);
-      wifi_connecting=false;
-    }
-    const auto before=requests;
-    level(BoardButton::Ok,true,40000);
-    level(BoardButton::Ok,true,599999);
-    assert(requests==before&&!ui.network_after_job_);
-    level(BoardButton::Ok,true,1);
-    assert(requests==before+int(test=="hold"));
-    assert(ui.network_after_job_==(test=="runtime hold"));
-    level(BoardButton::Ok,false,40000);
-    assert(requests==before+int(test=="hold"));
-  } else if (test=="triple"||test=="aux triple") {
-    const auto key=test=="triple"?BoardButton::Ok:BoardButton::Left;
-    click(key);
-    click(key);
-    level(key,false,350000);
-    assert(requests==0&&!ui.network_after_job_);
-    click(key);
-    click(key);
-    click(key);
-    assert(requests==1&&!ui.network_after_job_);
-    wifi_connecting=false;
-    ui.access_=terminal::Access::Checking;
-    click(key);
-    click(key);
-    click(key);
-    assert(requests==1&&!ui.network_after_job_);
-    ui.access_=terminal::Access::Offline;
-    click(key);
-    click(key);
-    click(key);
-    assert(requests==1&&ui.network_after_job_);
-  } else if (test=="directions") {
-    click(BoardButton::Up);
-    assert(requests==1&&!ui.network_after_job_);
-    click(BoardButton::Down);
-    assert(requests==2&&!ui.network_after_job_);
-    wifi_connecting=false;
-    click(BoardButton::Down);
-    assert(requests==2&&!ui.network_after_job_);
-  } else if (test=="touch") {
-    board.touch=true;
-    ui.handle_pointer({base_ui::PointerAction::Tap,0,0,500000});
-    assert(requests==0&&!ui.network_after_job_);
-    ui.handle_pointer({base_ui::PointerAction::Tap,0,0,499999});
-    assert(requests==1&&!ui.network_after_job_);
-  } else if (test=="touch hold") {
-    board.touch=true;
-    wifi_connecting=false;
-    const auto touch=[&](int64_t length) {
-      auto down=ui.pointer_.Update({4,4,true},now_us,true);
-      assert(down.action==base_ui::PointerAction::None);
-      now_us+=length;
-      ui.handle_pointer(ui.pointer_.Update({4,4,false},now_us,true));
-    };
-    touch(3000000);
-    assert(!ui.network_after_job_);
-    touch(3000001);
-    assert(ui.network_after_job_);
-  } else if (test=="SET") {
-    board.startup_wifi_gesture=true;
-    ui.poll_buttons();
-    assert(requests==1&&!ui.network_after_job_);
-    click(BoardButton::Back);
-    assert(requests==2&&!ui.network_after_job_);
-    wifi_connecting=false;
-    board.startup_wifi_gesture=true;
-    ui.poll_buttons();
-    assert(requests==2&&!ui.network_after_job_);
-    click(BoardButton::Back);
-    assert(requests==2&&ui.network_after_job_);
-  } else if (test=="voice"||test=="no voice setup") {
-    board.connected=true;
-    ui.access_=terminal::Access::Registered;
-    VoiceClient::Instance().ToggleConversation();
-    next_voice_action="network";
-    ui.voice_tick();
-    assert(ui.network_after_job_==(test=="voice"));
-  } else {
-    assert(false);
-  }
-}
-''')
-   for board, cases in bindings.items():
+   flags = dict(line.split('\t', 1) for line in (p/'flags.tsv').read_text().splitlines())
+   source = p/'board_gestures.cc'
+   source.write_text(prefix + (ROOT/'scripts/tests/board_gestures.cc').read_text())
+   binaries = {}
+   for geometry, row in boards:
+    board = row['id']
     with self.subTest(board=board):
-     button = button_names[board]
-     policy_flags = ['-D'+flag for flag in wifi_flags[board].split(';') if flag]
-     if button['dedicated_back']:
-      policy_flags.append('-DXIAOKE_DEDICATED_BACK=1')
-     if button['selection_back']:
-      policy_flags.append('-DXIAOKE_SELECTION_BACK=1')
-     if button['back_direction']:
-      policy_flags.append(f'-DXIAOKE_BACK_DIRECTION={button["back_direction"]}')
-     for role in ('confirm','back'):
-      policy_flags.append(f'-DXIAOKE_{role.upper()}_KEY_NAME="{button["labels"][role]}"')
-     subprocess.run([
-      compiler, '-std=c++17', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
-      *policy_flags, '-I'+str(p), '-I'+str(ROOT/'main/ui'), '-I'+str(ROOT/'main'),
-      '-I'+str(ROOT/'main/manifest'), '-I'+str(ROOT/'main/app_manager'), '-I'+str(ROOT/'main/network'),
-      *library_flags('cjson','cjson'), str(p/'manager.cpp'), str(p/'wifi_keys.cc'), '-o', str(binary),
-     ],check=True)
-     for case in cases:
-      subprocess.run([str(binary), case],check=True)
+     policy = flags[board]
+     if policy not in binaries:
+      output = p/f'gesture-profile-{len(binaries)}'
+      subprocess.run([compiler, '-std=c++17', '-Wall', '-Wextra', '-Werror', '-fsanitize=address,undefined',
+        *['-D'+flag for flag in policy.split(';')], '-I'+str(p), '-I'+str(ROOT/'main/ui'),
+        '-I'+str(ROOT/'main'), '-I'+str(ROOT/'main/manifest'), '-I'+str(ROOT/'main/app_manager'),
+        '-I'+str(ROOT/'main/network'), *library_flags('cjson','cjson'),
+        str(p/'manager.cpp'), str(source), '-o', str(output)], check=True)
+      binaries[policy] = output
+     env = row['preview_input']
+     subprocess.run([str(binaries[policy]), board, env['XIAOKE_PREVIEW_NAVIGATION'],
+                     str(int(geometry[2])), str(geometry[0]), str(geometry[1]),
+                     str(int(not env.get('XIAOKE_PREVIEW_NO_PHYSICAL_COLUMN'))),
+                     str(int(board in gestures['voice_setup'])), gestures['boards'].get(board, ''), row['page_mode']], check=True)

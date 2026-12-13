@@ -15,7 +15,7 @@ struct Receipt {
   char board[128]{};
 };
 struct Queue {
-  uint32_t version = 2;
+  uint32_t version = 3;
   uint32_t count = 0;
   char scope[65]{};
   Receipt items[8]{};
@@ -24,11 +24,11 @@ struct Queue {
   static constexpr size_t row_bytes = offsetof(Receipt, board);
   static_assert(std::is_standard_layout_v<Receipt> && std::is_trivially_copyable_v<Receipt>);
   size_t pack() {
+    if (!count || !valid()) return 0;
     const size_t header = offsetof(Queue, items);
     for (uint32_t i = 1; i < count; ++i)
       if (std::strcmp(items[i].board, items[0].board))
-        return header + count * sizeof(Receipt); // Preserve mixed legacy rows.
-    version = 3;
+        return 0;
     auto *tail = reinterpret_cast<uint8_t *>(this) + header + sizeof(Receipt);
     for (uint32_t i = 1; i < count; ++i)
       std::memmove(tail + (i - 1) * row_bytes, &items[i], row_bytes);
@@ -37,8 +37,6 @@ struct Queue {
   bool unpack(size_t bytes) {
     if (count > 8) return false;
     const size_t header = offsetof(Queue, items);
-    if (version == 2)
-      return bytes == sizeof(Queue) || bytes == header + count * sizeof(Receipt);
     if (version != 3 || !count ||
         bytes != header + sizeof(Receipt) + (count - 1) * row_bytes) return false;
     auto *rows = reinterpret_cast<uint8_t *>(this) + header;
@@ -47,8 +45,7 @@ struct Queue {
       std::memmove(rows + i * sizeof(Receipt), tail + (i - 1) * row_bytes, row_bytes);
       std::memcpy(items[i].board, items[0].board, sizeof(items[0].board));
     }
-    version = 2;
-    return true;
+    return valid();
   }
   static bool hex64(const char *p) {
     for (size_t i = 0; i < 64; ++i)
@@ -61,7 +58,7 @@ struct Queue {
     return p[0] && std::memchr(p, 0, N);
   }
   bool valid() const {
-    if (version != 2 || count > 8 || !hex64(scope)) return false;
+    if (version != 3 || count > 8 || !hex64(scope)) return false;
     for (uint32_t i = 0; i < count; ++i) {
       const auto &r = items[i];
       if (!hex64(r.event_id) || !hex64(r.sha256) || !text(r.app_id) ||

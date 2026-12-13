@@ -32,7 +32,7 @@ inline int nvs_get_stats(const char*,nvs_stats_t* s){s->available_entries=write_
 inline int nvs_open(const char*name,int,int*out){
  assert(strlen(name)<=15);
  if(!strcmp(name,"xiaoke_market")){*out=1;return 0;}
- if(!strcmp(name,"xk_card_icons")){*out=2;return icon_entries?0:ESP_ERR_NVS_NOT_FOUND;}
+ if(!strcmp(name,"xk_display")){*out=2;return icon_entries?0:ESP_ERR_NVS_NOT_FOUND;}
  assert(!strcmp(name,"xk_title_v1"));*out=3;return glyph_entries?0:ESP_ERR_NVS_NOT_FOUND;
 }
 inline int nvs_erase_all(int h){assert(h==2||h==3);auto& cache=h==2?icon_entries:glyph_entries;write_entries+=cache;cache=0;++evictions;return 0;}
@@ -81,7 +81,7 @@ int main(){
  a.install_user=1;a.install_device=10;a.receipt_nonce[0]=1;
  // An empty 1.3.34 receipt queue still occupies 2,908 bytes. At the
  // captured 34-entry copy-on-write budget the old full replacement cannot fit.
- install_receipts::Queue legacy{};
+ install_receipts::Queue legacy{}; legacy.version=2;
  assert(scope_for(1,10,legacy.scope));
  const auto* bytes=reinterpret_cast<const unsigned char*>(&legacy);
  disk.assign(bytes,bytes+sizeof(legacy));write_entries=34;
@@ -109,10 +109,16 @@ int main(){
  install_receipts::Queue q{};assert(disk.size()<2176);memcpy(&q,disk.data(),disk.size());assert(q.unpack(disk.size())&&q.valid()&&q.count==8&&q.items[0].event_id[1]=='8');
  connected=true;status=201;for(int i=0;i<10;i++)market_retry_install_receipt();assert(calls==11);
  assert(disk.empty());
- // A non-empty legacy queue is kept, followed by the new event in FIFO order.
+ // Retired encodings are never delivered. A current queue is stored atomically.
+ assert(!legacy.unpack(sizeof(legacy)));
  legacy.count=2;std::memcpy(legacy.scope,q.scope,sizeof(q.scope));
  legacy.items[0]=q.items[0];legacy.items[1]=q.items[1];
- disk.assign(bytes,bytes+sizeof(legacy));write_entries=0;icon_entries=34;
+ disk.assign(bytes,bytes+sizeof(legacy));market_retry_install_receipt();assert(disk.empty()&&calls==11);
+ legacy.version=3;
+ strcpy(legacy.items[1].board,"wrong-board");assert(!legacy.pack());
+ legacy.items[1]=q.items[1];
+ auto encoded=legacy.pack(); assert(encoded>0);
+ disk.assign(bytes,bytes+encoded);write_entries=0;icon_entries=34;
  a.receipt_nonce[0]=99;assert(market_stage_install_receipt(a,&manager));
  assert(evictions==1 && released==0);
  auto first_legacy=std::string(q.items[0].event_id);

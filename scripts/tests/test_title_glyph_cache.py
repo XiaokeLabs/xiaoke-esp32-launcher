@@ -25,7 +25,7 @@ struct nvs_stats_t { size_t free_entries, available_entries; };
 using esp_err_t = int;
 constexpr int ESP_ERR_NVS_NOT_ENOUGH_SPACE = 4357;
 inline int nvs_erase_all(nvs_handle_t) { return -1; }
-constexpr int ESP_OK = 0, NVS_READONLY = 0, NVS_READWRITE = 1;
+constexpr int ESP_OK = 0, NVS_READONLY = 0, NVS_READWRITE = 1, NVS_READWRITE_PURGE = 2;
 inline std::map<std::string, std::vector<unsigned char>> blobs;
 inline size_t available = 300;
 inline int nvs_open(const char *ns, int, nvs_handle_t *out) {

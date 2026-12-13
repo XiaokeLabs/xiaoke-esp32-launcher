@@ -40,7 +40,7 @@ $(BUILD)/test_pool_allocator.o: test_pool_allocator.cpp test_harness.h $(ROOT)/m
 $(BUILD)/test_runner.o: test_runner.cpp | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-$(BUILD)/test_board_navigation.o: test_board_navigation.cpp $(ROOT)/main/boards/common/three_key_navigation.hpp $(ROOT)/main/boards/folotoy/ai-passport/adc_keys.hpp $(ROOT)/main/boards/common/debounced_navigation.hpp $(ROOT)/main/boards/common/navigation_input.hpp $(ROOT)/main/ui/pointer_gestures.hpp $(ROOT)/main/ui/list_renderer.hpp $(ROOT)/components/esp_lcd_touch_cst3530/include/cst3530_frame.h $(ROOT)/components/esp_lcd_axs15231b/include/axs15231b_frame.h | $(BUILD)
+$(BUILD)/test_board_navigation.o: test_board_navigation.cpp $(ROOT)/main/boards/common/sampled_navigation.hpp $(ROOT)/main/boards/common/primary_button_input.hpp $(ROOT)/main/boards/common/keyboard_navigation.hpp $(ROOT)/main/boards/folotoy/ai-passport/adc_keys.hpp $(ROOT)/main/boards/common/debounced_navigation.hpp $(ROOT)/main/boards/common/navigation_input.hpp $(ROOT)/main/ui/pointer_gestures.hpp $(ROOT)/main/ui/list_renderer.hpp $(ROOT)/components/esp_lcd_touch_cst3530/include/cst3530_frame.h $(ROOT)/components/esp_lcd_axs15231b/include/axs15231b_frame.h | $(BUILD)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 $(BUILD)/test_board_navigation.o: $(ROOT)/main/ui/footer_marquee.hpp $(ROOT)/main/boards/common/text_metrics.hpp

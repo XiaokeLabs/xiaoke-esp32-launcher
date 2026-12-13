@@ -3,8 +3,11 @@
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <cstdlib>
 #include <memory>
-#include <new>
+#ifdef ESP_PLATFORM
+#include "esp_heap_caps.h"
+#endif
 
 // RGB565 palette followed by two row-major pixel indices per byte.
 struct CardIcon {
@@ -23,6 +26,23 @@ struct CardIcon {
     return data[2 * color] | uint16_t(data[2 * color + 1]) << 8;
   }
 
+private:
+  struct FreePixels {
+    void operator()(uint8_t *p) const { std::free(p); }
+  };
+  using PixelBuffer = std::unique_ptr<uint8_t[], FreePixels>;
+
+  static PixelBuffer pixel_buffer(size_t size) {
+#ifdef ESP_PLATFORM
+    // Page caches hold up to three batches. Preserve the internal heap for TLS
+    // and Wi-Fi when the board provides external RAM.
+    if (auto *p = heap_caps_malloc(size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT))
+      return PixelBuffer(static_cast<uint8_t *>(p));
+#endif
+    return PixelBuffer(static_cast<uint8_t *>(std::malloc(size)));
+  }
+
+public:
   void parse(const char *encoded, unsigned wanted = 0) {
     *this = {};
     if (!encoded) return;
@@ -36,7 +56,7 @@ struct CardIcon {
     const size_t digits = (count * 8 + 5) / 6;
     for (size_t i = digits; i < length; ++i)
       if (encoded[i] != '=') return;
-    std::unique_ptr<uint8_t[]> decoded(new (std::nothrow) uint8_t[count]);
+    auto decoded = pixel_buffer(count);
     if (!decoded) return;
     unsigned accumulator = 0, bits = 0;
     size_t index = 0;
@@ -61,13 +81,13 @@ struct CardIcon {
         if (candidate == wanted) supported = true;
       }
       if (!supported) return;
-      std::unique_ptr<uint8_t[]> fitted(new (std::nothrow) uint8_t[bytes(wanted)]);
+      auto fitted = pixel_buffer(bytes(wanted));
       if (!fitted) return;
       std::memcpy(fitted.get(), decoded.get(), 32);
       const auto *source = decoded.get() + 32;
       auto *dest = fitted.get() + 32;
       if (wanted > width) {
-        // Center a small legacy icon at native resolution on its corner color.
+        // Center a small icon at native resolution on its corner color.
         const unsigned border = (wanted - width) / 2;
         std::memset(dest, (source[0] & 15) * 17, wanted * wanted / 2);
         for (unsigned y = 0; y < width; ++y)

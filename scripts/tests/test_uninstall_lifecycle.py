@@ -20,8 +20,8 @@ class UninstallLifecycleTest(unittest.TestCase):
             "bool same_label(", "bool dynamic_app(", "bool normalize_ota_subtypes(",
             "bool align_up(", "esp_partition_subtype_t data_subtype(", "bool protected_entry(",
             "bool valid_table_geometry(", "bool recovery_boundaries_match(",
-            "bool find_install_cache(", "bool plan_app_partitions(", "bool build_dynamic_table(",
-            "uint32_t layout_crc(", "bool planned_layout_pending(", "bool erase_installed_partition(",
+            "bool find_install_cache(", "bool plan_app_partitions(", "uint32_t layout_crc(",
+            "bool build_dynamic_table(", "bool planned_layout_pending(", "bool erase_installed_partition(",
             "bool erase_package_cache(", "bool claimed_by_app(", "bool remove_previous_layout(",
             "static bool install_matches_registry(", "static bool app_install_committed(", "static bool complete_app_install(",
             "bool http_uninstall_artifact(", "bool http_cancel_install(",
@@ -30,7 +30,8 @@ class UninstallLifecycleTest(unittest.TestCase):
         production = ('#include "app_manager/AppDisplayPartition.hpp"\n'
                       '#include "app_manager/PoolAllocator.hpp"\n'
                       '#include "network/InstallPackageCache.hpp"\n' +
-                      function(source, "struct DynamicPlan") + ";\n" + production)
+                      function(source, "struct DynamicPlan") + ";\n" +
+                      function(source, "struct LayoutRequirements") + ";\n" + production)
         adapter = r'''
 #include "app_manager/AppRegistry.hpp"
 #include "app_manager/InstallTask.hpp"

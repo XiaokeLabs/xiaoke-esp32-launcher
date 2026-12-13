@@ -78,10 +78,8 @@ def verify_package(app_root,path,require_core_update=False,core_builds=None):
     factory_size=int(factory[4],0)
     if int(factory[3],0)!=0x20000 or not 0x100000<=factory_size<=0x200000 or factory_size&0xffff:
         raise ValueError('Invalid Core protected factory')
-    if evidence.get('source_envelope_version',1)<2:
-        source_factory=next(line.split(',') for line in csv.decode().splitlines() if line.startswith('factory,'))
-        if int(source_factory[3],0)!=0x20000 or int(source_factory[4],0)!=factory_size:
-            raise ValueError('Source factory envelope requires a newer Core installer')
+    if evidence.get('source_envelope_version') != 2:
+        raise ValueError('Current source envelope evidence is required')
     core_version,core_sdk=validate_image(core_raw,profile['target'],factory_size)
     if sdk!=core_sdk:raise ValueError('App/Core compiled SDK versions differ')
     check_image_digest(core_raw)

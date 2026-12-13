@@ -75,9 +75,6 @@ public:
   const char *PrimaryControlLabel() const override { return "BOOT"; }
   bool ButtonRead(BoardButton b) override { return input_.Read(b); }
   bool ButtonPressed(BoardButton b) override { return input_.Pressed(b); }
-  bool ButtonLongPress(BoardButton b, uint32_t ms) override {
-    return input_.LongPress(b, ms);
-  }
   void FlushDisplay(const uint16_t *pixels) override {
     if (!pixels)
       return;

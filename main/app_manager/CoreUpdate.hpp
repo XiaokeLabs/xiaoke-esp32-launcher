@@ -7,8 +7,8 @@
 // One durable copy request, not an App rollback state machine. The staging
 // image remains bootable until the verified factory image has taken over.
 struct CoreUpdateRecord {
-  // The record layout is unchanged. The version selects how to check identity.
-  uint32_t version = XIAOKE_OTA_LEGACY;
+  // Persist the verified launcher-code identity across the staging reboot.
+  uint32_t version = XIAOKE_OTA_LAUNCHER_CODE;
   uint32_t address = 0;
   uint32_t partition_size = 0;
   uint32_t image_size = 0;

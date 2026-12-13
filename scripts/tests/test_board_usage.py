@@ -20,11 +20,25 @@ class BoardUsageTest(unittest.TestCase):
     self.assertEqual(usage(name)['page_mode'],'six')
 
  def test_all_exact_boards_have_complete_localized_steps(self):
+  bindings=json.loads((ROOT/'catalog/button-names.json').read_text())['boards']
+  restart_by_locale={}
+  guides={row['board']:row['usage'] for row in json.loads((ROOT/'docs/device-ui/boards.json').read_text())['boards']}
   for board in json.loads((ROOT/'catalog/base-boards.json').read_text())['variants']:
    with self.subTest(board=board['name']):
     d=usage(board['name']);self.assertEqual(d['board'],board['name']);self.assertEqual(set(d['steps']),set(LANGS));self.assertLess(len(json.dumps(d,ensure_ascii=False,indent=2).encode()),65536)
     self.assertTrue(all(isinstance(value,str) and value for value in d['controls'].values()))
+    reset=bindings[board['name']]['labels'].get('reset')
+    self.assertNotIn('exit',d['controls'])
+    self.assertEqual(d['controls'].get('reset'),reset)
+    self.assertEqual(d['steps']['zh-CN'][-1],'重启设备即可返回启动器。')
+    self.assertEqual(d['steps']['en'][-1],'Restart the device to return to the launcher.')
+    self.assertTrue(guides[board['name']]==d,'regenerate the published board guide')
     for code,steps in d['steps'].items():
+     self.assertEqual(d['tree'][code][-1]['text'],steps[-1])
+     self.assertNotIn('BOOT',steps[-1])
+     self.assertNotIn('RST',steps[-1])
+     self.assertEqual(steps[-1],restart_by_locale.setdefault(code,steps[-1]))
+     self.assertNotRegex(' '.join(steps),r'(?i)3\s*[秒초]|three seconds|drei Sekunden|trois secondes|tres segundos|três segundos|три секунды')
      self.assertTrue(5<=len(steps)<=12)
      for step in steps:
       self.assertLessEqual(len(step.encode()),800);self.assertNotIn('{',step);self.assertNotIn('@',step);self.assertNotRegex(step,r'(?i)GPIO\s*\d+|\bNVS\b|\bADC\b|\bI2[CS]\b')
@@ -32,9 +46,7 @@ class BoardUsageTest(unittest.TestCase):
   single=usage('bread-compact-wifi-lcd-st7735-80x160')['steps']['zh-CN'];three=usage('bread-compact-wifi-lcd-st7735-80x160-3key')['steps']['zh-CN']
   self.assertTrue(any('双击'in s for s in single));self.assertTrue(any('上键'in s and '下键'in s and 'BOOT'in s for s in three));self.assertTrue(any('双击返回'in s for s in three))
   self.assertFalse(any('长按换页'in s or '下一页'in s for s in three))
- def test_non_gpio_exit_and_rotary_are_not_invented_gpio_buttons(self):
-  for n,word in [('taiji-pi-s3','屏幕'),('ai-passport','确认键'),('esp32s3-korvo2-v3','确认键'),('df-k10','确认键'),('cyber-vocat-v2.1','头部')]:
-   self.assertIn(word,usage(n)['steps']['zh-CN'][-1])
+ def test_dual_and_rotary_navigation(self):
   dual=usage('df-k10')
   self.assertEqual(dual['page_mode'],'six')
   self.assertIn('A选择',dual['steps']['zh-CN'][2])
@@ -62,14 +74,14 @@ class BoardUsageTest(unittest.TestCase):
   root=ROOT/'i18n/locales'
   for code in ['en','zh-CN','ja']:
    ui=json.loads((root/(code+'.json')).read_text())['ui']
-   for key in ['Up/down: choose; BOOT: open; hold BOOT: return',
-       'Previous/next: choose; confirm: open; hold BOOT: return',
-       'K1/K2: choose; BOOT: open; hold BOOT: return',
-       'A: next; B: open; hold B: return']:
+   for key in ['%s: next; double: execute; hold: conversation',
+       '%s/%s: choose; %s: execute; double: back; hold: conversation',
+       'Turn: choose; %s: execute; double: back; hold: conversation']:
     self.assertNotRegex(ui[key],r'GPIO|BOOT|K1|K2|\bA:|\bB:')
 
  def test_all_board_trees_cover_all_menu_states_and_screen_policies(self):
   from board_ui_tree import DEPTHS,IDS,SIX_PAGE_ONLY
+  localized = {code: json.loads((ROOT/'i18n/locales'/f'{code}.json').read_text())['ui'] for code in LANGS}
   curated_titles = {
    locale: json.loads((ROOT / 'i18n/locales' / f'{locale}.json').read_text())['ui']['Community picks']
    for locale in LANGS
@@ -82,6 +94,10 @@ class BoardUsageTest(unittest.TestCase):
     self.assertEqual([n['depth']for n in nodes],expected)
     for node in nodes:self.assertNotRegex(node['text'],r'GPIO\s*\d+|\bNVS\b|\bADC\b');self.assertNotIn('{',node['text'])
     with self.subTest(board=board['name'], locale=locale):
+     ui=localized[locale]
+     location=ui['System information' if d['page_mode']=='six' else 'XIAOKE']
+     for action in ('View installation','Launcher update'):
+      self.assertEqual(sum(n['text'].startswith(f"{location} → {ui[action]} · ") for n in nodes),1)
      curated_nodes = [index for index, node in enumerate(nodes) if node['text'].startswith(curated_titles[locale])]
      self.assertEqual(curated_nodes, [IDS.index('curated')] if d['page_mode'] == 'six' else [])
   self.assertIn('静态',usage('esp32-s3-epaper-1.54-v1')['display']['zh-CN'])
@@ -89,12 +105,12 @@ class BoardUsageTest(unittest.TestCase):
   d=usage('esp32s3-korvo2-v3-rndis');text=' '.join(n['text']for n in d['tree']['zh-CN'])
   self.assertIn('SIM卡',text);self.assertNotIn('手机重试',text)
  def test_keyboard_uses_its_real_return_key_and_keeps_app_exit_separate(self):
-  d=usage('m5stack-cardputer')['steps']['zh-CN'];self.assertTrue(any('删除键'in x and '返回'in x for x in d));self.assertIn('BOOT',d[-1])
+  d=usage('m5stack-cardputer')['steps']['zh-CN'];self.assertTrue(any('删除键'in x and '返回'in x for x in d));self.assertNotIn('BOOT',d[-1])
 
  def test_touch_with_physical_key_documents_both_input_paths(self):
   d=usage('esp32-s3-touch-lcd-3.5')['steps']['zh-CN']
   self.assertTrue(any('点击固件打开'in x for x in d));self.assertTrue(any('BOOT'in x and '双击'in x for x in d))
-  self.assertTrue(any('按住BOOT3秒'in x for x in d))
+  self.assertEqual(d[-1],'重启设备即可返回启动器。')
   self.assertTrue(any('左滑到下一页' in x and '右滑到上一页' in x for x in d));self.assertTrue(any('长按BOOT'in x for x in d))
   self.assertFalse(any('屏幕 BOOT'in x for x in d))
   small=usage('sp-esp32-s3-1.28-box')['steps']['zh-CN']
@@ -103,9 +119,10 @@ class BoardUsageTest(unittest.TestCase):
   self.assertTrue(any('BOOT / 副键'in x for x in square))
   d=usage('bread-compact-wifi')['steps']['zh-CN'];self.assertTrue(any('返回'in x for x in d))
 
- def test_boot_and_rst_keep_their_names_in_every_localized_guide(self):
+ def test_named_hardware_controls_and_localized_navigation(self):
   guide=usage('bread-compact-wifi-lcd-st7735-80x160-3key')
-  for locale,steps in guide['steps'].items():
-   text=' '.join(steps);self.assertIn('BOOT',text);self.assertIn('RST',text)
+  self.assertEqual(guide['controls']['reset'],'RST')
+  for steps in guide['steps'].values():
+   text=' '.join(steps);self.assertIn('BOOT',text)
    self.assertNotIn('确认键',text);self.assertNotIn('confirm button',text)
   self.assertEqual(guide['controls']['key'],'BOOT');self.assertEqual(guide['controls']['back'],'BOOT')

@@ -36,7 +36,11 @@ class InstallLifecycleTest(unittest.TestCase):
             (path / "pending_layout.inc").write_text(
                 function(manager, "struct PendingLayout") + ";"
             )
-            (path / "cache_allocation.inc").write_text(function(source, "bool find_install_cache("))
+            (path / "cache_allocation.inc").write_text("\n".join((
+                function(source, "bool find_install_cache("),
+                function(source, "struct LayoutRequirements") + ";",
+                function(source, "bool build_dynamic_table("),
+            )))
             (path / "commit_identity.inc").write_text(function(source, "static bool install_matches_registry("))
             subprocess.run([
                 shutil.which("c++"), "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror",

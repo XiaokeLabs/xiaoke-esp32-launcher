@@ -91,11 +91,13 @@ class AppContractTests(unittest.TestCase):
                        IDENTITY_PREFIX+b'{oops}\0'):
             with self.assertRaises(ValueError):check_image_identity(broken,self.profile,'test-app')
 
-    def test_adc_and_touch_boards_need_a_native_return_path(self):
+    def test_adc_and_touch_boards_need_a_native_reboot_handler(self):
         check_native_exit(self.root,self.profile)
         native={**self.profile,'exit_gpio':-1}
         with self.assertRaises(ValueError):check_native_exit(self.root,native)
-        for owner in ('XiaokeAdcExitButton(config)','XiaokeTouchExit hold','xiaoke_return_to_base()'):
+        (self.root/'board.cc').write_text('xiaoke_return_to_base()')
+        with self.assertRaises(ValueError):check_native_exit(self.root,native)
+        for owner in ('XiaokeAdcExitButton(config)','XiaokeTouchExit hold','esp_restart()'):
             (self.root/'board.cc').write_text(owner)
             check_native_exit(self.root,native)
 

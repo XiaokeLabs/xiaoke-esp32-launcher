@@ -121,19 +121,12 @@ bool selected_string_field(const cJSON *parent, const cJSON *variant, const char
 }
 
 template <size_t N, size_t M>
-bool selected_string_list(const cJSON *parent, const cJSON *variant, const char *plural,
-                          const char *alternate, const char *singular, char (&out)[N][M], uint8_t *count)
+bool selected_string_list(const cJSON *parent, const cJSON *variant, const char *key,
+                          char (&out)[N][M], uint8_t *count)
 {
-    if (!count) return false;
     *count = 0;
-    const cJSON *item = selected_field(parent, variant, plural);
-    if (!item && alternate) item = selected_field(parent, variant, alternate);
-    if (!item) item = selected_field(parent, variant, singular);
-    if (cJSON_IsString(item)) {
-        const char *value = cJSON_GetStringValue(item);
-        if (!value || !*value || strlen(value) >= M) return false;
-        strcpy(out[0], value); *count = 1; return true;
-    }
+    const cJSON *item = selected_field(parent, variant, key);
+    if (!item) return true;
     if (!cJSON_IsArray(item)) return false;
     for (const cJSON *entry = item->child; entry; entry = entry->next) {
         const char *value = cJSON_GetStringValue(entry);
@@ -202,14 +195,8 @@ bool parse_app(const cJSON *obj, const char *board, ManifestApp *out)
         !selected_string_field(obj, variant, "sha256", out->sha256, sizeof(out->sha256)) ||
         !selected_string_field(obj, variant, "bin_url", out->bin_url, sizeof(out->bin_url)) ||
         !selected_size_field(obj, variant, &out->size)) return false;
-    const cJSON *language = selected_field(obj, variant, "languages");
-    if (!language) language = selected_field(obj, variant, "supported_languages");
-    if (!language) language = selected_field(obj, variant, "language");
-    const cJSON *theme = selected_field(obj, variant, "themes");
-    if (!theme) theme = selected_field(obj, variant, "supported_themes");
-    if (!theme) theme = selected_field(obj, variant, "theme");
-    if ((language && !selected_string_list(obj, variant, "languages", "supported_languages", "language", out->languages, &out->language_count)) ||
-        (theme && !selected_string_list(obj, variant, "themes", "supported_themes", "theme", out->themes, &out->theme_count))) return false;
+    if (!selected_string_list(obj, variant, "languages", out->languages, &out->language_count) ||
+        !selected_string_list(obj, variant, "themes", out->themes, &out->theme_count)) return false;
     if (out->language_count) strcpy(out->language, out->languages[0]);
     if (out->theme_count) strcpy(out->theme, out->themes[0]);
     const cJSON *category = selected_field(obj, variant, "category");
@@ -348,10 +335,9 @@ bool manifest_parse_ota(const char *json, size_t max_image_size, const char *boa
     const char *code = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "base_code"));
     const char *language = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "language"));
     const char *theme = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(base, "theme"));
-    uint32_t identity = XIAOKE_OTA_LEGACY;
-    if (cJSON_GetObjectItemCaseSensitive(base, "ota_identity") &&
-        (!uint32_field(base, "ota_identity", &identity, true) ||
-         (identity != XIAOKE_OTA_LEGACY && identity != XIAOKE_OTA_LAUNCHER_CODE))) return false;
+    uint32_t identity = 0;
+    if (!uint32_field(base, "ota_identity", &identity, true) ||
+        identity != XIAOKE_OTA_LAUNCHER_CODE) return false;
     if (!code || strcmp(code, profile->base_code) || !language || strcmp(language, profile->language) ||
         !theme || strcmp(theme, profile->theme) || !parse_app(base, board, out) ||
         strcmp(out->language, profile->language) || strcmp(out->theme, profile->theme) ||

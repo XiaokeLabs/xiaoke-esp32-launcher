@@ -2,7 +2,6 @@
 
 #include "AppManager.hpp"
 #include "AppRegistry.hpp"
-#include "LocalAppDisplay.hpp"
 #include "PartitionImageDigest.hpp"
 #include "board.h"
 #include "config.h"
@@ -564,7 +563,7 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
             finish("checksum");
             return false;
         }
-        const bool saved = local_display::save(part, app, record->install_id, art, true);
+        const bool saved = app_registry_save_display(*record, app.description, app.publisher, art, app.app_image_size);
         finish(saved ? nullptr : "storage");
         return saved;
     }

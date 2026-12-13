@@ -135,11 +135,23 @@ bool manifest_parse_local_app(const char *json, uint32_t, const char *, const ch
         stubs += function(header, 'struct PendingLayout') + ';\n'
         stubs += r'''
 struct Part { uint32_t address, size; uint8_t subtype; };
-bool partition_image_digest(const Part*, size_t, char*) {return false;}
-bool app_registry_load(AppRegistry*) {return false;}
-const InstalledAppRecord* app_registry_find(const AppRegistry&,const char*) {return nullptr;}
-namespace local_display {
-bool save(const Part*,const ManifestApp&,const uint8_t*,const CardIcon*,bool) {return false;}
+Part installed_part{0x200000,0x40000,16};
+unsigned display_saves=0;
+bool partition_image_digest(const Part* part, size_t size, char* out) {
+    if (part!=&installed_part || size!=installed_part.size) return false;
+    memset(out,'a',64); out[64]=0; return true;
+}
+bool app_registry_load(AppRegistry* registry) {
+    auto& r=registry->apps[0];
+    r.valid=1; r.address=0x200000; r.size=0x40000; r.subtype=16;
+    strcpy(r.id,"test"); strcpy(r.version,"1"); strcpy(r.label,"app");
+    registry->count=1; return true;
+}
+const InstalledAppRecord* app_registry_find(const AppRegistry& registry,const char* id) {
+    return !strcmp(registry.apps[0].id,id) ? &registry.apps[0] : nullptr;
+}
+bool app_registry_save_display(const InstalledAppRecord&,const char*,const char*,const CardIcon*,uint32_t length) {
+    assert(length==installed_part.size); ++display_saves; return true;
 }
 class AppManager {
 public:
@@ -161,7 +173,7 @@ public:
         ++writes; queued=true; request=app; owner=task; return true;
     }
     bool set_install_phase(InstallPhase phase) {owner.phase=phase;return true;}
-    const Part* find_app_partition(const char*) {return nullptr;}
+    const Part* find_app_partition(const char* label) {return !strcmp(label,"app") ? &installed_part : nullptr;}
 };
 bool local_install_artifact(const ManifestApp&, AppManager* manager, LocalInstallRead,
                             InstallProgress,void*,const CardIcon*,bool replace) {
@@ -313,6 +325,35 @@ void check_session_at_commit(const std::string &scenario) {
         assert(!transfer.token[0] && transfer.queued_at == 0 && login_until == 100);
     }
 }
+void check_display_only() {
+    check_session_at_commit("display-only");
+    strcpy(upload_manifest.id,"test"); strcpy(upload_manifest.version,"1");
+    memset(upload_manifest.sha256,'a',64);
+    memset(upload_manifest.app_sha256,'a',64);
+    upload_manifest.size=upload_manifest.app_image_size=installed_part.size;
+    AppManager manager;
+    const auto run=[&] {
+        ManifestApp app{};
+        bool cancelled=false;
+        const char* error=nullptr;
+        transfer.phase=Phase::Queued;
+        return lan_install::run(&manager,app,nullptr,nullptr,cancelled,error);
+    };
+    upload_manifest.sha256[0]=upload_manifest.app_sha256[0]='b';
+    assert(!run() && !strcmp(transfer.error,"checksum"));
+    upload_manifest.sha256[0]=upload_manifest.app_sha256[0]='a';
+    ++installed_part.address;
+    assert(!run() && !strcmp(transfer.error,"checksum"));
+    --installed_part.address;
+    ++upload_manifest.version[0];
+    assert(!run() && !strcmp(transfer.error,"checksum"));
+    --upload_manifest.version[0];
+    manager.queued=true;
+    assert(!run() && !strcmp(transfer.error,"pending"));
+    manager.queued=false;
+    assert(display_saves==0 && run() && display_saves==1 && transfer.phase==Phase::Done);
+    assert(!manager.writes && !manager.installs);
+}
 void check_paused_request() {
     sta_address=inet_addr("192.168.1.37");
     strcpy(upload_manifest.bin_url,kLANInstallSource);
@@ -349,6 +390,7 @@ int main(int argc, char **argv) {
     if (argc == 2) {
         const std::string scenario(argv[1]);
         if (scenario == "paused-request") check_paused_request();
+        else if (scenario == "display-repair") check_display_only();
         else if (scenario == "pin-and-address") check_pin_and_ipv4_boundary();
         else if (scenario == "sequential-reads") check_sequential_reads();
         else check_session_at_commit(scenario);
@@ -501,6 +543,9 @@ int main(int argc, char **argv) {
 
     def run_case(self, *args):
         subprocess.run([str(self.executable), *args], check=True, timeout=10)
+
+    def test_display_repair_only_passes_a_verified_slot_and_length(self):
+        self.run_case("display-repair")
 
     def test_paused_replacement_is_scoped_and_resumes(self):
         self.run_case("paused-request")

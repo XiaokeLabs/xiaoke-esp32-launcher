@@ -756,6 +756,32 @@ inline void surface(Board &board, Box box, uint16_t color, uint16_t background,
   }
   board.DisplayRoundedRect(box.x, box.y, box.width, box.height, radius, color, background);
 }
+inline int attention_space(Box box) {
+  return 2 * std::clamp(box.height / 6, 2, 5) + std::clamp(box.height / 3, 4, 16);
+}
+inline void draw_attention(Board &board, Box box, uint16_t mono_ink) {
+  const int radius = std::clamp(box.height / 6, 2, 5);
+  const int x = box.x + box.width - attention_space(box) + radius;
+  const int y = box.y + box.height / 2;
+  const auto disk = [&](int r, uint16_t ink) {
+    for (int dy = -r; dy <= r; ++dy) {
+      int dx = r;
+      while (dx * dx + dy * dy > r * r + r / 2) --dx;
+      board.DisplayRect(x - dx, y + dy, 2 * dx + 1, 1, ink);
+    }
+  };
+  if (board.MonochromeDisplay()) {
+    disk(radius, mono_ink);
+    return;
+  }
+#if defined(XIAOKE_UI_DARK) && XIAOKE_UI_DARK
+  constexpr auto red = rgb565(0xff4245);
+#else
+  constexpr auto red = rgb565(0xff383c);
+#endif
+  disk(radius, rgb565(0xffffff));
+  disk(radius - 1, red);
+}
 [[gnu::noinline]] inline void draw_app_icon(Board &b, Box box, const CardIcon *art) {
   const auto c = palette(false);
   preview_element("icon", box.x, box.y, box.width, box.height);
@@ -854,6 +880,7 @@ struct Row {
   bool interactive = true;
   bool localized_title = false;
   bool placeholder = false;
+  bool attention = false;
 #ifdef XIAOKE_PREVIEW_ELEMENTS
   const char *preview_role = nullptr;
 #endif
@@ -1153,9 +1180,10 @@ enum class ActionStyle { Secondary, Primary, Destructive, ConfirmRemove, Cancel,
 struct ActionLabel {
   char text[96]{};
   ActionStyle style = ActionStyle::Secondary;
+  bool attention = false;
 };
 inline void draw_action(Board &b, Box box, const char *label, ActionStyle style,
-                        const Palette &colors, bool selected = false, int caption = 0);
+                        const Palette &colors, bool selected = false, int caption = 0, bool attention = false);
 inline void draw_touch_footer(Board &b, const Layout &l, bool voice) {
   if (voice)
     draw_action(b, touch_voice_box(l), i18n_text("HOLD MIC"), ActionStyle::Secondary, display_palette(b));
@@ -1343,6 +1371,7 @@ void render(Board &b, const char *heading, const char *status, int selected,
     const bool focused = row.selected && (row.interactive || (!touch && total > 1));
     const uint16_t ink = focused && mono ? bg : fg;
     line_background = focused ? colors.selected : bg;
+    const int notice_width = row.attention ? attention_space(target) : 0;
 #ifdef XIAOKE_PREVIEW_ELEMENTS
     if (row.preview_role)
       preview_element(row.preview_role, target.x, target.y, target.width, target.height, row.title);
@@ -1351,7 +1380,8 @@ void render(Board &b, const char *heading, const char *status, int selected,
       preview_element("card", target.x, target.y, target.width, target.height,
                       row.title, 12, line_background, focused);
       b.DisplayRect(target.x, target.y, target.width, target.height, line_background);
-      text_in(b, x, y, w, m.row, row.title, focused && !mono ? colors.selected_text : ink, 1, row.localized_title);
+      text_in(b, x, y, w - notice_width, m.row, row.title,
+              focused && !mono ? colors.selected_text : ink, 1, row.localized_title);
     } else if (row.placeholder) {
       const int preferred_inset = l.spacing();
       const int text_width = styled_width(row.title, type.body);
@@ -1407,7 +1437,7 @@ void render(Board &b, const char *heading, const char *status, int selected,
               card, bg, 2 * gap + focus_edge);
       const int icon = row.app && !mono && h >= 160 && l.width >= 140 && w >= 116
           ? std::min(card_height - 2 * gap, std::max(l.reference_list ? 32 : 24, type.control)) : 0;
-      int left = target.x + gap, available = target.width - 2 * gap;
+      int left = target.x + gap, available = target.width - 2 * gap - notice_width;
       if (icon) {
         draw_app_icon(b, {left, card_top + (card_height - icon) / 2, icon, icon}, row.art);
         left += icon + gap;
@@ -1416,7 +1446,7 @@ void render(Board &b, const char *heading, const char *status, int selected,
       const int body_size = type.body;
       if (row.localized_title)
         available = label_box_width(row.title, body_size, available,
-                                    target.x + target.width - left - 1);
+                                    target.x + target.width - left - 1 - notice_width);
       const auto color = focused && !mono ? colors.selected_text : ink;
       if (!row.app && row.localized_title && !*row.subtitle && body_size > 12) {
         const auto *label = fitting_label(row.title, available, [body_size](uint32_t cp) {
@@ -1426,6 +1456,7 @@ void render(Board &b, const char *heading, const char *status, int selected,
         if (height > styled_height(body_size) && height <= card_height) {
           draw_field_lines(b, {left, card_top + (card_height - height) / 2, available, height},
                            label, body_size, color);
+          if (row.attention) draw_attention(b, target, ink);
           continue;
         }
       }
@@ -1446,12 +1477,13 @@ void render(Board &b, const char *heading, const char *status, int selected,
         surface(b, target, colors.selected, bg,
                 h <= 90 ? 0 : 5);
       if (!app_text_group(
-              b, x + 5, y + 1, w - 12,
+              b, x + 5, y + 1, w - 12 - notice_width,
               m.row - 2, row, ink, row.selected && mono ? bg : muted, compact,
               m.row >= 44 ? title_size : 0, line_background))
-        text_in(b, x + 5, y + 1, w - 12, m.row - 2, row.title, ink, 1,
+        text_in(b, x + 5, y + 1, w - 12 - notice_width, m.row - 2, row.title, ink, 1,
                 row.localized_title);
     }
+    if (row.attention) draw_attention(b, target, ink);
   }
   line_background = bg;
   if (!l.reference_list && !l.round() && l.cards && total > l.capacity()) {
@@ -1910,10 +1942,13 @@ inline int action_row_caption(const ActionLabel *actions, int count, int caption
   });
 }
 inline void draw_action(Board &b, Box box, const char *label, ActionStyle style,
-                        const Palette &colors, bool selected, int caption) {
+                        const Palette &colors, bool selected, int caption, bool attention) {
+  const int inset = attention ? attention_space(box) : 0;
+  const int leading = box.width >= 96 ? inset : 0;
+  const Box label_box{box.x + leading, box.y, box.width - leading - inset, box.height};
   if (!caption)
     caption = action_caption(native_layout(b).type().caption,
-                             [&](int size) { return action_label_fit(box, label, size).fits; });
+                             [&](int size) { return action_label_fit(label_box, label, size).fits; });
   const bool mono = b.MonochromeDisplay();
   const bool flat = b.DisplayHeight() <= 90;
   const bool destructive = style == ActionStyle::Destructive || style == ActionStyle::ConfirmRemove;
@@ -1927,15 +1962,16 @@ inline void draw_action(Board &b, Box box, const char *label, ActionStyle style,
   const uint16_t ink = mono ? (selected ? colors.on_primary : colors.text)
       : selected ? colors.on_primary
       : destructive ? (flat ? colors.danger : colors.destructive_text) : colors.text;
-  auto fit = action_label_fit(box, label, caption);
+  auto fit = action_label_fit(label_box, label, caption);
   if (!fit.fits && !b.AllowsTextAnimation())
-    fit = control_label_fit(box, label, caption, 0, 0);
+    fit = control_label_fit(label_box, label, caption, 0, 0);
   preview_element("control", box.x, box.y, box.width, box.height, label,
                   caption, background, selected);
   surface(b, box, background, colors.background, rounded ? box.height / 2 : 0);
   line_background = background;
-  heading_in(b, box.x + (box.width - fit.pixels) / 2, box.y, fit.pixels,
+  heading_in(b, label_box.x + (label_box.width - fit.pixels) / 2, box.y, fit.pixels,
              box.height, fit.text, ink, ink, caption == 12 ? 0 : caption);
+  if (attention) draw_attention(b, box, ink);
 }
 inline void render_remove_dialog(Board &b, const char *title, const char *app, const char *status,
                                  const ActionLabel *actions, int selected, StatusTone tone = StatusTone::Neutral) {
@@ -2126,10 +2162,12 @@ inline void render_actions(Board &b, const char *title, const char *first,
   const bool bottom_rail = touch && (l.round() || voice);
   const bool locked_progress = task == TaskView::Running && count == 0;
   const bool footer_mic = touch && (!list_footer(l) || reading) && !locked_progress && voice;
-  const int notice_bottom = footer_mic ? touch_voice_box(l).y : -1;
-  draw_footer_notice(b, l, colors, notice_bottom);
   const int content_bottom = locked_progress ? l.y + l.height
       : count && !wide ? action_box(l, 0, count, bottom_rail, false, column_hint).y : footer;
+  int notice_bottom = footer_mic ? touch_voice_box(l).y : -1;
+  if (l.touch_status && information && count)
+    notice_bottom = notice_bottom < 0 ? content_bottom : std::min(notice_bottom, content_bottom);
+  draw_footer_notice(b, l, colors, notice_bottom);
   const int bottom = l.touch_status
       ? std::min(content_bottom, touch_notice_box(l, l.type().body, notice_bottom).y) : content_bottom;
   const int body_height = bottom - body_top;
@@ -2460,7 +2498,8 @@ inline void render_actions(Board &b, const char *title, const char *first,
     const bool prominent = selected < 0 && !reader_focused && !prominent_used &&
         (actions[i].style == ActionStyle::Primary || actions[i].style == ActionStyle::Cancel);
     const bool active = i == selected || (prominent && actions[i].style == ActionStyle::Primary);
-    draw_action(b, control_box(i), actions[i].text, actions[i].style, colors, active, action_caption);
+    draw_action(b, control_box(i), actions[i].text, actions[i].style, colors, active,
+                action_caption, actions[i].attention);
     prominent_used |= prominent;
   }
   const bool footer_status = task == TaskView::None && (count == 0 || l.round()) && footer_height >= 14 &&

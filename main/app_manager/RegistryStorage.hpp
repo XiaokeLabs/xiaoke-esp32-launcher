@@ -6,10 +6,13 @@
 #include <cstring>
 
 namespace registry_storage {
-// The count uses only the low bits. A record can carry its transaction ID
-// without invalidating the installed app list during an automatic Core update.
+// The high bit is mandatory. Reject incomplete records before reading a slot identity.
 constexpr uint8_t kHasInstallID = 0x80;
 static_assert(MANIFEST_MAX_INSTALL_PARTITIONS < kHasInstallID);
+inline bool has_install_id(const uint8_t *id) {
+  return id && std::any_of(id, id + sizeof(InstalledAppRecord::install_id),
+                           [](uint8_t byte) { return byte != 0; });
+}
 // Keep one atomic NVS blob. The compact format omits fixed-array padding and
 // unused resource labels.
 class Writer {
@@ -59,9 +62,8 @@ inline size_t encode(const AppRegistry& registry, uint8_t* data, size_t capacity
       !out.bytes(&registry.count, sizeof(registry.count))) return 0;
   for (size_t i = 0; i < registry.count; ++i) {
     const auto& app = registry.apps[i];
-    const bool has_id = std::any_of(app.install_id, app.install_id + sizeof(app.install_id),
-                                   [](uint8_t value) { return value != 0; });
-    const uint8_t count = app.data_count | (has_id ? kHasInstallID : 0);
+    if (!has_install_id(app.install_id)) return 0;
+    const uint8_t count = app.data_count | kHasInstallID;
     if (!app.valid || app.data_count > MANIFEST_MAX_INSTALL_PARTITIONS ||
         !out.bytes(&app.subtype, sizeof(app.subtype)) ||
         !out.bytes(&app.address, sizeof(app.address)) || !out.bytes(&app.size, sizeof(app.size)) ||
@@ -69,7 +71,7 @@ inline size_t encode(const AppRegistry& registry, uint8_t* data, size_t capacity
         !out.text(app.id) || !out.text(app.version) || !out.text(app.name) || !out.text(app.label) || !out.text(app.source_app_label)) return 0;
     for (size_t j = 0; j < app.data_count; ++j)
       if (!out.text(app.data_labels[j]) || !out.text(app.source_labels[j])) return 0;
-    if (has_id && !out.bytes(app.install_id, sizeof(app.install_id))) return 0;
+    if (!out.bytes(app.install_id, sizeof(app.install_id))) return 0;
   }
   return capacity - out.remaining();
 }
@@ -92,7 +94,8 @@ inline bool decode(const uint8_t* data, size_t size, AppRegistry& registry) {
     if (app.data_count > MANIFEST_MAX_INSTALL_PARTITIONS) return false;
     for (size_t j = 0; j < app.data_count; ++j)
       if (!in.text(app.data_labels[j]) || !in.text(app.source_labels[j])) return false;
-    if ((count & kHasInstallID) && !in.bytes(app.install_id, sizeof(app.install_id))) return false;
+    if (!(count & kHasInstallID) || !in.bytes(app.install_id, sizeof(app.install_id)) ||
+        !has_install_id(app.install_id)) return false;
     app.valid = 1;
   }
   return in.remaining() == 0;

@@ -3,7 +3,7 @@
 #include <array>
 #include <cstdint>
 // 32 kHz PDM capture -> 16 kHz wire PCM. Bounded FIR suppresses aliases;
-// state and phase survive DMA chunk boundaries and reset for each PTT turn.
+// state and phase survive DMA chunk boundaries and reset for each recording.
 class VoiceDecimate2 {
  std::array<int16_t,32> history_{}; unsigned at_=0,phase_=0;
 public:

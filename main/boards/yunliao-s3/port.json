@@ -50,7 +50,7 @@
     "navigation": [
       "single-click-next",
       "double-click-confirm",
-      "hold-back"
+      "hold-conversation"
     ],
     "long_press_ms": 3000,
     "input_verified": false
@@ -82,7 +82,7 @@
     "modem_power_gpio": 5,
     "modem_enable_gpio": 6
   },
-  "notes": "ST7789 320×240，SPI mode 3（以驱动初始化为准）；GPIO2 单击下一项/双击确认/长按返回。Base 先支持 Wi-Fi；4G 未移植，不能宣称已验证。",
+  "notes": "ST7789 320×240，SPI mode 3（以驱动初始化为准）；GPIO2 单击下一项、双击确认。Base 先支持 Wi-Fi；4G 未移植，不能宣称已验证。",
   "voice": {
     "profiles": {
       "yunliao-s3": {

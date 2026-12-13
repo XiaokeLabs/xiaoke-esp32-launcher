@@ -5,8 +5,8 @@
     "aipi-lite": "single",
     "atk-dnesp32s3": "single",
     "atk-dnesp32s3-box": "single",
-    "atk-dnesp32s3-box0": "hold",
-    "atk-dnesp32s3-box2-wifi": "hold",
+    "atk-dnesp32s3-box0": "single",
+    "atk-dnesp32s3-box2-wifi": "single",
     "atk-dnesp32s3-box3": "single",
     "atoms3-echo-base": "single",
     "atoms3r-echo-base": "single",
@@ -117,6 +117,7 @@
     "esp32-s3-touch-lcd-4b": "single",
     "esp32-s31-korvo-1": "single",
     "esp32-touch-lcd-3.5": "single",
+    "esp32s3-korvo2-v3": "single",
     "freenove-esp32s3-display-2.8-lcd": "single",
     "genjutech-s3-1.54tft": "single",
     "guition-jc4827w543": "single",
@@ -175,12 +176,6 @@
     "zhengchen-1.54tft-wifi": "single",
     "zhengchen-cam": "single"
   },
-  "runtime_hold": [
-    "aipi-lite",
-    "lc-s3-wifi-1.54tft",
-    "zhengchen-1.54tft-wifi",
-    "zhengchen-cam"
-  ],
   "startup_touch": [
     "cyber-vocat-v2.1",
     "esp-vocat",
@@ -226,13 +221,10 @@
   "startup_previous": [
     "zectrix-s3-epaper-4.2"
   ],
-  "runtime_back": [
+  "startup_back": [
     "esp32s3-korvo2-v3"
   ],
-  "runtime_aux_triple": [
+  "startup_aux_triple": [
     "jiuchuan-s3"
-  ],
-  "runtime_touch_hold": [
-    "freenove-esp32s3-display-2.8-lcd"
   ]
 }

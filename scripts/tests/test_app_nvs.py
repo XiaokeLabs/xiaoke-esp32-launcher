@@ -55,7 +55,7 @@ int nvs_get_str(int h,const char *key,char *v,size_t *size){
     const char *s=!strcmp(key,"transport")?transport:!strcmp(key,"ssid")?"local-net":"test-pass";
     assert(strlen(s)<*size);strcpy(v,s);return 0;
 }
-esp_err_t credential_storage::Read(nvs_handle_t h,const char *key,size_t limit,std::string &value,bool *,Domain){
+esp_err_t credential_storage::Read(nvs_handle_t h,const char *key,size_t limit,std::string &value,Domain){
     assert(limit==64&&!strcmp(key,"pass"));
     char password[65];size_t size=sizeof(password);
     const auto err=nvs_get_str(h,key,password,&size);

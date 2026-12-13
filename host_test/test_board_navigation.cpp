@@ -1,7 +1,7 @@
 #include "test_harness.h"
 #include <string>
 #include "../main/boards/common/debounced_navigation.hpp"
-#include "../main/boards/common/three_key_navigation.hpp"
+#include "../main/boards/common/sampled_navigation.hpp"
 #include "../main/boards/folotoy/ai-passport/adc_keys.hpp"
 #include "../main/boards/common/navigation_input.hpp"
 #include "../main/ui/pointer_gestures.hpp"
@@ -42,7 +42,7 @@ int run_board_navigation_tests() {
         key(input, 4, true);
         key(input, 0, false);
         now += 750000;
-        EXPECT(&s, !input.Read(BoardButton::Ok) && !input.LongPress(BoardButton::Back, 700));
+        EXPECT(&s, !input.Read(BoardButton::Ok) && !input.Read(BoardButton::Back));
         key(input, 4, false);
         key(input, 4, true);
         EXPECT(&s, input.PrimarySource() == 2 && input.Read(BoardButton::Ok));
@@ -122,38 +122,31 @@ int run_board_navigation_tests() {
     for (int mv : {0, 1, 149}) EXPECT(&s, PassportAdcKeys(mv) == 1);
     for (int mv : {150, 300, 446}) EXPECT(&s, PassportAdcKeys(mv) == 2);
     for (int mv : {447, 595, 1899}) EXPECT(&s, PassportAdcKeys(mv) == 4);
-    ThreeKeyNavigation ladder;
-    ladder.Update(4, 1000); ladder.Update(4, 31000);
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    ladder.Update(0, 100000); ladder.Update(0, 130000);
-    EXPECT(&s, ladder.Pressed(BoardButton::Ok));
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    ladder.Update(4, 200000); ladder.Update(4, 230000);
-    ladder.Update(4, 930000);
-    EXPECT(&s, ladder.Read(BoardButton::Back));
-    EXPECT(&s, !ladder.LongPress(BoardButton::Back, 3000));
-    ladder.Update(4, 3230000);
-    EXPECT(&s, ladder.LongPress(BoardButton::Back, 3000));
-    ladder.Update(0, 3240000); ladder.Update(0, 3270000);
-    EXPECT(&s, !ladder.Read(BoardButton::Back));
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    // 即使在长按期间没有轮询，松开也不能穿透成短按确认。
-    ladder.Update(4, 3300000); ladder.Update(4, 3330000);
-    ladder.Update(0, 5000000); ladder.Update(0, 5030000);
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    ladder.Update(4, 5100000); ladder.Update(4, 5130000);
-    ladder.Update(1, 5200000); ladder.Update(1, 5230000);
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    EXPECT(&s, ladder.Pressed(BoardButton::Up));
-    ladder.Update(1, 5630000);
-    EXPECT(&s, ladder.Pressed(BoardButton::Up));
-    ladder.Reset(); // 采样失败取消按住/确认/重复，不能模拟一次释放。
-    EXPECT(&s, !ladder.Read(BoardButton::Back));
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
-    EXPECT(&s, !ladder.Pressed(BoardButton::Up));
-    ladder.Update(4, 6000000); ladder.Update(4, 6030000); ladder.Reset();
-    ladder.Update(0, 6100000); ladder.Update(0, 6130000);
-    EXPECT(&s, !ladder.Pressed(BoardButton::Ok));
+    SampledNavigation ladder;
+    base_ui::PrimaryClick ladder_click;
+    std::vector<base_ui::PrimaryAction> ladder_actions;
+    const auto sample = [&](uint8_t keys, int64_t time) {
+        ladder.Update(keys, time);
+        ladder_click.Replay(ladder.TakePrimary(), time, true, [&](bool, auto action, uint8_t) {
+            if (action != base_ui::PrimaryAction::None) ladder_actions.push_back(action);
+        });
+    };
+    sample(4, 1000); sample(4, 31000);
+    EXPECT(&s, ladder.Pressed(BoardButton::Ok) && !ladder.Pressed(BoardButton::Ok));
+    sample(4, 631000); sample(4, 3031000);
+    EXPECT(&s, ladder.Read(BoardButton::Ok) && !ladder.Read(BoardButton::Back));
+    sample(0, 3061000); sample(0, 3091000); sample(0, 3491000);
+    EXPECT(&s, ladder_actions == std::vector{base_ui::PrimaryAction::Hold});
+    ladder_actions.clear();
+    sample(4, 4000000); sample(4, 4030000);
+    ladder.Reset();
+    sample(4, 4040000); sample(4, 4800000);
+    sample(0, 4820000); sample(0, 5200000);
+    EXPECT(&s, ladder_actions.empty());
+    sample(4, 5300000); sample(4, 5330000);
+    sample(1, 5400000); sample(1, 5430000);
+    sample(0, 5500000); sample(0, 5900000);
+    EXPECT(&s, ladder_actions.empty() && ladder.Pressed(BoardButton::Up));
     DebouncedNavigation external;
     external.Update(1, 1000); external.Update(0, 11000); external.Update(1, 21000);
     external.Update(1, 50000);
@@ -166,20 +159,18 @@ int run_board_navigation_tests() {
     external.Update(3, 91000);
     EXPECT(&s, external.Pressed(BoardButton::Down));
     external.Update(3, 500000);
-    EXPECT(&s, external.Pressed(BoardButton::Up));
+    EXPECT(&s, !external.Pressed(BoardButton::Up));
     external.Reset(); // I2C 失败不能留下边沿、重复或长按状态。
     EXPECT(&s, !external.Read(BoardButton::Up));
     EXPECT(&s, !external.Pressed(BoardButton::Down));
     external.Update(8, 600000); external.Update(8, 630000);
-    EXPECT(&s, !external.LongPress(BoardButton::Back, 3000, 3629999));
-    EXPECT(&s, external.LongPress(BoardButton::Back, 3000, 3630000));
     reset(); NavigationInput direct(0, -1, -1, false, -1, true); direct.Initialize();
     key(direct, 0, true); key(direct, 0, false);
     EXPECT(&s, direct.Pressed(BoardButton::Ok));
     now += 400000;
     EXPECT(&s, !direct.Pressed(BoardButton::Down));
-    key(direct, 0, true); now += 3000000;
-    EXPECT(&s, direct.LongPress(BoardButton::Back, 3000));
+    key(direct, 0, true); EXPECT(&s, direct.Pressed(BoardButton::Ok));
+    now += 3000000; EXPECT(&s, !direct.Read(BoardButton::Back));
     key(direct, 0, false);
     EXPECT(&s, !direct.Pressed(BoardButton::Ok));
 
@@ -203,26 +194,15 @@ int run_board_navigation_tests() {
     EXPECT(&s, axs15231b_first_contact(nullptr, 8, 639, 171, &ax, &ay) == -1);
     EXPECT(&s, axs15231b_first_contact(axs, 8, 639, 171, nullptr, &ay) == -1);
     reset(); NavigationInput one(0); one.Initialize();
-    key(one, 0, true); key(one, 0, false);
-    EXPECT(&s, !one.Read(BoardButton::Back));
-    EXPECT(&s, !one.Pressed(BoardButton::Down));
-    now += 360000;
-    EXPECT(&s, one.Pressed(BoardButton::Down));
-    EXPECT(&s, !one.Pressed(BoardButton::Down));
-    EXPECT(&s, !one.Pressed(BoardButton::Ok));
-    key(one, 0, true); key(one, 0, false); now += 50000;
-    key(one, 0, true); key(one, 0, false);
-    EXPECT(&s, one.Pressed(BoardButton::Ok));
-    EXPECT(&s, !one.Pressed(BoardButton::Ok));
-    now += 400000; EXPECT(&s, !one.Pressed(BoardButton::Down));
-    key(one, 0, true); now += 710000;
-    EXPECT(&s, one.Read(BoardButton::Back));
-    EXPECT(&s, !one.LongPress(BoardButton::Back, 3000));
-    now += 2300000; EXPECT(&s, one.LongPress(BoardButton::Back, 3000));
-    key(one, 0, false);
-    EXPECT(&s, !one.Read(BoardButton::Back));
-    EXPECT(&s, !one.Pressed(BoardButton::Ok));
-    now += 400000; EXPECT(&s, !one.Pressed(BoardButton::Down));
+    for (int duration : {80000, 120000, 710000, 3100000}) {
+        key(one, 0, true);
+        EXPECT(&s, one.Read(BoardButton::Ok) && one.Pressed(BoardButton::Ok));
+        now += duration;
+        EXPECT(&s, !one.Read(BoardButton::Back) && !one.Pressed(BoardButton::Back));
+        key(one, 0, false);
+        now += 400000;
+        EXPECT(&s, !one.Pressed(BoardButton::Down) && !one.Pressed(BoardButton::Ok));
+    }
     reset(); NavigationInput held(0, 1, 2, false, 3); held.Initialize();
     for (auto [pin, button] : {std::pair{0, BoardButton::Ok},
                                std::pair{1, BoardButton::Up},
@@ -276,9 +256,8 @@ int run_board_navigation_tests() {
     reset(); NavigationInput two(9, -1, 18); two.Initialize();
     key(two, 18, true); EXPECT(&s, two.Pressed(BoardButton::Down));
     now += 419000; EXPECT(&s, !two.Pressed(BoardButton::Down));
-    now += 1000; EXPECT(&s, two.Pressed(BoardButton::Down));
-    now += 110000; EXPECT(&s, two.Pressed(BoardButton::Down));
-    // 释放开始就停止重复，不必再等去抖窗，避免越过想选的选项。
+    now += 1000; EXPECT(&s, !two.Pressed(BoardButton::Down));
+    now += 110000; EXPECT(&s, !two.Pressed(BoardButton::Down));
     levels[18] = 1; now += 110000;
     EXPECT(&s, !two.Pressed(BoardButton::Down));
     now += 31000; EXPECT(&s, !two.Pressed(BoardButton::Down));
@@ -296,28 +275,26 @@ int run_board_navigation_tests() {
     EXPECT(&s, !three.Pressed(BoardButton::Up));
     reset(); levels[0] = 0; NavigationInput high(0, -1, -1, true); high.Initialize();
     levels[0] = 1; high.Read(BoardButton::Back); now += 31000; high.Read(BoardButton::Back);
-    now += 710000; EXPECT(&s, high.Read(BoardButton::Back));
+    now += 710000; EXPECT(&s, high.Read(BoardButton::Ok) && !high.Read(BoardButton::Back));
     reset(); NavigationInput four(0, 1, 2, false, 3); four.Initialize();
     key(four, 3, true); EXPECT(&s, four.Read(BoardButton::Back));
     EXPECT(&s, four.Pressed(BoardButton::Back));
-    now += 3100000; EXPECT(&s, four.LongPress(BoardButton::Back, 3000));
+    now += 3100000; EXPECT(&s, four.Read(BoardButton::Back));
     key(four, 3, false); EXPECT(&s, !four.Read(BoardButton::Back));
     key(four, 3, true); key(four, 3, false);
     EXPECT(&s, !four.Pressed(BoardButton::Back));
     KeyboardNavigation keyboard;
-    keyboard.Update(true, false, false, false, 1000);
+    keyboard.Update(true, false, false, false);
     EXPECT(&s, keyboard.Pressed(BoardButton::Up));
     EXPECT(&s, !keyboard.Pressed(BoardButton::Up));
-    keyboard.Update(true, false, false, false, 410000);
-    EXPECT(&s, keyboard.Pressed(BoardButton::Up));
-    keyboard.Update(false, true, true, false, 420000);
+    keyboard.Update(true, false, false, false);
+    EXPECT(&s, !keyboard.Pressed(BoardButton::Up));
+    keyboard.Update(false, true, true, false);
     EXPECT(&s, keyboard.Pressed(BoardButton::Down));
     EXPECT(&s, keyboard.Pressed(BoardButton::Ok));
-    keyboard.Update(false, false, false, true, 430000);
+    keyboard.Update(false, false, false, true);
     EXPECT(&s, keyboard.Read(BoardButton::Back));
-    EXPECT(&s, !keyboard.LongPress(BoardButton::Back, 3000, 500000));
-    EXPECT(&s, keyboard.LongPress(BoardButton::Back, 3000, 3500000));
-    keyboard.Update(false, false, false, false, 3510000);
+    keyboard.Update(false, false, false, false);
     EXPECT(&s, !keyboard.Pressed(BoardButton::Back));
     EXPECT(&s, !keyboard.Read(BoardButton::Back));
     BoxLiteAdcKeys adc;
@@ -420,17 +397,17 @@ int run_board_navigation_tests() {
     touch.Update({50, 70, true}, 700000); touch.Cancel();
     EXPECT(&s, touch.Update({}, 800000).action == PointerAction::None);
     touch.Update({50, 70, true}, 900000);
-    EXPECT(&s, touch.Update({50, 70, true}, 3900000).action == PointerAction::Settings);
+    EXPECT(&s, touch.Update({50, 70, true}, 3900000).action == PointerAction::None);
     EXPECT(&s, touch.Update({}, 4000000).action == PointerAction::None);
     touch.Update({50, 70, true}, 4100000); touch.Update({65, 70, true}, 4150000);
     EXPECT(&s, touch.Update({}, 4200000).action == PointerAction::None);
     touch.Update({50, 70, true}, 4300000);
     EXPECT(&s, touch.Update({}, 4310000).action == PointerAction::None);
-    const auto swipe = [](int dx, int dy, bool pages, bool setup = false) {
+    const auto swipe = [](int dx, int dy, bool pages, bool slow = false) {
         PointerGestures gesture;
-        gesture.Update({80, 80, true}, 0, setup, pages);
-        gesture.Update({80 + dx, 80 + dy, true}, 100000, setup, pages);
-        return gesture.Update({}, setup ? 3100000 : 200000, setup, pages).action;
+        gesture.Update({80, 80, true}, 0, pages);
+        gesture.Update({80 + dx, 80 + dy, true}, 100000, pages);
+        return gesture.Update({}, slow ? 3100000 : 200000, pages).action;
     };
     EXPECT(&s, swipe(-36, 0, true) == PointerAction::NextColumn);
     EXPECT(&s, swipe(36, 0, true) == PointerAction::PreviousColumn);
@@ -440,7 +417,7 @@ int run_board_navigation_tests() {
     EXPECT(&s, swipe(36, 0, false) == PointerAction::Back);
     EXPECT(&s, swipe(-36, 0, false) == PointerAction::None);
     EXPECT(&s, swipe(-36, 0, true, true) == PointerAction::NextColumn);
-    EXPECT(&s, swipe(0, 0, true, true) == PointerAction::Settings);
+    EXPECT(&s, swipe(0, 0, true, true) == PointerAction::None);
     for (auto dims : {std::pair{128, 32}, {128,64}, {128,128}, {128,160}, {240,135}, {240,240}, {240,284}, {320,240}, {480,320}}) {
         for (bool pointer : {false, true}) {
             if (pointer && dims.second < 100) continue;

@@ -14,11 +14,10 @@ sys.path.insert(0, str(ROOT / 'contracts'))
 sys.path.insert(0, str(ROOT / 'scripts'))
 from board_usage import usage
 from package_ui_licenses import verify_embedded, package_sidecars
-from artifact import launcher_image_identity, validate_image, validate_partition_table
+from artifact import launcher_image_identity, validate_clean_recovery, validate_image, validate_partition_table
 from layout import partition_csv, base_update_source_csv, layout_id, capacities
 from public_board_matrix import upstream_identities
 
-TRANSITION_PROJECT_NAME = 'xiaoke_esp32_core'
 
 
 def package(build, variant, target, flash_mb, factory_size=None, app_size_alignment=0x10000, language='en', deployment=None, hub_url=None, *, theme='light', output_dir=None, core_kind='both'):
@@ -40,8 +39,7 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
         raise ValueError('Build is missing the Hub base code')
     base_code = json.loads(identity_setting.group(1))
     ota_identity = launcher_image_identity(data, base_code)
-    version, idf = validate_image(data, target, capacities(flash_mb, factory_size)['factory'],
-                                 project_name=TRANSITION_PROJECT_NAME if ota_identity == 1 else None)
+    version, idf = validate_image(data, target, capacities(flash_mb, factory_size)['factory'])
     if int(flash['app']['offset'], 0) != 0x20000:
         raise ValueError('Base factory flash offset differs from the install protocol')
 
@@ -75,10 +73,8 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
         # OTA Base 更新也必须是合并源镜像：把同一个 raw Base 放到 app 源偏移，
         # 这样设备端可以复用 App 的 Range/动态分区安装器。
         merged = build / 'base-merged.bin'
-        # Keep OTA sources consumable by legacy installers. This bookkeeping
-        # factory is not written to the device; full recovery uses the new budget.
-        app_offset = 0x220000
-        source_csv = base_update_source_csv(flash_mb, len(data))
+        app_offset = capacities(flash_mb, factory_size)['dynamic_start']
+        source_csv = base_update_source_csv(flash_mb, len(data), factory_size)
         source_file = build / 'base-update-source.csv'
         source_table = build / 'base-update-partition-table.bin'
         source_file.write_text(source_csv)
@@ -149,6 +145,7 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
         full_data = full.read_bytes()
         if len(full_data) != flash_mb * 0x100000:
             raise ValueError('Recovery full.bin must cover the complete Flash')
+        validate_clean_recovery(full_data, data)
         recovery = {
             **board_metadata, 'base_code':base_code,
             'ota_identity': ota_identity,

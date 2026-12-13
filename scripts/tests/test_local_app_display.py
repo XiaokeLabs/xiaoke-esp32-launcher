@@ -1,5 +1,6 @@
 """Exercise the installed display records with real flash alignment and interrupted writes."""
 from pathlib import Path
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -11,11 +12,13 @@ class LocalDisplayTests(unittest.TestCase):
     def test_install_repair_and_restart(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
+            shutil.copyfile(ROOT/'scripts/tests/registry_nvs_fixture.hpp', path/'nvs.h')
             (path / 'esp_partition.h').write_text('''#pragma once
 #include <cstddef>
 #include <cstdint>
 using esp_partition_subtype_t=uint8_t;
-constexpr int ESP_OK=0, ESP_PARTITION_TYPE_APP=0, ESP_PARTITION_TYPE_DATA=1, ESP_PARTITION_SUBTYPE_ANY=255;
+#include "nvs.h"
+constexpr int ESP_PARTITION_SUBTYPE_APP_FACTORY=0, ESP_PARTITION_TYPE_APP=0, ESP_PARTITION_TYPE_DATA=1, ESP_PARTITION_SUBTYPE_ANY=255;
 constexpr int ESP_PARTITION_SUBTYPE_APP_OTA_MIN=16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX=32;
 struct esp_partition_t { uint32_t address, size; uint8_t type,subtype; };
 const esp_partition_t *esp_partition_find_first(int,int,const char*);
@@ -47,6 +50,7 @@ inline uint32_t esp_rom_crc32_le(uint32_t crc,const uint8_t*p,size_t n){return c
 esp_partition_t part{0x220000,0x10000,0,16};
 uint32_t image_length = 30000;
 unsigned width;
+bool fail_verify = false;
 std::vector<uint8_t> flash(part.size);
 int writes = 0, fail_write = -1, fail_read_offset = -1;
 unsigned device_card_icon_side() {return width;}
@@ -81,7 +85,27 @@ int esp_partition_erase_range(const esp_partition_t* p,uint32_t offset,size_t n)
     memset(data.data()+offset,255,n);return 0;
 }
 int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*out) {
-    out->image_len=image_length;return 0;
+    out->image_len=image_length;return fail_verify ? 1 : 0;
+}
+namespace local_display {
+bool icon(const InstalledAppRecord &app, CardIcon &icon) {
+    InstalledDisplay display;
+    if (!read(app,display) || display.icon.state==CardIcon::Unspecified) return false;
+    icon=display.icon;
+    return true;
+}
+bool save_icon(const InstalledAppRecord &app, const CardIcon &icon) {
+    InstalledDisplay display;
+    display.icon=icon;
+    return repair(app,display,0)==WriteResult::Saved;
+}
+bool summary(const InstalledAppRecord &app,char* text,size_t n,char* publisher,size_t m) {
+    InstalledDisplay display;
+    if (!read(app,display)||(!display.description[0]&&!display.publisher[0])) return false;
+    snprintf(text,n,"%s",display.description);
+    if(publisher) snprintf(publisher,m,"%s",display.publisher);
+    return true;
+}
 }
 int main() {
 #if XIAOKE_CARD_ARTWORK
@@ -142,7 +166,117 @@ int main() {
         }
         app.app_image_size = image_length;
         companion.size = 0;
-        // Older installs can have non-erased alignment padding in both banks.
+        // A failed write can leave a Missing record in Flash and verified pixels in NVS.
+        // Exercise both stores through the production registry, including cleanup on retry.
+        CardIcon missing;
+        missing.state = CardIcon::Missing;
+        write_budget = 8192;
+        // The same verified image fills its slot. LAN provides its exact length,
+        // while catalog backfill relies on the verified length from Flash.
+        const auto original_length = image_length;
+        image_length = part.size;
+        const auto unchanged = flash;
+        const auto before = writes;
+        assert(!app_registry_save_display(record,app.description,"author",&icon,image_length-1));
+        assert(!app_registry_save_display(record,app.description,"author",&icon,image_length+1));
+        fail_verify = true;
+        for (const auto length : {image_length, 0u})
+            assert(!app_registry_save_display(record,app.description,"author",&icon,length));
+        fail_verify = false;
+        record.address += 0x10000;
+        assert(!app_registry_save_display(record,app.description,"author",&icon,image_length));
+        record.address = part.address;
+        cache_available = 200;
+        assert(!app_registry_save_display(record,app.description,"author",&icon,image_length));
+        cache_available = 630;
+        assert(durable.empty());
+        Bytes web_blob;
+        for (const auto length : {image_length, 0u}) {
+            assert(app_registry_save_display(record,app.description,"author",&icon,length));
+            const auto &blob = durable.at("icon/app5");
+            if (web_blob.empty()) web_blob = blob;
+            assert(web_blob == blob && writes == before && flash == unchanged);
+            InstalledDisplay restart;
+            app_registry_display(record,restart,true);
+            assert(restart.icon.data && !memcmp(restart.icon.data.get(),icon.data.get(),bytes));
+            assert(durable.count("icon/app5"));
+            assert(!app_registry_save_display(record,"invalid","author",&icon,image_length-1));
+            assert(durable.at("icon/app5") == web_blob);
+            assert(app_registry_forget_display(record.label));
+        }
+        auto other = record;
+        ++other.install_id[0];
+        assert(app_registry_save_display(other,app.description,"author",&icon,image_length));
+        const auto other_install = durable.at("icon/app5");
+        assert(app_registry_forget_display(other.label));
+        image_length = original_length;
+        assert(local_display::save(&part,app,record.install_id,&missing,false));
+        fail_write = writes+1;
+        assert(app_registry_save_display(record,app.description,"author",&icon));
+        assert(durable.count("icon/app5"));
+        InstalledDisplay restored;
+        app_registry_display(record,restored,true);
+        assert(durable.count("icon/app5")); // NVS still supplies pixels and publisher.
+        assert(restored.icon.state==CardIcon::Available && !memcmp(restored.icon.data.get(),icon.data.get(),bytes));
+        assert(!strcmp(restored.publisher,"author") && !strcmp(restored.description,app.description));
+        ++record.install_id[0];
+        app_registry_display(record,restored);
+        assert(!restored.description[0] && !restored.icon.data);
+        --record.install_id[0];
+        open_error = 7;
+        assert(!app_registry_save_display(record,"new",nullptr,&missing));
+        open_error = 0;
+        fail_write = -1;
+        erase_error = 7;
+        assert(!app_registry_save_display(record,app.description,"author",&missing));
+        assert(durable.count("icon/app5"));
+        erase_error = 0;
+        // An offline boot retries a failed cleanup without fetching or rewriting
+        // artwork. Never erase on a transient read failure or a reused label.
+        const auto repaired_writes = writes;
+        const auto backup = durable.at("icon/app5");
+        app_registry_display(record,restored);
+        assert(durable.count("icon/app5"));
+        fail_read_offset = int(part.size-space/2);
+        app_registry_display(record,restored,true);
+        assert(fail_read_offset == -1 && durable.count("icon/app5") && restored.icon.data);
+        durable["icon/app5"] = other_install;
+        app_registry_display(record,restored,true);
+        assert(durable.count("icon/app5"));
+        durable["icon/app5"] = backup;
+        open_error = 7;
+        app_registry_display(record,restored,true);
+        assert(durable.count("icon/app5"));
+        open_error = 0;
+        for (auto *fault : {&erase_error,&purge_error,&fail_commit}) {
+            *fault = fault == &fail_commit ? commits+1 : 7;
+            app_registry_display(record,restored,true);
+            assert(durable.count("icon/app5") && restored.icon.data);
+            *fault = 0;
+        }
+        durable["icon/other"] = {42};
+        app_registry_display(record,restored,true);
+        assert(!durable.count("icon/app5") && durable.count("icon/other"));
+        durable.erase("icon/other");
+        const auto cleaned = erases;
+        app_registry_display(record,restored,true);
+        assert(erases == cleaned && writes == repaired_writes && durable.empty());
+        assert(app_registry_save_display(record,app.description,"author",&missing));
+        assert(durable.empty());
+        app_registry_display(record,restored);
+        assert(restored.icon.state==CardIcon::Available && !memcmp(restored.icon.data.get(),icon.data.get(),bytes));
+        assert(!app_registry_save_display(record,app.description,"author",&icon,image_length-1));
+        // Even when Flash has pixels, a fallback may be the only source of text.
+        std::fill(flash.end()-space,flash.end(),255);
+        assert(local_display::save(&part,app,record.install_id,&icon,false));
+        fail_write = writes+1;
+        assert(app_registry_save_display(record,app.description,"author",&icon,image_length));
+        fail_write = -1;
+        app_registry_display(record,restored,true);
+        assert(durable.count("icon/app5") && !strcmp(restored.publisher,"author"));
+        assert(app_registry_save_display(record,app.description,"author",&icon));
+        assert(durable.empty());
+        // Non-erased alignment padding is never available for repair.
         std::fill(flash.end()-space,flash.end(),0x5a);
         const auto legacy=flash;
         assert(!local_display::save(&part,app,record.install_id,&icon,true) && flash==legacy);
@@ -178,7 +312,7 @@ int main() {
         assert(!local_display::save(&part,app,record.install_id,&icon,false));
         part.subtype=16;
 
-        // A legacy online update kept one previous-version bank beside unrelated data.
+        // Never reclaim a different installation, even if its record validates.
         auto &version = record.version;
         strcpy(version,"2.0.0");
         std::fill(flash.end()-space/2,flash.end(),0x61);
@@ -192,11 +326,9 @@ int main() {
         strcpy(record.id,"other"); preserved(); strcpy(record.id,app.id);
         flash[first+336]^=1; preserved(); flash=old_slot;
         flash[first+space/2-1]=0x41; preserved(); flash=old_slot;
+        preserved();
+        assert(flash==old_slot);
         icon.data[0]=37;
-        assert(local_display::save_icon(record,icon));
-        assert(local_display::icon(record,stored) && stored.data[0]==37);
-        assert(std::equal(flash.begin(),flash.begin()+first,old_slot.begin()));
-        assert(std::equal(flash.end()-space/2,flash.end(),old_slot.end()-space/2));
         strcpy(app.version,version);
 
         // The original executable fills its slot. Both generations live in the owned data range.
@@ -263,6 +395,7 @@ int main() {
                     subprocess.run(['c++', '-std=c++17', '-Wall', '-Wextra', '-Werror',
                                     '-fsanitize=address,undefined', f'-DXIAOKE_CARD_ARTWORK={artwork}', '-I'+tmp,
                                     '-I'+str(ROOT/'main/app_manager'), '-I'+str(ROOT/'main/manifest'),
-                                    str(ROOT/'main/app_manager/LocalAppDisplay.cpp'), str(path/'test.cc'),
+                                    str(ROOT/'main/app_manager/LocalAppDisplay.cpp'),
+                                    str(ROOT/'main/app_manager/AppRegistry.cpp'), str(path/'test.cc'),
                                     '-lz', '-o', str(path/'test')], check=True)
                     subprocess.run([str(path/'test')], check=True)

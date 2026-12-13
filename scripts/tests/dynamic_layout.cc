@@ -1,6 +1,8 @@
 #include "install_geometry_stubs.hpp"
 #include "app_manager/AppRegistry.hpp"
 #include "app_manager/PoolAllocator.hpp"
+#include "network/InstallPackageCache.hpp"
+#include <zlib.h>
 
 #include <algorithm>
 #include <cstdio>
@@ -73,6 +75,9 @@ void esp_restart() { ++reboot_count; }
 bool write_dynamic_table(const std::vector<esp_partition_info_t> &replacement);
 
 void vTaskDelay(unsigned) {}
+uint32_t esp_crc32_le(uint32_t seed, const uint8_t *data, size_t size) {
+    return crc32(seed, data, size);
+}
 #include "production_layout.inc"
 
 bool write_dynamic_table(const std::vector<esp_partition_info_t> &replacement) {
@@ -320,6 +325,66 @@ int main(int argc, char **argv) {
         return repository_matrix(argv[1], argv[2], argv[3], std::stoul(argv[4]), std::stoul(argv[5]),
                                  argc == 7 ? argv[6] : nullptr);
     if (argc != 1) return 2;
+    {
+        // A 320 KiB gap fits the update plus its split download, but only if the
+        // app length is sector-rounded. Preserve both the old app and its neighbor.
+        reset();
+        install(release("active", 0x40000));
+        const uint32_t pool = fixed[3].address + fixed[3].size;
+        install(release("neighbor", physical_flash - pool - 0x90000));
+        auto update = release("active", 0x20f00, "assets");
+        auto &asset = update.install_partitions[0];
+        asset.source_offset = 0x50000;
+        asset.partition_size = asset.copy_size = 0x16000;
+        update.app_source_offset = 0x20000;
+        update.size = asset.source_offset + asset.copy_size;
+        InstallPackageCache cache(update, 0x8000);
+        const LayoutRequirements online{nullptr, &cache, pool};
+        DynamicPlan plan;
+        const auto full_bytes = cache.size;
+        assert(!build_dynamic_table(update, physical_flash, &plan, true, 0x2000, online));
+        assert(cache.size == full_bytes && !cache.app_slot && !cache.address);
+        assert(build_dynamic_table(update, physical_flash, &plan, true, 0, online));
+        assert(plan.replaced.empty() && plan.previous_label[0] && plan.app.pos.size == 0x21000);
+        assert(cache.app_slot == plan.app.pos.offset && cache.size == 0x18000);
+        assert(cache.address >= plan.data[0].pos.offset + asset.partition_size &&
+               cache.address + cache.size <= physical_flash);
+        // On retry the original table may still be live. Only the exact journaled
+        // layout can be committed, even when the uncompressed slot also fits.
+        PendingLayout pending{};
+        pending.planned_table_crc = layout_crc(plan.entries);
+        const LayoutRequirements resume{&pending};
+        assert(!build_dynamic_table(update, physical_flash, &plan, true, 0x2000, resume));
+        assert(build_dynamic_table(update, physical_flash, &plan, true, 0, resume));
+        assert(plan.app.pos.size == 0x21000 && layout_crc(plan.entries) == pending.planned_table_crc);
+        assert(build_dynamic_table(update, physical_flash, &plan, true, 0));
+        assert(plan.app.pos.size == 0x30000);
+    }
+    {
+        // A valid journal may have chosen a companion instead of the first-fit tail.
+        reset();
+        auto update = release("app", 0x21000);
+        DynamicPlan companion, resumed;
+        assert(plan_app_partitions(update, physical_flash, &companion, true, 0x2000, true));
+        PendingLayout pending{};
+        pending.planned_table_crc = layout_crc(companion.entries);
+        assert(build_dynamic_table(update, physical_flash, &resumed, true, 0x2000, {&pending}));
+        assert(resumed.display.type == ESP_PARTITION_TYPE_DATA && layout_crc(resumed.entries) == pending.planned_table_crc);
+        ++pending.planned_table_crc;
+        assert(!build_dynamic_table(update, physical_flash, &resumed, true, 0x2000, {&pending}));
+    }
+    {
+        reset(16u << 20);
+        install(release("current", 0x40000));
+        install(release("neighbor", physical_flash - fixed[3].address - fixed[3].size - 0x80000));
+        auto update = release("current", 0x30f00, "assets");
+        update.install_partitions[0].partition_size = 0xf000;
+        DynamicPlan rich, plain;
+        assert(!build_dynamic_table(update, physical_flash, &rich, true, 0x2000));
+        assert(build_dynamic_table(update, physical_flash, &plain, true, 0));
+        assert(plain.replaced.empty() && plain.app.pos.size == 0x31000 &&
+               plain.app.pos.offset == 0xfc0000 && valid_table_geometry(plain.entries, physical_flash));
+    }
     for (const uint32_t flash : {4u << 20, 16u << 20}) {
         reset(flash);
         const auto first = release("first", 0x22345, "assets");

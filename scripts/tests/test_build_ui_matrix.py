@@ -15,11 +15,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 import build_ui_matrix as matrix
 from build_ui_matrix import collect_receipts, verify_packages
-from layout import FACTORY_GROWTH_RESERVE, layout_id, partition_csv
+from layout import FACTORY_GROWTH_RESERVE, base_update_source_csv, layout_id, partition_csv
 from package_ui_licenses import package_sidecars, stored_payload
 
 
-ROW = {'board': 'guition-jc4827w543', 'language': 'zh-CN', 'theme': 'light', 'flash_mb': 4}
+ROW = {'ota_identity': 2, 'board': 'guition-jc4827w543', 'language': 'zh-CN', 'theme': 'light', 'flash_mb': 4}
 
 
 def digest(data):
@@ -34,11 +34,15 @@ class MatrixPackageTests(unittest.TestCase):
         cls.fixture = Path(directory.name)
         factory = cls.fixture / 'factory'
         factory.mkdir()
-        app = bytes(image()) + stored_payload(ROOT)
+        raw = image()
+        descriptor = b'XKOTA001\x02test-launcher\x00'
+        raw[288:288 + len(descriptor)] = descriptor
+        app = bytes(raw) + stored_payload(ROOT)
         cls.app = app
         csv = partition_csv(ROW['flash_mb'])
         (cls.fixture / 'partitions.csv').write_text(csv)
-        (cls.fixture / 'base-source-partitions.csv').write_text(csv)
+        source = base_update_source_csv(ROW['flash_mb'], len(app))
+        (cls.fixture / 'base-source-partitions.csv').write_text(source)
         (cls.fixture / 'build.json').write_text('{}')
         factory_size = next(int(line.split(',')[4], 0) for line in csv.splitlines()
                             if line.startswith('factory,'))
@@ -46,13 +50,15 @@ class MatrixPackageTests(unittest.TestCase):
         table = table_binary(csv)
         flash[0x8000:0x8000 + len(table)] = table
         flash[0x20000:0x20000 + len(app)] = app
-        source_offset = 0x1000
-        ota = bytes(source_offset) + app
-        identity = {'target': 'esp32s3', 'supported_boards': [ROW['board']],
+        source_offset = 0x20000 + factory_size
+        ota = bytearray(b'\xff' * source_offset) + app
+        source_table = table_binary(source)
+        ota[0x8000:0x8000 + len(source_table)] = source_table
+        identity = {'base_code':'test-launcher', 'ota_identity':2, 'target': 'esp32s3', 'supported_boards': [ROW['board']],
                     'language': ROW['language'], 'theme': ROW['theme']}
         (cls.fixture / 'base.bin').write_bytes(ota)
         (cls.fixture / 'base.json').write_text(json.dumps({
-            **identity, 'size': len(ota), 'sha256': digest(ota),
+            **identity, 'size': len(ota), 'sha256': digest(ota), 'layout_id': layout_id(source),
             'install': {'app': {'source_offset': source_offset, 'image_size': len(app), 'sha256': digest(app)}},
         }))
         (factory / 'factory.bin').write_bytes(app)
@@ -113,6 +119,24 @@ class MatrixPackageTests(unittest.TestCase):
         self.rewrite('base', 'base.bin', lambda data: data + b'extra')
         with self.assertRaisesRegex(ValueError, 'image size or digest'):
             verify_packages(self.folder, ROW, 'esp32s3')
+
+    def test_rejects_persistent_data_even_with_matching_recovery_digest(self):
+        with ZipFile(self.folder / 'factory-with-licenses.zip') as archive:
+            clean = archive.read('full.bin')
+        for offset in (0x9000, 0x12000, 0x20000 + len(self.app), len(clean) - 1):
+            with self.subTest(offset=offset):
+                dirty = bytearray(clean)
+                dirty[offset] = 0
+                self.rewrite('factory', 'full.bin', lambda _: dirty)
+                self.rewrite('factory', 'recovery.json',
+                             lambda raw: json.dumps({**json.loads(raw), 'sha256': digest(dirty)}))
+                with self.assertRaisesRegex(ValueError, 'outside'):
+                    verify_packages(self.folder, ROW, 'esp32s3', 'factory')
+
+    def test_rejects_inconsistent_ota_source_envelope(self):
+        self.rewrite('base', 'base-source-partitions.csv', lambda _: b'')
+        with self.assertRaisesRegex(ValueError, 'source layout'):
+            verify_packages(self.folder, ROW, 'esp32s3', 'ota')
 
     def test_rejects_invalid_full_recovery_metadata(self):
         for change in ({'full_image': False}, {'flash_offset': 0x20000}, {'flash_size': (4 << 20) - 1}):

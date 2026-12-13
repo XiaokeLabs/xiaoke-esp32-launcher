@@ -9,7 +9,7 @@ ELEMENT_KINDS = frozenset((
     'text', 'clip-text', 'title', 'control', 'card', 'icon', 'ring', 'placeholder',
     'notice', 'startup-countdown', 'description-reader', 'description-reader-target', 'information',
     'favorite', 'page', 'header-back', 'column-key-hint', 'row', 'back-key-hint', 'list-back',
-    'list-network', 'list-register', 'list-transfer', 'list-information', 'confirm-dialog', 'navigation-hint', 'task-status',
+    'list-network', 'list-register', 'list-transfer', 'list-information', 'launcher-update', 'confirm-dialog', 'navigation-hint', 'task-status',
     'status-placement', 'header-divider',
 ))
 VARIANT_SUFFIX = re.compile(r' (?:page \d+|focus (?:reader|\d+))$')

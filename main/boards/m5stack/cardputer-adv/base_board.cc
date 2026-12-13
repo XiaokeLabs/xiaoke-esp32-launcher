@@ -1,3 +1,4 @@
+#include "primary_button_input.hpp"
 #include "voice/audio.hpp"
 #include <cstring>
 #include "i2c_registry.hpp"
@@ -58,8 +59,9 @@ public:
     ~CardputerBase() override { device_.reset(); if (bus_) base_i2c::Delete(bus_); }
     const char *NavigationHint() const override { return ";/.: choose; Enter: open; Delete: return"; }
     void CaptureKeys(bool enable) {
+        // Publish held keys before the UI discards input at the page boundary.
         capture_ = false;
-        PollKeyboard();
+        PollKeyboard(true);
         first_key_ = key_count_ = 0;
         capture_ = enable;
     }
@@ -75,58 +77,97 @@ public:
         PollKeyboard();
         const bool physical = SpiBoard::ButtonRead(b);
         const bool key = keyboard_.Read(b);
-        if (b == BoardButton::Ok) {
-            if (!physical && !key)
-                primary_source_ = 0;
-            else if (!primary_source_)
-                primary_source_ = physical ? 1 : 2;
-            return primary_source_ == 1 ? physical : key;
-        }
+        if (b == BoardButton::Ok) return primary_.ReadDebounced(physical, key);
         return physical || key;
     }
-    uint8_t PrimaryButtonSource() const override { return primary_source_; }
+    uint8_t PrimaryButtonSource() const override { return primary_.Source(); }
+    bool TakePrimaryButtonInput(PrimaryButtonInput &input) override {
+        return primary_.TakeCancellation(input);
+    }
+    bool TakeNavigationCancellation(BoardButton b) override {
+        const auto bit = 1u << static_cast<unsigned>(b);
+        const bool lost = cancelled_ & bit;
+        cancelled_ &= ~bit;
+        return lost;
+    }
     bool ButtonPressed(BoardButton b) override {
         PollKeyboard();
         const bool key = keyboard_.Pressed(b), physical = SpiBoard::ButtonPressed(b);
         return key || physical;
     }
-    bool ButtonLongPress(BoardButton b, uint32_t ms) override {
-        PollKeyboard(); return keyboard_.LongPress(b, ms, esp_timer_get_time()) || SpiBoard::ButtonLongPress(b, ms);
-    }
 protected:
-    void InitializeInputs() override {
-        i2c_master_bus_config_t bus{};
-        bus.i2c_port = I2C_NUM_0;
-        bus.sda_io_num = GPIO_NUM_8; bus.scl_io_num = GPIO_NUM_9;
-        bus.clk_source = I2C_CLK_SRC_DEFAULT;
-        bus.glitch_ignore_cnt = 7;
-        bus.flags.enable_internal_pullup = true;
-        ESP_ERROR_CHECK(base_i2c::Create(&bus, &bus_));
-        device_.emplace(bus_, 0x34);
-        device_->Write(0x1d, 0x7f); device_->Write(0x1e, 0xff); device_->Write(0x1f, 0);
-        device_->Write(0x01, 0x31);
-        // 丢弃启动前的 FIFO 内容；循环必须有界，异常外设不能卡死 Base。
-        for (int i = 0; i < 10 && device_->Read(0x04); ++i) {}
-        device_->Write(0x02, 0x1f);
-    }
+    void InitializeInputs() override { PollKeyboard(true); }
 private:
-    uint8_t primary_source_ = 0;
+    KeypadPrimary primary_;
     bool capture_ = false, caps_ = false;
     std::array<char, 16> input_{};
     size_t first_key_ = 0, key_count_ = 0;
-    void PollKeyboard() {
-        const int64_t now = esp_timer_get_time();
-        if (now - last_poll_ < 10000) return;
-        last_poll_ = now;
-        if (!device_) return;
-        const uint8_t status = device_->Read(0x02);
+    uint8_t cancelled_ = 0;
+    bool ready_ = false;
+
+    void CancelKeys() {
+        if (primary_.Source() == PrimaryButtonSources::Alias) primary_.CancelKey();
+        for (auto key : {BoardButton::Up, BoardButton::Down, BoardButton::Back})
+            if (keyboard_.Read(key)) cancelled_ |= 1u << static_cast<unsigned>(key);
+        keyboard_ = {};
+        stable_keys_ = 0;
+        first_key_ = key_count_ = 0;
+    }
+
+    bool DrainKeyboard() {
+        // Never replay a partial FIFO after overflow or a bus error.
+        for (int i = 0; i < 10; ++i) {
+            uint8_t event;
+            if (!device_->TryRead(0x04, event)) return false;
+            if (!event) break;
+        }
+        return device_->TryWrite(0x02, 0x1f);
+    }
+
+    bool StartKeyboard() {
+        if (!bus_) {
+            i2c_master_bus_config_t bus{};
+            bus.i2c_port = I2C_NUM_0;
+            bus.sda_io_num = GPIO_NUM_8; bus.scl_io_num = GPIO_NUM_9;
+            bus.clk_source = I2C_CLK_SRC_DEFAULT;
+            bus.glitch_ignore_cnt = 7;
+            bus.flags.enable_internal_pullup = true;
+            i2c_master_bus_handle_t handle = nullptr;
+            if (base_i2c::Create(&bus, &handle) != ESP_OK) return false;
+            bus_ = handle;
+        }
+        if (!device_) {
+            esp_err_t err;
+            device_.emplace(bus_, 0x34, &err);
+            if (err != ESP_OK) {
+                device_.reset();
+                return false;
+            }
+        }
+        return device_->TryWrite(0x1d, 0x7f) && device_->TryWrite(0x1e, 0xff) &&
+               device_->TryWrite(0x1f, 0) && device_->TryWrite(0x01, 0x31) && DrainKeyboard();
+    }
+
+    void PollKeyboard(bool force = false) {
+        if ((!force || !ready_) && esp_timer_get_time() < next_poll_) return;
+        ready_ = ready_ ? ReadKeyboard() : StartKeyboard();
+        if (!ready_) CancelKeys();
+        // Back off after timeouts without delaying GPIO BOOT or resetting the shared audio bus.
+        next_poll_ = esp_timer_get_time() + (ready_ ? 10000 : 250000);
+    }
+
+    bool ReadKeyboard() {
+        uint8_t status;
+        if (!device_->TryRead(0x02, status)) return false;
         if (status & 0x08) {
-            // FIFO 溢出后不能继续相信按下态，释放所有键并清掉积压事件。
-            for (int i = 0; i < 10 && device_->Read(0x04); ++i) {}
-            stable_keys_ = 0;
-            first_key_ = key_count_ = 0;
-        } else for (int i = 0; i < 10; ++i) {
-            const uint8_t event = device_->Read(0x04), code = event & 0x7f;
+            CancelKeys();
+            return DrainKeyboard();
+        }
+        bool caps = caps_;
+        for (int i = 0; i < 10; ++i) {
+            uint8_t event;
+            if (!device_->TryRead(0x04, event)) return false;
+            const uint8_t code = event & 0x7f;
             if (!code) break;
             const int index = cardputer_setup::LogicalKey(code);
             if (index < 0) continue;
@@ -137,21 +178,23 @@ private:
             }
             if (stable_keys_ & mask) continue;
             stable_keys_ |= mask;
-            const char key = cardputer_setup::Character(index, stable_keys_, caps_);
+            const char key = cardputer_setup::Character(index, stable_keys_, caps);
             if (capture_ && key && key_count_ < input_.size()) {
                 input_[(first_key_ + key_count_) % input_.size()] = key;
                 ++key_count_;
             }
         }
-        device_->Write(0x02, 0x1f);
+        if (!device_->TryWrite(0x02, 0x1f)) return false;
+        caps_ = caps;
         // Cardputer 的 ; / .、Enter、Del 或左上角反引号。
         const uint64_t navigation = capture_ ? 0 : stable_keys_;
         keyboard_.Update(navigation & (1ULL << 39), navigation & (1ULL << 53),
-                         navigation & (1ULL << 41), navigation & ((1ULL << 13) | 1), now);
+                         navigation & (1ULL << 41), navigation & ((1ULL << 13) | 1));
+        return true;
     }
     KeyboardNavigation keyboard_;
     uint64_t stable_keys_ = 0;
-    int64_t last_poll_ = 0;
+    int64_t next_poll_ = 0;
     i2c_master_bus_handle_t bus_ = nullptr;
     std::optional<I2cRegisters> device_;
 };

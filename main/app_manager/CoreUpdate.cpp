@@ -21,7 +21,7 @@ static constexpr char kIdentityMagic[] = "XKOTA001";
 #ifdef ESP_PLATFORM
 extern "C" __attribute__((section(".rodata_custom_desc"), used))
 const LauncherImageIdentity xiaoke_ota_image_identity = {
-    {'X', 'K', 'O', 'T', 'A', '0', '0', '1'}, XIAOKE_OTA_IMAGE_IDENTITY, CONFIG_XIAOKE_BASE_CODE};
+    {'X', 'K', 'O', 'T', 'A', '0', '0', '1'}, XIAOKE_OTA_LAUNCHER_CODE, CONFIG_XIAOKE_BASE_CODE};
 #endif
 
 namespace {
@@ -34,7 +34,7 @@ bool text(const char *s, size_t size) {
 }
 
 bool valid(const CoreUpdateRecord &r) {
-  if ((r.version != XIAOKE_OTA_LEGACY && r.version != XIAOKE_OTA_LAUNCHER_CODE) ||
+  if (r.version != XIAOKE_OTA_LAUNCHER_CODE ||
       !text(r.label, sizeof(r.label)) ||
       !text(r.release, sizeof(r.release)) ||
       !text(r.sha256, sizeof(r.sha256)) || strlen(r.sha256) != 64 ||
@@ -89,10 +89,7 @@ bool image(const esp_partition_t *partition, const CoreUpdateRecord &record) {
       !text(description.version, sizeof(description.version)) ||
       strcmp(description.version, record.release))
     return false;
-  if (record.version == XIAOKE_OTA_LEGACY) {
-    if (!text(description.project_name, sizeof(description.project_name)) ||
-        strcmp(description.project_name, esp_app_get_description()->project_name)) return false;
-  } else {
+  {
     constexpr size_t offset = sizeof(esp_image_header_t) + sizeof(esp_image_segment_header_t) + sizeof(esp_app_desc_t);
     LauncherImageIdentity identity{};
     if (record.image_size < offset + sizeof(identity) ||
@@ -136,8 +133,7 @@ bool core_update_prepare(const ManifestApp &manifest,
       !staging)
     return false;
   CoreUpdateRecord record;
-  record.version = manifest.ota_identity ? manifest.ota_identity : XIAOKE_OTA_LEGACY;
-  if (record.version == XIAOKE_OTA_LEGACY && XIAOKE_OTA_IMAGE_IDENTITY != XIAOKE_OTA_LEGACY) return false;
+  if (manifest.ota_identity != XIAOKE_OTA_LAUNCHER_CODE) return false;
   record.address = staging->address;
   record.partition_size = staging->size;
   record.image_size = manifest.app_image_size;

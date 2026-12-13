@@ -130,8 +130,7 @@ struct esp_image_metadata_t {uint32_t image_len;};
 constexpr int ESP_IMAGE_VERIFY=0;
 int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*);
 ''')
-            (folder / 'sdkconfig.h').write_text('#define CONFIG_XIAOKE_BASE_CODE "test-launcher"\n'
-                                                '#define XIAOKE_OTA_IMAGE_IDENTITY 1\n')
+            (folder / 'sdkconfig.h').write_text('#define CONFIG_XIAOKE_BASE_CODE "test-launcher"\n')
             (folder / 'esp_flash.h').write_text('#pragma once\n#include <cstdint>\n#include <cstddef>\n'
                                                 'int esp_flash_read(void*,void*,uint32_t,size_t);\n')
             (folder / 'esp_flash_partitions.h').write_text('#pragma once\n#include "core_update_cleanup.hpp"\n'

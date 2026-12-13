@@ -74,8 +74,7 @@ bool Save(const Settings &settings) {
   cJSON_free(text);
   return err == ESP_OK;
 }
-bool Load(Settings &settings, bool *legacy) {
-  if (legacy) *legacy = false;
+bool Load(Settings &settings) {
   nvs_handle_t h;
   auto err = nvs_open("wifi", NVS_READONLY, &h);
   if (err == ESP_ERR_NVS_NOT_FOUND) {
@@ -85,7 +84,7 @@ bool Load(Settings &settings, bool *legacy) {
   if (err != ESP_OK)
     return false;
   std::string text;
-  err = credential_storage::Read(h, "profiles", kMaxJSON - 1, text, legacy);
+  err = credential_storage::Read(h, "profiles", kMaxJSON - 1, text);
   nvs_close(h);
   if (err == ESP_ERR_NVS_NOT_FOUND) {
     settings = Settings{};

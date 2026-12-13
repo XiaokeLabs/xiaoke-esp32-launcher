@@ -5,7 +5,7 @@
 #include "list_renderer.hpp"
 #include "network_handoff.h"
 #include "pointer_gestures.hpp"
-#include "primary_click.hpp"
+#include "primary_input_boundary.hpp"
 #include "screen_profile.hpp"
 #include "wifi_settings.hpp"
 #ifdef XIAOKE_CARDPUTER_WIFI_SETUP
@@ -853,12 +853,14 @@ bool wifi_manager_show_setup(void) {
   const bool independent_back = base_ui::has_independent_back(board);
   const bool swap_boot = base_ui::swaps_primary_key(board);
   base_ui::PrimaryClick boot;
+  base_ui::discard_primary_input(board, boot);
   char key_hint[96];
   base_ui::back_key_hint(board, key_hint, sizeof(key_hint));
 #ifdef XIAOKE_CARDPUTER_WIFI_SETUP
   CardputerProvisioning keyboard(board);
 #endif
   base_ui::PointerGestures pointer;
+  pointer.Cancel();
   const char *last_note = portal_note();
   int64_t voice_notice_until = 0;
   unsigned phase = 0;
@@ -900,7 +902,7 @@ bool wifi_manager_show_setup(void) {
     }
     const bool ok_down = board.ButtonRead(BoardButton::Ok);
     const bool back_down = board.ButtonRead(BoardButton::Back);
-    const bool primary_down = swap_boot ? back_down && !ok_down : ok_down;
+    const bool primary_down = swap_boot ? back_down : ok_down;
     bool back_requested = false, voice_requested = false;
     const auto handle = [&](bool, base_ui::PrimaryAction press, uint8_t) {
       back_requested |= press == base_ui::PrimaryAction::Back;
@@ -917,9 +919,10 @@ bool wifi_manager_show_setup(void) {
     else
       handle(primary_down, boot.UpdateLevel(primary_down, esp_timer_get_time(), true,
                                            board.PrimaryButtonSource()), board.PrimaryButtonSource());
-    if (back_requested ||
-        (independent_back && (swap_boot ? board.ButtonPressed(BoardButton::Ok)
-                                         : board.ButtonPressed(BoardButton::Back))))
+    const auto back_key = swap_boot ? BoardButton::Ok : BoardButton::Back;
+    const bool secondary_back = independent_back && board.ButtonPressed(back_key) &&
+                                (swap_boot ? ok_down : back_down) && !primary_down;
+    if (back_requested || secondary_back)
       break;
     if (voice_requested) {
       voice_notice_until = now + 4500000;
@@ -943,8 +946,10 @@ bool wifi_manager_show_setup(void) {
   return false;
 }
 
+bool wifi_manager_trying_saved_networks(void) { return s_starting && !s_connected; }
+
 bool wifi_manager_request_startup_setup(void) {
-  if (!s_starting || s_connected) return false;
+  if (!wifi_manager_trying_saved_networks()) return false;
   s_startup_setup_requested = true;
   xEventGroupSetBits(s_events, FAIL_BIT);
   return true;
@@ -978,16 +983,12 @@ bool wifi_manager_start(void) {
     net_ready = true;
   }
 
-  bool legacy_profiles = false;
-  if (!wifi_settings::Load(s_settings, &legacy_profiles)) {
+  if (!wifi_settings::Load(s_settings)) {
     ESP_LOGE(TAG, "Cannot read saved network settings");
     return false;
   }
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_start());
-  // The radio supplies entropy for the encryption nonce after Wi-Fi starts.
-  if (legacy_profiles && !wifi_settings::Save(s_settings))
-    ESP_LOGW(TAG, "Could not update saved network storage");
   if (esp_wifi_set_max_tx_power(s_settings.max_tx_power) != ESP_OK)
     ESP_LOGW(TAG, "Saved TX power unavailable on this radio");
   esp_wifi_set_ps(s_settings.sleep_mode ? WIFI_PS_MIN_MODEM : WIFI_PS_NONE);

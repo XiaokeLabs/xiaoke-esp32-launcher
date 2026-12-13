@@ -80,7 +80,6 @@ void Board::DisplayTextClipped(int x, int y, const char *text, uint16_t color,
 void Board::DisplayFlushRows(int y, int rows) { base_display_flush_rows(y, rows); }
 bool Board::ButtonRead(BoardButton) { return false; }
 bool Board::ButtonPressed(BoardButton) { return false; }
-bool Board::ButtonLongPress(BoardButton, uint32_t) { return false; }
 #ifndef HOST_TEST
 bool Board::StartNetwork() { return wifi_manager_start(); }
 bool Board::ConfigureNetwork() { return wifi_manager_configure(); }

@@ -2,7 +2,7 @@
 
 ## Daily use
 
-In Core, press Up or Down to choose an item, and hold either button to switch columns. Press BOOT to enter App details, then press it again to open or install the App. To uninstall an installed App, choose Remove in its details and confirm. Double-click BOOT to go back, or hold it to start or stop voice. In an App, hold BOOT to return to Core. RST restarts the current program.
+In the Launcher, press Up or Down to select an item. Press BOOT to open it, double-click to go back, or hold to start or stop voice. Restart the device to return to the Launcher.
 
 ## Wiring reference (hardware assembly)
 
@@ -17,7 +17,6 @@ RES=45, DC=40, CS=41, BLK=42 (active high). Screen VCC=3.3V, GND common.
 Microphone SCK=5, WS=4, SD=6, VDD=3.3V, L/R=GND for the selected left slot.
 Amplifier BCLK=15, LRC=16, DIN=7; use the breakout's specified supply and common
 GND. Speaker connects across the amplifier's + and - terminals.
-BOOT GPIO0 is the navigation/chat button and three-second App exit input.
 Do not use header position numbers in place of GPIO numbers.
 
 The ST7735 custom init sequence uses the ILI9341 component's compatible MIPI
@@ -33,4 +32,4 @@ this note is not a claim of verified pixel alignment or sound quality.
 Factory remains the reviewed 1.75MiB tier and the complete Core+128KiB must fit.
 Do not rename 240x320 binaries. Display and input depend on the specific panel.
 
-Three-key variant: GPIO38 to GND is previous/volume-up; GPIO39 to GND is next/volume-down. Use normally-open momentary switches. Core enables internal pull-ups. BOOT remains confirm/PTT/exit, RST remains reset. The single-key variant is unchanged. All modules currently use3.3V; amplifier SD=3V3 (left slot), GAIN=GND (12dB). Verify display alignment, audio and button input on the assembled board.
+Three-key variant: GPIO38 to GND is previous/volume-up; GPIO39 to GND is next/volume-down. Use normally-open momentary switches. Core enables internal pull-ups. Press BOOT to confirm, double-press to go back, or hold to start or end a conversation. RST resets the board. The single-key variant is unchanged. All modules currently use3.3V; amplifier SD=3V3 (left slot), GAIN=GND (12dB). Verify display alignment, audio and button input on the assembled board.
