@@ -17,8 +17,15 @@ class InstallLifecycleTest(unittest.TestCase):
         manager = (ROOT / "main/app_manager/AppManager.hpp").read_text()
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
+            display = (ROOT / "main/app_manager/LocalAppDisplay.cpp").read_text()
+            (path / "tail.inc").write_text("\n".join((
+                function(display, "struct Header {") + ";",
+                function(display, "static bool blank("),
+                function(display, "bool reconcile_tail("),
+            )))
             (path / "production_install.inc").write_text(
-                "\n".join((function(source, "static bool erase_installed_partition("),
+                "\n".join((function(source, "bool http_reconcile_installed_tail("),
+                            function(source, "static bool erase_installed_partition("),
                             function(source, "static bool erase_package_cache("),
                             function(source, "static bool complete_app_install("),
                             function(source, "void http_recover_committed_install("),

@@ -13,6 +13,8 @@
 #include "HttpRange.hpp"
 #include "InstallPackageCache.hpp"
 #include "LocalAppDisplay.hpp"
+#include "PartitionImageDigest.hpp"
+#include "esp_image_format.h"
 #include "AppDisplayPartition.hpp"
 #include "AppNVS.hpp"
 #include "QueryValue.hpp"
@@ -1245,6 +1247,30 @@ static bool remove_previous_layout(const PendingLayout &pending, bool &changed) 
     return changed;
 }
 
+// Called on the serialized installation worker, never from the rendering task.
+// Check the full installed image only if there are actually sectors to reclaim.
+bool http_reconcile_installed_tail(AppManager *manager, const InstalledAppRecord &record, const ManifestApp &app) {
+    if (!manager || !record.valid || app.is_base || strcmp(record.id, app.id) ||
+        strcmp(record.version, app.version) || !manager->running_from_factory()) return false;
+    const auto *slot = manager->find_app_partition(record.label);
+    if (!slot || slot->address != record.address || slot->size != record.size) return false;
+    PendingLayout pending{};
+    bool absent = false;
+    if (manager->load_pending_layout(&pending, &absent) || !absent) return false;
+    auto queued = std::unique_ptr<ManifestApp>(new (std::nothrow) ManifestApp{});
+    if (!queued || manager->take_pending_install(queued.get(), nullptr, &absent) || !absent) return false;
+    return local_display::reconcile_tail(slot, app, record.install_id,
+        [](const esp_partition_t *p, const ManifestApp &release) {
+            char digest[65]{};
+            esp_image_metadata_t image{};
+            const esp_partition_pos_t position{p->address, p->size};
+            return partition_image_digest(p, release.app_image_size, digest) &&
+                   !strcasecmp(digest, release.app_sha256) &&
+                   esp_image_verify(ESP_IMAGE_VERIFY_SILENT, &position, &image) == ESP_OK &&
+                   image.image_len && image.image_len <= release.app_image_size;
+        });
+}
+
 static bool install_matches_registry(const PendingLayout &pending, const InstalledAppRecord *app) {
     return app && app->address == pending.address && !strcmp(app->label, pending.app_label) &&
            !strcmp(app->version, pending.release_version) &&
@@ -1623,6 +1649,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
     const char *data_labels[MANIFEST_MAX_INSTALL_PARTITIONS] = {};
     for (int i = 0; i < app.install_partition_count; ++i) data_labels[i] = pending.data_labels[i];
     if (install_cancelled() || !current_binding()) return false;
+    // Both OTA and split-cache writes stop at the executable's final sector.
+    // Keep the journal until all other sectors in this allocation have an owner.
+    if (!local_display::reconcile_tail(target_app, app, pending.receipt_nonce, nullptr)) return false;
     if (!local_display::save(target_app, app, pending.receipt_nonce, install_icon, false))
         ESP_LOGW(TAG, "Installed artwork unavailable; allow catalog backfill");
     if (!manager->record_install(app, pending.app_label, pending.subtype,

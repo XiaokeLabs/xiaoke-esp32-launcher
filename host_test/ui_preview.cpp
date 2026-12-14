@@ -304,6 +304,7 @@ bool http_install_artifact(const ManifestApp &, AppManager *, bool &, InstallPro
 bool http_uninstall_artifact(const char *, AppManager *) { return false; }
 bool http_cancel_install(AppManager *, bool *) { return false; }
 const char *http_handle_failed_install(const ManifestApp &, AppManager *, const InstallTask *, const char *) { return "install"; }
+bool http_reconcile_installed_tail(AppManager *, const InstalledAppRecord &, const ManifestApp &) { return true; }
 void http_recover_committed_install(AppManager *) {}
 const char *market_index_url() { return ""; }
 const char *http_install_error() { return ""; }

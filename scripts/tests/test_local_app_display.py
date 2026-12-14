@@ -52,6 +52,7 @@ uint32_t image_length = 30000;
 unsigned width;
 bool fail_verify = false;
 std::vector<uint8_t> flash(part.size);
+int erased_blocks = 0, fail_erase = -1, corrupt_erase = -1;
 int writes = 0, fail_write = -1, fail_read_offset = -1;
 unsigned device_card_icon_side() {return width;}
 esp_partition_t companion{0x320000,0,ESP_PARTITION_TYPE_DATA,0x40};
@@ -82,7 +83,10 @@ int esp_partition_write(const esp_partition_t* p,uint32_t offset,const void*src,
 int esp_partition_erase_range(const esp_partition_t* p,uint32_t offset,size_t n) {
     auto &data=storage(p);
     assert((p!=&part || offset>=image_length) && offset+n<=data.size() && !(offset%4096) && !(n%4096));
-    memset(data.data()+offset,255,n);return 0;
+    if (++erased_blocks == fail_erase) return 1;
+    memset(data.data()+offset,255,n);
+    if (erased_blocks == corrupt_erase) data[offset+n-1]=0;
+    return 0;
 }
 int esp_image_verify(int,const esp_partition_pos_t*,esp_image_metadata_t*out) {
     out->image_len=image_length;return fail_verify ? 1 : 0;
@@ -127,6 +131,29 @@ int main() {
         memset(icon.data.get(),73,bytes);
         const auto space=local_display::required_space(app,&icon);
         assert(space>=2*4096 && space<=4*4096);
+        // A manifest can extend beyond the ESP image. Do not touch the last
+        // partial program sector, even when the remainder contains data.
+        const uint32_t tail = 9*4096;
+        app.app_image_size=tail-1;
+        std::fill(flash.begin()+image_length,flash.begin()+tail,0xa4);
+        std::fill(flash.begin()+tail,flash.end(),0x5a);
+        const auto tail_before=flash;
+        auto clean = [&](local_display::VerifyTailOwner verify = nullptr) {
+            return local_display::reconcile_tail(&part,app,record.install_id,verify);
+        };
+        assert(!clean([](const esp_partition_t*,const ManifestApp&){return false;}) && flash==tail_before);
+        fail_read_offset=tail;
+        assert(!clean() && flash==tail_before);
+        fail_erase=erased_blocks+2;
+        assert(!clean());
+        assert(std::all_of(flash.begin()+tail,flash.begin()+tail+4096,[](uint8_t b){return b==255;}));
+        corrupt_erase=erased_blocks+1;
+        assert(!clean());
+        assert(clean() && std::equal(flash.begin(),flash.begin()+tail,tail_before.begin()));
+        const int finished=erased_blocks;
+        assert(std::all_of(flash.begin()+tail,flash.end(),[](uint8_t b){return b==255;}));
+        assert(clean([](const esp_partition_t*,const ManifestApp&){return false;}) && erased_blocks==finished);
+        std::fill(flash.begin()+image_length,flash.end(),255);
         // Use the real storage implementation across both kinds of display
         // area and all native sizes. No catalog or secondary NVS is involved.
         for (bool separate : {false,true}) {
@@ -138,6 +165,14 @@ int main() {
             missing.state = CardIcon::Missing;
             assert(local_display::stage_icon(area,app,record.install_id,icon));
             const int staged_writes = writes;
+            const auto intact = storage(area);
+            const uint32_t bank = area->size-space;
+            storage(area)[bank+space/2-1]=0;
+            fail_read_offset=int(bank+space/2);
+            assert(!clean());
+            assert(clean() && intact==storage(area));
+            const auto erased = erased_blocks;
+            assert(clean() && erased==erased_blocks);
             assert(local_display::save(&part,app,record.install_id,&omitted,false));
             assert(local_display::save(&part,app,record.install_id,&missing,false));
             assert(writes == staged_writes);

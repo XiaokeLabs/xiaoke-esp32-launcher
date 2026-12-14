@@ -563,7 +563,16 @@ bool lan_install::run(AppManager *manager, ManifestApp &app, InstallProgress not
             finish("checksum");
             return false;
         }
-        const bool saved = app_registry_save_display(*record, app.description, app.publisher, art, app.app_image_size);
+        // A locally installed or retired release need not be in the online
+        // catalog. Its original manifest can prove ownership without reinstalling.
+        if (!http_reconcile_installed_tail(manager, *record, app)) {
+            finish("storage");
+            return false;
+        }
+        const bool has_display = app.description[0] || app.publisher[0] ||
+                                 (art && art->state != CardIcon::Unspecified);
+        const bool saved = !has_display ||
+            app_registry_save_display(*record, app.description, app.publisher, art, app.app_image_size);
         finish(saved ? nullptr : "storage");
         return saved;
     }

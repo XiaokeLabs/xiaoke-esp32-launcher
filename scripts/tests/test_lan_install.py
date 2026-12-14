@@ -136,7 +136,12 @@ bool manifest_parse_local_app(const char *json, uint32_t, const char *, const ch
         stubs += r'''
 struct Part { uint32_t address, size; uint8_t subtype; };
 Part installed_part{0x200000,0x40000,16};
-unsigned display_saves=0;
+unsigned display_saves=0, tail_checks=0;
+bool tail_ok=false;
+bool http_reconcile_installed_tail(AppManager *, const InstalledAppRecord &, const ManifestApp &) {
+    ++tail_checks;
+    return tail_ok;
+}
 bool partition_image_digest(const Part* part, size_t size, char* out) {
     if (part!=&installed_part || size!=installed_part.size) return false;
     memset(out,'a',64); out[64]=0; return true;
@@ -351,7 +356,12 @@ void check_display_only() {
     manager.queued=true;
     assert(!run() && !strcmp(transfer.error,"pending"));
     manager.queued=false;
-    assert(display_saves==0 && run() && display_saves==1 && transfer.phase==Phase::Done);
+    assert(tail_checks==0 && !run() && !strcmp(transfer.error,"storage"));
+    tail_ok=true;
+    upload_manifest.description[0]=upload_manifest.publisher[0]=0;
+    assert(run() && tail_checks==2 && !display_saves);
+    strcpy(upload_manifest.description,"existing app");
+    assert(run() && tail_checks==3 && display_saves==1 && transfer.phase==Phase::Done);
     assert(!manager.writes && !manager.installs);
 }
 void check_paused_request() {

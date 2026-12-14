@@ -23,7 +23,7 @@ enum class Fault {
     None, WrongBoard, CancelInitially, CoreUpdate, UncheckedTable, SourceFetch, SourceTable,
     PackageTransfer, PackageHashSetup, PackageHashUpdate, PackageHashFinish, MergedHash,
     CancelDuringVerification, RebindDuringVerification, FactorySelection, Allocate, TableWrite, SaveLayout, SaveReplacement,
-    MissingApp, BeginApp, StreamApp, AppHash, MissingResource, ResourceErase,
+    MissingApp, TailErase, BeginApp, StreamApp, AppHash, MissingResource, ResourceErase,
     ResourceHashSetup, StreamResource, ResourceHash, CancelAtEnd, Registry,
     ReturnToFactory, ReceiptPersistence, ClearRequest, ForeignPending,
 };
@@ -94,6 +94,10 @@ bool manifest_validate_artifact(const ManifestApp *, uint32_t bytes, const char 
 class AppManager {
 public:
     bool running_from_factory() const { return true; }
+    bool take_pending_install(ManifestApp *, InstallTask *, bool *absent) const {
+        *absent = !state.queued;
+        return state.queued;
+    }
     bool clear_pending_layout() { state.pending = {}; return true; }
     bool cancellation_requested(bool* valid) const { *valid = true; return false; }
     bool load_pending_layout(PendingLayout *pending, bool *absent = nullptr) const {
@@ -246,8 +250,9 @@ esp_partition_subtype_t data_subtype(const char *subtype) {
 }
 int esp_partition_erase_range(const esp_partition_t *target, size_t offset, size_t size) {
     if (target == &candidate) {
-        assert(!offset && size == kSector && state.table_committed);
-        std::memset(scratch.data() + target->address, 0xff, size);
+        assert(size == kSector && offset + size <= target->size && state.table_committed);
+        if (offset && fails(Fault::TailErase)) return 1;
+        std::memset(scratch.data() + target->address + offset, 0xff, size);
         return ESP_OK;
     }
     assert(target == &resource && offset == 0 && size == target->size && state.app_verified);
@@ -388,6 +393,21 @@ static bool app_install_committed(const PendingLayout &) { return state.register
 #include "commit_identity.inc"
 
 namespace local_display {
+constexpr int ESP_PARTITION_SUBTYPE_APP_OTA_MIN = 16, ESP_PARTITION_SUBTYPE_APP_OTA_MAX = 32;
+constexpr uint32_t sector = kSector, magic = 0x31444b58;
+using VerifyTailOwner = bool (*)(const esp_partition_t *, const ManifestApp &);
+uint32_t bank_bytes() { return sector; }
+const esp_partition_t *display_storage(const esp_partition_t *slot) { return slot; }
+uint32_t checksum(...) { return 0; } // Display CRC cases use the real implementation in test_local_app_display.
+int esp_partition_read_raw(const esp_partition_t *p, uint32_t at, void *out, uint32_t n) {
+    assert(p == &candidate && at + n <= p->size);
+    std::memcpy(out, scratch.data() + p->address + at, n);
+    return ESP_OK;
+}
+int esp_partition_read(const esp_partition_t *p, uint32_t at, void *out, uint32_t n) {
+    return esp_partition_read_raw(p, at, out, n);
+}
+#include "tail.inc"
 uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
     return icon || app.description[0] || app.publisher[0] ? 8192 : 0;
 }
@@ -424,6 +444,23 @@ void seed(const esp_partition_t *, const ManifestNVS &, const char *, const char
 }
 const char *i18n_current_lang() { return "zh-CN"; }
 const char *http_ui_theme() { return "light"; }
+constexpr int ESP_IMAGE_VERIFY_SILENT = 0;
+struct esp_image_metadata_t { uint32_t image_len; };
+struct esp_partition_pos_t { uint32_t address, size; };
+uint32_t verified_size = 0;
+unsigned historical_hashes = 0;
+int esp_image_verify(int, const esp_partition_pos_t *range, esp_image_metadata_t *image) {
+    assert(range->address == candidate.address && range->size == candidate.size);
+    image->image_len = verified_size;
+    return verified_size ? ESP_OK : 1;
+}
+bool partition_image_digest(const esp_partition_t *p, uint32_t size, char *digest) {
+    assert(p == &candidate && size > 0 && size <= p->size);
+    ++historical_hashes;
+    std::memset(digest, 'a', 64);
+    digest[64] = 0;
+    return true;
+}
 #include "production_install.inc"
 #undef esp_partition_find_first
 
@@ -578,6 +615,7 @@ void check_resume(bool resources, Fault fault) {
     assert(install(manager, app));
     state.fault = fault;
     const unsigned initial_boot_selections = state.boot_selections;
+    if (fails(Fault::TailErase)) scratch[candidate.address + candidate.size - 1] = 0x55;
     if (fails(Fault::ForeignPending)) std::strcpy(state.pending.release_version, "2.0.0");
     assert(!install(manager, app));
     assert(state.table_committed && state.boots == 1 && state.receipts == 0 && state.queued);
@@ -631,6 +669,84 @@ static void cache_power_cut(bool split) {
 }
 
 int main() {
+    // A catalog refresh may repair an old slot only with a full image match
+    // and no queued install or recovery journal.
+    {
+        reset();
+        state.table_committed = true;
+        AppManager manager;
+        auto app = release(false);
+        InstalledAppRecord record{};
+        record.valid = record.install_id[0] = 1;
+        record.address = candidate.address;
+        record.size = candidate.size;
+        std::strcpy(record.id, app.id);
+        std::strcpy(record.label, candidate.label);
+        std::strcpy(record.version, app.version);
+        auto at = scratch.begin() + candidate.address;
+        std::fill_n(at, candidate.size, 0x77);
+        const auto repair = [&]() { return http_reconcile_installed_tail(&manager, record, app); };
+        verified_size = app.app_image_size;
+        state.queued = true;
+        assert(!repair());
+        state.queued = false;
+        state.pending.app_id[0] = 'x';
+        assert(!repair());
+        state.pending = {};
+        record.version[0]='2';
+        assert(!repair());
+        record.version[0]='1';
+        record.address += kSector;
+        assert(!repair());
+        record.address -= kSector;
+        record.install_id[0] = 0;
+        assert(!repair() && historical_hashes == 0);
+        record.install_id[0] = 1;
+        app.app_sha256[0]='b';
+        assert(!repair());
+        app.app_sha256[0]='a';
+        verified_size = 0;
+        assert(!repair());
+        verified_size = app.app_image_size + 1;
+        assert(!repair());
+        assert(std::all_of(at, at+candidate.size, [](auto b) { return b == 0x77; }));
+        verified_size = app.app_image_size;
+        assert(repair() && historical_hashes == 4);
+        const auto tail = at + (app.app_image_size + kSector - 1) / kSector * kSector;
+        assert(std::all_of(at, tail, [](auto b) { return b == 0x77; }));
+        assert(std::all_of(tail, at+candidate.size, [](auto b) { return b == 0xff; }));
+        assert(repair() && historical_hashes == 4);
+    }
+    // Empty, reused and split-download slots all converge to an erased tail.
+    for (int path = 0; path < 3; ++path) for (bool dirty : {false, true}) {
+        reset();
+        AppManager manager;
+        const auto app = release(true);
+        if (path == 2) {
+            InstallPackageCache cache(app, kPartitionTableOffset);
+            cache.use_empty_slot(candidate.address);
+            physical_flash = resource.address + resource.size + cache.size;
+        }
+        auto first = scratch.begin() + candidate.address +
+                     (app.app_image_size + kSector - 1) / kSector * kSector;
+        const auto end = scratch.begin() + candidate.address + candidate.size;
+        std::fill(first, end, dirty ? 0x5a : 0xff);
+        const auto run = [&]() {
+            if (path) return install(manager, app);
+            state.queued = true;
+            return local_install_artifact(app, &manager,
+                [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, nullptr, false);
+        };
+        assert(run() && state.table_committed && !state.registered);
+        assert(state.pending.cached_in_app_slot == (path == 2));
+        state.fault = Fault::TailErase;
+        if (dirty) {
+            assert(!run() && !state.registered && state.pending.app_id[0]);
+            state.fault = Fault::None;
+        }
+        assert(run() && state.registered);
+        assert(std::all_of(first, end, [](uint8_t b) { return b == 0xff; }));
+    }
     // Refusing the replacement journal must leave the old program and its cache intact.
     for (bool lan : {false, true}) {
         reset();

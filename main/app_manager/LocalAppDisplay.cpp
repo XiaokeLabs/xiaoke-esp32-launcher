@@ -88,6 +88,68 @@ uint32_t required_space(const ManifestApp &app, const CardIcon *icon) {
            ? 2 * bank_bytes() : 0;
 }
 
+// A read error must never be treated as an empty or abandoned artwork bank.
+static bool blank(const esp_partition_t *p, uint32_t offset, uint32_t bytes, bool &empty) {
+    uint8_t data[256];
+    while (bytes) {
+        const uint32_t n = std::min<uint32_t>(bytes, sizeof(data));
+        if (esp_partition_read_raw(p, offset, data, n) != ESP_OK) return false;
+        if (!std::all_of(data, data + n, [](uint8_t b) { return b == 0xff; })) {
+            empty = false;
+            return true;
+        }
+        offset += n;
+        bytes -= n;
+    }
+    empty = true;
+    return true;
+}
+
+bool reconcile_tail(const esp_partition_t *slot, const ManifestApp &app, const uint8_t *nonce,
+                    VerifyTailOwner verify) {
+    if (!slot || slot->type != ESP_PARTITION_TYPE_APP ||
+        slot->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN || slot->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX ||
+        slot->address % sector || slot->size % sector || !app.app_image_size ||
+        app.app_image_size > slot->size || !nonce ||
+        std::all_of(nonce, nonce + 16, [](uint8_t b) { return !b; })) return false;
+
+    // The package may include a signature or payload beyond the ESP image.
+    // Never round down or use only the ESP segment lengths as an erase boundary.
+    const uint32_t start = (app.app_image_size + sector - 1) / sector * sector;
+    const auto *display = display_storage(slot);
+    const uint32_t bank = bank_bytes();
+    const auto sweep = [&](const esp_partition_t *p, uint32_t first) {
+        for (uint32_t at = first; at < p->size;) {
+            const bool artwork = p == display && p->size >= 2 * bank &&
+                (at == p->size - 2 * bank || at == p->size - bank);
+            const uint32_t count = artwork ? bank : sector;
+            bool empty;
+            if (!blank(p, at, count, empty)) return false;
+            if (!empty && artwork) {
+                Header h;
+                if (esp_partition_read(p, at, &h, sizeof(h)) != ESP_OK) return false;
+                // Keep both the staged copy and the rollback copy. Never erase a
+                // current record because of a pixel read failure or low memory.
+                if (h.tag == magic && h.sequence && checksum(h) == h.header_crc &&
+                    !memcmp(h.install_id, nonce, 16) && !strncmp(h.id, app.id, sizeof(h.id)) &&
+                    !strncmp(h.version, app.version, sizeof(h.version))) {
+                    at += count;
+                    continue;
+                }
+            }
+            if (!empty) {
+                if (verify && !verify(slot, app)) return false;
+                verify = nullptr;
+                if (esp_partition_erase_range(p, at, count) != ESP_OK ||
+                    !blank(p, at, count, empty) || !empty) return false;
+            }
+            at += count;
+        }
+        return true;
+    };
+    return sweep(slot, start) && (display == slot || sweep(display, 0));
+}
+
 enum class RecordWrite { Stage, Install, Repair };
 
 static bool store_record(const esp_partition_t *p, const char *id, const char *version,
@@ -137,15 +199,8 @@ static bool store_record(const esp_partition_t *p, const char *id, const char *v
                 !strncmp(prior.id, id, sizeof(prior.id)) &&
                 !memcmp(prior.install_id, nonce, 16) &&
                 !strncmp(prior.version, version, sizeof(prior.version))) return true;
-            uint32_t used = 0;
-            uint8_t buffer[128];
-            while (used < bank) {
-                const size_t count = std::min<size_t>(sizeof(buffer), bank - used);
-                if (esp_partition_read_raw(p, at + used, buffer, count) != ESP_OK ||
-                    !std::all_of(buffer, buffer + count, [](uint8_t value) { return value == 0xff; })) return false;
-                used += count;
-            }
-            return true;
+            bool empty;
+            return blank(p, at, bank, empty) && empty;
         };
         if (!available(offset)) {
             if (found || !available(p->size - bank)) return false;

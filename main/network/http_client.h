@@ -48,6 +48,8 @@ bool http_cancel_install(AppManager *manager, bool *completed = nullptr);
 // code is also used by the device web page.
 const char *http_handle_failed_install(const ManifestApp &app, AppManager *manager, const InstallTask *task,
                                        const char *error);
+struct InstalledAppRecord;
+bool http_reconcile_installed_tail(AppManager *manager, const InstalledAppRecord &record, const ManifestApp &app);
 // Resume local cleanup before starting the network worker.
 void http_recover_committed_install(AppManager *manager);
 // Called before the UI starts, only after the new factory has been verified.

@@ -1093,6 +1093,7 @@ void ManagerUI::work() {
 #if XIAOKE_CARD_ARTWORK
               icon = &reply_index_->card_icons[i];
 #endif
+              (void)http_reconcile_installed_tail(manager_, *installed, app);
               (void)app_registry_save_display(*installed, app.description, app.publisher, icon);
             }
           }
