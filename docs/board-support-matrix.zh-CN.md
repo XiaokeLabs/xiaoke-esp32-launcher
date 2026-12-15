@@ -2,20 +2,9 @@
 
 板卡身份使用锁定上游的精确 `build.name`。同目录的不同屏幕、硬件修订和容量变体分别构建。
 
-## 范围与完成度
+## 支持范围
 
-| 项目 | 数量 | 说明 |
-| --- | ---: | --- |
-| 上游 board 家族 / 精确变体 | 165 / 200 | 锁定 commit 的目录与构建身份 |
-| 锁定 IDF 6.1 可选变体 | 200 | SDK资格不等于已编译 |
-| 具备显示、输入、网络条件的候选 | 189 | 已逐项审阅，三个 S31 已进入6.1移植验证 |
-| ST7735 面包板变体 | 1 | S3 N16R8、ST7735 80×160、ICS43434、MAX98357A |
-| 启动器有实际适配源码 | 190 | 上游189＋本地1；均为已实现的软件端口 |
-| 历史6.0.2完整构建及恢复记录 | 186 | 不能作为6.1全板证据 |
-| 仍需移植的 6.0.x 候选 | 0 | 当前锁定上游中其余硬件候选均已有源码端口 |
-| 6.1迁移中的S31 | 3 | 真实构建和包验证见SDK迁移记录 |
-| 无可用显示的正式排除变体 | 11 | 证据记录在候选审阅清单，非 SDK 阻塞 |
-| 已完成实机验收 | 0 | 以对应板卡的实机验证为准 |
+[逐板操作指南](device-ui/boards.zh-CN.md)和[启动器板卡目录](../catalog/base-boards.json)列出已实现的 193 个变体，其中 189 个对应上游板卡，另有 3 个小壳板卡和 `esp-vocat-v1.0`。查找适用的启动器刷机包时，请同时核对屏幕、硬件修订和 Flash 容量。
 
 范围审计来自 `catalog/base-board-candidates.json`，由
 `scripts/analyze_base_eligibility.py --upstream-root <checkout>` 生成。
@@ -30,12 +19,7 @@
 详情、安装、卸载、配网、启动器更新、factory 恢复和固件返回。缺少这些信息的板卡不会因为
 “能编译”而进入启动器目录。
 
-官方 v6.0.3 仍不包含 ESP32-S31 目标，核对依据与解除条件见[SDK 阻塞记录](sdk-target-gaps.zh-CN.md)。
-
-## 新增本地端口验证
-
-`bread-compact-wifi-lcd-st7735-80x160`是小壳板卡，单独计入板卡目录。
-[接线与烧录](first-device-acceptance.zh-CN.md)列出接线和首次点亮时要核对的项目。
+ESP32-S31 的构建目标和支持条件见 [SDK 要求](sdk-target-gaps.zh-CN.md)。ST7735 单键面包板的接线和首次点亮步骤见[硬件说明](first-device-acceptance.zh-CN.md)。
 
 ## 集合关系
 
@@ -52,8 +36,7 @@ A_app ⊆ B ⊆ H
 
 启动器的 `catalog/base-boards.json` 是实现矩阵，不是正式发布认证表。`status=implemented`
 表示有源码；不能解释为完成全业务或硬件可刷。固件构建从启动器导出矩阵继承同一 Flash/退出键，
-发布时还需满足 `A_app` 条件。Hub 按实际发布的启动器构建文件或固件安装包 匹配对应板卡与版本，
-不增加固定“三块板”或其它型号限制。
+发布时还需满足 `A_app` 条件。Hub 按实际发布的启动器构建文件或固件安装包匹配对应板卡与版本。
 
 ## 当前实际适配源码
 
@@ -82,9 +65,12 @@ A_app ⊆ B ⊆ H
 | `bread-compact-wifi` | ssd1306-128x32 | four-button | 16MB / oct |
 | `bread-compact-wifi-128x64` | ssd1306-128x64 | four-button | 16MB / oct |
 | `bread-compact-wifi-lcd` | st7789-240x320 | single-button-gesture | 16MB / oct |
+| `bread-compact-wifi-lcd-st7735-80x160` | st7735-160x80 | single-button-gesture | 16MB / oct |
+| `bread-compact-wifi-lcd-st7735-80x160-3key` | st7735-160x80 | three-button | 16MB / oct |
 | `bread-compact-wifi-s3cam` | st7789-240x320 | single-button-gesture | 16MB / oct |
-| `chd-esp32s3-box` | st7789-320x240 | ok-and-back-buttons | 16MB / oct |
-| `chd-esp32s3-box-lcd35` | st7796-480x320 | ok-and-back-buttons | 16MB / oct |
+| `bread-compact-wifi-s3cam-st7789-240x240-4key` | st7789-240x240 | four-button | 16MB / oct |
+| `chd-esp32s3-box` | st7789-320x240 | touch-and-buttons | 16MB / oct |
+| `chd-esp32s3-box-lcd35` | st7796-480x320 | touch-and-buttons | 16MB / oct |
 | `chd-esp32s3-eye` | st7789-240x240 | single-button-gesture | 16MB / oct |
 | `cyber-vocat-v2.0` | st77916-360x360 | touch-and-button | 16MB / oct |
 | `cyber-vocat-v2.1` | st77916-360x360 | touch-and-head-sensor | 16MB / oct |
@@ -97,12 +83,14 @@ A_app ⊆ B ⊆ H
 | `esp-box-3` | ili9341-320x240 | single-button-gesture | 16MB / oct |
 | `esp-box-lite` | ili9341-320x240 | adc-keypad-and-button | 16MB / oct |
 | `esp-hi` | st7735-via-ili9341-160x80 | single-button-gesture | 4MB / none |
+| `esp-mosaico` | co5300-480x480 | touch-and-button | 16MB / oct |
 | `esp-s3-lcd-ev-board-1p4` | gc9503-480x480 | single-button-gesture | 16MB / oct |
 | `esp-s3-lcd-ev-board-1p5` | gc9503-480x480 | single-button-gesture | 16MB / oct |
-| `esp-s3-lcd-ev-board-2` | gc9503-800x480 | single-button-gesture | 16MB / oct |
+| `esp-s3-lcd-ev-board-2` | gc9503-800x480 | touch-and-button | 16MB / oct |
 | `esp-sensairshuttle` | ili9341-284x240 | touch-and-buttons | 16MB / quad |
 | `esp-sparkbot` | st7789-240x240 | single-button-gesture | 16MB / oct |
 | `esp-vocat` | st77916-360x360 | touch-and-button | 16MB / oct |
+| `esp-vocat-v1.0` | st77916-360x360 | touch-and-button | 32MB / oct |
 | `esp32-c5-touch-lcd-1.69` | st7789-240x280 | touch-and-button | 16MB / quad |
 | `esp32-c5-touch-lcd-2.8` | st7789-240x320 | touch-and-button | 16MB / quad |
 | `esp32-c5-touch-lcd-3.5` | st7796-320x480 | touch-and-button | 16MB / quad |
@@ -178,6 +166,7 @@ A_app ⊆ B ⊆ H
 | `esp32-s3-touch-lcd-4.3c` | rgb565-800x480 | touch | 16MB / oct |
 | `esp32-s3-touch-lcd-4b` | st7701-480x480 | touch-and-button | 16MB / oct |
 | `esp32-s3-touch-lcd-7c` | rgb565-800x480 | touch | 32MB / oct |
+| `esp32-s31-korvo-1` | rgb565-800x480 | touch-and-button | 16MB / oct |
 | `esp32-touch-lcd-3.5` | st7789-480x320 | touch-and-button | 4MB / none |
 | `esp32s3-korvo2-v3` | st7789-280x240 | adc-six-key | 16MB / oct |
 | `esp32s3-korvo2-v3-rndis` | st7789-280x240 | adc-six-key | 16MB / oct |
@@ -204,7 +193,7 @@ A_app ⊆ B ⊆ H
 | `m5stack-cardputer` | st7789-240x135 | keyboard-and-button | 8MB / none |
 | `m5stack-cardputer-adv` | st7789-240x135 | keyboard-and-button | 8MB / none |
 | `m5stack-core-s3` | ili9342-320x240 | touch-and-button | 16MB / quad |
-| `m5stack-corep4x` | st7102-480x480 | single-button-gesture | 16MB / hex |
+| `m5stack-corep4x` | st7102-480x480 | touch-and-button | 16MB / hex |
 | `m5stack-stick-s3` | st7789-135x240 | two-button | 8MB / oct |
 | `m5stack-stopwatch` | co5300-466x466 | two-button | 16MB / oct |
 | `m5stack-tab5` | ili9881c-st712x-720x1280 | touch-and-button | 16MB / hex |
@@ -214,6 +203,7 @@ A_app ⊆ B ⊆ H
 | `magiclick-c3` | nv3023-128x128 | single-button-gesture | 16MB / none |
 | `magiclick-c3-v2` | gc9107-128x128 | single-button-gesture | 16MB / none |
 | `maza-ai-esp32-s3` | epaper-296x128 | three-button | 16MB / oct |
+| `maza-ai-esp32-s31` | epaper-296x128 | three-button | 16MB / oct |
 | `minsi-k08-dual` | st7789-240x240 | button-gesture | 16MB / oct |
 | `mixgo-nova` | st7789-128x160 | single-button-gesture | 8MB / quad |
 | `movecall-cuican-esp32s3` | gc9a01-240x240 | single-button-gesture | 8MB / oct |
@@ -249,28 +239,12 @@ A_app ⊆ B ⊆ H
 | `zhengchen-cam` | st7789-320x240 | three-button | 16MB / oct |
 | `zhengchen-cam-ml307` | st7789-320x240 | three-button | 16MB / oct |
 
-## 公共驱动支持范围
+## 网络与显示适配
 
-当前没有剩余的 IDF 6.0.x 源码移植候选。各端口按公共能力拆分，在板级目录组合，
-不在商店或 Hub 中增加型号分支。分组来自锁定源码的总线/网络信号，不能替代硬件核对。
-
-| 驱动类别 | 候选变体数 | 需要补齐的公共能力 |
-| --- | ---: | --- |
-| SPI/QSPI 与板级输入/电源 | 0 | ML307 4G 原生安全联网 |
-| P4 显示及远程网络 | 0 | DSI/SPI、触控、协处理器 Wi-Fi 与恢复路径 |
-| 电子纸 / RLCD | 0 | 已覆盖锁定清单中的候选，全部仍需实机验证刷新与交互 |
-
-另外 3 个上游 SDK 阻塞候选仍纳入适配范围。RGB Matrix 的 BOOT 键使用 GPIO0，构建采用上游的 16 MB Flash 配置。11 个无可用文字显示屏的配置已逐项审阅，证据与原因记录在 `catalog/base-board-reviews.json`，审计脚本校验其提交及文件 SHA-256。
-实际发布只使用通过构建与硬件验收的产物。
-
-
-## 原生网络与显示
-
-- P4/P4X 的 27 个变体均已重建启动器刷机包，包含公共 DSI 生命周期及 ESP-Hosted RPC 边界修复；编译通过不代表实机验收。
+- 共享驱动按能力复用，具体总线、网络和输入配置由板卡适配目录声明。RGB Matrix 的 BOOT 键使用 GPIO0，Flash 为 16 MB。
+- P4/P4X 板卡共用 DSI 生命周期管理及 ESP-Hosted RPC 边界检查。
 - Korvo Wi-Fi/RNDIS 共享 `espressif/esp32-s3-korvo-2-v3.0` 中的屏幕、电源与 ADC 六键；RNDIS 单独选择 USB CDC、Ethernet 和 DHCP，不用 Wi-Fi 冒充 USB 网络。
 - USB RNDIS 接收完整验证消息长度、数据偏移、载荷范围，支持分片/填充/合并帧；异常输入在分配前拒绝，不由 USB 数据触发 assert。
 - ESP-VoCat 两种 PCB 的硬件版本通过 `xiaoke_hw/esp_vocat_rev` 在启动器与独立固件之间交接；仅共享板型事实，不共享运行中句柄。
-- 小智 P4 固件的 LVGL 2.9.0 使用 IDF 6.0 的 `on_refresh_done`；修复位于固件自有依赖并保留原始来源及校验值。
-
 - ML307 原生 UART/TCP 使用 ESP32 本地 Mbed TLS 验证证书链、有效期和域名；串口溢出、模组复位和 TCP 丢包终止当前连接，拒绝复用失步 AT 响应。
-- 64/128 像素小屏按完整 UTF-8 字符翻页展示密码、绑定地址、固件名和导航提示；菜单及配网页定时刷新。所有实际屏幕规格的 RGB565/紧凑缓冲渲染预览已生成并比较一致。
+- 64/128 像素小屏按完整 UTF-8 字符翻页展示密码、绑定地址、固件名和导航提示；菜单及配网页定时刷新。
