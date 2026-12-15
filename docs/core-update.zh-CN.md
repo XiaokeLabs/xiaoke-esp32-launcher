@@ -2,7 +2,7 @@
 
 [English](core-update.md)
 
-8/16/32 MiB板按本次实测启动器＋128 KiB，选最小1.5／1.75／2.0 MiB档，均按64 KiB对齐。逐板固定值在`catalog/factory-budgets.json`；构建超限拒绝出包。4 MiB使用逐板评审的紧凑布局，不额外挤占固件空间。
+8/16/32 MiB板按实测启动器＋128 KiB，选最小1.5／1.75／2.0 MiB档，均按64 KiB对齐。逐板固定值在`catalog/factory-budgets.json`；构建超限拒绝出包。4 MiB使用逐板评审的紧凑布局，不额外挤占固件空间。
 
 128 KiB是新恢复包的增长预算。在线更新可以消耗设备原有余量，但必须放入实际factory，不移动系统区或其它固件。扩大factory只能发布新的启动器刷机包；完整恢复会清除原固件和配置。构建选项`--provision-factory-tiers`只用于评审新布局，不是设备自动扩区。
 
