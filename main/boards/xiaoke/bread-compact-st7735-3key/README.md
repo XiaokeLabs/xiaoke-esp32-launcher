@@ -32,4 +32,4 @@ this note is not a claim of verified pixel alignment or sound quality.
 Factory remains the reviewed 1.75MiB tier and the complete Core+128KiB must fit.
 Do not rename 240x320 binaries. Display and input depend on the specific panel.
 
-Three-key variant: GPIO38 to GND is previous/volume-up; GPIO39 to GND is next/volume-down. Use normally-open momentary switches. Core enables internal pull-ups. Press BOOT to confirm, double-press to go back, or hold to start or end a conversation. RST resets the board. The single-key variant is unchanged. All modules currently use3.3V; amplifier SD=3V3 (left slot), GAIN=GND (12dB). Verify display alignment, audio and button input on the assembled board.
+Three-key variant: GPIO38 to GND is previous/volume-up; GPIO39 to GND is next/volume-down. Use normally-open momentary switches. Core enables internal pull-ups. Press BOOT to confirm, double-press to go back, or hold to start or end a conversation. RST resets the board. The single-key variant is unchanged. All modules use 3.3 V; amplifier SD=3V3 (left slot), GAIN=GND (12dB). Verify display alignment, audio and button input on the assembled board.
