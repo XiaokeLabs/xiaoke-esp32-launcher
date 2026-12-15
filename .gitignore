@@ -5,6 +5,10 @@
 **/dependencies.lock
 **/managed_components/
 **/dist/
+*.elf
+*.[bB][iI][nN]
+!/main/ui/fonts/device/*.bin
+!/main/voice/registration/*.bin
 
 # IDE / OS
 **/.vscode/
@@ -13,8 +17,6 @@
 *.pyc
 .DS_Store
 Thumbs.db
-
-# App template generated partition copy
 
 # Host tests
 host_test/build/
