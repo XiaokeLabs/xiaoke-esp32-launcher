@@ -8,6 +8,7 @@
 #include "esp_app_desc.h"
 #ifdef ESP_PLATFORM
 #include "esp_attr.h"
+#include "esp_random.h"
 #endif
 #include "esp_flash.h"
 #include "esp_partition.h"
@@ -331,6 +332,7 @@ void ManagerUI::invalidate_cloud() {
   advance_view();
   cloud_user_ = cloud_device_ = 0;
   auto_checked_ = false;
+  idle_recheck_ = false;
   retry_ota_at_ = 0;
   ota_version_[0] = ota_sha_[0] = 0;
   ota_check_requested_ = ota_install_requested_ = false;
@@ -463,10 +465,49 @@ bool ManagerUI::input_in_progress() const {
          voice_start_pending_;
 }
 bool ManagerUI::idle_for_launcher_update() const {
-  return root_view() && !cleanup_ && !auto_open_seconds_ && !pending_valid_ &&
+  return !starting_ && root_view() && !cleanup_ && !auto_open_seconds_ && !pending_valid_ &&
          !install_running_ && !voice_held_ && !VoiceClient::Instance().Conversing() &&
          !input_in_progress() && !open_after_job_[0] &&
          esp_timer_get_time() - last_input_ >= 30 * kSecondUs;
+}
+
+const char *ManagerUI::access_status(bool connected) const {
+  if (!connected)
+    return network_starting_ ? "Connecting..." : "Offline";
+  switch (access_) {
+  case terminal::Access::Registered: return "Registered";
+  case terminal::Access::Unregistered: return "Unregistered";
+  case terminal::Access::Unavailable: return "Market unavailable";
+  // The link may come up before the worker accepts the registration check.
+  default: return "Checking registration";
+  }
+}
+
+void ManagerUI::finish_startup() {
+  // No press originating on the startup screen belongs to the next page.
+  discard_navigation_input();
+  auto &board = Board::GetInstance();
+  auto_open_carried_keys_ = 0;
+  for (auto key : kAutoOpenKeys) {
+    board.ButtonPressed(key);
+    if (board.ButtonRead(key))
+      auto_open_carried_keys_ |= 1u << static_cast<unsigned>(key);
+  }
+  starting_ = false;
+  last_input_ = esp_timer_get_time();
+  auto_open_at_ = last_input_ + kAutoOpenSeconds * kSecondUs;
+}
+
+void ManagerUI::show_launcher_update(bool prompt) {
+  ota_origin_ = screen_;
+  ota_selection_ = selected_;
+  ota_focus_ = current_focus();
+  navigate(Screen::LauncherUpdate);
+  ota_prompt_ = prompt;
+  if (prompt)
+    selected_ = 1; // Back is the safe default on physical controls.
+  else
+    request_launcher_update(false);
 }
 
 void ManagerUI::request_launcher_update(bool install) {
@@ -477,7 +518,7 @@ void ManagerUI::request_launcher_update(bool install) {
     return;
   }
   if (!market_ready()) {
-    ota_status_ = i18n_text(Board::GetInstance().NetworkConnected() ? "Unregistered" : "Offline");
+    ota_status_ = i18n_text(access_status(Board::GetInstance().NetworkConnected()));
     return;
   }
   ota_check_requested_ = true;
@@ -519,8 +560,10 @@ void ManagerUI::navigate(Screen screen) {
   if (screen != screen_) {
     detail_refresh_pending_ = false;
     auto_open_seconds_ = 0;
-    if (screen_ == Screen::LauncherUpdate)
+    if (screen_ == Screen::LauncherUpdate) {
       ota_check_requested_ = ota_install_requested_ = false;
+      ota_prompt_ = false;
+    }
     if (screen_ == Screen::Registration)
       VoiceClient::Instance().AnnounceRegistrationCode(nullptr);
     network_after_job_ = false;
@@ -583,9 +626,13 @@ void ManagerUI::show_registration() {
 
 void ManagerUI::show_wifi_setup() {
   wifi_setup_pending_ = false;
-  (void)wifi_manager_show_setup();
+  const bool configured = wifi_manager_show_setup();
   discard_navigation_input();
   base_ui::reset_text_pages();
+  if (configured && Board::GetInstance().NetworkConnected() && root_view()) {
+    pair_account();
+    starting_ = pair_checking_;
+  }
   redraw();
 }
 
@@ -752,8 +799,10 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
     if (job == Job::Cancel)
       manager_->set_install_phase(InstallPhase::Cancelling);
     queued_ = job;
+    if (job == Job::Network || job == Job::Register)
+      registration_interrupted_ = false;
     if (job == Job::Network)
-      network_starting_ = true;
+      network_starting_ = !wifi_manager_retry_pending();
     if (job == Job::AppDetail)
       request_generation_ = view_generation_;
 #ifdef ESP_PLATFORM
@@ -813,6 +862,10 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
     watch_enabled_ = false;
   }
   xSemaphoreGive(worker_mutex_);
+#ifdef ESP_PLATFORM
+  if (accepted && worker_task_)
+    xTaskNotifyGive(worker_task_);
+#endif
   if (!accepted && job != Job::CatalogIcons && !(job == Job::Catalog && screen_ == Screen::Store && !voice_view_))
     set_status(i18n_text("Please wait"));
   return accepted;
@@ -1018,29 +1071,35 @@ void ManagerUI::work() {
     active_ = job;
     xSemaphoreGive(worker_mutex_);
     if (job == Job::None) {
+#ifdef ESP_PLATFORM
+      ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+#else
       vTaskDelay(pdMS_TO_TICKS(30));
+#endif
       continue;
     }
     bool ok = false, cancelled = false, committed = false, restart = false;
     int registration = -1;
+    LauncherUpdateHint update;
     uint32_t pair_valid_ms = 0, pair_expires_at = 0;
     char code[7] = {};
     const char *error = "Market unavailable";
     if (job == Job::Network) {
-      ok = Board::GetInstance().StartNetwork();
-    } else if (job == Job::Register) {
       auto &board = Board::GetInstance();
-      if (board.NetworkConnected()) {
-        [[maybe_unused]] const bool synchronized = std::time(nullptr) >= hub_clock::kFirstValidUtc ||
-                                                  board.SynchronizeClock();
+      ok = board.StartNetwork();
+      // GOT_IP is authoritative even if saving the network handoff failed.
+      // Continue on this worker, independently of local registry loading.
+      if (board.NetworkConnected())
+        job = Job::Register;
+    }
+    if (job == Job::Register) {
+      registration = market_auth_pair(code, pair_valid_ms, &pair_expires_at, &update);
 #ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
-        lab_clock_sync_ = synchronized ? 1 : -1;
+      lab_clock_sync_ = std::time(nullptr) >= hub_clock::kFirstValidUtc ? 1 : -1;
 #endif
-      }
-      registration = market_auth_pair(code, pair_valid_ms, &pair_expires_at);
       ok = registration >= 0;
     } else if (job == Job::Watch) {
-      registration = market_auth_wait(code, watch_bound_, interrupt_watch_, &pair_valid_ms, &pair_expires_at);
+      registration = market_auth_wait(code, watch_bound_, interrupt_watch_, &pair_valid_ms, &pair_expires_at, &update);
       ok = registration >= 0;
     } else if (job == Job::CheckOTA) {
       ok = http_check_ota(&reply_app_);
@@ -1209,6 +1268,7 @@ void ManagerUI::work() {
       reply_committed_ = committed;
       reply_restart_ = restart;
       reply_auth_ = registration;
+      reply_update_ = update;
       reply_pair_valid_ms_ = pair_valid_ms;
       reply_pair_expires_at_ = pair_expires_at;
       snprintf(reply_code_, sizeof(reply_code_), "%s", code);
@@ -1303,7 +1363,7 @@ void ManagerUI::auto_open_button(BoardButton key, bool down, bool pressed) {
 }
 
 void ManagerUI::auto_open_tick(int64_t now) {
-  if (!auto_open_seconds_)
+  if (!auto_open_seconds_ || starting_)
     return;
   if (screen_ != Screen::Installed || action(selected_) != Action::App ||
       strcmp(installed_.apps[selected_].id, auto_open_app_) != 0 ||
@@ -1332,41 +1392,13 @@ void ManagerUI::background_tick() {
   auto &board = Board::GetInstance();
   if (wifi_manager_finish_setup())
     wifi_setup_pending_ = false;
-  const bool connected = board.NetworkConnected();
   if (pair_code_[0] && pair_expiry_ && esp_timer_get_time() >= pair_expiry_) {
     pair_code_[0] = 0;
     VoiceClient::Instance().AnnounceRegistrationCode(nullptr);
-    if (connected && access_ != terminal::Access::Registered)
+    if (access_ != terminal::Access::Registered)
       pair_account();
     if (screen_ == Screen::Registration || screen_ == Screen::Info || local_only())
       redraw();
-  }
-  if (!connected && network_was_up_) {
-    access_ = terminal::Access::Offline;
-    retry_modem_at_ = esp_timer_get_time() + 5000000;
-    registration_shown_ = false;
-    pair_code_[0] = 0;
-    expired_pair_code_[0] = 0;
-    pair_expiry_ = 0;
-    manifest_clear(&index_);
-    voice_view_ = false;
-    interrupt_watch_ = true;
-    {
-      xSemaphoreTake(worker_mutex_, portMAX_DELAY);
-      watch_enabled_ = false;
-      xSemaphoreGive(worker_mutex_);
-    }
-    VoiceClient::Instance().Close();
-    advance_view();
-    clear_adjacent_pages();
-    if (screen_ == Screen::Store) {
-      column_ = terminal::Column::Installed;
-      navigate(Screen::Installed);
-      status_[0] = 0;
-    } else if (screen_ == Screen::Registration) {
-      restore_flow(registration_origin_, registration_selection_, &registration_focus_);
-    }
-    redraw();
   }
   xSemaphoreTake(worker_mutex_, portMAX_DELAY);
   Job done = finished_;
@@ -1377,6 +1409,7 @@ void ManagerUI::background_tick() {
       done == Job::AppDetail || done == Job::CatalogIcons) && http_manifest_account_required();
   const bool restart_install = done == Job::Install && ok && reply_restart_;
   const int auth = reply_auth_;
+  const auto update = reply_update_;
   const uint32_t pair_valid_ms = reply_pair_valid_ms_;
   const uint32_t pair_expires_at = reply_pair_expires_at_;
   char reply_code[sizeof(reply_code_)];
@@ -1410,6 +1443,46 @@ void ManagerUI::background_tick() {
     voice_dirty_ = true;
   }
   xSemaphoreGive(worker_mutex_);
+  // Sample after collecting the reply. The worker may have acquired or lost
+  // its link while the UI was waiting for the mutex.
+  const bool connected = board.NetworkConnected();
+  if (!connected && (network_was_up_ || done == Job::Network || done == Job::Register))
+    retry_network_at_ = esp_timer_get_time() + 5000000;
+  if (!connected && network_was_up_) {
+    access_ = terminal::Access::Offline;
+    registration_shown_ = false;
+    pair_code_[0] = 0;
+    expired_pair_code_[0] = 0;
+    pair_expiry_ = 0;
+    manifest_clear(&index_);
+    voice_view_ = false;
+    interrupt_watch_ = true;
+    {
+      xSemaphoreTake(worker_mutex_, portMAX_DELAY);
+      // Network also performs registration on background reconnects, when
+      // the foreground "Connecting" indicator is deliberately off.
+      registration_interrupted_ = active_ == Job::Network || pair_checking_ ||
+                                  active_ == Job::Watch || finished_ == Job::Watch;
+      watch_enabled_ = false;
+      xSemaphoreGive(worker_mutex_);
+    }
+    VoiceClient::Instance().Close();
+    advance_view();
+    clear_adjacent_pages();
+    if (screen_ == Screen::Store) {
+      column_ = terminal::Column::Installed;
+      navigate(Screen::Installed);
+      status_[0] = 0;
+    } else if (screen_ == Screen::Registration) {
+      restore_flow(registration_origin_, registration_selection_, &registration_focus_);
+    }
+    redraw();
+  }
+#ifdef ESP_PLATFORM
+  // A queued job can only run once its predecessor's reply was consumed.
+  if (done != Job::None && !idle)
+    xTaskNotifyGive(worker_task_);
+#endif
   const bool removed = done == Job::Remove && ok;
   if (restart_install || removed) {
     // The UI owns the reboot so the last SPI frame can finish on this task.
@@ -1448,20 +1521,22 @@ void ManagerUI::background_tick() {
     lan_reboot_frame_pending_ = false;
     xSemaphoreGive(worker_mutex_);
   }
-  if (done == Job::Network) {
+  if (done == Job::Network || done == Job::Register)
     network_starting_ = false;
+  if (done == Job::Network) {
     // StartNetwork may have opened the phone portal without a Wi-Fi connection.
-    if (!connected) {
+    if (!connected)
       access_ = terminal::Access::Offline;
-      retry_modem_at_ = esp_timer_get_time() + 5000000;
-    }
     wifi_setup_pending_ = wifi_manager_portal_active();
   } else if (done == Job::Register || done == Job::Watch) {
     if (done == Job::Register) pair_checking_ = false;
     uint64_t user = 0, device = 0;
-    if (!connected) {
+    // A failed request on the lost link says nothing about the new link.
+    // Leave it Offline so the next free worker immediately takes the retry.
+    if (!connected || (registration_interrupted_ && auth == -1)) {
       access_ = terminal::Access::Offline;
     } else if (auth == 1 && market_auth_binding(user, device)) {
+      retry_watch_at_ = 0;
       const bool changed = cloud_user_ && (cloud_user_ != user || cloud_device_ != device);
       const bool newly = changed || access_ != terminal::Access::Registered;
       if (changed) invalidate_cloud();
@@ -1472,15 +1547,33 @@ void ManagerUI::background_tick() {
       pair_code_[0] = 0;
       expired_pair_code_[0] = 0;
       pair_expiry_ = 0;
-      if (screen_ == Screen::Registration)
+      const bool showing_code = screen_ == Screen::Registration;
+      if (showing_code)
         restore_flow(registration_origin_, registration_selection_, &registration_focus_);
+      if (starting_ || showing_code)
+        idle_recheck_ = true;
+      if (update.checked && !ota_check_requested_) {
+        auto_checked_ = true;
+        retry_ota_at_ = 0;
+        snprintf(ota_version_, sizeof(ota_version_), "%s", update.version);
+        snprintf(ota_sha_, sizeof(ota_sha_), "%s", update.sha256);
+        ota_status_ = i18n_text(ota_version_[0] ? "Update available" : "Base is up to date");
+        if (ota_version_[0] && strcmp(ota_version_, deferred_ota_version_) &&
+            // finish_startup discards any press carried over from the app.
+            (starting_ || (showing_code && !input_in_progress())) && root_view() &&
+            !pending_valid_ && !install_running_ && !network_after_job_ && !open_after_job_[0] &&
+            !VoiceClient::Instance().Conversing()) {
+          if (!starting_) discard_navigation_input();
+          show_launcher_update(true);
+        }
+      }
       if (newly && connected) {
         if (column_ != terminal::Column::System) {
           desired_page_ = 1;
           catalog_needed_ = !local_only();
           if (screen_ == Screen::App && origin_ == Screen::Installed)
             detail_refresh_pending_ = true;
-          else
+          else if (!ota_prompt_)
             refresh_list();
         }
       }
@@ -1489,11 +1582,17 @@ void ManagerUI::background_tick() {
       access_ = terminal::Access::Unregistered;
       if (changed || auth == -2) invalidate_cloud();
       if (auth == -2) {
+        // Invalid proof yields no activation code. Don't open an empty
+        // registration screen or immediately start another rejected watch.
+        retry_watch_at_ = esp_timer_get_time() + 5 * kSecondUs;
+        if (screen_ == Screen::Registration)
+          restore_flow(registration_origin_, registration_selection_, &registration_focus_);
         registration_shown_ = false;
         pair_code_[0] = 0;
         expired_pair_code_[0] = 0;
         pair_expiry_ = 0;
       } else if (reply_code[0] && strcmp(expired_pair_code_, reply_code)) {
+        retry_watch_at_ = 0;
         snprintf(pair_code_, sizeof(pair_code_), "%s", reply_code);
         snprintf(expired_pair_code_, sizeof(expired_pair_code_), "%s", reply_code);
         pair_expires_at_ = pair_expires_at;
@@ -1513,7 +1612,7 @@ void ManagerUI::background_tick() {
     }
   } else if (done == Job::CheckOTA) {
     const bool manual = ota_check_requested_;
-    const bool install_confirmed = ota_install_requested_ && !strcmp(ota_version_, reply_app_.version) &&
+    const bool install_confirmed = manual && ota_install_requested_ && !strcmp(ota_version_, reply_app_.version) &&
                                    !strcmp(ota_sha_, reply_app_.sha256);
     ota_check_requested_ = ota_install_requested_ = false;
     const bool checked = ok && market_ready();
@@ -1521,11 +1620,13 @@ void ManagerUI::background_tick() {
     if (checked) {
       const bool newer = reply_app_.is_base && release_version::newer(reply_app_.version, esp_app_get_description()->version);
       auto_checked_ = true;
+      idle_recheck_ = false;
       snprintf(ota_version_, sizeof(ota_version_), "%s", newer ? reply_app_.version : "");
       snprintf(ota_sha_, sizeof(ota_sha_), "%s", newer ? reply_app_.sha256 : "");
       ota_status_ = i18n_text(newer ? "Update available" : "Base is up to date");
       if (newer && idle && !pending_valid_ &&
-          (install_confirmed || (!manual && idle_for_launcher_update()))) {
+                 (install_confirmed || (!manual && idle_for_launcher_update() &&
+                                        strcmp(ota_version_, deferred_ota_version_)))) {
         retry_ota_at_ = esp_timer_get_time() + 60 * kSecondUs;
         install(reply_app_);
       }
@@ -1763,6 +1864,19 @@ void ManagerUI::background_tick() {
     invalidate_cloud();
     pair_account();
   }
+  // Finish only on a real network/registration result, never on a frame
+  // count or splash timer. No intermediate home frame before a prompt.
+  if (starting_ && !pair_checking_ &&
+      ((done == Job::Network && !connected) ||
+       (done == Job::Register && (!connected || access_ != terminal::Access::Offline)))) {
+    finish_startup();
+    if (root_view() && wifi_setup_pending_ && wifi_manager_portal_active()) {
+      show_wifi_setup();
+      return;
+    }
+    if (root_view() && connected && access_ == terminal::Access::Unregistered && pair_code_[0])
+      show_registration();
+  }
   if (done != Job::None) {
     if ((done == Job::Install || done == Job::LANInstall || done == Job::Cancel || done == Job::Remove) &&
         column_ == terminal::Column::Installed && !local_only())
@@ -1794,6 +1908,8 @@ void ManagerUI::background_tick() {
   // Offline remains pending until the worker accepts the registration check.
   if (connected && access_ == terminal::Access::Offline && idle)
     pair_account();
+  if (connected && !network_was_up_ && done == Job::None)
+    redraw();
   network_was_up_ = connected;
   if (!idle || done != Job::None)
     return;
@@ -1802,7 +1918,7 @@ void ManagerUI::background_tick() {
     show_wifi_setup();
     return;
   }
-  if (connected && access_ == terminal::Access::Unregistered && !auto_open_seconds_ &&
+  if (connected && access_ == terminal::Access::Unregistered && pair_code_[0] && !auto_open_seconds_ &&
       !registration_shown_ && can_prompt && screen_ != Screen::Info) {
     show_registration();
     redraw();
@@ -1811,7 +1927,9 @@ void ManagerUI::background_tick() {
     network_after_job_ = false;
     if (stop_voice()) {
 #ifdef ESP_PLATFORM
+      const int fields = system_field_count();
       lan_install::stop();
+      adjust_system_focus(fields);
 #endif
       const bool configured = board.ConfigureNetwork();
       primary_click_.DiscardPress();
@@ -1835,9 +1953,10 @@ void ManagerUI::background_tick() {
     open_app(id);
     return;
   }
-  if (!connected && board.NeedsHttpTransport() && retry_modem_at_ &&
-      esp_timer_get_time() >= retry_modem_at_ && submit(Job::Network)) {
-    retry_modem_at_ = 0;
+  if (!connected && !wifi_manager_portal_active() && retry_network_at_ &&
+      (board.NeedsHttpTransport() || wifi_manager_retry_pending()) &&
+      esp_timer_get_time() >= retry_network_at_ && submit(Job::Network)) {
+    retry_network_at_ = 0;
     return;
   }
   if (pending_valid_ && install_task_.phase == InstallPhase::Cancelling && resume_install_) {
@@ -1879,7 +1998,9 @@ void ManagerUI::background_tick() {
       !VoiceClient::Instance().Conversing() && !voice_held_ &&
       (ota_check_requested_ ||
        (esp_timer_get_time() >= retry_ota_at_ &&
-        ((!auto_checked_ && root_view() && !cleanup_) || (ota_version_[0] && idle_for_launcher_update())))) &&
+        ((!auto_checked_ && !idle_recheck_ && root_view() && !cleanup_) ||
+         ((idle_recheck_ || (ota_version_[0] && strcmp(ota_version_, deferred_ota_version_))) &&
+          idle_for_launcher_update())))) &&
       submit(Job::CheckOTA)) {
     return;
   }
@@ -1893,7 +2014,8 @@ void ManagerUI::background_tick() {
   }
 #endif
   if (connected && esp_timer_get_time() >= retry_watch_at_ &&
-      access_ == terminal::Access::Unavailable) {
+      (access_ == terminal::Access::Unavailable ||
+       (access_ == terminal::Access::Unregistered && !pair_code_[0]))) {
     pair_account();
   } else if (connected && access_ == terminal::Access::Unregistered &&
              esp_timer_get_time() >= retry_watch_at_) {
@@ -1904,6 +2026,10 @@ void ManagerUI::background_tick() {
       // Avoid concurrent HTTP on AT-only modems while a voice transport is
       // leased.
       watch_enabled_ = !voice_view_ || !board.NeedsHttpTransport();
+#ifdef ESP_PLATFORM
+      if (watch_enabled_)
+        xTaskNotifyGive(worker_task_);
+#endif
     }
     xSemaphoreGive(worker_mutex_);
   }
@@ -1916,6 +2042,33 @@ int ManagerUI::system_field_count() const {
   return 4;
 }
 
+void ManagerUI::adjust_system_focus(int previous_fields) {
+  // Adding/removing the LAN PIN must not move focus between Update and Wi-Fi setup.
+  const int change = system_field_count() - previous_fields;
+  if (!change || (screen_ != Screen::Info &&
+      !(screen_ == Screen::Installed && local_only() && !cleanup_))) return;
+  const int first = item_count() - system_item_count() + previous_fields;
+  if (selected_ >= first || (change < 0 && selected_ == first - 1))
+    selected_ += change;
+  if (pointer_.InProgress()) pointer_.Cancel();
+}
+
+int ManagerUI::system_item_count() const {
+  return system_field_count() + int(pending_valid_ || completed_valid_) + 1 +
+         int(Board::GetInstance().SupportsWifiSetup());
+}
+
+ManagerUI::Action ManagerUI::system_action(int item) const {
+  int offset = item - system_field_count();
+  if (pending_valid_ || completed_valid_) {
+    if (offset == 0) return Action::Transfer;
+    --offset;
+  }
+  if (offset == 0) return Action::LauncherUpdate;
+  if (offset == 1 && Board::GetInstance().SupportsWifiSetup()) return Action::WifiSetup;
+  return Action::None;
+}
+
 int ManagerUI::item_count() const {
   // Cleanup uses a footer Back control with the same index on every input.
   const bool touch_back = Board::GetInstance().HasPointer() && !single_key();
@@ -1925,13 +2078,12 @@ int ManagerUI::item_count() const {
   case Screen::Installed: {
     const int apps = std::max(1, int(installed_.count));
     if (cleanup_) return apps + 1;
-    return local_only() ? apps + system_field_count() +
-                             1 + int(pending_valid_ || completed_valid_) : apps;
+    return local_only() ? apps + system_item_count() : apps;
   }
   case Screen::Info:
-    return system_field_count() + 1 + int(pending_valid_ || completed_valid_);
+    return system_item_count();
   case Screen::LauncherUpdate:
-    return touch_back ? 1 : 2;
+    return touch_back && !ota_prompt_ ? 1 : 2;
   case Screen::Registration:
     return 1;
   case Screen::App: {
@@ -1990,17 +2142,10 @@ ManagerUI::Action ManagerUI::action(int item) const {
     int system = item - std::max(1, int(installed_.count));
     if (system < 0) return Action::None;
     if (cleanup_) return Action::Back;
-    if (!local_only()) return Action::None;
-    if (system < system_field_count()) return Action::None;
-    system -= system_field_count();
-    if ((pending_valid_ || completed_valid_) && system == 0) return Action::Transfer;
-    return system == int(pending_valid_ || completed_valid_) ? Action::LauncherUpdate : Action::None;
+    return local_only() ? system_action(system) : Action::None;
   }
-  if (screen_ == Screen::Info) {
-    const int system = item - system_field_count();
-    if ((pending_valid_ || completed_valid_) && system == 0) return Action::Transfer;
-    return system == int(pending_valid_ || completed_valid_) ? Action::LauncherUpdate : Action::None;
-  }
+  if (screen_ == Screen::Info)
+    return system_action(item);
   if (screen_ == Screen::LauncherUpdate) {
     if (item == 0)
       return ota_version_[0] ? Action::ConfirmLauncherUpdate : Action::CheckLauncherUpdate;
@@ -2078,10 +2223,7 @@ void ManagerUI::system_text(int field, char *title, size_t title_size,
                       : field == 1 ? i18n_text(connected ? "Connected" :
                                              network_starting_ ? "Connecting..." : "Offline")
                       : connected && pair_code_[0] ? pair_code_
-                      : i18n_text(access_ == terminal::Access::Registered ? "Registered"
-                        : access_ == terminal::Access::Unregistered ? "Unregistered"
-                        : access_ == terminal::Access::Checking ? "Checking registration"
-                        : access_ == terminal::Access::Offline ? "Offline" : "Market unavailable");
+                      : i18n_text(access_status(connected));
   format_display(subtitle, subtitle_size, "%s", value);
 }
 
@@ -2103,6 +2245,8 @@ void ManagerUI::item_text(int item, char *title, size_t title_size,
     installation_summary(subtitle, subtitle_size);
   } else if (a == Action::LauncherUpdate) {
     set("Launcher update");
+  } else if (a == Action::WifiSetup) {
+    set("Change Wi-Fi");
   } else if (a == Action::CheckLauncherUpdate) {
     set("Check for updates");
   } else if (a == Action::ConfirmLauncherUpdate) {
@@ -2182,6 +2326,8 @@ void ManagerUI::item_text(int item, char *title, size_t title_size,
     set(screen_ == Screen::Installed               ? (cleanup_ ? "No apps to remove" : "No installed apps")
         : voice_view_ || total_known_              ? "No matching apps"
         : !Board::GetInstance().NetworkConnected() ? (network_starting_ ? "Connecting..." : "Market offline")
+        : access_ == terminal::Access::Unregistered ? "Register to use the market"
+        : access_ != terminal::Access::Registered   ? access_status(true)
         : catalog_loading_ || catalog_needed_      ? "Loading apps"
                                                    : "Market unavailable");
   } else if (screen_ == Screen::Info)
@@ -2254,6 +2400,14 @@ void ManagerUI::redraw() {
   base_ui::column_key_press_feedback = {};
   update_install_notice();
   auto &board = Board::GetInstance();
+  // Preserve the transfer handoff frame, with input blocked like any other startup.
+  if (starting_ && screen_ != Screen::Transfer) {
+    base_ui::message(board, i18n_text("XIAOKE"),
+                     i18n_text(!board.NetworkConnected() ? "Connecting..." :
+                               ota_check_requested_ ? "Check for updates" : "Checking registration"),
+                     "", "", "", false, true, true, base_ui::StatusTone::Notice, startup_motion_);
+    return;
+  }
   const bool can_speak = market_ready() && VoiceClient::Instance().Available();
   auto layout = base_ui::layout(board);
   layout.countdown_seconds = auto_open_seconds_;
@@ -2303,7 +2457,7 @@ void ManagerUI::redraw() {
     const bool replace = screen_ == Screen::Replace;
     const bool remove = screen_ == Screen::Remove || replace;
     const bool removing = screen_ == Screen::Remove && remove_pending_;
-    const bool confirmation = (remove && !removing) || share_choice;
+    const bool confirmation = (remove && !removing) || share_choice || (launcher_update && ota_prompt_);
     const bool busy = removing || (transfer && (install_running_ || cancel_pending_ || resuming));
     using Tone = base_ui::StatusTone;
     const auto installation_tone = completed_valid_ ? Tone::Success
@@ -2352,10 +2506,7 @@ void ManagerUI::redraw() {
               !is_local_install(pending_)
             ? i18n_text("Registration changed. Cancel installation")
         : transfer && first == 2
-            ? i18n_text(!board.NetworkConnected() ? "Offline" :
-                        access_ == terminal::Access::Unregistered ? "Unregistered" :
-                        access_ == terminal::Access::Checking ? "Checking registration" :
-                                                               "Market unavailable")
+            ? i18n_text(access_status(board.NetworkConnected()))
         : resuming ? i18n_text("Waiting to resume installation")
         : registering && pair_checking_ ? i18n_text("Checking registration")
         : transfer ? transfer_status_ : status_;
@@ -2532,6 +2683,7 @@ void ManagerUI::redraw() {
         switch (row_action) {
         case Action::Back: row->preview_role = "list-back"; break;
         case Action::Transfer: row->preview_role = "list-transfer"; break;
+        case Action::WifiSetup: row->preview_role = "list-network"; break;
         case Action::LauncherUpdate: row->preview_role = "launcher-update"; break;
         default: break;
         }
@@ -2565,6 +2717,7 @@ void ManagerUI::app_detail_text(char *out, size_t capacity) const {
                  detail_.publisher[0] ? "\n" : "", detail_.id);
 }
 void ManagerUI::choose() {
+  if (starting_) return;
   voice_start_pending_ = false;
   if (!worker_mutex_)
     return;
@@ -2584,11 +2737,12 @@ void ManagerUI::choose() {
     enter_transfer();
     return;
   }
+  if (a == Action::WifiSetup) {
+    request_network();
+    return;
+  }
   if (a == Action::LauncherUpdate) {
-    ota_origin_ = screen_;
-    ota_selection_ = selected_;
-    navigate(Screen::LauncherUpdate);
-    request_launcher_update(false);
+    show_launcher_update(false);
     return;
   }
   if (a == Action::CheckLauncherUpdate || a == Action::ConfirmLauncherUpdate) {
@@ -2697,6 +2851,7 @@ void ManagerUI::choose() {
   }
 }
 void ManagerUI::back() {
+  if (starting_) return;
   voice_start_pending_ = false;
   if (screen_ == Screen::Remove && remove_pending_)
     return;
@@ -2716,8 +2871,14 @@ void ManagerUI::back() {
     selected_ = app_origin_selected_;
     scroll_ = 0;
   } else if (screen_ == Screen::LauncherUpdate) {
-    const Focus focus{Action::LauncherUpdate};
-    restore_flow(ota_origin_, ota_selection_, &focus);
+    if (ota_prompt_ && ota_version_[0]) {
+      // Declining applies to this version for the current boot. A later
+      // release is still eligible, and manual installation stays available.
+      snprintf(deferred_ota_version_, sizeof(deferred_ota_version_), "%s", ota_version_);
+      idle_recheck_ = true;
+    }
+    last_input_ = esp_timer_get_time();
+    restore_flow(ota_origin_, ota_selection_, &ota_focus_);
   } else if (screen_ == Screen::Registration)
     restore_flow(registration_origin_, registration_selection_, &registration_focus_);
   else if (screen_ == Screen::Replace)
@@ -2742,6 +2903,7 @@ void ManagerUI::back() {
   publish_context();
 }
 void ManagerUI::switch_page(int direction) {
+  if (starting_) return;
   if (!root_view() || local_only())
     move(direction);
   else {
@@ -2751,6 +2913,7 @@ void ManagerUI::switch_page(int direction) {
   }
 }
 void ManagerUI::move(int direction) {
+  if (starting_) return;
   voice_start_pending_ = false;
   open_after_job_[0] = 0;
   primary_click_.Cancel();
@@ -2913,11 +3076,8 @@ void ManagerUI::handle_pointer(const base_ui::PointerEvent &event) {
     return;
   using base_ui::PointerAction;
   const auto a = event.action;
+  if (starting_) return;
   if (a == PointerAction::Tap) {
-#ifdef XIAOKE_WIFI_STARTUP_TOUCH
-    if (event.duration_us < 500000 && wifi_manager_request_startup_setup())
-      return;
-#endif
     const auto target = pointer_target(event.x, event.y);
     if (target.tap == Tap::Outside)
       return;
@@ -3008,6 +3168,7 @@ void ManagerUI::voice_edge(voice_input::Edge edge) {
   if (remove_pending_)
     return;
   if (edge == voice_input::Edge::Begin) {
+    if (starting_) return;
     primary_click_.Cancel();
     if (voice_start_pending_) {
       voice_start_pending_ = false;
@@ -3022,7 +3183,7 @@ void ManagerUI::voice_edge(voice_input::Edge edge) {
     }
     if (!market_ready() || !VoiceClient::Instance().Available()) {
       const char *why = !Board::GetInstance().NetworkConnected() ? (network_starting_ ? "Connecting..." : "Offline")
-                       : access_ == terminal::Access::Checking ? "Checking registration"
+                       : access_ == terminal::Access::Checking || access_ == terminal::Access::Offline ? "Checking registration"
                        : access_ == terminal::Access::Unregistered ? "Register to use voice"
                        : "Voice unavailable";
       show_voice_feedback(why);
@@ -3268,7 +3429,7 @@ void ManagerUI::voice_tick() {
   install(app);
 }
 void ManagerUI::poll_buttons() {
-  if (remove_pending_)
+  if (starting_ || remove_pending_)
     return;
   auto &b = Board::GetInstance();
   const bool up_edge = b.ButtonPressed(BoardButton::Up),
@@ -3280,28 +3441,8 @@ void ManagerUI::poll_buttons() {
     for (auto key : {BoardButton::Left, BoardButton::Right})
       auto_open_button(key, b.ButtonRead(key), b.ButtonPressed(key));
   }
-#ifdef XIAOKE_WIFI_STARTUP_AUX_TRIPLE
-  if (wifi_manager_trying_saved_networks() &&
-      auxiliary_wifi_click_.UpdateLevel(b.ButtonRead(BoardButton::Left), now, true, 0, true) ==
-      base_ui::PrimaryAction::Triple)
-    wifi_manager_request_startup_setup();
-#endif
   const auto navigate_key = [&](base_ui::DirectionAction action,
                                 int direction) {
-#if defined(XIAOKE_WIFI_STARTUP_NEXT) || defined(XIAOKE_WIFI_STARTUP_PREVIOUS)
-    constexpr int startup_directions =
-#ifdef XIAOKE_WIFI_STARTUP_NEXT
-        1 |
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_PREVIOUS
-        2 |
-#endif
-        0;
-    if (action == base_ui::DirectionAction::Step &&
-        (startup_directions & (direction > 0 ? 1 : 2)) &&
-        wifi_manager_request_startup_setup())
-      return;
-#endif
     if (action == base_ui::DirectionAction::Step)
       move(direction);
     else if (action == base_ui::DirectionAction::Page)
@@ -3385,16 +3526,9 @@ void ManagerUI::poll_buttons() {
   const bool primary = swap_boot ? back_down : ok_down;
   if (up || down || up_edge || down_edge || primary || back_down)
     physical_focus_ = true;
-#ifdef XIAOKE_WIFI_STARTUP_TRIPLE
-  const bool triple_click = wifi_manager_trying_saved_networks();
-#else
-  constexpr bool triple_click = false;
-#endif
-  auto handle_primary = [&](bool down, base_ui::PrimaryAction click, uint8_t source) {
-    if (down && !input_target_ && click == base_ui::PrimaryAction::None) {
+  auto handle_primary = [&](bool down, base_ui::PrimaryAction click, uint8_t) {
+    if (down && !input_target_ && click == base_ui::PrimaryAction::None)
       input_target_ = selected_target();
-      wifi_primary_source_ = source != 2;
-    }
     if (!down && voice_held_)
       voice_edge(voice_input::Edge::End);
     if (click == base_ui::PrimaryAction::None)
@@ -3405,19 +3539,6 @@ void ManagerUI::poll_buttons() {
     // Remember what was selected before that click changes the page or focus.
     input_target_ = down ? observed_target : 0;
     last_input_ = now;
-    // A startup shortcut may interrupt the saved-network attempt only.
-#if defined(XIAOKE_WIFI_STARTUP_DOUBLE)
-    constexpr auto setup_gesture = base_ui::PrimaryAction::Back;
-#elif defined(XIAOKE_WIFI_STARTUP_TRIPLE)
-    constexpr auto setup_gesture = base_ui::PrimaryAction::Triple;
-#elif defined(XIAOKE_WIFI_STARTUP_SINGLE)
-    constexpr auto setup_gesture = base_ui::PrimaryAction::Execute;
-#else
-    constexpr auto setup_gesture = base_ui::PrimaryAction::None;
-#endif
-    if (click == setup_gesture && wifi_primary_source_ && wifi_manager_request_startup_setup())
-      return;
-    if (click == base_ui::PrimaryAction::Triple) return;
     if (click == base_ui::PrimaryAction::Hold) {
       voice_edge(voice_input::Edge::Begin);
       if (!down && voice_held_)
@@ -3446,12 +3567,11 @@ void ManagerUI::poll_buttons() {
     // must not activate a row selected afterwards by a direction key.
     if (direction_moved && buffered.count)
       buffered.overflow = true;
-    primary_click_.Replay(buffered, esp_timer_get_time(), true, handle_primary, triple_click);
+    primary_click_.Replay(buffered, esp_timer_get_time(), true, handle_primary);
   } else {
     auto_open_button(BoardButton::Ok, ok_down, ok_edge);
     const auto source = b.PrimaryButtonSource();
-    handle_primary(primary, primary_click_.UpdateLevel(primary, now, true,
-                                                        source, triple_click), source);
+    handle_primary(primary, primary_click_.UpdateLevel(primary, now, true, source), source);
   }
   if (!primary_click_.InProgress())
     input_target_ = 0;
@@ -3466,9 +3586,6 @@ void ManagerUI::poll_buttons() {
         ? back_press_.Update(secondary, false, now, !pages, kDirectionPageHoldUs)
         : back_press_.Update(secondary, false, now);
     if (event == base_ui::DirectionAction::Step) {
-#ifdef XIAOKE_WIFI_STARTUP_BACK
-      if (wifi_manager_request_startup_setup()) return;
-#endif
       if (XIAOKE_BACK_DIRECTION)
         move(XIAOKE_BACK_DIRECTION);
       else if (XIAOKE_SELECTION_BACK)
@@ -3558,7 +3675,20 @@ void ManagerUI::run() {
   last_input_ = esp_timer_get_time();
   if (!worker_ready)
     set_status(i18n_text("Market unavailable"), base_ui::StatusTone::Warning);
-  redraw();
+  starting_ = worker_ready;
+#ifdef ESP_PLATFORM
+  startup_motion_ = 1 + esp_random() % base_ui::sand::seed_count;
+#endif
+  // A fast offline result can be ready before local recovery finishes.
+  // Skip the extra display transfer, especially on static screens.
+  bool reply_ready = false;
+  if (starting_) {
+    xSemaphoreTake(worker_mutex_, portMAX_DELAY);
+    reply_ready = finished_ != Job::None;
+    xSemaphoreGive(worker_mutex_);
+  }
+  if (!reply_ready)
+    redraw();
   auto_open_at_ = esp_timer_get_time() + kAutoOpenSeconds * kSecondUs;
   for (;;) {
 #ifdef CONFIG_XIAOKE_LAB_DIAGNOSTICS
@@ -3569,7 +3699,11 @@ void ManagerUI::run() {
     if (worker_task_) {
       background_tick();
 #ifdef ESP_PLATFORM
-      if (lan_install::sync() && (screen_ == Screen::Info || local_only())) redraw();
+      const int fields = system_field_count();
+      if (lan_install::sync() && (screen_ == Screen::Info || local_only())) {
+        adjust_system_focus(fields);
+        redraw();
+      }
       if (!install_running_ && lan_install::queued() && stop_voice() && submit(Job::LANInstall)) {
         transfer_status_[0] = 0;
         displayed_percent_ = -1;
@@ -3582,23 +3716,28 @@ void ManagerUI::run() {
       }
 #endif
     }
-    if (b.HasPointer()) {
+    if (!starting_ && b.HasPointer()) {
       BoardPointer sample;
       const bool valid = b.ReadPointer(sample);
-      if (valid && sample.down) {
-        auto_open_seconds_ = 0;
-        last_input_ = esp_timer_get_time();
-      }
       if (voice_pointer(valid, sample)) {
       } else if (valid)
         handle_pointer(pointer_.Update(sample, esp_timer_get_time(),
                                        root_view() && !local_only()));
       else
         pointer_.Cancel();
+      if (valid && sample.down) {
+        if (pointer_.InProgress() || voice_contact_.Down()) {
+          auto_open_seconds_ = 0;
+          last_input_ = esp_timer_get_time();
+        } else if (auto_open_seconds_) {
+          // A contact carried from startup is ignored until release.
+          auto_open_at_ = esp_timer_get_time() + kAutoOpenSeconds * kSecondUs;
+        }
+      }
     }
     poll_buttons();
     publish_context();
-    if (catalog_needed_ &&
+    if (!starting_ && catalog_needed_ &&
         (screen_ == Screen::Store ||
          (screen_ == Screen::Installed &&
           column_ == terminal::Column::Installed)) &&

@@ -4,6 +4,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <set>
 #include <string>
 #include <vector>
 static int64_t now = 0;
@@ -11,7 +12,7 @@ int64_t esp_timer_get_time() { return now; }
 class Capture final : public Board {
 public:
   std::vector<uint16_t> pixels = std::vector<uint16_t>(160 * 80);
-  bool partial = true, animated = true;
+  bool partial = true, animated = true, mono = false;
   int flushes = 0, row_start = -1, row_count = 0, total_rows = 0;
   void Initialize() override {}
   const char *name() const override { return "marquee-host"; }
@@ -19,6 +20,7 @@ public:
   int DisplayWidth() const override { return 160; }
   int DisplayHeight() const override { return 80; }
   bool SupportsPartialFlush() const override { return partial; }
+  bool MonochromeDisplay() const override { return mono; }
   bool AllowsTextAnimation() const override { return animated; }
   void FlushDisplay(const uint16_t *data) override {
     ++flushes;
@@ -193,6 +195,90 @@ int main(int argc, char **argv) {
     reader.configure(b,4,16,152,48,"Short",0,0,0);assert(!reader.active&&reader.height==14&&reader.y==16);
     b.animated=true;
   }
+  namespace sand = base_ui::sand;
+  static_assert(sand::count == 200);
+  static_assert(std::size(sand::tints) == 7);
+  std::set<uint16_t> colors[sand::count][2];
+  for (int seed = 1; seed <= sand::seed_count; ++seed) {
+    for (int dark : {0, 1})
+      colors[sand::picture(seed, 0)][dark].insert(sand::boot_tint(seed, dark).body);
+    bool seen[sand::count]{};
+    for (int cycle = 0; cycle < sand::count; ++cycle) {
+      const int id = sand::picture(seed, cycle);
+      assert(id >= 0 && id < sand::count && !seen[id]);
+      seen[id] = true;
+    }
+    assert(sand::picture(seed, sand::count) == sand::picture(seed, 0));
+  }
+  for (const auto &picture : colors)
+    for (const auto &hues : picture) assert(hues.size() == std::size(sand::tints));
+  // The same three shades follow the stream into the next drawing.
+  for (int dark : {0, 1}) {
+    const uint16_t bg = dark ? 0 : 0xffff;
+    for (unsigned i = 0; i < std::size(sand::tints); ++i) {
+      const auto [ink, body, dust] = sand::tints[i][dark];
+      for (int frame : {sand::drawing, sand::frames - 1, sand::frames + sand::drawing}) {
+        b.DisplayClear(bg);
+        sand::draw(b, 0, 0, 80, 0, bg, i + 1, frame);
+        b.DisplayFlush();
+        std::set<uint16_t> pixels(b.pixels.begin(), b.pixels.end());
+        assert(pixels.count(body) && pixels.count(dust));
+        if (frame != sand::frames - 1) assert(pixels == std::set<uint16_t>({bg, ink, body, dust}));
+      }
+    }
+  }
+  // At the minimum size, even without scattered coloured grains, every
+  // finished drawing must have a distinct, non-empty outline.
+  b.mono = true;
+  std::set<std::vector<uint16_t>> outlines;
+  for (int id = 0; id < sand::count; ++id) {
+    b.DisplayClear(0);
+    sand::draw(b, 0, 0, 24, 0xffff, 0, id + 1, sand::drawing);
+    b.DisplayFlush();
+    std::vector<uint16_t> outline;
+    for (int y = 0; y < 24; ++y)
+      for (int x = 0; x < 24; ++x)
+        if (b.pixels[y * 160 + x]) {
+          assert(b.pixels[y * 160 + x] == 0xffff);
+          outline.push_back(y * 24 + x);
+        }
+    assert(!outline.empty() && outlines.insert(outline).second);
+  }
+  b.mono = false;
+  for (uint16_t motion = 1; motion <= sand::count; ++motion) {
+    base_ui::ActivityIndicator sketch{40, 0, -1, 0xffff, 0, true, 0, 80, motion};
+    b.DisplayClear(0x1234);
+    int first = 0, stream_x = 0;
+    for (int i = 0; i <= sand::frames; ++i) {
+      const bool still = i > sand::drawing && i <= sand::drawing + sand::hold;
+      assert(sketch.draw(b, i * sand::tick_us) != still);
+      assert(!sketch.draw(b, (i+1) * sand::tick_us - 1));
+      b.DisplayFlush();
+      int grains = 0, sum_x = 0;
+      for (int pos = 0; pos < 160 * 80; ++pos) {
+        if (pos % 160 < 40 || pos % 160 >= 120) assert(b.pixels[pos] == 0x1234);
+        else if (b.pixels[pos]) { ++grains; sum_x += pos % 160; }
+      }
+      assert(grains > 0);
+      if (i == sand::frames - 1) stream_x = sum_x / grains;
+      if (i == sand::frames) assert(std::abs(sum_x / grains - stream_x) <= 2);
+      if (!i) first = grains;
+      if (i == sand::drawing) assert(grains > 3 * first);
+    }
+  }
+  // A new status redraw must continue at the same point on the same curve.
+  now = 1234567;
+  const auto show = [&] { base_ui::status_ring(b, {40,0,80,80}, 0, 80, base_ui::palette(false), -1, false, 42); };
+  show();
+  assert(base_ui::activity.phase == 0);
+  now += 14 * sand::tick_us;
+  assert(base_ui::activity.draw(b, now));
+  b.DisplayFlush();
+  const auto midway = b.pixels;
+  base_ui::begin_text_frame();
+  show();
+  b.DisplayFlush();
+  assert(base_ui::activity.phase == 14 && b.pixels == midway);
   if (argc > 1) {
     std::filesystem::create_directories(argv[1]);
     b.partial = true;

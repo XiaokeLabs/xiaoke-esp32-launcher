@@ -1,6 +1,7 @@
 #include "wifi_manager.h"
 #include "board.h"
 #include "dns_server.h"
+#include "HubClock.hpp"
 #include "NvsRecovery.hpp"
 #include "i18n_strings.h"
 #include "list_renderer.hpp"
@@ -13,6 +14,7 @@
 #include "wifi_keyboard_view.hpp"
 #endif
 
+#include <algorithm>
 #include <atomic>
 #include <cJSON.h>
 #include <cstdio>
@@ -50,11 +52,11 @@ static EventGroupHandle_t s_events;
 static const int CONNECTED_BIT = BIT0;
 static const int FAIL_BIT = BIT1;
 static const int PROVISIONED_BIT = BIT2;
+static const int AUTH_EXPIRED_BIT = BIT3;
 static std::atomic<bool> s_connected{false};
 static std::atomic<bool> s_connecting{false};
 static std::atomic<bool> s_portal_active{false};
-static std::atomic<bool> s_starting{false};
-static std::atomic<bool> s_startup_setup_requested{false};
+static std::atomic<bool> s_retry_saved{false};
 static std::atomic<bool> s_reconnect_allowed{false};
 static httpd_handle_t s_httpd = nullptr;
 static DnsServer s_dns;
@@ -71,7 +73,6 @@ static std::string s_ap_ssid = "Xiaoke";
 static wifi_settings::Settings s_settings;
 static std::atomic<bool> s_submission_saved{false};
 static bool s_portal_accepts_submission = false;
-static bool s_saved_attempt_failed = false;
 static std::atomic<bool> s_portal_cancelled{false};
 enum class PortalNotice { Waiting, Failed, Connected, SaveFailed };
 static std::atomic<PortalNotice> s_portal_notice{PortalNotice::Waiting};
@@ -113,6 +114,14 @@ static void on_wifi_event(void *arg, esp_event_base_t base, int32_t id,
     // During portal connect, ignore transient disconnects; wait for GOT_IP or
     // timeout.
     xEventGroupClearBits(s_events, CONNECTED_BIT);
+    if (!s_portal_active && s_connecting && data) {
+      const auto *event = static_cast<const wifi_event_sta_disconnected_t *>(data);
+      // A deliberate disconnect from the preceding attempt is not a
+      // response to the current one.
+      if (event->reason != WIFI_REASON_ASSOC_LEAVE)
+        xEventGroupSetBits(s_events, event->reason == WIFI_REASON_AUTH_EXPIRE
+                                         ? AUTH_EXPIRED_BIT : FAIL_BIT);
+    }
     if (s_reconnect_allowed && !s_connecting && !s_portal_active) {
       esp_wifi_connect();
     }
@@ -224,14 +233,15 @@ static esp_err_t portal_scan(httpd_req_t *req) {
 }
 
 static bool connect_sta(const char *ssid, const char *pass, int timeout_ms,
-                        bool provisioning = false) {
+                        bool provisioning = false, uint8_t channel = 0) {
   wifi_config_t cfg = {};
   strncpy(reinterpret_cast<char *>(cfg.sta.ssid), ssid, sizeof(cfg.sta.ssid));
   strncpy(reinterpret_cast<char *>(cfg.sta.password), pass ? pass : "",
           sizeof(cfg.sta.password));
   cfg.sta.threshold.authmode = WIFI_AUTH_OPEN;
-  cfg.sta.scan_method = WIFI_ALL_CHANNEL_SCAN;
-  cfg.sta.failure_retry_cnt = 1;
+  cfg.sta.scan_method = provisioning ? WIFI_ALL_CHANNEL_SCAN : WIFI_FAST_SCAN;
+  cfg.sta.failure_retry_cnt = provisioning ? 1 : 0;
+  cfg.sta.channel = channel;
   if (s_settings.remember_bssid) {
     for (const auto &network : s_settings.networks) {
       if (network.ssid != ssid || network.bssid.empty())
@@ -247,27 +257,35 @@ static bool connect_sta(const char *ssid, const char *pass, int timeout_ms,
     }
   }
 
-  xEventGroupClearBits(s_events, CONNECTED_BIT | FAIL_BIT);
-  if ((provisioning && s_portal_cancelled) || (!provisioning && s_startup_setup_requested))
+  constexpr EventBits_t outcome = CONNECTED_BIT | FAIL_BIT | AUTH_EXPIRED_BIT;
+  xEventGroupClearBits(s_events, outcome);
+  if (provisioning && s_portal_cancelled)
     return false;
   s_connecting = true;
   if (esp_wifi_set_config(WIFI_IF_STA, &cfg) != ESP_OK) {
     s_connecting = false;
     return false;
   }
-  esp_wifi_disconnect();
-  vTaskDelay(pdMS_TO_TICKS(100));
-  if ((!provisioning && s_startup_setup_requested) || esp_wifi_connect() != ESP_OK) {
-    s_connecting = false;
-    return false;
+  if (provisioning) {
+    esp_wifi_disconnect();
+    vTaskDelay(pdMS_TO_TICKS(100));
   }
-
-  EventBits_t bits = xEventGroupWaitBits(s_events, CONNECTED_BIT | FAIL_BIT, pdTRUE,
-                                         pdFALSE, pdMS_TO_TICKS(timeout_ms));
-  if (!(bits & CONNECTED_BIT))
+  // After a hardware reset the AP can still be expiring the old session.
+  // Retry only a timed-out authentication exchange, on this same profile.
+  int auth_retries = provisioning || s_retry_saved ? 0 : 5;
+  EventBits_t bits = 0;
+  do {
+    if (esp_wifi_connect() != ESP_OK) {
+      s_connecting = false;
+      return false;
+    }
+    bits = xEventGroupWaitBits(s_events, outcome, pdTRUE, pdFALSE, pdMS_TO_TICKS(timeout_ms));
+  } while (bits == AUTH_EXPIRED_BIT && auth_retries-- > 0);
+  const bool connected = (bits & CONNECTED_BIT) && s_connected;
+  if (!connected)
     esp_wifi_disconnect();
   s_connecting = false;
-  return (bits & CONNECTED_BIT) != 0;
+  return connected;
 }
 
 // Callers serialize provisioning commands before accessing Wi-Fi settings.
@@ -570,9 +588,8 @@ static bool start_portal(void) {
     s_portal_cancelled = false;
   }
   s_portal_active = true;
-  s_portal_notice =
-      s_saved_attempt_failed ? PortalNotice::Failed : PortalNotice::Waiting;
-  s_saved_attempt_failed = false;
+  s_retry_saved = false;
+  s_portal_notice = PortalNotice::Waiting;
   s_reconnect_allowed = false;
   // Stop any stale STA attempt before APSTA scanning, including a timed-out
   // saved network.
@@ -949,16 +966,101 @@ bool wifi_manager_show_setup(void) {
   return false;
 }
 
-bool wifi_manager_trying_saved_networks(void) { return s_starting && !s_connected; }
+// A radio hint only. The station still scans other channels if the AP moved.
+static uint8_t last_channel() {
+  nvs_handle_t h;
+  uint8_t channel = 0;
+  if (nvs_open("wifi", NVS_READONLY, &h) == ESP_OK) {
+    nvs_get_u8(h, "last_channel", &channel);
+    nvs_close(h);
+  }
+  return channel;
+}
 
-bool wifi_manager_request_startup_setup(void) {
-  if (!wifi_manager_trying_saved_networks()) return false;
-  s_startup_setup_requested = true;
-  xEventGroupSetBits(s_events, FAIL_BIT);
-  return true;
+static void remember_channel(uint8_t previous) {
+  wifi_ap_record_t ap{};
+  nvs_handle_t h;
+  if (esp_wifi_sta_get_ap_info(&ap) != ESP_OK || !ap.primary || ap.primary == previous ||
+      nvs_open("wifi", NVS_READWRITE_PURGE, &h) != ESP_OK)
+    return;
+  if (nvs_set_u8(h, "last_channel", ap.primary) == ESP_OK)
+    nvs_commit(h);
+  nvs_close(h);
+}
+
+// A single profile can associate immediately. For multiple profiles, scan
+// once in saved priority order and start association on the observed channel.
+// A hidden AP or failed scan still gets a directed connection attempt.
+static std::vector<uint8_t> saved_channels() {
+  const auto &networks = s_settings.networks;
+  std::vector<uint8_t> channels(networks.size());
+  if (networks.size() == 1)
+    return {last_channel()};
+  if (networks.empty())
+    return channels;
+  wifi_scan_config_t config{};
+  config.show_hidden = true;
+  if (esp_wifi_scan_start(&config, true) != ESP_OK)
+    return channels;
+  uint16_t count = 0;
+  bool complete = esp_wifi_scan_get_ap_num(&count) == ESP_OK;
+  for (uint16_t i = 0; i < count; ++i) {
+    wifi_ap_record_t ap{};
+    if (esp_wifi_scan_get_ap_record(&ap) != ESP_OK) {
+      complete = false;
+      break;
+    }
+    if (!ap.ssid[0])
+      complete = false;
+    for (size_t j = 0; j < networks.size(); ++j)
+      if (!channels[j] && networks[j].ssid == reinterpret_cast<const char *>(ap.ssid))
+        channels[j] = ap.primary;
+  }
+  esp_wifi_clear_ap_list();
+  if (complete)
+    for (auto &channel : channels)
+      if (!channel) channel = UINT8_MAX;
+  return channels;
+}
+
+static bool begin_wifi_clock() {
+  static bool initialized = false;
+  if (!initialized) {
+    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(
+        2, ESP_SNTP_SERVER_LIST("pool.ntp.org", "1.pool.ntp.org"));
+    initialized = esp_netif_sntp_init(&config) == ESP_OK;
+  }
+  return initialized;
+}
+
+bool wifi_manager_retry_pending(void) { return s_retry_saved && !s_portal_active; }
+
+static bool join_saved_networks() {
+  const auto channels = saved_channels();
+  for (size_t i = 0; i < channels.size(); ++i) {
+    const auto &network = s_settings.networks[i];
+    if (channels[i] == UINT8_MAX ||
+        !connect_sta(network.ssid.c_str(), network.password.c_str(), 8000, false, channels[i]))
+      continue;
+    s_retry_saved = false;
+    s_reconnect_allowed = true;
+    if (std::time(nullptr) < hub_clock::kFirstValidUtc)
+      begin_wifi_clock();
+    if (channels.size() == 1)
+      remember_channel(channels[0]);
+    return network_handoff_publish("wifi", network.ssid.c_str(),
+                                   network.password.c_str(), nullptr);
+  }
+  if (s_settings.networks.empty())
+    return wifi_manager_configure();
+  // The UI schedules the next pass after entering offline mode.
+  s_retry_saved = true;
+  return false;
 }
 
 bool wifi_manager_start(void) {
+  if (wifi_manager_retry_pending())
+    return join_saved_networks();
   if (!s_events) {
     s_events = xEventGroupCreate();
   }
@@ -998,55 +1100,15 @@ bool wifi_manager_start(void) {
   if (esp_wifi_set_max_tx_power(s_settings.max_tx_power) != ESP_OK)
     ESP_LOGW(TAG, "Saved TX power unavailable on this radio");
   esp_wifi_set_ps(s_settings.sleep_mode ? WIFI_PS_MIN_MODEM : WIFI_PS_NONE);
-  // Try the ordered saved list within a bounded startup budget. The portal
-  // can still manage all ten entries without repeatedly submitting credentials.
-  // ManagerUI remains responsive while saved networks are tried.
-  s_startup_setup_requested = false;
-  s_starting = true;
-  const auto deadline = esp_timer_get_time() + 60000000;
-  while (!s_settings.networks.empty() && !s_startup_setup_requested &&
-         esp_timer_get_time() < deadline) {
-    for (const auto &network : s_settings.networks) {
-      const auto remaining = deadline - esp_timer_get_time();
-      if (s_startup_setup_requested || remaining <= 0)
-        break;
-      const int timeout = remaining < 8000000 ? remaining / 1000 : 8000;
-      if (!connect_sta(network.ssid.c_str(), network.password.c_str(), timeout) ||
-          s_startup_setup_requested)
-        continue;
-      s_starting = false;
-      s_reconnect_allowed = true;
-      ESP_LOGI(TAG, "STA connected");
-      return network_handoff_publish("wifi", network.ssid.c_str(),
-                                     network.password.c_str(), nullptr);
-    }
-    const auto remaining = deadline - esp_timer_get_time();
-    if (remaining > 0 && !s_startup_setup_requested) {
-      const int delay = remaining < 1000000 ? remaining / 1000 : 1000;
-      xEventGroupWaitBits(s_events, FAIL_BIT, pdTRUE, pdFALSE, pdMS_TO_TICKS(delay));
-    }
-  }
-  s_starting = false;
-  if (s_settings.networks.empty())
-    vTaskDelay(pdMS_TO_TICKS(1500));
-  s_saved_attempt_failed = !s_settings.networks.empty() && !s_startup_setup_requested;
-  ESP_LOGI(TAG, "Starting SoftAP provisioning");
-  return wifi_manager_configure();
+  return join_saved_networks();
 }
 
 bool wifi_manager_is_connected(void) { return s_connected && !s_portal_active; }
 bool wifi_manager_portal_active(void) { return s_portal_active; }
 
 bool wifi_manager_sync_time(void) {
-  static bool initialized = false;
-  if (!s_connected)
+  if (!s_connected || !begin_wifi_clock())
     return false;
-  if (!initialized) {
-    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
-    if (esp_netif_sntp_init(&config) != ESP_OK)
-      return false;
-    initialized = true;
-  }
   // 不关闭 TLS 的证书或时间验证。时间同步失败则清单请求保持失败可重试。
   return esp_netif_sntp_sync_wait(pdMS_TO_TICKS(15000)) == ESP_OK;
 }

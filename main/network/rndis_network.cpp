@@ -1,4 +1,3 @@
-#include "list_renderer.hpp"
 #include "rndis_network.hpp"
 
 #include "esp_log.h"
@@ -121,8 +120,6 @@ void RndisNetwork::Cleanup() {
 }
 
 bool RndisNetwork::Start() {
-  base_ui::message(Board::GetInstance(), i18n_text("Mobile network"),
-                   i18n_text("Connecting..."), "", "", "", false, true);
   if (!started_ && !Initialize()) {
     ESP_LOGE(kTag, "RNDIS initialization failed; retry from network settings");
     Cleanup();

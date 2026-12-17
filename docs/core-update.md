@@ -1,4 +1,4 @@
-# Factory capacity and persistent Core updates
+# Launcher updates and factory partition capacity
 
 [简体中文](core-update.zh-CN.md)
 
@@ -6,9 +6,15 @@ For 8/16/32 MiB boards, a new recovery layout uses the smallest 1.5, 1.75 or 2.0
 
 Online updates may consume existing headroom but must fit the actual factory boundary. They never move system partitions or other Apps. A larger factory requires a new full recovery image, which clears Apps and configuration. `--provision-factory-tiers` is a build-time review option, not automatic repartitioning.
 
-## Automatic update
+## Startup checks and automatic updates while idle
 
-1. The registered launcher checks for updates in the background when connected. Installed firmware stays available to open immediately. Open System information → Launcher update to check manually. A dot marks an available update. Automatic installation waits until there is no countdown, user activity or ongoing installation.
+The launcher checks registration and available updates together at startup. If an update is available, choose **Update Launcher** or **Back**. Choosing **Back** skips automatic installation of that version until the next restart.
+
+To check manually, select **System information → Launcher update**. In one-page mode, look at the end of the installed firmware list. The launcher continues checking for updates while idle. Automatic installation waits for the countdown, user activity, voice sessions and other installations to finish.
+
+## Installation and verification
+
+1. When you confirm an update, the launcher checks the manifest again. If the version or digest has changed, review and confirm the new package.
 2. Check actual factory capacity and contiguous staging space before download. Never delete Apps automatically.
 3. Download through HTTPS/Range and verify board/chip, lengths and package/native-image digests.
 4. Validate the image identity, version and source geometry. Commit the prepared update record and boot staging.
@@ -22,7 +28,7 @@ Staging is temporary, never a permanent second Core slot. Running staging cannot
 
 Unregister an existing device under My Devices. On the flashing page, select the matching board model, launcher, language and theme. The launcher flash package covers the configured flash capacity from address 0. This removes installed firmware, saves, network settings and device credentials. Set up Wi-Fi, register the device again and reinstall the firmware you need.
 
-Online updates require `ota_identity=2` in the device request, package metadata and image descriptor. Hub selects accessible updates for the launcher code, board, language and theme. The device checks the embedded launcher code, version and digest. The ESP-IDF project name is a build detail.
+Online updates require `ota_identity=2` in the device request, package metadata and image descriptor. Hub selects the highest accessible version compatible with the launcher code, board, language, theme, reported chip and flash capacity. The device checks the embedded launcher code, version and digest. The ESP-IDF project name is a build detail.
 
 ## Persistence and failures
 

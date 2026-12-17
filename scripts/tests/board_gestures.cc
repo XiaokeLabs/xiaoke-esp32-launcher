@@ -3,17 +3,17 @@
 int main(int argc, char **argv) {
   assert(argc == 10);
   auto &board = Board::GetInstance();
+  board.wifi_setup_capable = std::string(argv[9]) == "wifi" || std::string(argv[9]) == "esp-hosted-sdio";
   board.hint = argv[2];
   board.touch = std::stoi(argv[3]);
   board.display_width = std::stoi(argv[4]);
   board.display_height = std::stoi(argv[5]);
   board.physical_columns = std::stoi(argv[6]);
   const bool voice_wifi_setup = std::stoi(argv[7]);
-  const std::string startup = argv[8];
   auto &voice = VoiceClient::Instance();
   AppManager manager;
   ManagerUI ui(&manager);
-  assert(ui.local_only() == (std::string(argv[9]) == "one"));
+  assert(ui.local_only() == (std::string(argv[8]) == "one"));
   ui.worker_mutex_ = (void*)1;
   board.connected = true;
   ui.access_ = terminal::Access::Registered;
@@ -77,13 +77,11 @@ int main(int argc, char **argv) {
                               terminal::Access::Offline}) {
       ui.access_ = access;
       board.connected = access != terminal::Access::Offline;
-      wifi_connecting = !board.connected;
       hold();
-      assert(!voice.Conversing() && !ui.network_after_job_ && !startup_wifi_requests);
+      assert(!voice.Conversing() && !ui.network_after_job_);
     }
     ui.access_ = terminal::Access::Registered;
     board.connected = true;
-    wifi_connecting = false;
     voice_available = false;
     hold();
     assert(!voice.Conversing());
@@ -174,7 +172,7 @@ int main(int argc, char **argv) {
       assert(voice.Conversing() == expected);
     }
   }
-  assert(!ui.network_after_job_ && !startup_wifi_requests && !board.network_configurations);
+  assert(!ui.network_after_job_ && !board.network_configurations);
   assert(board.connected);
   // Delayed voice results must preserve the original task or confirmation.
   for (auto screen : {ManagerUI::Screen::Remove, ManagerUI::Screen::Replace,
@@ -201,22 +199,6 @@ int main(int argc, char **argv) {
     }
     voice.Close();
     voice.state_ = VoiceSnapshot{};
-  }
-  // Replay the physical shortcuts while online. Each key keeps its normal
-  // navigation role, including during the registration check.
-  for (const auto access : {terminal::Access::Registered, terminal::Access::Checking}) {
-    ui.access_ = access;
-#ifdef XIAOKE_WIFI_STARTUP_TRIPLE
-    for (int i = 0; i < 3; ++i) tap(primary);
-    tick(primary, false, 350000);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_AUX_TRIPLE
-    for (int i = 0; i < 3; ++i) tap(BoardButton::Left);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_BACK
-    tap(primary == BoardButton::Ok ? BoardButton::Back : BoardButton::Ok);
-#endif
-    assert(board.connected && !startup_wifi_requests && !ui.network_after_job_);
   }
   ui.access_ = terminal::Access::Registered;
   voice.ToggleConversation();
@@ -285,45 +267,31 @@ int main(int argc, char **argv) {
     assert(ui.selected_ == 0);
   }
 
-  // Only a startup shortcut can interrupt the saved-network attempt. A held
-  // confirm button was already exercised in all four registration/link states.
-  board.connected = false;
-  wifi_connecting = true;
-  const auto before = startup_wifi_requests;
-  if (startup == "single") {
-    tap(primary); tick(primary, false, 350000);
-  } else if (startup == "double") {
-    tap(primary); tap(primary);
-  } else if (startup == "triple") {
-    tap(primary); tap(primary); tap(primary);
+  // Every board ignores input until the network and registration work completes.
+  for (bool online : {false, true}) {
+    board.connected = online;
+    ui.starting_ = true;
+    const auto screen = ui.screen_;
+    const int selection = ui.selected_;
+    for (auto key : {BoardButton::Ok, BoardButton::Back, BoardButton::Left,
+                     BoardButton::Right, BoardButton::Up, BoardButton::Down}) {
+      for (int i = 0; i < 3; ++i) tap(key);
+      tick(key, true, 40000);
+      tick(key, true, 900000);
+      tick(key, false, 40000);
+    }
+    ui.handle_pointer({base_ui::PointerAction::Tap, 0, 0, 50000});
+    assert(ui.starting_ && ui.screen_ == screen && ui.selected_ == selection);
+    assert(!ui.network_after_job_ && !board.network_configurations && !voice.Conversing());
+    ui.finish_startup();
   }
-  assert(startup_wifi_requests == before + int(!startup.empty()));
-#ifdef XIAOKE_WIFI_STARTUP_AUX_TRIPLE
-  const auto aux_before = startup_wifi_requests;
-  for (int i = 0; i < 3; ++i) tap(BoardButton::Left);
-  assert(startup_wifi_requests == aux_before + 1);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_BACK
-  const auto back_before = startup_wifi_requests;
-  tap(primary == BoardButton::Ok ? BoardButton::Back : BoardButton::Ok);
-  assert(startup_wifi_requests == back_before + 1);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_TOUCH
-  const auto touch_before = startup_wifi_requests;
-  ui.handle_pointer({base_ui::PointerAction::Tap,0,0,500000});
-  assert(startup_wifi_requests == touch_before);
-  ui.handle_pointer({base_ui::PointerAction::Tap,0,0,499999});
-  assert(startup_wifi_requests == touch_before + 1);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_PREVIOUS
-  const auto previous_before = startup_wifi_requests;
-  tap(BoardButton::Up);
-  assert(startup_wifi_requests == previous_before + 1);
-#endif
-#ifdef XIAOKE_WIFI_STARTUP_NEXT
-  const auto next_before = startup_wifi_requests;
-  tap(BoardButton::Down);
-  assert(startup_wifi_requests == next_before + 1);
-#endif
-  assert(!ui.network_after_job_ && !board.network_configurations);
+  board.connected = false;
+  ui.navigate(ui.local_only() ? ManagerUI::Screen::Installed : ManagerUI::Screen::Info);
+  ui.selected_ = ui.item_count() - 1;
+  assert(ui.action(ui.selected_) == (board.SupportsWifiSetup() ?
+      ManagerUI::Action::WifiSetup : ManagerUI::Action::LauncherUpdate));
+  if (board.SupportsWifiSetup()) {
+    ui.choose();
+    assert(ui.network_after_job_ && !board.network_configurations);
+  }
 }

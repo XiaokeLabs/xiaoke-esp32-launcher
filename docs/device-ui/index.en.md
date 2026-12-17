@@ -16,8 +16,8 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 
 ## One-page mode
 
-- Start → installed firmware is ready
-  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+- Startup checks the network and registration. Choose whether to install a launcher update if available.
+  - XiaoKe → Change Wi-Fi · If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
   - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
   - XiaoKe — installed firmware; available offline
@@ -33,8 +33,8 @@ Ordered by screen type. Business menus are shared; presentation and inputs belon
 
 ## Six-page mode
 
-- Start → installed firmware is ready
-  - If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
+- Startup checks the network and registration. Choose whether to install a launcher update if available.
+  - System information → Change Wi-Fi · If a Wi-Fi QR code appears, scan it with your phone. You can also join the displayed hotspot manually without a password. If setup does not open, go to http://192.168.4.1/. Choose your home Wi-Fi, enter its password and connect.
   - Once online, scan the registration QR code if shown. Sign in, check the account and six-digit code, then confirm. For manual registration, open My devices → Register device, enter the six digits on the screen and confirm.
   - Offline → open installed firmware; online features wait
 - Columns, in order

@@ -240,7 +240,11 @@ def usage(variant):
         locale = json.loads((ROOT / 'i18n/locales' / (code + '.json')).read_text())['ui']
         if 'primary_alias_gpio' in controls:
             labels['key'] += f' / {BOOT_ALIAS[code]}'
-        lines = [TEXT[code][i].format(**labels) for i in (0, 2 if port['network']['transport'] in ('ml307', 'rndis') else 1)]
+        wifi_setup = port['network']['transport'] in ('wifi', 'esp-hosted-sdio')
+        lines = [TEXT[code][i].format(**labels) for i in (0, 1 if wifi_setup else 2)]
+        if wifi_setup:
+            location = locale['System information' if mode == 'six' else 'XIAOKE']
+            lines[1] = f"{location} → {locale['Change Wi-Fi']} · {lines[1]}"
         if has_physical:
             arrows = (labels['previous'], labels['next']) if 'keyboard' not in kind else (';', '.')
             if profile == 0:

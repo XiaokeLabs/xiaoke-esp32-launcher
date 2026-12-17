@@ -17,10 +17,16 @@
 
 ## 安装和使用
 
-1. 打开[刷机页](https://xiaoke.click/tools/web-flasher/)，选择与实物匹配的设备型号、启动器、语言和主题。
-2. 用 USB 连接板卡，刷入完整镜像。全量刷机会清除板上已有固件和设置。
+1. 打开[刷机页](https://xiaoke.click/tools/web-flasher/)，选择与实物匹配的板卡型号、启动器、语言和主题。
+2. 用 USB 连接设备，刷入启动器刷机包。全量刷机会清除设备上已有的固件和设置。
 3. 用手机加入屏幕显示的热点。如有配网二维码，可直接扫码。若配网页没有弹出，打开 `http://192.168.4.1/`。连上 Wi-Fi 后，如有登记二维码，可扫码登记。也可登录小壳 Hub，在「我的设备 → 登记设备」手动输入六位登记码。核对账号和登记码后确认。
 4. 在设备上浏览并安装固件。按键操作和局域网安装见[使用教程](https://xiaoke.click/docs/)。
+
+### 再次启动与更换网络
+
+启动器会先联网，检查登记状态和可用更新。检查期间按键和触控无效。若连接失败，仍可打开已安装的固件。要更换网络，在「系统信息」中选择「重配 Wi-Fi」。一页模式下，这个入口在本机列表末尾。[Wi-Fi 配网说明](docs/wifi-provisioning.zh-CN.md)
+
+有新版时，选择「更新启动器」或「返回」。返回后，本次开机不会自动安装该版本，仍可手动更新。[启动器更新说明](docs/core-update.zh-CN.md)
 
 ## 从源码构建
 
@@ -33,7 +39,7 @@ python3 scripts/build_board.py bread-compact-wifi --language zh-CN --theme mono 
 python3 scripts/validate_base_board_matrix.py
 ```
 
-用 `--list-combinations` 查看板型、语言和主题组合。`factory/full.bin` 用于首次安装和全量恢复，`base.bin` 用于在线更新。发布到 Hub 时，使用该发布对象的启动器 code 构建，具体操作见[发布教程](https://xiaoke.click/docs/develop.html#base-files)。
+用 `--list-combinations` 查看板卡型号、语言和主题组合。启动器刷机包 `factory/full.bin` 用于首次安装和全量恢复，启动器更新包 `base.bin` 用于在线更新。发布到 Hub 时，使用该发布对象的启动器 code 构建，具体操作见[发布教程](https://xiaoke.click/docs/develop.html#base-files)。
 
 ## 参与开发
 

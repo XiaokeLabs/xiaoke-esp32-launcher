@@ -2,7 +2,7 @@
   "en": [
     [
       0,
-      "Start → installed firmware is ready"
+      "Startup checks the network and registration. Choose whether to install a launcher update if available."
     ],
     [
       1,
@@ -96,7 +96,7 @@
   "zh-CN": [
     [
       0,
-      "启动：已安装固件立即可用"
+      "启动时检查网络和设备登记。有新版时可选择更新启动器或返回。"
     ],
     [
       1,
@@ -190,7 +190,7 @@
   "zh-TW": [
     [
       0,
-      "啟動：已安裝韌體立即可用"
+      "啟動時檢查網路和裝置登記。有新版本時可選擇更新啟動器或返回。"
     ],
     [
       1,
@@ -284,7 +284,7 @@
   "ja": [
     [
       0,
-      "起動：インストール済みファームウェアはすぐ使用可能"
+      "起動時にネットワークとデバイス登録を確認します。ランチャーの更新がある場合は、更新するか戻るかを選べます。"
     ],
     [
       1,
@@ -378,7 +378,7 @@
   "ko": [
     [
       0,
-      "시작: 설치된 펌웨어를 바로 사용"
+      "시작 시 네트워크와 기기 등록을 확인합니다. 새 버전이 있으면 런처를 업데이트하거나 돌아갈 수 있습니다."
     ],
     [
       1,
@@ -472,7 +472,7 @@
   "de": [
     [
       0,
-      "Start: installierte Firmware sofort nutzbar"
+      "Beim Start werden Netzwerk und Geräteregistrierung geprüft. Bei einem Launcher-Update können Sie aktualisieren oder zurückgehen."
     ],
     [
       1,
@@ -566,7 +566,7 @@
   "fr": [
     [
       0,
-      "Démarrer : micrologiciels installés disponibles"
+      "Au démarrage, le réseau et l’enregistrement sont vérifiés. Si une mise à jour du lanceur est disponible, vous pouvez l’installer ou revenir en arrière."
     ],
     [
       1,
@@ -660,7 +660,7 @@
   "es": [
     [
       0,
-      "Inicio: firmwares instalados disponibles"
+      "Al iniciar se comprueban la red y el registro. Si hay una actualización del lanzador, puedes instalarla o volver."
     ],
     [
       1,
@@ -754,7 +754,7 @@
   "pt-BR": [
     [
       0,
-      "Início: firmwares instalados disponíveis"
+      "Ao iniciar, a rede e o registro são verificados. Se houver uma atualização do launcher, você poderá instalar ou voltar."
     ],
     [
       1,
@@ -848,7 +848,7 @@
   "ru": [
     [
       0,
-      "Запуск: установленные прошивки доступны сразу"
+      "При запуске проверяются сеть и регистрация устройства. Если доступно обновление лаунчера, можно установить его или вернуться."
     ],
     [
       1,

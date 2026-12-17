@@ -676,8 +676,9 @@ preview_ = new SpiLcdDisplay(io, panel, 480, 480, 0, 0);
         labels = ('启动器版本', '网络', '可用空间', '设备登记')
         fields = [('text', [6, 30 + i * 16, 78, 46 + i * 16], 12, 0, -1, label)
                   for i, label in enumerate(labels)]
-        labels = ('更换Wi-Fi', '插入SIM卡，检查信号', '连接USB网络适配器')
-        self.assertEqual(adjusted_scene_findings('50-system', fields, [fields], 'six'), [])
+        labels = ('配置 Wi-Fi', '插入SIM卡，检查信号', '连接USB网络适配器')
+        setup = ('control', [6, 103, 220, 119], 12, 0, 1, '重配 Wi-Fi')
+        self.assertEqual(adjusted_scene_findings('50-system', [*fields, setup], [fields], 'six'), [])
         for label in labels:
             with self.subTest(label=label):
                 control = ('control', [6, 103, 220, 119], 12, 0, 1, label)
@@ -1777,7 +1778,7 @@ Backlight *GetBacklight() override { return backlight; }
         def text(value):
             return ('text', [2, 2, 62, 14], 12, 0, -1, value)
 
-        first = [text('连接Wi-Fi'), text('Xiaoke-12'), text('34')]
+        first = [text('配置 Wi-Fi'), text('Xiaoke-12'), text('34')]
         address = [text('192.168.4.'), text('1')]
         self.assertEqual(adjusted_scene_findings('05-wifi-setup', first, [first, address], 'one'), [])
         self.assertEqual(adjusted_scene_findings('05-wifi-setup', first, [first, address[:1]], 'one'),

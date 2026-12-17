@@ -216,3 +216,10 @@ class CoreAcceptanceTests(unittest.TestCase):
             report.write_text('')
             with self.assertRaisesRegex(ValueError, 'missing or extra ManagerUI'):
                 verify_touch_targets(root, [profile])
+            # ManagerUI renders the startup view without interactive controls.
+            profile['localized_scenes']['zh-CN'] = ['Startup']
+            (folder / 'Startup.tsv').write_text('')
+            with self.assertRaisesRegex(ValueError, 'missing or extra ManagerUI'):
+                verify_touch_targets(root, [profile])
+            report.write_text('frame\tStartup\t1\n')
+            self.assertTrue(verify_touch_targets(root, [profile]))

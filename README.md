@@ -17,10 +17,16 @@ Before flashing, use the exact board code to check the display, hardware revisio
 
 ## Install and use
 
-1. Open the [web flasher](https://xiaoke.click/tools/web-flasher/) and select the exact device model, launcher, language, and theme.
+1. Open the [web flasher](https://xiaoke.click/tools/web-flasher/) and select the exact board model, launcher, language, and theme.
 2. Connect the board over USB and write the launcher flash package. Full flashing erases existing firmware and settings.
 3. Join the displayed hotspot with your phone. Scan the Wi-Fi QR code if shown. If the setup page does not appear, open `http://192.168.4.1/`. Once online, scan the registration QR code if shown, or sign in to XiaoKe Hub and enter the six-digit code under **My devices → Register device**. Check the account and code before confirming.
 4. Browse and install firmware from the device. For on-device controls and local installation, see the [user guide](https://xiaoke.click/docs/).
+
+### Restarting and changing networks
+
+At startup, the launcher connects to the network and checks registration and available updates. It ignores button presses and touch input during these checks. If the connection fails, you can still open installed firmware. To switch networks, select **System information → Change Wi-Fi**. In one-page mode, look at the end of the installed firmware list. [Wi-Fi setup](docs/wifi-provisioning.md)
+
+When an update is available, select **Update Launcher** or **Back**. Choosing **Back** prevents automatic installation of that version until the next restart. You can still install it manually. [Launcher updates](docs/core-update.md)
 
 ## Build from source
 

@@ -8,12 +8,12 @@
 #define XIAOKE_BACK_DIRECTION 0
 #endif
 namespace base_ui {
-enum class PrimaryAction { None, Execute, Back, Hold, Triple };
+enum class PrimaryAction { None, Execute, Back, Hold };
 class PrimaryClick {
 public:
   // Raw debounced key level: no BSP click can leak into a new page.
   PrimaryAction UpdateLevel(bool down, int64_t now, bool double_click = true,
-                            uint8_t source = 0, bool triple_click = false) {
+                            uint8_t source = 0) {
     if (down && !down_) {
       down_ = true;
       since_ = now;
@@ -45,13 +45,8 @@ public:
       } else if (!double_click) {
         return PrimaryAction::Execute;
       } else if (pending_ && since_ - at_ <= kDoubleClickDelay) {
-        if (!triple_click || double_pending_) {
-          const auto action = double_pending_ ? PrimaryAction::Triple : PrimaryAction::Back;
-          Cancel();
-          return action;
-        }
-        double_pending_ = true;
-        at_ = now;
+        Cancel();
+        return PrimaryAction::Back;
       } else {
         pending_ = true;
         pending_source_ = source_;
@@ -63,7 +58,7 @@ public:
     }
     return PrimaryAction::None;
   }
-  void Cancel() { pending_ = double_pending_ = false; }
+  void Cancel() { pending_ = false; }
   bool InProgress() const { return down_ || pending_; }
   void DiscardPress(bool down = false) {
     down_ = held_ = down;
@@ -72,8 +67,7 @@ public:
   }
 
   template <typename Consumer>
-  void Replay(const PrimaryButtonInput& input, int64_t now, bool double_click, Consumer consume,
-              bool triple_click = false) {
+  void Replay(const PrimaryButtonInput& input, int64_t now, bool double_click, Consumer consume) {
     if (input.overflow) {
       down_ = held_ = input.down;
       ignored_ = false;
@@ -86,23 +80,21 @@ public:
       const auto edge = input.edges[i];
       // Resolve deadlines on the edge so the consumer sees the new press
       // before acting on an expired single click.
-      consume(edge.down, UpdateLevel(edge.down, edge.at_us, double_click, edge.source, triple_click),
+      consume(edge.down, UpdateLevel(edge.down, edge.at_us, double_click, edge.source),
               edge.source);
     }
-    consume(input.down, UpdateLevel(input.down, now, double_click, input.source, triple_click),
+    consume(input.down, UpdateLevel(input.down, now, double_click, input.source),
             input.source);
   }
 
 private:
   PrimaryAction FinishClicks() {
-    const auto action = double_pending_ ? PrimaryAction::Back : PrimaryAction::Execute;
     Cancel();
-    return action;
+    return PrimaryAction::Execute;
   }
   static constexpr int64_t kDoubleClickDelay = 350000;
   static constexpr int64_t kHoldDelay = 600000;
   bool down_ = false, held_ = false, pending_ = false, ignored_ = false;
-  bool double_pending_ = false;
   uint8_t source_ = 0, pending_source_ = 0;
   int64_t since_ = 0, at_ = 0;
 };

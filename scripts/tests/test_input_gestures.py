@@ -49,26 +49,6 @@ int main() {
     assert(held.UpdateLevel(false, hold_start + 650000) == PrimaryAction::None);
     assert(held.UpdateLevel(false, hold_start + 1000000) == PrimaryAction::None);
 
-    // Board-specific triple-click must never execute either earlier click.
-    for (bool third : {false, true}) {
-        PrimaryClick click;
-        const auto event = [&](bool down, int64_t at) {
-            return click.UpdateLevel(down, at, true, 1, true);
-        };
-        assert(event(true, 100000) == PrimaryAction::None);
-        assert(event(false, 150000) == PrimaryAction::None);
-        assert(event(true, 250000) == PrimaryAction::None);
-        assert(event(false, 300000) == PrimaryAction::None);
-        assert(event(false, 649999) == PrimaryAction::None);
-        if (third) {
-            assert(event(true, 650000) == PrimaryAction::None);
-            assert(event(false, 700000) == PrimaryAction::Triple);
-            assert(event(false, 1100000) == PrimaryAction::None);
-        } else {
-            assert(event(false, 650000) == PrimaryAction::Back);
-        }
-    }
-
     for (int64_t duration : {599999, 600000, 600001}) {
         PrimaryClick click;
         assert(click.UpdateLevel(true, 1000, true, 1) == PrimaryAction::None);

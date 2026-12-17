@@ -59,16 +59,23 @@ int main() {
                             "-I" + str(network), str(fixture), "-o", str(executable)], check=True)
             subprocess.run([str(executable)], check=True, timeout=10)
 
+    def test_clock_starts_without_random_delay(self):
+        defaults = (ROOT / "sdkconfig.defaults").read_text().splitlines()
+        self.assertIn("CONFIG_LWIP_SNTP_STARTUP_DELAY=n", defaults)
+        self.assertIn("CONFIG_LWIP_SNTP_MAX_SERVERS=2", defaults)
+
     def test_wifi_and_wired_clock_waits_and_retries(self):
         network = ROOT / "main/network"
-        wifi = function((network / "wifi_manager.cpp").read_text(), "bool wifi_manager_sync_time(")
+        source = (network / "wifi_manager.cpp").read_text()
+        wifi = function(source, "static bool begin_wifi_clock(") + "\n" + function(source, "bool wifi_manager_sync_time(")
         with tempfile.TemporaryDirectory() as name:
             directory = Path(name)
             (directory / "esp_netif_sntp.h").write_text(r'''
 #pragma once
 constexpr int ESP_OK = 0;
-struct esp_sntp_config_t { const char* server; };
-#define ESP_NETIF_SNTP_DEFAULT_CONFIG(server) esp_sntp_config_t{server}
+struct esp_sntp_config_t { int count; const char* servers[2]; };
+#define ESP_SNTP_SERVER_LIST(...) {__VA_ARGS__}
+#define ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(n,servers) esp_sntp_config_t{n,servers}
 #define pdMS_TO_TICKS(ms) ((ms) / 10)
 int esp_netif_sntp_init(const esp_sntp_config_t*);
 int esp_netif_sntp_sync_wait(int ticks);
@@ -84,7 +91,9 @@ int init_count = 0, wait_count = 0;
 bool init_fails = false, timeout = false;
 
 int esp_netif_sntp_init(const esp_sntp_config_t* config) {
-  assert(std::strcmp(config->server, "pool.ntp.org") == 0);
+  assert(config->count==2);
+  assert(std::strcmp(config->servers[0], "pool.ntp.org") == 0);
+  assert(std::strcmp(config->servers[1], config->servers[0]) != 0);
   ++init_count;
   return init_fails ? 1 : ESP_OK;
 }

@@ -3,11 +3,15 @@
     {
       "id": "P0-01",
       "title": "启动器启动",
-      "positive": "冷启动读取已提交注册表并进入小壳，离线可选本机固件。",
+      "positive": "联网和本机清单读取并行。联网后检查登记和启动器更新，离线可选本机固件。",
       "negative": "NVS 或动态布局无效时显示对应恢复或存储提示。",
       "boundary": "连续复位三次核对版本、尺寸和渲染初始化。清空测试注册表后仍可配网。",
       "host_tests": [
         "test_main_core_update",
+        "test_boot_scratch",
+        "test_native_boot",
+        "test_terminal_ui",
+        "test_registration_stream",
         "test_registry_storage"
       ],
       "external": [
@@ -15,6 +19,9 @@
       ],
       "scenes": [
         "Startup",
+        "Startup sand scallop",
+        "Startup sand spiral",
+        "Startup sand star",
         "Startup apps",
         "Storage unavailable"
       ]
@@ -122,9 +129,9 @@
     {
       "id": "P0-08",
       "title": "Wi-Fi 自动连接",
-      "positive": "自动连接已保存网络。无记录、启动连接超时或启动连接期间使用配网手势时自动打开手机热点。",
+      "positive": "自动连接已保存网络。无记录时打开配网热点。按保存顺序尝试网络，均失败时先进入本机列表，后台补连。启动检查期间忽略按键和触控。",
       "negative": "密码错误、AP 无响应、运行中断网进入恢复，保留本机固件。",
-      "boundary": "启动配网请求与关联完成并发时只开启一次配网。重连发生在安装任务中时，后台空闲后检查登记一次。",
+      "boundary": "仅认证超时在当前网络立即重试，最多 5 次。按住键或触屏跨过启动页再松开不执行动作。重连发生在安装任务中时，后台空闲后检查登记一次。",
       "host_tests": [
         "test_wifi_reconnect",
         "test_terminal_ui"
@@ -238,7 +245,7 @@
     {
       "id": "P0-17",
       "title": "上次固件与倒计时",
-      "positive": "已成功打开过 App 时，冷启动和从 App 返回均选中该 App。首屏显示 15 秒提示，无操作时到点直接打开。",
+      "positive": "已成功打开过 App 时，冷启动和从 App 返回均选中该 App。启动检查完成后在本机列表显示 15 秒提示，无操作时到点直接打开。",
       "negative": "任意新按键取消自动打开并执行对应业务行为。无有效启动记录时选中首个可启动项。待安装及配网流程优先。",
       "boundary": "退出键压住跨重启时从稳定释放起计时。核对 15 秒、临近结束和取消后画面，固件位置序号保持。",
       "host_tests": [
@@ -504,8 +511,8 @@
     },
     {
       "id": "I-14",
-      "title": "自动启动器更新",
-      "positive": "空闲检测新版本，验证暂存镜像，启动暂存，复制并验证非运行 factory，回收暂存。",
+      "title": "启动选择与空闲自动更新",
+      "positive": "启动时有新版可选择更新或返回。空闲复查跳过本次开机已拒绝的版本。验证暂存镜像、启动暂存、复制并验证非运行 factory、回收暂存。",
       "negative": "正在安装或语音、签名不符、拒绝降级、错误工厂目标时不覆盖。",
       "boundary": "预检、标记、复制、回读、回收阶段分别断电后恢复，原生 App 仍回最新 Core。",
       "host_tests": [
@@ -519,6 +526,8 @@
         "disposable-board"
       ],
       "scenes": [
+        "Startup update choice",
+        "Startup update confirm",
         "Launcher update available",
         "Launcher update idle",
         "Installation and launcher update",
@@ -688,8 +697,8 @@
     {
       "id": "P0-16",
       "title": "Korvo‑2 V3 启动配网",
-      "positive": "关联中从 GPIO5 ADC 读数识别 BOOT 单击，进入配网。",
-      "negative": "普通运行及 RNDIS 变体不使用该配网入口，SET 不当作 BOOT。",
+      "positive": "从 GPIO5 ADC 读数识别 BOOT 单击。手动配网从系统信息选择「重配 Wi-Fi」。",
+      "negative": "启动时 BOOT 单击不进入配网，SET 不当作 BOOT。RNDIS 变体没有 Wi-Fi 配网入口。",
       "boundary": "0 与 100 mV 均命中，超出窗口、含 ADC 无效样本的按键组合不触发。",
       "host_tests": [
         "test_korvo_adc",
@@ -706,7 +715,7 @@
     {
       "id": "M-01",
       "title": "直接切页与系统页",
-      "positive": "常驻页按方向直接切页，六页首尾循环。小壳向上到系统信息。",
+      "positive": "常驻页按方向直接切页，六页首尾循环。小壳向上到系统信息。Wi-Fi 设备可选择「重配 Wi-Fi」。",
       "negative": "一页模式和临时流程保留页内操作。一次长按只切一页。六个常驻页无返回项，返回手势留在当前页。",
       "boundary": "触控或 ADC 失效到原规定回退模式，系统返回保留原业务页。",
       "host_tests": [
@@ -1302,9 +1311,9 @@
       "Registration checking with code": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
       "Registration offline": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
       "Registration unavailable": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
-      "System information": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
-      "Device information unregistered": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"],
-      "Device information offline": ["Check registration", "Get registration code", "Change Wi-Fi", "WIFI SETUP"]
+      "System information": ["Check registration", "Get registration code", "WIFI SETUP"],
+      "Device information unregistered": ["Check registration", "Get registration code", "WIFI SETUP"],
+      "Device information offline": ["Check registration", "Get registration code", "WIFI SETUP"]
     },
     "mobile_only": [
       "Mobile network"

@@ -10,16 +10,20 @@
 #include "HubClock.hpp"
 #include "HttpsRedirect.hpp"
 #include "MarketReply.hpp"
+#include "ReleaseVersion.hpp"
 #include "board.h"
 #include "cJSON.h"
 #include "config.h"
 #include "esp_app_desc.h"
 #include "esp_crt_bundle.h"
 #include "esp_err.h"
+#include "esp_flash.h"
 #include "esp_http_client.h"
 #include "esp_mac.h"
 #include "esp_random.h"
 #include "esp_timer.h"
+#include "http_client.h"
+#include "i18n_strings.h"
 #include "mbedtls/base64.h"
 #include "nvs.h"
 #include <atomic>
@@ -197,9 +201,40 @@ bool market_auth_is_current(const char *token) {
   return matches;
 }
 
+static bool add_launcher_profile(cJSON *payload) {
+  uint32_t flash = 0;
+  if (esp_flash_get_size(nullptr, &flash) != ESP_OK || !flash)
+    return false;
+  auto *ota = cJSON_AddObjectToObject(payload, "ota");
+  return ota && cJSON_AddStringToObject(ota, "base_code", http_base_code()) &&
+         cJSON_AddStringToObject(ota, "language", i18n_current_lang()) &&
+         cJSON_AddStringToObject(ota, "theme", http_ui_theme()) &&
+         cJSON_AddNumberToObject(ota, "ota_identity", XIAOKE_OTA_LAUNCHER_CODE) &&
+         cJSON_AddStringToObject(ota, "target", CONFIG_IDF_TARGET) &&
+         cJSON_AddNumberToObject(ota, "flash_size", flash);
+}
+
+static void read_launcher_hint(const cJSON *json, LauncherUpdateHint &hint) {
+  const auto *ota = cJSON_GetObjectItemCaseSensitive(json, "ota");
+  if (cJSON_IsNull(ota)) {
+    hint.checked = true;
+    return;
+  }
+  const auto *version = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(ota, "version"));
+  const auto *sha = cJSON_GetStringValue(cJSON_GetObjectItemCaseSensitive(ota, "sha256"));
+  if (!version || strlen(version) >= sizeof(hint.version) ||
+      !release_version::newer(version, esp_app_get_description()->version) ||
+      !sha || strlen(sha) != 64 || strspn(sha, "0123456789abcdefABCDEF") != 64)
+    return;
+  strcpy(hint.version, version);
+  strcpy(hint.sha256, sha);
+  hint.checked = true;
+}
+
 static int registration_request(char code[7], bool watch, bool bound,
                                 const std::atomic<bool> *interrupt, uint32_t *valid_ms = nullptr,
-                                uint32_t *expires_at = nullptr) {
+                                uint32_t *expires_at = nullptr, LauncherUpdateHint *update = nullptr) {
+  if (update) *update = {};
   if (expires_at) *expires_at = 0;
   if (valid_ms) *valid_ms = 0;
   if (!code)
@@ -235,6 +270,9 @@ static int registration_request(char code[7], bool watch, bool bound,
                                esp_app_get_description()->version) ||
       !cJSON_AddBoolToObject(payload.get(), "bound", bound))
     return -1;
+  const bool requested = update && add_launcher_profile(payload.get());
+  if (update && !requested)
+    cJSON_DeleteItemFromObjectCaseSensitive(payload.get(), "ota");
   std::unique_ptr<char, decltype(&cJSON_free)> body(
       cJSON_PrintUnformatted(payload.get()), cJSON_free);
   if (!body)
@@ -258,20 +296,20 @@ static int registration_request(char code[7], bool watch, bool bound,
       return ESP_OK;
     };
   }
-  const auto client = esp_http_client_init(&config);
-  if (!client)
-    return -1;
-  // RAII 确保每条失败分支都关闭连接、释放 HTTP 缓冲。
-  auto cleanup = [](esp_http_client *handle) {
-    esp_http_client_cleanup(handle);
-  };
-  std::unique_ptr<esp_http_client, decltype(cleanup)> owned(client, cleanup);
-  if (esp_http_client_set_header(client, "Content-Type", "application/json") !=
-          ESP_OK ||
+  const size_t length = strlen(body.get());
+  std::unique_ptr<esp_http_client, decltype(&esp_http_client_cleanup)> owned(
+      esp_http_client_init(&config), esp_http_client_cleanup);
+  auto *client = owned.get();
+  if (!client ||
+      esp_http_client_set_header(client, "Content-Type", "application/json") != ESP_OK ||
       esp_http_client_set_header(client, "Device-Id", device) != ESP_OK ||
       esp_http_client_set_header(client, "Pairing-Key", proof) != ESP_OK)
     return -1;
-  const size_t length = strlen(body.get());
+  // Wi-Fi starts SNTP at GOT_IP. Prepare the entire request in parallel.
+  // Only native TLS needs the system clock before the first handshake.
+  // Modems own TLS and can read their clock on the background watch.
+  if ((transport.UsesNativeTls() || watch) && std::time(nullptr) < hub_clock::kFirstValidUtc)
+    Board::GetInstance().SynchronizeClock();
   if (esp_http_client_open(client, length) != ESP_OK)
     return -1;
   size_t written = 0;
@@ -293,11 +331,11 @@ static int registration_request(char code[7], bool watch, bool bound,
   char response[1536] = {};
   size_t received = 0;
   Json json(nullptr, cJSON_Delete);
-  const auto deadline = esp_timer_get_time() + 310000000LL;
+  const auto watch_deadline = watch ? esp_timer_get_time() + 310000000LL : 0;
   for (;;) {
     if (interrupt && interrupt->load())
       return 2;
-    if (esp_timer_get_time() > deadline)
+    if (watch && esp_timer_get_time() > watch_deadline)
       return -1;
     const int n =
         esp_http_client_read(client, response + received,
@@ -342,31 +380,27 @@ static int registration_request(char code[7], bool watch, bool bound,
   if (reply.state == State::Invalid || (reply.state == State::Bound && !valid_token(reply.value))) return -1;
   const auto changed = update_token_if_current(expected_token, reply.state == State::Bound ? reply.value : nullptr);
   if (changed != TokenUpdate::Applied) return changed == TokenUpdate::Stale && watch ? 2 : -1;
+  if (requested && reply.state == State::Bound)
+    read_launcher_hint(json.get(), *update);
   if (reply.state == State::Code) {
     memcpy(code, reply.value, 7);
     if (valid_ms) *valid_ms = reply.valid_ms;
     if (expires_at) *expires_at = reply.expires_at;
   }
   hub_date.use_if_unset();
-  // Older Hubs send only the remaining lifetime, never a fresh ten minutes.
-  // SNTP can set a valid clock before the Hub Date fallback runs.
-  if (expires_at && !*expires_at && reply.valid_ms) {
-    const auto now = std::time(nullptr);
-    if (now >= hub_clock::kFirstValidUtc && now <= UINT32_MAX - reply.valid_ms / 1000)
-      *expires_at = uint32_t(now) + reply.valid_ms / 1000;
-  }
   return reply.state == State::Bound ? 1 : 0;
 }
 
 extern "C" int market_auth_pair(char code[7]) {
   return registration_request(code, false, false, nullptr);
 }
-int market_auth_pair(char code[7], uint32_t &valid_ms, uint32_t *expires_at) {
-  return registration_request(code, false, false, nullptr, &valid_ms, expires_at);
+int market_auth_pair(char code[7], uint32_t &valid_ms, uint32_t *expires_at, LauncherUpdateHint *update) {
+  return registration_request(code, false, false, nullptr, &valid_ms, expires_at, update);
 }
 int market_auth_wait(char code[7], bool bound,
-                     const std::atomic<bool> &interrupt, uint32_t *valid_ms, uint32_t *expires_at) {
-  return registration_request(code, true, bound, &interrupt, valid_ms, expires_at);
+                     const std::atomic<bool> &interrupt, uint32_t *valid_ms, uint32_t *expires_at,
+                     LauncherUpdateHint *update) {
+  return registration_request(code, true, bound, &interrupt, valid_ms, expires_at, update);
 }
 
 extern "C" bool market_auth_identity(char *out, size_t capacity) {

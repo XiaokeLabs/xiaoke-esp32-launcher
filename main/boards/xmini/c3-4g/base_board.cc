@@ -45,6 +45,7 @@ public:
 
   HardwareBoard() : OledBoard(kConfig) {}
   bool StartNetwork() override { return network_.Start(); }
+  bool SupportsWifiSetup() const override { return false; }
   bool ConfigureNetwork() override { return network_.Start(); }
   bool NetworkConnected() const override { return network_.Connected(); }
   bool SynchronizeClock() override { return network_.SynchronizeClock(); }

@@ -66,6 +66,7 @@ public:
     // xiaoke_net 配置契约。公共主程序不因某个 modem/power 芯片分叉。
     virtual bool StartNetwork();
     virtual bool ConfigureNetwork();
+    virtual bool SupportsWifiSetup() const { return true; }
     virtual bool NetworkConnected() const;
     virtual bool SynchronizeClock();
     virtual const char *NetworkSetupHint() const { return "Connect or change Wi-Fi"; }

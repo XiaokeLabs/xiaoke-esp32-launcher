@@ -1,6 +1,7 @@
 #pragma once
 #include "AppManager.hpp"
 #include "InstallTask.hpp"
+#include "LauncherUpdateHint.hpp"
 #include "board.h"
 #include "columns.hpp"
 #include "manifest_parser.h"
@@ -80,7 +81,8 @@ private:
     Transfer,
     LauncherUpdate,
     CheckLauncherUpdate,
-    ConfirmLauncherUpdate
+    ConfirmLauncherUpdate,
+    WifiSetup
   };
   void redraw();
   void set_status(const char *text, base_ui::StatusTone tone = base_ui::StatusTone::Notice);
@@ -90,6 +92,9 @@ private:
   const char *list_header_notice(const base_ui::Layout &layout) const;
   int first_action() const;
   int system_field_count() const;
+  void adjust_system_focus(int previous_fields);
+  int system_item_count() const;
+  Action system_action(int item) const;
   void poll_buttons();
   void voice_tick();
   bool voice_status_footer() const;
@@ -188,6 +193,9 @@ private:
                  size_t subtitle_size, bool *localized_title = nullptr) const;
   bool market_ready() const;
   bool idle_for_launcher_update() const;
+  const char *access_status(bool connected) const;
+  void finish_startup();
+  void show_launcher_update(bool prompt);
   void request_launcher_update(bool install);
   bool submit(Job job, const ManifestApp *app = nullptr, unsigned page = 0,
               bool display = true, const InstallTask *task = nullptr);
@@ -241,18 +249,25 @@ private:
   unsigned request_page_ = 1;
   bool voice_held_ = false, voice_dirty_ = false;
   bool network_starting_ = false, network_was_up_ = false;
+  bool starting_ = false;
+  uint16_t startup_motion_ = 0;
+  LauncherUpdateHint reply_update_;
   int64_t retry_ota_at_ = 0;
   bool auto_checked_ = false, resume_install_ = false;
   bool ota_check_requested_ = false, ota_install_requested_ = false;
   const char *ota_status_ = nullptr;
   char ota_version_[sizeof(ManifestApp::version)] = {};
   char ota_sha_[sizeof(ManifestApp::sha256)] = {};
+  char deferred_ota_version_[sizeof(ManifestApp::version)] = {};
+  bool idle_recheck_ = false;
   Screen ota_origin_ = Screen::Info;
   int ota_selection_ = 0;
+  Focus ota_focus_;
+  bool ota_prompt_ = false;
   bool lan_started_ = false, lan_waiting_ = false;
   bool lan_reboot_frame_pending_ = false;
   std::atomic<bool> install_handoff_{false};
-  int64_t voice_draw_at_ = 0, last_input_ = 0, retry_watch_at_ = 0, retry_modem_at_ = 0;
+  int64_t voice_draw_at_ = 0, last_input_ = 0, retry_watch_at_ = 0, retry_network_at_ = 0;
   int64_t voice_feedback_until_ = 0;
   int64_t auto_open_at_ = 0;
   int auto_open_seconds_ = 0;
@@ -263,6 +278,7 @@ private:
   int registration_selection_ = 0, transfer_selection_ = 0, removal_selection_ = 0;
   Focus registration_focus_, transfer_focus_;
   bool pair_checking_ = false;
+  bool registration_interrupted_ = false;
   bool registration_shown_ = false, wifi_setup_pending_ = false;
   uint32_t reply_pair_valid_ms_ = 0;
   uint32_t reply_pair_expires_at_ = 0, pair_expires_at_ = 0;
@@ -279,14 +295,10 @@ private:
   bool network_after_job_ = false, voice_start_pending_ = false;
   bool install_binding_changed_ = false;
   base_ui::PrimaryClick primary_click_;
-#ifdef XIAOKE_WIFI_STARTUP_AUX_TRIPLE
-  base_ui::PrimaryClick auxiliary_wifi_click_;
-#endif
   base_ui::DirectionPress up_press_, down_press_, back_press_;
   base_ui::DirectionRepeat up_repeat_, down_repeat_;
   base_ui::PointerGestures pointer_;
   bool physical_focus_ = false;
-  bool wifi_primary_source_ = false;
   char status_[160] = {}, pair_code_[7] = {}, open_after_job_[64] = {};
   char transfer_status_[160] = {};
   base_ui::StatusTone status_tone_ = base_ui::StatusTone::Notice;

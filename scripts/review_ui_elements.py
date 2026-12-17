@@ -292,6 +292,8 @@ def adjusted_scene_findings(code, elements, viewports, page_mode, *, touch=False
     if code in {'07-network-failed', '09-registration-check', '10-registration', '50-system', '51-unregistered'}:
         retired = {'Check registration', 'Get registration code', 'Change Wi-Fi', 'WIFI SETUP',
                    'Insert SIM / check mobile signal', 'Connect USB RNDIS adapter / DHCP'}
+        if code in {'50-system', '51-unregistered'}:
+            retired.remove('Change Wi-Fi')
         if any(strings.get(key, key) in labels for key in retired):
             errors.append('出现已移除的联网或登记按钮')
     if code in {'50-system', '43-current-job'} and (

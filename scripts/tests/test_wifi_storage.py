@@ -36,6 +36,7 @@ int nvs_commit(int);
 int nvs_purge_all(int);
 int nvs_get_blob(int,const char *,void *,size_t *);
 int nvs_get_str(int,const char *,char *,size_t *);
+int nvs_get_u8(int,const char *,uint8_t *);
 int nvs_set_blob(int,const char *,const void *,size_t);
 int nvs_set_str(int,const char *,const char *);
 int nvs_set_u8(int,const char *,uint8_t);
@@ -80,6 +81,7 @@ int read(int h,const char *key,bool blob,void *out,size_t *length){
 }
 int nvs_get_blob(int h,const char *k,void *p,size_t *n){return read(h,k,true,p,n);}
 int nvs_get_str(int h,const char *k,char *p,size_t *n){return read(h,k,false,p,n);}
+int nvs_get_u8(int h,const char *k,uint8_t *p){size_t n=1;return read(h,k,true,p,&n);}
 int nvs_set_blob(int h,const char *k,const void *p,size_t n){
     namespaces[h][k]={true,std::string(static_cast<const char *>(p),n)};
     return ESP_OK;
@@ -107,6 +109,11 @@ int main(){
     assert(network_handoff_publish("wifi","home","old-password",nullptr));
     const auto handoff=namespaces[1].at("pass");
     assert(handoff.blob&&handoff.data.find("old-password")==std::string::npos);
+    assert(network_handoff_publish("wifi","home","old-password",nullptr));
+    assert(namespaces[1].at("pass").data==handoff.data);
+    assert(nvs_set_u8(1,"ready",0)==ESP_OK);
+    assert(network_handoff_publish("wifi","home","old-password",nullptr));
+    assert(namespaces[1].at("pass").data!=handoff.data);
     std::string password;
     assert(credential_storage::Read(1,"pass",64,password)==ESP_OK&&password=="old-password");
     assert(credential_storage::Read(1,"pass",3,password)==ESP_ERR_NVS_INVALID_LENGTH);

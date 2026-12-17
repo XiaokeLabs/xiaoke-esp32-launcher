@@ -506,7 +506,7 @@ def main():
                     groups = {}
                     for board in boards:
                         inputs = (board['input'], tuple(sorted(board['preview_input'].items())))
-                        if fixture:
+                        if fixture or args.device_fixtures or board["network"] in ("ml307", "rndis"):
                             inputs = (inputs[0], (*inputs[1], ('XIAOKE_PREVIEW_NETWORK', board['network'])))
                         groups.setdefault(inputs, []).append(board)
                     for index, ((inputs, environment), variants) in enumerate(sorted(groups.items())):

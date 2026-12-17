@@ -129,9 +129,6 @@ extern "C" void app_main(void) {
     }
   }
 
-  base_ui::message(Board::GetInstance(), i18n_text("XIAOKE"),
-                   i18n_text("Starting Base..."), "", "", "", false, true);
-
   // Ordinary boot keeps the existing display-before-manager allocation
   // order. Only a pending Core update runs before peripheral/UI startup.
   AppManager mgr;

@@ -2,6 +2,7 @@
 #include "board.h"
 #include "esp_timer.h"
 #include "text_metrics.hpp"
+#include "startup_sand.hpp"
 #include "vertical_reader.hpp"
 #include <algorithm>
 #include <cstdio>
@@ -88,16 +89,21 @@ struct ActivityIndicator {
   static constexpr int size = 48;
   uint16_t track = 0;
   int diameter = size;
+  uint16_t motion = 0;
+  int64_t epoch = 0;
 
   bool draw(Board &board, int64_t now) {
     if (!visible)
       return false;
-    const int next = (now / 125000) % 8;
+    const int next = motion ? sand::phase_at(now - epoch) : (now / 125000) % 8;
     if (next == phase)
       return false;
     phase = next;
     board.DisplayRect(x, y, diameter, diameter, background);
-    board.DisplayProgressRing(x, y, diameter, 25 + next * 9, foreground, track, background);
+    if (motion)
+      sand::draw(board, x, y, diameter, foreground, background, motion, phase);
+    else
+      board.DisplayProgressRing(x, y, diameter, 25 + next * 9, foreground, track, background);
     return true;
   }
 };

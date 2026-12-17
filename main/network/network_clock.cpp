@@ -4,7 +4,8 @@
 bool network_clock_sync() {
   static bool initialized = false;
   if (!initialized) {
-    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
+    esp_sntp_config_t config = ESP_NETIF_SNTP_DEFAULT_CONFIG_MULTIPLE(
+        2, ESP_SNTP_SERVER_LIST("pool.ntp.org", "1.pool.ntp.org"));
     if (esp_netif_sntp_init(&config) != ESP_OK)
       return false;
     initialized = true;

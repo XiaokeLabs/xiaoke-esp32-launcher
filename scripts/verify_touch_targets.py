@@ -5,7 +5,7 @@ import json
 from ui_frame_acceptance import scene_family
 
 OTHER_INPUT_LOOPS = frozenset((
-    'Startup', 'Storage unavailable', 'Core update paused', 'Mobile network',
+    'Storage unavailable', 'Core update paused', 'Mobile network',
     'WIFI SETUP', 'CONNECTING', 'Wi-Fi failed', 'Wi-Fi save failed', 'Wi-Fi connected',
 ))
 TARGET_KINDS = frozenset(('control', 'card', 'row', 'header-back',

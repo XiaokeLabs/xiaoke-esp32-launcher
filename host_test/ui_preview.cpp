@@ -202,6 +202,10 @@ public:
     bool HasPhysicalColumnGesture() const override {
         return !std::getenv("XIAOKE_PREVIEW_NO_PHYSICAL_COLUMN");
     }
+    bool SupportsWifiSetup() const override {
+        const auto *network = std::getenv("XIAOKE_PREVIEW_NETWORK");
+        return !network || !strcmp(network, "wifi") || !strcmp(network, "esp-hosted-sdio");
+    }
     const char *NetworkSetupHint() const override {
         const auto *network = std::getenv("XIAOKE_PREVIEW_NETWORK");
         if (network && !strcmp(network, "ml307")) return "Insert SIM / check mobile signal";
@@ -309,15 +313,14 @@ void http_recover_committed_install(AppManager *) {}
 const char *market_index_url() { return ""; }
 const char *http_install_error() { return ""; }
 int market_auth_pair(char[7]) { return -1; }
-int market_auth_pair(char[7], uint32_t &, uint32_t *) { return -1; }
+int market_auth_pair(char[7], uint32_t &, uint32_t *, LauncherUpdateHint *) { return -1; }
+extern "C" bool wifi_manager_retry_pending() { return false; }
 extern "C" bool wifi_manager_portal_active() { return false; }
-extern "C" bool wifi_manager_trying_saved_networks() { return false; }
-extern "C" bool wifi_manager_request_startup_setup() { return false; }
 extern "C" bool wifi_manager_show_setup() { return false; }
 extern "C" bool wifi_manager_finish_setup() { return false; }
 bool market_auth_binding(uint64_t &, uint64_t &) { return false; }
 int market_auth_favorite(const char *, bool) { return -1; }
-int market_auth_wait(char[7], bool, const std::atomic<bool> &, uint32_t *, uint32_t *) { return -1; }
+int market_auth_wait(char[7], bool, const std::atomic<bool> &, uint32_t *, uint32_t *, LauncherUpdateHint *) { return -1; }
 VoiceClient &VoiceClient::Instance() { static VoiceClient client; return client; }
 bool VoiceClient::Available() const { return voice_available; }
 bool VoiceClient::CloseAndWait(uint32_t) { return true; }
@@ -523,6 +526,33 @@ struct PreviewScenes {
                      description_of(sample));
         }
         view(Screen::Installed);
+        ui.starting_ = true;
+        const auto *phase = std::getenv("XIAOKE_PREVIEW_STARTUP_PHASE");
+        const auto *seed = std::getenv("XIAOKE_PREVIEW_STARTUP_SEED");
+        const auto sketch = [&](const char *name, uint16_t motion) {
+            base_ui::activity.motion = ui.startup_motion_ = motion;
+            base_ui::activity.epoch = 0;
+            preview_now = (phase ? std::max(0, std::atoi(phase)) : base_ui::sand::drawing) *
+                          int64_t(base_ui::sand::tick_us);
+            show(name);
+        };
+        connected = false;
+        sketch("Startup", seed ? std::clamp(std::atoi(seed), 1, base_ui::sand::seed_count) : 1);
+        sketch("Startup sand scallop", 1);
+        sketch("Startup sand spiral", 2);
+        connected = true;
+        sketch("Startup sand star", 3);
+        ui.starting_ = false;
+        preview_now = 0;
+        std::snprintf(ui.ota_version_, sizeof(ui.ota_version_), "%s", "1.10.0");
+        ui.ota_status_ = i18n_text("Update available");
+        ui.show_launcher_update(true);
+        show("Startup update choice");
+        ui.selected_ = 0;
+        show("Startup update confirm");
+        ui.back();
+        ui.ota_version_[0] = 0;
+        ui.ota_status_ = nullptr;
         pages("XIAOKE");
         pages("Startup apps");
         pages("Return from app");
@@ -1033,9 +1063,6 @@ struct PreviewScenes {
         }
         if ((network ? mobile_transport : !fixture) && scene("Mobile network"))
             base_ui::message(board, i18n_text("Mobile network"), i18n_text("Connecting..."),
-                             "", "", "", false, true);
-        if (scene("Startup"))
-            base_ui::message(board, i18n_text("XIAOKE"), i18n_text("Starting Base..."),
                              "", "", "", false, true);
         for (const char *reason : {"Storage unavailable", "Core update paused"}) {
             if (scene(reason))

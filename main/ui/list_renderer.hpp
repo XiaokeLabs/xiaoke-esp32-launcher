@@ -1057,14 +1057,16 @@ inline int status_group_top(Box area, int group_height, int display_height, int 
 }
 
 inline void status_ring(Board &b, Box area, int top, int diameter, const Palette &colors,
-                        int percent = -1, bool finishing = false) {
+                        int percent = -1, bool finishing = false, uint16_t motion = 0) {
   const int x = area.x + (area.width - diameter) / 2;
   if (finishing || percent >= 0) {
     b.DisplayProgressRing(x, top, diameter, finishing ? 100 : percent,
                           finishing ? colors.line : colors.accent, colors.line, colors.background);
   } else {
-    activity = {x, top, -1, colors.accent, colors.background, true, colors.line, diameter};
-    activity.draw(b, esp_timer_get_time());
+    const auto now = esp_timer_get_time();
+    const auto epoch = motion && activity.motion == motion ? activity.epoch : now;
+    activity = {x, top, -1, colors.accent, colors.background, true, colors.line, diameter, motion, epoch};
+    activity.draw(b, now);
   }
 }
 
@@ -1587,7 +1589,7 @@ inline Box message_back_box(const Layout &l) {
 }
 inline bool guidance_lines(Board &b, Box area, int header_bottom, Typography type, const Palette &colors,
                            const char *primary, const char *secondary, const char *note,
-                           bool loading, bool centered, StatusTone tone) {
+                           bool loading, bool centered, StatusTone tone, uint16_t motion = 0) {
   const char *values[] = {primary, secondary, note};
   const int sizes[] = {type.body, type.caption, type.caption};
   StatusCopy copy[3]{};
@@ -1598,13 +1600,14 @@ inline bool guidance_lines(Board &b, Box area, int header_bottom, Typography typ
   }
   if (!height || height > area.height)
     return false;
-  const int diameter = state_ring_size(type);
-  const bool ring = loading && !b.MonochromeDisplay() && b.AllowsTextAnimation() &&
+  const int diameter = motion ? std::min({state_ring_size(type) * 5 / 2, area.width, area.height - height - 2 * type.gap})
+                              : state_ring_size(type);
+  const bool ring = loading && (motion ? diameter >= 24 : !b.MonochromeDisplay()) && b.AllowsTextAnimation() &&
                     diameter <= area.width && height + diameter + 2 * type.gap <= area.height;
   const int group_height = height + (ring ? diameter + 2 * type.gap : 0);
   int top = status_group_top(area, group_height, b.DisplayHeight(), header_bottom);
   if (ring) {
-    status_ring(b, area, top, diameter, colors);
+    status_ring(b, area, top, diameter, colors, -1, false, motion);
     top += diameter + 2 * type.gap;
   }
   for (int i = 0; i < 3; ++i) {
@@ -1619,7 +1622,7 @@ inline bool guidance_lines(Board &b, Box area, int header_bottom, Typography typ
 inline void message(Board &b, const char *heading, const char *first,
                     const char *second, const char *third, const char *status,
                     bool touch_back = false, bool loading = false, bool centered = true,
-                    StatusTone tone = StatusTone::Notice) {
+                    StatusTone tone = StatusTone::Notice, uint16_t motion = 0) {
   const Layout l = layout(b);
   const auto colors = display_palette(b);
   begin_text_frame();
@@ -1638,7 +1641,7 @@ inline void message(Board &b, const char *heading, const char *first,
   const Box copy{area.x + inset, area.y, area.width - 2 * inset, body_height};
   if ((has_status && !footer) ||
       !guidance_lines(b, copy, status_header_bottom(chrome), l.type(), colors,
-                      first, second, third, loading, centered, tone)) {
+                      first, second, third, loading, centered, tone, motion)) {
     char details[640]{};
     snprintf(details, sizeof(details), "%s%s%s%s%s%s%s", first ? first : "",
              second && *second ? " / " : "", second ? second : "",

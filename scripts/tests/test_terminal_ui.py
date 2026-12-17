@@ -3,17 +3,19 @@ from pathlib import Path
 import json
 import os,subprocess,tempfile,unittest,shutil
 from host_prefix import library_flags
+from test_wifi_reconnect import station_driver
 ROOT=Path(__file__).resolve().parents[2]
 class TerminalUITests(unittest.TestCase):
  def test_local_apps_registration_installation_and_background_transitions(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d);(p/'freertos').mkdir()
    for name in ['FreeRTOS.h','task.h','semphr.h']:(p/'freertos'/name).write_text('#include "stubs.hpp"\n')
-   for name in ['AppManager.hpp','board.h','config.h','esp_app_desc.h','esp_flash.h','esp_partition.h','esp_system.h','esp_timer.h','http_client.h','i18n_strings.h','list_renderer.hpp','market_auth.h','wifi_manager.h']:(p/name).write_text('#include "stubs.hpp"\n')
+   for name in ['AppManager.hpp','board.h','config.h','esp_app_desc.h','esp_flash.h','esp_partition.h','esp_system.h','esp_timer.h','http_client.h','i18n_strings.h','list_renderer.hpp','market_auth.h','wifi_manager.h','lan_install.h']:(p/name).write_text('#include "stubs.hpp"\n')
    (p/'stubs.hpp').write_text(r'''
 #pragma once
 #include <atomic>
 #include <functional>
+#include <vector>
 #include <cassert>
 #include <cstring>
 #include <cstdint>
@@ -23,7 +25,13 @@ class TerminalUITests(unittest.TestCase):
 #include "manifest_parser.h"
 #include "AppRegistry.hpp"
 #include "InstallTask.hpp"
+#include "LauncherUpdateHint.hpp"
 struct Stop{};
+namespace lan_install {
+inline bool present=false;
+inline const char *address(){return present?"192.168.1.8":"";}
+inline const char *pin(){return "001101";}
+}
 constexpr int ESP_OK=0,pdPASS=1,portMAX_DELAY=0;
 #define CONFIG_IDF_TARGET "esp32s3"
 #define XIAOKE_LAYOUT_ID "layout"
@@ -41,15 +49,25 @@ constexpr int ESP_OK=0,pdPASS=1,portMAX_DELAY=0;
 #define pdMS_TO_TICKS(x) (x)
 using SemaphoreHandle_t=void*;using TaskHandle_t=void*;
 inline void* xSemaphoreCreateMutex(){return (void*)1;}
-inline void xSemaphoreTake(void*,int){} inline void xSemaphoreGive(void*){}
+inline std::function<void()> before_lock, before_pair;
+inline void xSemaphoreTake(void*,int){
+ if(before_lock){
+  auto run=std::move(before_lock);
+  before_lock=nullptr;
+  run();
+ }
+}
+inline void xSemaphoreGive(void*){}
 inline bool create_ui_worker=false,ui_worker_created=false;
 inline int xTaskCreate(void(*)(void*),const char*,int,void*,int,void**handle){
  if(!create_ui_worker)return 0;
  ui_worker_created=true;*handle=(void*)1;return pdPASS;
 }
+inline std::function<bool()> ui_frame;
 inline std::function<void()> on_removal_yield;
 inline void vTaskDelay(int ms){
  if(ms==1&&on_removal_yield){on_removal_yield();return;}
+ if(ms==5&&ui_frame&&ui_frame())return;
  throw Stop{};
 }
 inline int64_t now_us=1000000;
@@ -80,8 +98,11 @@ struct Board{
  const char*PhysicalNavigationHint()const{return hint;}
  const char*PrimaryControlLabel()const{return nullptr;}
  const char*NextControlLabel()const{return nullptr;}
+ bool wifi_setup_capable=true;
+ bool SupportsWifiSetup()const{return wifi_setup_capable;}
  const char*NetworkSetupHint()const{return "Connect or change Wi-Fi";}
- bool NetworkConnected()const{return connected;}bool StartNetwork(){return true;}
+ std::function<bool()> start;
+ bool NetworkConnected()const{return connected;}bool StartNetwork(){return start?start():true;}
  int network_configurations=0;
  bool ConfigureNetwork(){++network_configurations;return false;}bool SynchronizeClock(){return true;}
  uint8_t primary_source=0;
@@ -244,9 +265,19 @@ inline bool http_reconcile_installed_tail(AppManager*,const InstalledAppRecord&,
 inline void http_recover_committed_install(AppManager*){}
 inline bool http_uninstall_artifact(const char*,AppManager*,void(*progress)(int,void*),void*ctx){progress(99,ctx);registry.count=0;return true;}
 inline int market_auth_favorite(const char*,bool){return 1;}
-inline int market_auth_pair(char code[7],uint32_t& ms,uint32_t* expires){*expires=1767225600;strcpy(code,"123456");ms=600000;return 0;}
-inline bool portal_active=false,portal_done=false,wifi_connecting=false;
-inline unsigned portal_shown=0,startup_wifi_requests=0;
+inline int pair_result=0, pair_calls=0;
+inline LauncherUpdateHint pair_update;
+inline int market_auth_pair(char code[7],uint32_t& ms,uint32_t* expires,LauncherUpdateHint* update){
+ ++pair_calls;
+ if(before_pair)before_pair();
+ *update=pair_update;
+ if(!pair_result){*expires=1767225600;strcpy(code,"123456");ms=600000;}
+ return pair_result;
+}
+inline bool portal_active=false,portal_done=false;
+inline unsigned portal_shown=0;
+inline bool retry_saved=false;
+inline bool wifi_manager_retry_pending(){return retry_saved&&!portal_active;}
 inline bool wifi_manager_portal_active(){return portal_active;}
 inline bool wifi_manager_finish_setup(){
  if(!portal_active||!portal_done)return false;
@@ -254,15 +285,15 @@ inline bool wifi_manager_finish_setup(){
  Board::GetInstance().connected=true;
  return true;
 }
-inline bool wifi_manager_show_setup(){++portal_shown;return false;}
-inline bool wifi_manager_trying_saved_networks(){return wifi_connecting&&!Board::GetInstance().connected;}
-inline bool wifi_manager_request_startup_setup(){
- if(!wifi_connecting||Board::GetInstance().connected)return false;
- ++startup_wifi_requests;return true;
+inline bool complete_during_setup=false;
+inline bool wifi_manager_show_setup(){
+ ++portal_shown;
+ if(complete_during_setup)portal_done=true;
+ return wifi_manager_finish_setup();
 }
 inline uint64_t auth_user=1,auth_device=1;
 inline bool market_auth_binding(uint64_t& user,uint64_t& device){user=auth_user;device=auth_device;return user&&device;}
-inline int market_auth_wait(char[7],bool,const std::atomic<bool>&,uint32_t*,uint32_t*){return 2;}
+inline int market_auth_wait(char[7],bool,const std::atomic<bool>&,uint32_t*,uint32_t*,LauncherUpdateHint*){return 2;}
 namespace text_metrics{inline void trim_invalid_tail(char*){}}
 #include "theme.hpp"
 namespace base_ui{
@@ -307,8 +338,14 @@ inline Layout cleanup_layout(Layout l){return l;}
 inline Box cleanup_control_box(const Layout&,bool=false,bool=false){return {0,0,0,0};}
 inline std::string detail_first,detail_body,detail_action,selected_status,header_status,list_title;
 inline std::string system_last_label,system_last_value,system_last_supporting;
+inline std::function<void()> on_page;
+inline std::string selected_row;
 inline bool show_loading=false, rendered_install_handoff=false, rendered_progress=false;
 inline int rendered_height=0, rendered_percent=-1;
+inline void message(Board&,const char*title,const char*first,const char*,const char*,const char*,
+                    bool,bool loading,bool,StatusTone,uint16_t){
+ list_title=title;selected_status=first;show_loading=loading;++renders;
+}
 inline bool rendered_notice_in_footer=false;
 inline std::string rendered_notice;
 inline int reading_limit(){return 4;}
@@ -316,6 +353,7 @@ inline int reading_page_step(){return 3;}
 inline void read_text(Board&,const char*,const char*body,int,bool,const Layout*,const char*,const CardIcon*){detail_body=body;}
 inline void render_actions(Board&,const char*title,const char*first,const char*body,const char*status,
                            const ActionLabel *actions,int count,int selected,bool,bool,const char*,int percent,const InfoField*fields,int field_count,TaskView task,bool loading,const CardIcon*,const char*,bool,bool,bool,const Layout* provided=nullptr,bool handoff=false,int=-1,StatusTone=StatusTone::Notice,const char* =nullptr,uint32_t=0){
+ if(on_page)on_page();
  list_title=title;detail_first=first?first:"";detail_body=body?body:"";detail_action=selected>=0&&selected<count?actions[selected].text:"";
  rendered_height=provided?provided->height:0;
  rendered_notice_in_footer=provided&&provided->notice_replaces_navigation;
@@ -332,8 +370,9 @@ template<class F>
 void render(Board&,const char*title,const char*status,int selected,int count,int,F draw,bool,
             int total=-1,bool=false,int position=-1,bool=true,
             bool loading=false,const char*header=nullptr,const Layout* provided=nullptr,bool=false){
+ if(on_page)on_page();
  assert(count>0&&selected>=0&&selected<count);
- Row row;draw(selected,&row);
+ Row row;draw(selected,&row);selected_row=row.title;
  list_title=title;selected_status=status;header_status=header?header:"";show_loading=loading;
  list_total=total;list_position=position;
  rendered_height=provided?provided->height:0;
@@ -343,6 +382,13 @@ void render(Board&,const char*title,const char*status,int selected,int count,int
 }
 }
 ''')
+   (p/'station.cc').write_text(station_driver((ROOT/'main/network/wifi_manager.cpp').read_text())+r'''
+bool replay_station(const std::vector<int>& events,void(*tick)()){
+  s_connected=false;s_events=0;reasons=events;before_event=tick;
+  return connect_sta("saved","pass",8000);
+}
+''')
+   (p/'startup_replay.cc').write_text(Path(__file__).with_name('startup_replay.cc').read_text())
    (p/'manager.cpp').write_text((ROOT/'main/ui/manager_ui.cpp').read_text())
    (p/'test.cc').write_text(r'''
 #include <memory>
@@ -389,6 +435,7 @@ void VoiceClient::View(const char*,uint64_t,bool at_root,const char*focus,const 
 }
 void VoiceClient::Context(uint32_t,const char*,const char*,const char*,const char*){}
 int main(){
+ #include "startup_replay.cc"
  {
   AppManager manager;
   ManagerUI system(&manager);
@@ -734,14 +781,26 @@ int main(){
     continue;
    }
    assert(ui.selected_==1);
-   if (scenario==5 || scenario==8) {
+   if (scenario==5) {
     assert(ui.auto_open_seconds_==0&&manager.opened==0);
     continue;
    }
-   assert(ui.auto_open_seconds_==15&&manager.opened==0);
+   assert(ui.starting_&&ui.auto_open_seconds_==15&&manager.opened==0);
+   now_us+=120000000;
+   ui.auto_open_tick(now_us);
+   assert(ui.starting_&&ui.auto_open_seconds_==15&&manager.opened==0);
+   try{ui.work();}catch(const Stop&){}
+   ui.background_tick();
+   assert(!ui.starting_);
+   if (scenario==8) {
+    board.pointer_sample.down=false;
+    ui.handle_pointer(ui.pointer_.Update(board.pointer_sample, now_us));
+    assert(ui.screen_==ManagerUI::Screen::Installed && ui.selected_==1 && !manager.opened);
+   }
    if (scenario==7) assert(base_ui::header_status=="Open in 15 s");
    else assert(base_ui::rendered_notice=="Auto-open in 15 s");
    if (scenario==1 || scenario==9) {
+    ui.poll_buttons(); // Same tick as finish_startup, including buffered startup_blocked.
     now_us+=17000000;
     ui.auto_open_tick(now_us);
     assert(ui.auto_open_seconds_==15&&manager.opened==0);
@@ -784,6 +843,32 @@ int main(){
   board.touch=board.pointer_valid=false;
   board.animated=true;
   board.display_height=320;
+  // A firmware restarted while BOOT was down. Its release must not
+  // interrupt Wi-Fi association or open a local app.
+  for (bool buffered : {false,true}) {
+   for (int held : {100000,900000}) {
+    AppManager manager;
+    ManagerUI returned(&manager);
+    reset_reason=ESP_RST_SW;
+    board.connected=false;
+    board.use_primary_buffer=buffered;
+    board.primary_buffer={};
+    board.primary_buffer.down=board.levels[int(BoardButton::Ok)]=true;
+    boot(returned);
+    now_us+=held;
+    returned.poll_buttons();
+    board.primary_buffer.down=board.levels[int(BoardButton::Ok)]=false;
+    if (buffered) {
+     board.primary_buffer.edges[0]={false,now_us,1};
+     board.primary_buffer.count=1;
+    }
+    returned.poll_buttons();
+    now_us+=400000;
+    returned.poll_buttons();
+    assert(returned.starting_ && !manager.opened);
+    board.use_primary_buffer=false;
+   }
+  }
   reset_reason=0;
  }
  registry.count=1;last_app_id.clear();
@@ -820,27 +905,151 @@ int main(){
    try{startup.run();}catch(const Stop&){}
    create_ui_worker=false;
    assert(startup.queued_==ManagerUI::Job::Network&&startup.network_starting_);
-   assert(base_ui::list_title=="XIAOKE"&&base_ui::list_total==1&&base_ui::list_position==1);
-   assert(base_ui::rendered_notice=="Connecting..."&&base_ui::header_status.empty());
+   assert(startup.starting_&&base_ui::list_title=="XIAOKE"&&base_ui::show_loading);
+   assert(base_ui::selected_status=="Connecting...");
    char title[32],value[32];
    startup.system_text(1,title,sizeof(title),value,sizeof(value));
    assert(!strcmp(value,"Connecting..."));
    startup.choose();
-   assert(startup.screen_==ManagerUI::Screen::App);
-   startup.selected_=2;
-   assert(startup.action(startup.selected_)==ManagerUI::Action::Open);
-   startup.choose();
-   assert(manager.opened==1);
    startup.back();
+   startup.move(1);
+   startup.switch_page(1);
+   startup.voice_edge(voice_input::Edge::Begin);
+   startup.handle_pointer({base_ui::PointerAction::Tap,12,12,50000});
+   assert(startup.starting_ && startup.selected_==0 && !manager.opened);
+   assert(startup.screen_==ManagerUI::Screen::Installed && !startup.network_after_job_);
    board.connected=connected;
    try{startup.work();}catch(const Stop&){}
    startup.background_tick();
    assert(!startup.network_starting_&&startup.selected_==0&&startup.installed_.count==1);
    startup.system_text(1,title,sizeof(title),value,sizeof(value));
    assert(!strcmp(value,connected?"Connected":"Offline"));
-   assert(startup.queued_==(connected?ManagerUI::Job::Register:ManagerUI::Job::None));
+   assert(startup.queued_==ManagerUI::Job::None);
+   assert(startup.access_==(connected?terminal::Access::Unregistered:terminal::Access::Offline));
   }
   board.connected=false;
+ }
+ {
+  // Drive the real network worker through the first registration reply.
+  // No UI tick, second TLS request or catalog lookup between link and check.
+  using Job=ManagerUI::Job;
+  using Screen=ManagerUI::Screen;
+  auto &board=Board::GetInstance();
+  // The exit press belongs to the previous app, even if registration finishes first.
+  for(bool buffered:{false,true}){
+   AppManager manager;
+   ManagerUI held(&manager);
+   reset_reason=ESP_RST_SW;
+   board.use_primary_buffer=buffered;
+   board.primary_buffer={};
+   board.primary_buffer.down=board.levels[int(BoardButton::Ok)]=true;
+   board.connected=true;pair_result=1;pair_update={true,"1.10.0","first"};
+   create_ui_worker=true;
+   try{held.run();}catch(const Stop&){}
+   create_ui_worker=false;
+   try{held.work();}catch(const Stop&){}
+   held.background_tick();
+   assert(held.screen_==Screen::LauncherUpdate&&held.ota_prompt_&&held.selected_==1);
+   board.primary_buffer.down=board.levels[int(BoardButton::Ok)]=false;
+   held.poll_buttons();now_us+=400000;held.poll_buttons();
+   assert(held.screen_==Screen::LauncherUpdate&&!held.pending_valid_&&!manager.opened);
+   board.use_primary_buffer=false;
+   reset_reason=0;
+  }
+  for(int scenario=0;scenario<7;++scenario){
+   AppManager manager;
+   ManagerUI startup(&manager);
+   board.connected=false;
+   board.touch=scenario==3;
+   create_ui_worker=true;
+   try{startup.run();}catch(const Stop&){}
+   create_ui_worker=false;
+   assert(startup.starting_ && startup.queued_==Job::Network);
+   now_us+=180000000;
+   startup.background_tick();
+   assert(startup.starting_ && startup.queued_==Job::Network);
+   board.connected=scenario!=0;
+   pair_result=scenario==1?0:scenario==5?-1:1;
+   pair_update={};
+   pair_update.checked=scenario!=4;
+   if(scenario==2 || scenario==3 || scenario==6){
+    strcpy(pair_update.version,"1.10.0");strcpy(pair_update.sha256,"first");
+   }
+   const auto before=pair_calls;
+   try{startup.work();}catch(const Stop&){}
+   assert(pair_calls==before+int(board.connected));
+   assert(startup.finished_==(board.connected?Job::Register:Job::Network));
+   startup.background_tick();
+   assert(!startup.starting_&&!startup.network_starting_&&!startup.pending_valid_);
+   if(!scenario){
+    assert(startup.screen_==Screen::Installed&&startup.access_==terminal::Access::Offline);
+   } else if(scenario==1){
+    assert(startup.screen_==Screen::Registration&&!strcmp(startup.pair_code_,"123456"));
+    assert(!startup.auto_checked_&&!startup.ota_version_[0]);
+    startup.finished_=Job::Watch;startup.reply_auth_=1;
+    startup.reply_update_={true,"1.10.0","first"};
+    startup.background_tick();
+    assert(startup.screen_==Screen::LauncherUpdate&&startup.ota_prompt_);
+   } else if(scenario==5){
+    assert(startup.screen_==Screen::Installed&&!startup.market_ready());
+    assert(startup.retry_watch_at_>now_us);
+   } else if(scenario==4){
+    assert(startup.screen_==Screen::Installed&&startup.market_ready()&&!startup.auto_checked_);
+    assert(startup.queued_==Job::Catalog && !startup.ota_check_requested_);
+    startup.queued_=Job::None; startup.background_tick();
+    assert(startup.queued_==Job::None);
+    now_us+=31000000; startup.background_tick();
+    assert(startup.queued_==Job::CheckOTA);
+   } else {
+    assert(startup.market_ready()&&startup.auto_checked_);
+    assert(startup.screen_==Screen::LauncherUpdate&&startup.action(1)==ManagerUI::Action::Back);
+    assert(startup.selected_==1 && startup.item_count()==2 && startup.queued_==Job::None);
+    assert(base_ui::detail_first=="1.10.0" && base_ui::selected_status=="Update available");
+    if(scenario==6){
+     startup.selected_=0;startup.choose();startup.background_tick();
+     assert(startup.queued_==Job::CheckOTA && startup.ota_install_requested_);
+     startup.queued_=Job::None;startup.finished_=Job::CheckOTA;startup.reply_ok_=true;
+     startup.reply_app_.is_base=true;strcpy(startup.reply_app_.version,"1.10.0");
+     strcpy(startup.reply_app_.sha256,"first");startup.background_tick();
+     assert(startup.queued_==Job::Install&&startup.pending_valid_);
+    }else{
+     startup.choose();
+     assert(startup.screen_==Screen::Installed&&startup.selected_==0);
+     startup.background_tick();
+     assert(startup.queued_==Job::None);
+     now_us+=120000000;startup.background_tick();
+     assert(!startup.pending_valid_&&startup.queued_==Job::CheckOTA);
+     startup.queued_=Job::None;startup.finished_=Job::CheckOTA;startup.reply_ok_=true;
+     startup.reply_app_.is_base=true;strcpy(startup.reply_app_.version,scenario==3?"1.11.0":"1.10.0");
+     strcpy(startup.reply_app_.sha256,scenario==3?"next":"first");startup.background_tick();
+     if(scenario==3){
+      assert(startup.pending_valid_&&startup.queued_==Job::Install);
+     }else{
+      now_us+=120000000;startup.background_tick();
+      assert(!startup.pending_valid_&&startup.queued_==Job::None);
+     }
+    }
+   }
+  }
+  AppManager manager;
+  ManagerUI current(&manager);
+  board.connected=true;board.touch=false;pair_result=1;pair_update={true,"",""};
+  create_ui_worker=true;
+  try{current.run();}catch(const Stop&){}
+  create_ui_worker=false;
+  assert(current.starting_&&base_ui::selected_status=="Checking registration");
+  try{current.work();}catch(const Stop&){}
+  current.background_tick();
+  assert(!current.starting_&&current.screen_==Screen::Installed&&current.auto_checked_);
+  assert(!current.ota_version_[0]&&current.queued_==Job::Catalog);
+  current.queued_=Job::None;current.background_tick();assert(current.queued_==Job::None);
+  now_us+=31000000;current.background_tick();
+  assert(current.queued_==Job::CheckOTA);
+  current.queued_=Job::None;current.finished_=Job::CheckOTA;current.reply_ok_=true;
+  current.reply_app_.is_base=true;strcpy(current.reply_app_.version,"1.11.0");
+  strcpy(current.reply_app_.sha256,"next");current.background_tick();
+  assert(current.pending_valid_&&current.queued_==Job::Install);
+  pair_result=0;pair_update={};board.connected=false;
  }
  {
   // Redraw writes the visible task into retained memory. Exercise the actual
@@ -864,11 +1073,19 @@ int main(){
    if(scenario==0) strcpy(manager.saved_app.sha256,"abc012");
    reset_reason=scenario==4?0:ESP_RST_SW;
    ManagerUI resumed(&manager);
+   create_ui_worker=true;
    try{resumed.run();}catch(const Stop&){}
+   create_ui_worker=false;
    if(scenario==0){
     assert(resumed.screen_==ManagerUI::Screen::Transfer&&resumed.resuming_install());
     assert(base_ui::selected_status=="Waiting to resume installation");
     assert(resumed.action(resumed.selected_)==ManagerUI::Action::Cancel);
+    resumed.back();
+    resumed.choose();
+    assert(resumed.starting_&&resumed.screen_==ManagerUI::Screen::Transfer&&!resumed.cancel_pending_);
+    try{resumed.work();}catch(const Stop&){}
+    resumed.background_tick();
+    assert(!resumed.starting_&&resumed.screen_==ManagerUI::Screen::Transfer);
     resumed.back();
     assert(resumed.screen_==ManagerUI::Screen::Installed);
    }else{
@@ -1214,8 +1431,9 @@ int main(){
    compact.access_=online?terminal::Access::Registered:terminal::Access::Offline;
    compact.status_[0]=0;
    compact.navigate(ManagerUI::Screen::Installed);
-   assert(compact.item_count()==6&&compact.action(0)==ManagerUI::Action::App);
-   assert(compact.action(compact.item_count()-1)==ManagerUI::Action::LauncherUpdate);
+   assert(compact.item_count()==7&&compact.action(0)==ManagerUI::Action::App);
+   assert(compact.action(compact.item_count()-2)==ManagerUI::Action::LauncherUpdate);
+   assert(compact.action(compact.item_count()-1)==ManagerUI::Action::WifiSetup);
    compact.redraw();
    assert(base_ui::header_status==(online?"":"Available offline"));
    b.levels[int(BoardButton::Ok)]=true;
@@ -1260,7 +1478,7 @@ int main(){
    compact.selected_=0;
    compact.redraw();
    assert(base_ui::list_total==apps);
-   for(int row=std::max(1,apps);row<compact.item_count()-1;row++)
+   for(int row=std::max(1,apps);row<compact.item_count()-2;row++)
     assert(compact.action(row)==ManagerUI::Action::None);
   }
   b.connected=true;
@@ -1373,10 +1591,19 @@ int main(){
   nav.handle_pointer({base_ui::PointerAction::PreviousColumn});
   assert(nav.screen_==ManagerUI::Screen::Info&&nav.column_==terminal::Column::System);
   assert(nav.pointer_target(8,7).tap==ManagerUI::Tap::None);
-  assert(nav.item_count()==nav.system_field_count()+1&&
-         nav.action(nav.system_field_count())==ManagerUI::Action::LauncherUpdate);
-  nav.pending_valid_=true;
   assert(nav.item_count()==nav.system_field_count()+2&&
+         nav.action(nav.system_field_count())==ManagerUI::Action::LauncherUpdate&&
+         nav.action(nav.item_count()-1)==ManagerUI::Action::WifiSetup);
+  char wifi_title[48],wifi_note[32];
+  nav.item_text(nav.item_count()-1,wifi_title,sizeof(wifi_title),wifi_note,sizeof(wifi_note));
+  assert(!strcmp(wifi_title,"Change Wi-Fi"));
+  b.wifi_setup_capable=false;
+  assert(nav.item_count()==nav.system_field_count()+1&&
+         nav.action(nav.item_count()-1)==ManagerUI::Action::LauncherUpdate);
+  b.wifi_setup_capable=true;
+  nav.pending_valid_=true;
+  assert(nav.item_count()==nav.system_field_count()+3&&
+         nav.action(nav.item_count()-1)==ManagerUI::Action::WifiSetup&&
          nav.action(nav.system_field_count())==ManagerUI::Action::Transfer&&
          nav.action(nav.system_field_count()+1)==ManagerUI::Action::LauncherUpdate);
   nav.pending_valid_=false;
@@ -1480,6 +1707,85 @@ int main(){
   b.connected=false;
   failure.background_tick();
   assert(failure.access_==terminal::Access::Offline&&!failure.pair_code_[0]);
+ }
+ // A failed saved network gives local control back before the next attempt.
+ {
+  using Job=ManagerUI::Job;
+  ManagerUI local(&m);
+  local.worker_mutex_=(void*)1;
+  local.refresh_installed();
+  local.starting_=local.network_starting_=retry_saved=true;
+  b.connected=false;
+  local.finished_=Job::Network;
+  local.background_tick();
+  assert(!local.starting_ && !local.network_starting_ && local.access_==terminal::Access::Offline);
+  assert(local.action(0)==ManagerUI::Action::App && local.queued_==Job::None);
+  now_us+=4999999;local.background_tick();
+  assert(local.queued_==Job::None);
+  portal_active=true;
+  ++now_us;local.background_tick();
+  assert(local.queued_==Job::None);
+  portal_active=false;local.background_tick();
+  assert(local.queued_==Job::Network && !local.starting_ && !local.network_starting_);
+  retry_saved=false;
+  local.queued_=Job::None;local.finished_=Job::Register;
+  b.connected=true;local.reply_auth_=1;local.reply_update_.checked=true;
+  local.background_tick();
+  assert(local.market_ready()&&!local.starting_&&local.screen_==ManagerUI::Screen::Installed);
+ }
+ // Wi-Fi recovers before the previous registration request reports failure.
+ // The replacement must start on this tick, without showing an outage.
+ enum class CheckSource { Startup, SavedNetworkRetry, Register };
+ for(auto source:{CheckSource::Startup,CheckSource::SavedNetworkRetry,CheckSource::Register}){
+  using Job=ManagerUI::Job;
+  ManagerUI recovering(&m);
+  recovering.worker_mutex_=(void*)1;
+  recovering.network_was_up_=true;
+  recovering.starting_=recovering.network_starting_=source==CheckSource::Startup;
+  recovering.pair_checking_=source==CheckSource::Register;
+  recovering.active_=recovering.pair_checking_?Job::Register:Job::Network;
+  b.connected=false;recovering.background_tick();
+  b.connected=true;recovering.background_tick();
+  recovering.active_=Job::None;recovering.finished_=Job::Register;
+  recovering.reply_auth_=-1;recovering.background_tick();
+  assert(recovering.starting_==(source==CheckSource::Startup) && recovering.queued_==Job::Register);
+  assert(recovering.access_==terminal::Access::Checking&&!recovering.retry_watch_at_);
+  recovering.queued_=Job::None;recovering.finished_=Job::Register;
+  recovering.reply_auth_=1;recovering.reply_update_.checked=true;
+  recovering.background_tick();
+  assert(!recovering.starting_&&recovering.market_ready());
+ }
+ // Denied proof has no code to show. Retry pairing, not an empty watch.
+ for(bool watching:{false,true}){
+  using Job=ManagerUI::Job;
+  ManagerUI denied(&m);
+  denied.worker_mutex_=(void*)1;
+  b.connected=denied.network_was_up_=true;
+  denied.starting_=!watching;
+  if(watching){
+   strcpy(denied.pair_code_,"123456");denied.show_registration();
+  }
+  denied.finished_=watching?Job::Watch:Job::Register;denied.reply_auth_=-2;
+  denied.background_tick();denied.background_tick();
+  assert(!denied.starting_&&denied.screen_==ManagerUI::Screen::Installed);
+  assert(!denied.pair_code_[0]&&!denied.watch_enabled_&&denied.queued_==Job::None);
+  now_us+=5000000;denied.background_tick();assert(denied.queued_==Job::Register);
+  denied.queued_=Job::None;denied.finished_=Job::Register;denied.reply_auth_=0;
+  strcpy(denied.reply_code_,"678901");denied.background_tick();denied.background_tick();
+  assert(denied.screen_==ManagerUI::Screen::Registration&&denied.watch_enabled_);
+ }
+ // Opening setup a second time must not reopen a declined version.
+ {
+  using Job=ManagerUI::Job;
+  ManagerUI again(&m);
+  again.worker_mutex_=(void*)1;
+  b.connected=again.network_was_up_=again.starting_=true;
+  strcpy(again.deferred_ota_version_,"1.10.0");
+  again.finished_=Job::Register;again.reply_auth_=1;
+  again.reply_update_={true,"1.10.0","abc"};
+  again.background_tick();
+  assert(again.screen_==ManagerUI::Screen::Installed&&!again.pending_valid_);
+  assert(!again.starting_&&!again.ota_prompt_&&again.ota_version_[0]&&again.idle_recheck_);
  }
  // Reconnect while an accepted install owns the worker. Its completion must
  // still be followed by exactly one registration check.
@@ -1611,16 +1917,13 @@ int main(){
    now_us+=350000; boot.poll_buttons();
   };
   b.connected=false;
-  wifi_connecting=true;
-  const auto requests=startup_wifi_requests;
+  boot.starting_=true;
   click(1);
-  assert(startup_wifi_requests==requests+1&&boot.screen_==ManagerUI::Screen::Installed);
   click(2);
-  assert(startup_wifi_requests==requests+1&&boot.screen_==ManagerUI::Screen::App);
-  boot.back();
-  wifi_connecting=false;
+  assert(boot.starting_&&boot.screen_==ManagerUI::Screen::Installed);
+  boot.finish_startup();
   click(1);
-  assert(startup_wifi_requests==requests+1&&boot.screen_==ManagerUI::Screen::App);
+  assert(boot.screen_==ManagerUI::Screen::App);
  }
  b.connected=false;
  // Touch save during an active conversation reuses its WS, including AT
@@ -1782,6 +2085,7 @@ int main(){
   strcpy(registered.pair_code_,"123456");
   registered.finished_=ManagerUI::Job::Watch;
   registered.reply_auth_=1;
+  registered.reply_update_.checked=true;
   registered.background_tick();
   assert(registered.access_==terminal::Access::Registered&&!registered.pair_code_[0]);
   const bool local=origin==terminal::Column::Installed;
@@ -2004,6 +2308,28 @@ int main(){
  assert(ui.selected_==1&&ui.screen_==ManagerUI::Screen::Store&&!voice.Conversing());
  b.touch=false;
 
+ // A changing PIN row must preserve the selected action and discard a stale tap.
+ for(bool compact:{false,true})for(bool task:{false,true}){
+  b.touch=true;b.display_width=b.display_height=compact?200:320;
+  ManagerUI menu(&m);
+  menu.pending_valid_=task;
+  menu.refresh_installed();
+  menu.navigate(ManagerUI::Screen::Info);
+  assert(menu.local_only()==compact);
+  for(int offset:{1,2}){
+   menu.selected_=menu.item_count()-offset;
+   auto expected=offset==1?ManagerUI::Action::WifiSetup:ManagerUI::Action::LauncherUpdate;
+   for(bool connected:{true,false}){
+    int fields=menu.system_field_count();
+    menu.pointer_.Update({15,30,true},now_us);
+    lan_install::present=connected;
+    menu.adjust_system_focus(fields);
+    assert(menu.action(menu.selected_)==expected);
+    assert(menu.pointer_.Update({},now_us+80000).action==base_ui::PointerAction::None);
+   }
+  }
+ }
+ b.touch=false;b.display_width=b.display_height=320;
  // Small touch panels use the local list for recovery and current installation.
  {
   b.display_width=b.display_height=200;b.touch=b.connected=true;
@@ -2566,7 +2892,9 @@ int main(){
   recovery.navigate(ManagerUI::Screen::Info);
   recovery.active_=ManagerUI::Job::Install;
   const int configured=b.network_configurations;
-  recovery.request_network();
+  recovery.selected_=recovery.item_count()-1;
+  assert(recovery.action(recovery.selected_)==ManagerUI::Action::WifiSetup);
+  recovery.choose();
   assert(recovery.network_after_job_);
   recovery.back();
   recovery.active_=ManagerUI::Job::None;
@@ -2574,7 +2902,9 @@ int main(){
   assert(!recovery.network_after_job_&&b.network_configurations==configured&&
          recovery.screen_==ManagerUI::Screen::Info);
   recovery.active_=ManagerUI::Job::Install;
-  recovery.request_network();
+  recovery.selected_=recovery.item_count()-1;
+  assert(recovery.action(recovery.selected_)==ManagerUI::Action::WifiSetup);
+  recovery.choose();
   recovery.background_tick();
   assert(recovery.network_after_job_&&b.network_configurations==configured);
   recovery.active_=ManagerUI::Job::None;
@@ -2692,7 +3022,7 @@ int main(){
 }
 ''')
    binary=p/'test';compiler=os.environ.get('CXX') or shutil.which('c++')
-   subprocess.run([compiler,'-std=c++17','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-g','-DHOST_TEST=1','-DXIAOKE_WIFI_STARTUP_SINGLE=1','-DXIAOKE_CARD_ARTWORK=1','-I'+str(p),'-I'+str(ROOT/'main/ui'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),'-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main/network'),*library_flags('cjson','cjson'),str(p/'manager.cpp'),str(p/'test.cc'),'-o',str(binary)],check=True)
+   subprocess.run([compiler,'-std=c++17','-Wall','-Wextra','-Werror','-fsanitize=address,undefined','-g','-DHOST_TEST=1','-DXIAOKE_PREVIEW_DEVICE_FIXTURES','-DXIAOKE_CARD_ARTWORK=1','-I'+str(p),'-I'+str(ROOT/'main/ui'),'-I'+str(ROOT/'main'),'-I'+str(ROOT/'main/manifest'),'-I'+str(ROOT/'main/app_manager'),'-I'+str(ROOT/'main/network'),*library_flags('cjson','cjson'),str(p/'manager.cpp'),str(p/'test.cc'),str(p/'station.cc'),'-o',str(binary)],check=True)
    subprocess.run([str(binary)],check=True)
    # The same production poller also runs against two-key and dedicated-back
    # build profiles, including BOOT physically mapped to the old Back input.
@@ -2808,7 +3138,7 @@ int main(){
    boards = [(geometry, row) for geometry, rows in profiles().items() for row in rows]
    adapters = json.loads((ROOT/'main/boards/adapters.json').read_text())
    self.assertEqual({row['id'] for _, row in boards}, set(adapters))
-   gestures = json.loads((ROOT/'catalog/wifi-startup-gestures.json').read_text())
+   gestures = json.loads((ROOT/'catalog/wifi-voice-setup.json').read_text())
    cmake_source = (ROOT/'main/CMakeLists.txt').read_text()
    screen_flags = cmake_source[cmake_source.index('foreach(FIELD width height round'):
                                cmake_source.index('if(SCREEN_round')].replace(
@@ -2847,4 +3177,4 @@ int main(){
      subprocess.run([str(binaries[policy]), board, env['XIAOKE_PREVIEW_NAVIGATION'],
                      str(int(geometry[2])), str(geometry[0]), str(geometry[1]),
                      str(int(not env.get('XIAOKE_PREVIEW_NO_PHYSICAL_COLUMN'))),
-                     str(int(board in gestures['voice_setup'])), gestures['boards'].get(board, ''), row['page_mode']], check=True)
+                     str(int(board in gestures['voice_setup'])), row['page_mode'], row['network']], check=True)

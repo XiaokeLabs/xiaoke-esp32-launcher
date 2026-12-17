@@ -10,6 +10,7 @@ public:
   Ml307Board(int tx, int rx, int dtr, Args &&...args)
       : DisplayBoard(std::forward<Args>(args)...), network_(tx, rx, dtr) {}
   bool StartNetwork() override { return network_.Start(); }
+  bool SupportsWifiSetup() const override { return false; }
   bool ConfigureNetwork() override { return network_.Start(); }
   bool NetworkConnected() const override { return network_.Connected(); }
   bool SynchronizeClock() override { return network_.SynchronizeClock(); }

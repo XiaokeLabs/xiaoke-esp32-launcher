@@ -47,12 +47,12 @@ std::mutex s_portal_commit_mu;
 std::mutex s_portal_command_mu;
 std::vector<wifi_ap_record_t> s_scan_records;
 wifi_settings::Settings s_settings;
-std::atomic<bool>s_connecting{false},s_connected{false};bool s_submission_saved=false;
-bool s_portal_accepts_submission=true,s_portal_cancelled=false,s_startup_setup_requested=false;
-bool handoff=false;int s_events=0;constexpr int CONNECTED_BIT=1,FAIL_BIT=2,PROVISIONED_BIT=4;
+std::atomic<bool>s_connecting{false},s_connected{false},s_retry_saved{false};bool s_submission_saved=false;
+bool s_portal_accepts_submission=true,s_portal_cancelled=false;
+bool handoff=false;int s_events=0;constexpr int CONNECTED_BIT=1,FAIL_BIT=2,PROVISIONED_BIT=4,AUTH_EXPIRED_BIT=8;
 using EventBits_t=int;
-struct wifi_config_t {struct {uint8_t ssid[32]{},password[64]{};struct {int authmode;}threshold;int scan_method,failure_retry_cnt;bool bssid_set=false;uint8_t bssid[6]{};}sta;} active_config;
-constexpr int WIFI_IF_STA=0,WIFI_AUTH_OPEN=0,WIFI_ALL_CHANNEL_SCAN=1,WIFI_PS_MIN_MODEM=1,WIFI_PS_NONE=0;
+struct wifi_config_t {struct {uint8_t ssid[32]{},password[64]{},channel{};struct {int authmode;}threshold;int scan_method,failure_retry_cnt;bool bssid_set=false;uint8_t bssid[6]{};}sta;} active_config;
+constexpr int WIFI_IF_STA=0,WIFI_AUTH_OPEN=0,WIFI_FAST_SCAN=0,WIFI_ALL_CHANNEL_SCAN=1,WIFI_PS_MIN_MODEM=1,WIFI_PS_NONE=0;
 int tx_power=80,power_save=1;
 int esp_wifi_set_config(int,wifi_config_t*c){active_config=*c;return 0;}
 int esp_wifi_connect(){s_connected=std::string(reinterpret_cast<char*>(active_config.sta.password),strnlen(reinterpret_cast<char*>(active_config.sta.password),64))!="wrong-password";return 0;}

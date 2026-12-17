@@ -1145,9 +1145,13 @@ bool http_manifest_account_required() { return manifest_account_required; }
 bool http_check_ota(ManifestApp *ota, const InstallTask *task)
 {
     using query_value::encode;
-    const std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
+    std::string url = std::string(DEVICE_OTA_URL) + "?board_type=" + encode(Board::GetInstance().name()) +
         "&base_code=" + encode(http_base_code()) + "&language=" + encode(i18n_current_lang()) + "&theme=" + encode(http_ui_theme()) +
         "&ota_identity=2";
+    uint32_t flash = 0;
+    if (esp_flash_get_size(nullptr, &flash) != ESP_OK || !flash)
+        return false;
+    url += "&target=" CONFIG_IDF_TARGET "&flash_size=" + std::to_string(flash);
     return fetch_manifest(url.c_str(), nullptr, nullptr, task, ota);
 }
 
