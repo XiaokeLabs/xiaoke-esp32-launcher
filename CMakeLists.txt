@@ -60,4 +60,7 @@ if(CONFIG_ESPTOOLPY_FLASHSIZE_4MB OR CONFIG_IDF_TARGET_ESP32P4 OR CONFIG_IDF_TAR
     list(REMOVE_ITEM xiaoke_link_options "-fno-lto")
     set_property(TARGET ${CMAKE_PROJECT_NAME}.elf PROPERTY LINK_OPTIONS "${xiaoke_link_options}")
     target_link_options(${CMAKE_PROJECT_NAME}.elf PRIVATE -flto=1 -fuse-linker-plugin)
+    if(XIAOKE_FACTORY_LTO)
+        target_link_options(${CMAKE_PROJECT_NAME}.elf PRIVATE -Oz -flto-partition=one)
+    endif()
 endif()
