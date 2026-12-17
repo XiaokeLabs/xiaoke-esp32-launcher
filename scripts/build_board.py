@@ -363,6 +363,8 @@ def main():
                f'-DXIAOKE_BOARD_NAME={variant["name"]}', 'reconfigure' if args.configure_only else 'build']
 
     def compile_image(options, *, factory_lto=False):
+        if factory_lto and 'CONFIG_IDF_TARGET_ARCH_RISCV=y' in (output/'sdkconfig').read_text().splitlines():
+            options += 'CONFIG_COMPILER_SAVE_RESTORE_LIBCALLS=y\n'
         fragment.write_text(f'CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="{partitions}"\n{options}'
                             f'CONFIG_ESPTOOLPY_FLASHSIZE="{args.flash_mb}MB"\n')
         # sdkconfig 比 defaults 优先。硬件 profile 更新后沿用旧 sdkconfig 会让
