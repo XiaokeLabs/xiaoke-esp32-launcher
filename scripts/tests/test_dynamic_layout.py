@@ -19,7 +19,7 @@ def compile_layout_test(path):
                     "struct DynamicPlan", "bool same_label(", "bool dynamic_app(",
                     "bool normalize_ota_subtypes(", "bool plan_app_partitions(", "bool find_install_cache(",
                     "uint32_t layout_crc(", "struct LayoutRequirements", "bool build_dynamic_table(",
-                    "bool claimed_by_app(", "bool removal_sector_blank(", "bool http_uninstall_artifact("]
+                    "bool claimed_by_app(", "bool erase_installed_partition(", "bool http_uninstall_artifact("]
     functions = [function(source, signature) + (";" if signature.startswith("struct") else "")
                  for signature in declarations]
     (path / "production_layout.inc").write_text('#include "app_manager/AppDisplayPartition.hpp"\n' + "\n".join(functions))
@@ -33,7 +33,7 @@ def compile_layout_test(path):
     subprocess.run([
         shutil.which("c++"), "-std=c++17", "-O1", "-Wall", "-Wextra", "-Werror",
         "-Wno-unused-const-variable", "-fsanitize=address,undefined",
-        "-I" + str(path), "-I" + str(ROOT / "main"), "-I" + str(ROOT / "main/manifest"), "-I" + str(ROOT / "main/app_manager"),
+        "-I" + str(path), "-I" + str(ROOT / "main"), "-I" + str(ROOT / "main/manifest"),
         "-I" + str(cjson), str(ROOT / "scripts/tests/dynamic_layout.cc"),
         str(ROOT / "main/manifest/manifest_parser.cpp"), str(path / "cjson.o"), "-lz", "-o", str(executable),
     ], check=True)

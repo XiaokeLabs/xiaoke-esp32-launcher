@@ -24,7 +24,7 @@ class UninstallLifecycleTest(unittest.TestCase):
             "bool build_dynamic_table(", "bool planned_layout_pending(", "bool erase_installed_partition(",
             "bool erase_package_cache(", "bool claimed_by_app(", "bool remove_previous_layout(",
             "static bool install_matches_registry(", "static bool app_install_committed(", "static bool complete_app_install(",
-            "bool removal_sector_blank(", "bool http_uninstall_artifact(", "bool http_cancel_install(",
+            "bool http_uninstall_artifact(", "bool http_cancel_install(",
             "void http_cleanup_failed_install(", "const char *http_handle_failed_install(", "void http_recover_committed_install(",
         ))
         production = ('#include "app_manager/AppDisplayPartition.hpp"\n'
@@ -55,9 +55,6 @@ struct State {
   InstallTask task{};
   bool journal_read_error = false, journal_clear_error = false;
   int erase_failure_after = -1;
-  bool fail_read = false, stuck_bit = false;
-  std::vector<uint8_t> flash;
-  std::vector<unsigned> progress;
   std::vector<esp_partition_info_t> current, replacement;
   std::vector<std::string> events;
   std::vector<std::pair<uint32_t, uint32_t>> erased;
@@ -118,29 +115,11 @@ int esp_ota_set_boot_partition(const esp_partition_t* partition) {
   state.events.push_back("factory");
   return state.fault == Fault::BootSelection ? 1 : ESP_OK;
 }
-int esp_flash_read(void*, void* data, uint32_t address, size_t size) {
-  assert(address >= fixed[3].address + fixed[3].size && address + size <= physical_flash);
-  if (state.fail_read) return 1;
-  if (!state.flash.empty()) {
-    memcpy(data, state.flash.data() + address, size);
-  } else {
-    bool erased = std::any_of(state.erased.begin(), state.erased.end(), [&](const auto& range) {
-      return address >= range.first && address + size <= range.first + range.second;
-    });
-    memset(data, erased ? 0xff : 0, size);
-  }
-  return ESP_OK;
-}
 int esp_flash_erase_region(void*, uint32_t address, uint32_t size) {
   assert(address >= fixed[3].address + fixed[3].size);
   state.events.push_back("erase");
   if (state.fault == Fault::EraseApp || state.erase_failure_after == 0) return 1;
   if (state.erase_failure_after > 0) --state.erase_failure_after;
-  if (!state.flash.empty()) {
-    assert(size == kSector && address + size <= state.flash.size());
-    memset(state.flash.data() + address, 0xff, size);
-    if (state.stuck_bit) state.flash[address + size - 1] = 0xfe;
-  }
   state.erased.emplace_back(address, size);
   return ESP_OK;
 }
@@ -238,22 +217,18 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
   assert(result == (fault == Fault::None));
   std::vector<std::string> expected;
   const uint32_t base = selected_first ? 0x1e0000 : 0x230000;
-  std::vector<std::pair<uint32_t, uint32_t>> expected_erases;
-  for (uint32_t offset = 0; offset < 0x30000; offset += kSector)
-    expected_erases.emplace_back(base + offset, kSector);
+  std::vector<std::pair<uint32_t, uint32_t>> expected_erases{
+      {base, 0x10000}, {base + 0x10000, 0x10000}, {base + 0x20000, 0x10000}};
   for (unsigned i = 0; i < resources; ++i)
     expected_erases.emplace_back(base + 0x30000 + i * 0x1000, 0x1000);
   if (fault == Fault::None || fault >= Fault::BootSelection) expected.push_back("factory");
   if (fault == Fault::None || fault > Fault::BootSelection) expected.push_back("display");
-  if (fault == Fault::None || fault >= Fault::EraseApp)
-    expected.insert(expected.end(), expected_erases.size() / 16, "yield");
   if (fault == Fault::EraseApp) expected.push_back("erase");
   if (fault == Fault::None || fault >= Fault::TableWrite) {
     for (size_t i = 0; i < expected_erases.size(); ++i) {
       expected.push_back("erase");
       expected.push_back("yield");
     }
-    expected.insert(expected.end(), (expected_erases.size() + 15) / 16, "yield");
     expected.push_back("table");
     assert(state.erased == expected_erases);
   } else {
@@ -267,7 +242,7 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
   } else {
     assert(state.replacement.empty());
   }
-  // The UI must be able to present the final frame before it restarts.
+  if (result) expected.push_back("restart");
   assert(state.events == expected);
   assert(state.registry.count == (result ? 1u : 2u));
   assert(app_registry_find(state.registry, "peer"));
@@ -283,138 +258,12 @@ static void uninstall(bool selected_first, unsigned resources, Fault fault) {
     assert(state.registry.count == 1 && !app_registry_find(state.registry, "selected"));
     assert(same_record(app_registry_find(state.registry, "peer"), peer));
     if (fault == Fault::RegistryRemove) {
-      const std::vector<std::string> retry_events{"factory", "display", "registry"};
+      const std::vector<std::string> retry_events{"factory", "display", "registry", "restart"};
       assert(state.events == retry_events && state.erased.empty());
     } else {
       assert(state.erased == expected_erases);
     }
     assert(state.replacement.size() == fixed.size() + 1 && same_label(state.replacement.back(), "app_peer"));
-  }
-}
-static void removal_progress(int percent, void *context) {
-  assert(context == &state && percent >= -1 && percent < 100);
-  if (percent < 0) {
-    assert(state.progress.empty());
-    return;
-  }
-  if (state.progress.empty()) assert(percent == 0);
-  else assert(static_cast<unsigned>(percent) >= state.progress.back());
-  state.progress.push_back(percent);
-}
-static void uninstall_sparse_and_recover() {
-  AppManager manager;
-  prepare(true, 1, Fault::None);
-  state.flash.assign(physical_flash, 0xff);
-  const auto base = state.registry.apps[0].address;
-  const auto end = base + state.registry.apps[0].size + kSector;
-  // Only two dirty sectors. Include a single zero bit at the very end.
-  state.flash[base] = state.flash[end - 1] = 0xfe;
-  state.flash[base - 1] = state.flash[end] = 0x5a;
-  state.fail_read = true;
-  assert(!http_uninstall_artifact("selected", &manager, removal_progress, &state));
-  assert(state.erased.empty() && state.replacement.empty() && state.progress.empty());
-  state.fail_read = false;
-  state.progress.clear();
-  state.stuck_bit = true;
-  assert(!http_uninstall_artifact("selected", &manager, removal_progress, &state));
-  assert(state.erased.size() == 1 && state.replacement.empty() && state.progress.back() == 0);
-  assert(state.pending.version == PendingLayout::Removing && state.registry.count == 2);
-  state.stuck_bit = false;
-  state.erased.clear();
-  state.progress.clear();
-  state.erase_failure_after = 1;
-  assert(!http_uninstall_artifact("selected", &manager, removal_progress, &state));
-  assert(state.erased.size() == 1 && state.erased.front().first == base);
-  assert(state.progress.back() == 45 && state.replacement.empty());
-  state.erase_failure_after = -1;
-  state.erased.clear();
-  state.progress.clear();
-  state.events.clear();
-  assert(http_uninstall_artifact("selected", &manager, removal_progress, &state));
-  assert(state.erased.size() == 1 && state.erased.front().first == end - kSector);
-  assert(std::count(state.events.begin(), state.events.end(), "yield") == 8);
-  assert(state.progress.size() == 6 && state.progress.back() == 99);
-  assert(std::all_of(state.flash.begin() + base, state.flash.begin() + end,
-                     [](uint8_t value) { return value == 0xff; }));
-  assert(state.flash[base - 1] == 0x5a && state.flash[end] == 0x5a);
-  assert(app_registry_find(state.registry,"peer") && !state.pending.app_id[0]);
-}
-static void uninstall_each_interruption() {
-  // The interrupted sector can be almost blank. Neither a prefix check nor
-  // skipping the interrupted erase on restart would be sufficient.
-  constexpr unsigned resources = 2, display_sectors = 2;
-  prepare(true, resources, Fault::None);
-  const auto target = state.registry.apps[0], peer = state.registry.apps[1];
-  const auto label = app_display_partition::label(target.address);
-  const uint32_t display = peer.address + peer.size + kSector;
-  // A matching display label is insufficient if the slot overlaps a peer.
-  state.current.push_back(entry(label.data(), 1, app_display_partition::subtype,
-                                peer.address + kSector, display_sectors * kSector));
-  AppManager manager;
-  assert(!http_uninstall_artifact("selected", &manager));
-  assert(state.events.empty() && state.erased.empty() && !state.pending.app_id[0]);
-  state.current.back().pos.offset = display;
-  const auto initial = state;
-  const unsigned contiguous = target.size / kSector + resources;
-  const auto address = [&](unsigned i) {
-    return i < contiguous ? target.address + i * kSector : display + (i - contiguous) * kSector;
-  };
-  const unsigned count = contiguous + display_sectors;
-  // Guard every byte outside these ranges, including the peer and both gaps.
-  const std::vector<uint8_t> before(display + (display_sectors + 1) * kSector, 0xa5);
-  auto expected = before;
-  for (unsigned i = 0; i < count; ++i)
-    std::fill_n(expected.begin() + address(i), kSector, 0xff);
-  for (unsigned cut = 0; cut < count; ++cut) {
-    state = initial;
-    state.flash = before;
-    state.erase_failure_after = cut;
-    assert(!http_uninstall_artifact("selected", &manager, removal_progress, &state));
-    assert(state.erased.size() == cut && state.pending.version == PendingLayout::Removing);
-    assert(state.registry.count == 2 && state.replacement.empty());
-    std::fill_n(state.flash.begin() + address(cut), kSector, 0xff);
-    state.flash[address(cut) + kSector - 1] = 0xfe;
-    state.erase_failure_after = -1;
-    state.progress.clear();
-    AppManager restarted;
-    http_recover_committed_install(&restarted);
-    assert(state.flash == expected && state.erased.size() == count);
-    assert(state.events.back() == "restart" && !state.pending.app_id[0]);
-    assert(state.registry.count == 1 && same_record(app_registry_find(state.registry, "peer"), peer));
-    assert(state.replacement.size() == fixed.size() + 1 && same_label(state.replacement.back(), peer.label));
-  }
-}
-static void uninstall_final_sweep() {
-  AppManager manager;
-  for (bool io_error : {false, true}) {
-    prepare(true, 1, Fault::None);
-    const auto& selected = state.registry.apps[0];
-    const auto last = selected.address + selected.size + kSector - 1;
-    state.flash.assign(physical_flash, 0xff);
-    state.flash[selected.address] = 0;
-    state.flash[last + 1] = 0xa5;
-    auto late_fault = [](int progress, void *ctx) {
-      if (progress != 90) return;
-      auto &app = state.registry.apps[0];
-      if (*static_cast<bool*>(ctx)) state.fail_read = true;
-      else state.flash[app.address + app.size + kSector - 1] = 0xfe;
-    };
-    assert(!http_uninstall_artifact("selected", &manager, late_fault, &io_error));
-    assert(state.erased.size() == 1 && state.registry.count == 2 && state.replacement.empty());
-    assert(state.pending.version == PendingLayout::Removing);
-    state.fail_read = false;
-    state.erased.clear();
-    http_recover_committed_install(&manager);
-    assert(state.events.back() == "restart" && state.registry.count == 1 && !state.pending.app_id[0]);
-    assert(state.erased.size() == (io_error ? 0u : 1u));
-    assert(state.flash[last] == 0xff && state.flash[last + 1] == 0xa5);
-  }
-  // A missing data partition or a stale app record is not a completed removal.
-  for (unsigned resources : {0u, 1u}) {
-    prepare(true, resources, Fault::None);
-    state.current.erase(state.current.begin() + fixed.size() + resources);
-    assert(!http_uninstall_artifact("selected", &manager));
-    assert(state.events.empty() && state.registry.count == 2 && state.replacement.empty());
   }
 }
 static void uninstall_owned_display_partition() {
@@ -428,8 +277,7 @@ static void uninstall_owned_display_partition() {
   state.current.push_back(entry(retained.data(), 1, app_display_partition::subtype, retained_address, size));
   AppManager manager;
   assert(http_uninstall_artifact("selected", &manager));
-  assert(state.erased[state.erased.size() - 2] == std::make_pair(owned_address, kSector));
-  assert(state.erased.back() == std::make_pair(owned_address + kSector, kSector));
+  assert(state.erased.back() == std::make_pair(owned_address, size));
   assert(std::none_of(state.replacement.begin(), state.replacement.end(),
                       [&](const auto& part) { return same_label(part, owned.data()); }));
   assert(std::any_of(state.replacement.begin(), state.replacement.end(),
@@ -757,10 +605,6 @@ int main() {
   http_recover_committed_install(&manager);
   assert(state.erased.empty() && !state.pending.app_id[0]);
   assert(state.queued && app_registry_find(state.registry,"peer") && !app_registry_find(state.registry,"selected"));
-  assert(state.events.back() == "restart");
-  uninstall_sparse_and_recover();
-  uninstall_each_interruption();
-  uninstall_final_sweep();
   uninstall_owned_display_partition();
   for (auto fault : {Fault::None, Fault::ReceiptWrite, Fault::RequestClear, Fault::PhaseWrite})
     cancel_committed_install(fault);

@@ -98,7 +98,9 @@ def package(build, variant, target, flash_mb, factory_size=None, app_size_alignm
             raise ValueError('Merged Base bytes differ from the declared application digest')
         profile_path = ('' if language == 'en' else f'/{language}') + (
             '/themes/dark' if theme == 'dark' else '')
+        if data[362:370] != b"XKHW0001": raise ValueError("Missing hardware bridge marker")
         manifest = {
+            "ota_hardware_bridge": 1,
             **board_metadata, 'base_code':base_code,
             'ota_identity': ota_identity,
             'schema_version': 2, 'language': language, 'languages': [language], 'theme': theme, 'themes': [theme], 'usage': usage(variant),

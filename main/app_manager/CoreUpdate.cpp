@@ -16,6 +16,7 @@ struct LauncherImageIdentity {
   char magic[8];
   uint8_t version;
   char code[65];
+  char bridge[8] = {'X','K','H','W','0','0','0','1'};
 };
 static constexpr char kIdentityMagic[] = "XKOTA001";
 #ifdef ESP_PLATFORM

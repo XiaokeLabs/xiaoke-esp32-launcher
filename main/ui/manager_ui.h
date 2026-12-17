@@ -200,7 +200,6 @@ private:
   bool submit(Job job, const ManifestApp *app = nullptr, unsigned page = 0,
               bool display = true, const InstallTask *task = nullptr);
   void background_tick();
-  void removal_checkpoint(int percent);
   static void worker(void *context);
   void work();
   void progress(const char *stage, unsigned percent, bool lan_started = false);
@@ -236,10 +235,6 @@ private:
   int reading_offset_ = 0;
   bool pending_valid_ = false, cleanup_ = false, voice_view_ = false;
   bool remove_pending_ = false;
-  static constexpr int kNoRemovalFrame = -2;
-  std::atomic<int> removal_frame_{kNoRemovalFrame};
-  int64_t next_removal_frame_ = 0;
-  int removal_percent_ = -1;
   bool install_running_ = false, needs_space_ = false, reply_cancelled_ = false,
        completed_valid_ = false, reply_committed_ = false, reply_restart_ = false;
   uint8_t wifi_share_notice_ = 0;

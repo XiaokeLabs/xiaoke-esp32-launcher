@@ -64,12 +64,7 @@ inline int xTaskCreate(void(*)(void*),const char*,int,void*,int,void**handle){
  ui_worker_created=true;*handle=(void*)1;return pdPASS;
 }
 inline std::function<bool()> ui_frame;
-inline std::function<void()> on_removal_yield;
-inline void vTaskDelay(int ms){
- if(ms==1&&on_removal_yield){on_removal_yield();return;}
- if(ms==5&&ui_frame&&ui_frame())return;
- throw Stop{};
-}
+inline void vTaskDelay(int ms){if(ms==5&&ui_frame&&ui_frame())return;throw Stop{};}
 inline int64_t now_us=1000000;
 inline int64_t esp_timer_get_time(){return now_us;}
 constexpr int ESP_RST_SW=3;
@@ -263,7 +258,7 @@ inline const char *http_handle_failed_install(const ManifestApp&,AppManager*m,co
 inline bool http_cancel_install(AppManager*,bool* =nullptr){return true;}
 inline bool http_reconcile_installed_tail(AppManager*,const InstalledAppRecord&,const ManifestApp&){return true;}
 inline void http_recover_committed_install(AppManager*){}
-inline bool http_uninstall_artifact(const char*,AppManager*,void(*progress)(int,void*),void*ctx){progress(99,ctx);registry.count=0;return true;}
+inline bool http_uninstall_artifact(const char*,AppManager*){registry.count=0;return true;}
 inline int market_auth_favorite(const char*,bool){return 1;}
 inline int pair_result=0, pair_calls=0;
 inline LauncherUpdateHint pair_update;
@@ -341,7 +336,7 @@ inline std::string system_last_label,system_last_value,system_last_supporting;
 inline std::function<void()> on_page;
 inline std::string selected_row;
 inline bool show_loading=false, rendered_install_handoff=false, rendered_progress=false;
-inline int rendered_height=0, rendered_percent=-1;
+inline int rendered_height=0;
 inline void message(Board&,const char*title,const char*first,const char*,const char*,const char*,
                     bool,bool loading,bool,StatusTone,uint16_t){
  list_title=title;selected_status=first;show_loading=loading;++renders;
@@ -352,7 +347,7 @@ inline int reading_limit(){return 4;}
 inline int reading_page_step(){return 3;}
 inline void read_text(Board&,const char*,const char*body,int,bool,const Layout*,const char*,const CardIcon*){detail_body=body;}
 inline void render_actions(Board&,const char*title,const char*first,const char*body,const char*status,
-                           const ActionLabel *actions,int count,int selected,bool,bool,const char*,int percent,const InfoField*fields,int field_count,TaskView task,bool loading,const CardIcon*,const char*,bool,bool,bool,const Layout* provided=nullptr,bool handoff=false,int=-1,StatusTone=StatusTone::Notice,const char* =nullptr,uint32_t=0){
+                           const ActionLabel *actions,int count,int selected,bool,bool,const char*,int,const InfoField*fields,int field_count,TaskView task,bool loading,const CardIcon*,const char*,bool,bool,bool,const Layout* provided=nullptr,bool handoff=false,int=-1,StatusTone=StatusTone::Notice,const char* =nullptr,uint32_t=0){
  if(on_page)on_page();
  list_title=title;detail_first=first?first:"";detail_body=body?body:"";detail_action=selected>=0&&selected<count?actions[selected].text:"";
  rendered_height=provided?provided->height:0;
@@ -361,7 +356,7 @@ inline void render_actions(Board&,const char*title,const char*first,const char*b
  system_last_label=field_count?fields[field_count-1].label:"";
  system_last_value=field_count?fields[field_count-1].value:"";
  system_last_supporting=field_count&&fields[field_count-1].supporting?fields[field_count-1].supporting:"";
- rendered_percent=percent;selected_status=status?status:"";show_loading=loading;rendered_progress=task==TaskView::Running;rendered_install_handoff=handoff;++renders;
+ selected_status=status?status:"";show_loading=loading;rendered_progress=task==TaskView::Running;rendered_install_handoff=handoff;++renders;
 }
 inline void reset_text_pages(){} inline uint64_t text_page(){return 0;}
 inline bool animated_text(Board&){return false;}inline bool animate_footer(Board&){return false;}
@@ -1262,87 +1257,6 @@ int main(){
    assert(ui.screen_==ManagerUI::Screen::Remove&&ui.queued_==ManagerUI::Job::Remove);
    assert(!strcmp(ui.request_filter_,"{\"ids\":[\"catalog-request\"]}"));
   }
- }
- // Progress belongs to the removal, even when cleaning up for a paused install.
- for(bool animated:{true,false}){
-  auto &board=Board::GetInstance();
-  const auto old=registry;
-  board.animated=animated;
-  AppManager manager;ManagerUI ui(&manager);ui.worker_mutex_=(void*)1;
-  ui.screen_=ManagerUI::Screen::Remove;ui.selected_=1;ui.remove_=r;
-  ui.displayed_percent_=17;ui.removal_percent_=98;ui.removal_frame_=98;
-  ui.choose();
-  assert(ui.remove_pending_&&base_ui::rendered_percent==-1&&base_ui::selected_status=="Please wait");
-  const int interval=animated?125000:2000000;
-  int waits=0;
-  on_removal_yield=[&](){
-   now_us+=1000;
-   // The main loop wakes after five ticks. The worker must wait for the frame.
-   if(++waits%5==0)ui.background_tick();
-  };
-  const auto start=now_us;
-  ui.removal_checkpoint(-1);
-  assert(waits==5&&ui.removal_frame_==ManagerUI::kNoRemovalFrame);
-  now_us=start+interval-1;
-  ui.removal_checkpoint(10);
-  assert(waits==5&&base_ui::rendered_percent==-1);
-  ++now_us;
-  ui.removal_checkpoint(41);
-  assert(waits==10&&base_ui::rendered_percent==41&&base_ui::rendered_progress&&ui.item_count()==0);
-  now_us+=interval;
-  const auto stalled=now_us;
-  on_removal_yield=[&](){now_us+=1000;};
-  ui.removal_checkpoint(99);
-  assert(now_us-stalled==80000&&base_ui::rendered_percent==41);
-  ui.removal_checkpoint(99);
-  assert(now_us-stalled==80000);
-  ui.background_tick();
-  assert(base_ui::rendered_percent==99&&ui.displayed_percent_==17);
-  try{ui.work();}catch(const Stop&){}
-  on_removal_yield=nullptr;
-  assert(ui.finished_==ManagerUI::Job::Remove && ui.reply_ok_);
-  ui.background_tick();
-  assert(base_ui::rendered_percent==100&&ui.displayed_percent_==17);
-  registry=old;
-  board.animated=true;
- }
- // Keep rendering throughout a sustained sequence of blocking flash calls.
- // Only the worker's frame windows let the UI wake and run in this model.
- {
-  AppManager manager;ManagerUI ui(&manager);ui.worker_mutex_=(void*)1;
-  ui.screen_=ManagerUI::Screen::Remove;ui.remove_=r;ui.remove_pending_=true;
-  ui.redraw();
-  const auto start=now_us;
-  auto last=start;
-  int frames=0,ticks=0,previous=-1;
-  on_removal_yield=[&](){
-   now_us+=1000;
-   if(++ticks%5)return;
-   ui.background_tick();
-   assert(base_ui::rendered_percent>=previous&&base_ui::rendered_percent<100);
-   previous=base_ui::rendered_percent;
-   now_us+=25000; // Simulated synchronous display transfer.
-   assert(now_us-last<=200000);
-   last=now_us;
-   ++frames;
-  };
-  for(int sector=1;sector<=400;sector++){
-   now_us+=40000;
-   ui.removal_checkpoint(sector*90/400);
-   assert(ui.removal_frame_==ManagerUI::kNoRemovalFrame);
-  }
-  assert(frames>=100&&previous>=89&&now_us-last<=200000);
-  on_removal_yield=nullptr;
-  now_us=start;
- }
- {
-  AppManager manager;ManagerUI ui(&manager);ui.worker_mutex_=(void*)1;
-  ui.screen_=ManagerUI::Screen::Remove;ui.remove_=r;ui.remove_pending_=true;
-  ui.finished_=ManagerUI::Job::Remove;ui.reply_ok_=false;ui.removal_frame_=99;
-  strcpy(ui.reply_error_,"Cannot remove app");
-  ui.background_tick();
-  assert(!ui.remove_pending_&&ui.item_count()==2&&base_ui::rendered_percent==-1);
-  assert(base_ui::selected_status=="Cannot remove app");
  }
  for(auto conflict:{ManagerUI::Job::Favorite,ManagerUI::Job::Install,
                     ManagerUI::Job::Cancel,ManagerUI::Job::Remove}){

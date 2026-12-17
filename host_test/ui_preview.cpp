@@ -305,7 +305,7 @@ uint8_t http_wifi_share_notice(const ManifestNVS &) { return 0; }
 bool http_install_artifact(const ManifestApp &, AppManager *, bool &, InstallProgress, void *,
                            const std::atomic<bool> *, bool, const InstallTask *, bool *,
                            const CardIcon *) { return false; }
-bool http_uninstall_artifact(const char *, AppManager *, RemovalProgress, void *) { return false; }
+bool http_uninstall_artifact(const char *, AppManager *) { return false; }
 bool http_cancel_install(AppManager *, bool *) { return false; }
 const char *http_handle_failed_install(const ManifestApp &, AppManager *, const InstallTask *, const char *) { return "install"; }
 bool http_reconcile_installed_tail(AppManager *, const InstalledAppRecord &, const ManifestApp &) { return true; }

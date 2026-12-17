@@ -178,7 +178,7 @@ bool dynamic_app(const esp_partition_info_t &e) { return e.type == 0 && e.subtyp
 bool same_label(const esp_partition_info_t &e, const char *label) {
     return !strcmp(reinterpret_cast<const char*>(e.label), label);
 }
-bool http_uninstall_artifact(const char*, AppManager*, RemovalProgress, void*) { assert(false); return false; }
+bool http_uninstall_artifact(const char*, AppManager*) { assert(false); return false; }
 bool http_cancel_install(AppManager*, bool*) { assert(false); return false; }
 bool save_cache_sector(uint32_t address, const uint8_t *data, bool) {
     assert(state.pending.version == PendingLayout::Downloading);

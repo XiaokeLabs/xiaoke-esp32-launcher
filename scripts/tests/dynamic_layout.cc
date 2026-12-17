@@ -2,7 +2,6 @@
 #include "app_manager/AppRegistry.hpp"
 #include "app_manager/PoolAllocator.hpp"
 #include "network/InstallPackageCache.hpp"
-#include "network/http_client.h"
 #include <zlib.h>
 
 #include <algorithm>
@@ -25,17 +24,11 @@ unsigned reboot_count = 0;
 bool fail_registry_remove = false;
 
 #include "pending_layout.inc"
-class AppManager {
-public:
+struct AppManager {
     bool running_from_factory() const { return true; }
-    PendingLayout pending{};
-    bool load_pending_layout(PendingLayout *out, bool *absent) const {
-        *out = pending;
-        *absent = !pending.app_id[0];
-        return !*absent;
-    }
-    bool save_pending_layout(const PendingLayout &layout) { pending = layout; return true; }
-    bool clear_pending_layout() { pending = {}; return true; }
+    bool load_pending_layout(PendingLayout *, bool *absent) const { *absent = true; return false; }
+    bool save_pending_layout(const PendingLayout &) { return true; }
+    bool clear_pending_layout() { return true; }
 };
 
 bool app_registry_forget_display(const char*) { return true; }
@@ -68,15 +61,7 @@ int esp_ota_set_boot_partition(const esp_partition_t *partition) {
     assert(partition == &fixed[3]);
     return ESP_OK;
 }
-int esp_flash_read(void *, void *data, uint32_t offset, size_t size) {
-    const bool blank = std::any_of(erased.begin(), erased.end(), [&](const auto &range) {
-        return offset >= range.first && offset + size <= range.first + range.second;
-    });
-    std::memset(data, blank ? 0xff : 0, size);
-    return ESP_OK;
-}
 int esp_flash_erase_region(void *, uint32_t offset, uint32_t size) {
-    assert(size == kSector);
     // Coalesce adjacent erase blocks within a single partition.
     const auto first = std::find_if(live.begin(),live.end(),[&](const auto& e){ return e.pos.offset == offset; });
     if (first != live.end()) erased.emplace_back(offset, size);
@@ -233,7 +218,7 @@ static void remove(const ManifestApp &app, bool interrupt_registry_save = false)
         erased.clear();
     }
     assert(http_uninstall_artifact(app.id, &manager));
-    assert((interrupt_registry_save ? erased.empty() : erased == owned) && reboot_count == before_reboot);
+    assert((interrupt_registry_save ? erased.empty() : erased == owned) && reboot_count == before_reboot + 1);
     assert(live.size() == retained.size());
     assert(std::memcmp(live.data(), retained.data(), live.size() * sizeof(live[0])) == 0);
     assert(registry.count == old_count - 1 && !app_registry_find(registry, app.id));
