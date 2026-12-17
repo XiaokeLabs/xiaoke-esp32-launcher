@@ -30,10 +30,16 @@ class FactoryBudgetTests(unittest.TestCase):
         self.assertIn('CONFIG_MBEDTLS_CERTIFICATE_BUNDLE_DEFAULT_FULL=y', quiet)
 
     def test_reserve_is_mandatory_after_retry(self):
-        build = Mock(side_effect=[880, 769])
+        build = Mock(side_effect=[880, 769, 769])
         with self.assertRaisesRegex(ValueError, 'growth reserve'):
             fit_factory_image(build, self.options, 896, 128, False)
-        self.assertEqual(build.call_count, 2)
+        self.assertEqual(build.call_count, 3)
+
+    def test_lto_retry_preserves_options_and_exact_reserve(self):
+        build = Mock(side_effect=[880, 769, 768])
+        fit_factory_image(build, self.options, 896, 128, False)
+        self.assertEqual(build.call_args_list[1].args, build.call_args.args)
+        self.assertEqual(build.call_args.kwargs, {'factory_lto': True})
 
     def test_no_silent_lab_build_or_retry_on_compiler_error(self):
         for lab, reserve in [(True, 128), (False, 0)]:

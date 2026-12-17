@@ -151,6 +151,9 @@ def fit_factory_image(compile_image, options, factory_size, reserve, lab_diagnos
         print('Retrying with SDK logging disabled to retain the factory growth reserve', flush=True)
         if compile_image(quiet) + reserve <= factory_size:
             return
+        # Use the compact build's link-time optimization as a final size pass.
+        if compile_image(quiet, factory_lto=True) + reserve <= factory_size:
+            return
     raise ValueError('Core plus required growth reserve exceeds the frozen factory budget; review a full-recovery layout')
 
 
@@ -359,7 +362,7 @@ def main():
                f'-DXIAOKE_PARTITION_CSV={partitions}', f'-DXIAOKE_LAYOUT_ID={layout_id(csv)}',
                f'-DXIAOKE_BOARD_NAME={variant["name"]}', 'reconfigure' if args.configure_only else 'build']
 
-    def compile_image(options):
+    def compile_image(options, *, factory_lto=False):
         fragment.write_text(f'CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="{partitions}"\n{options}'
                             f'CONFIG_ESPTOOLPY_FLASHSIZE="{args.flash_mb}MB"\n')
         # sdkconfig 比 defaults 优先。硬件 profile 更新后沿用旧 sdkconfig 会让
@@ -376,7 +379,9 @@ def main():
             if sdkconfig.is_file():
                 sdkconfig.unlink()
             stamp.write_text(profile + '\n')
-        subprocess.run(command, cwd=ROOT, check=True)
+        # Clear the cached CMake switch when reusing a build directory.
+        lto = '-DXIAOKE_FACTORY_LTO=' + ('ON' if factory_lto else 'OFF')
+        subprocess.run([*command[:-1], lto, command[-1]], cwd=ROOT, check=True)
         if args.configure_only:
             return 0
         description = json.loads((output/'project_description.json').read_text())
