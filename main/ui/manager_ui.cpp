@@ -803,6 +803,10 @@ bool ManagerUI::submit(Job job, const ManifestApp *app, unsigned page,
       pending_percent_ = -1;
       pending_wifi_share_ = 0;
       progress_dirty_ = false;
+    } else if (job == Job::Remove) {
+      removal_frame_ = kNoRemovalFrame;
+      next_removal_frame_ = 0;
+      removal_percent_ = -1;
     } else if (job == Job::Cancel) {
       cancel_pending_ = true;
     }
@@ -986,6 +990,18 @@ void ManagerUI::progress(const char *stage, unsigned percent, bool lan_started) 
 }
 void ManagerUI::worker(void *context) {
   static_cast<ManagerUI *>(context)->work();
+}
+// Called on the worker with no UI or flash locks held. A one-tick yield
+// alone can end before the UI wakes up, let alone finishes its SPI transfer.
+void ManagerUI::removal_checkpoint(int percent) {
+  const int64_t now = esp_timer_get_time();
+  if (now < next_removal_frame_ || removal_frame_.load() != kNoRemovalFrame)
+    return;
+  next_removal_frame_ = now + (Board::GetInstance().AllowsTextAnimation() ? 125000 : 2000000);
+  removal_frame_ = percent;
+  // An unresponsive display must never block journal recovery or completion.
+  while (removal_frame_.load() != kNoRemovalFrame && esp_timer_get_time() - now < 80000)
+    vTaskDelay(1);
 }
 void ManagerUI::work() {
   for (;;) {
@@ -1176,7 +1192,10 @@ void ManagerUI::work() {
       error = "Cannot cancel. Retry later";
     } else if (job == Job::Remove) {
       if (VoiceClient::Instance().CloseAndWait()) {
-        ok = http_uninstall_artifact(request_.id, manager_);
+        removal_checkpoint(-1);  // Let the confirmation screen finish switching to busy.
+        ok = http_uninstall_artifact(request_.id, manager_, [](int percent, void *context) {
+          static_cast<ManagerUI *>(context)->removal_checkpoint(percent);
+        }, this);
         error = "Cannot remove app";
       } else {
         error = "Please wait";
@@ -1391,9 +1410,11 @@ void ManagerUI::background_tick() {
     voice_dirty_ = true;
   }
   xSemaphoreGive(worker_mutex_);
-  if (restart_install) {
+  const bool removed = done == Job::Remove && ok;
+  if (restart_install || removed) {
     // The UI owns the reboot so the last SPI frame can finish on this task.
-    install_handoff_ = true;
+    if (removed) removal_percent_ = 100;
+    else install_handoff_ = true;
     redraw();
 #ifdef ESP_PLATFORM
     esp_restart();
@@ -1409,8 +1430,19 @@ void ManagerUI::background_tick() {
     if (!lan_waiting_) enter_transfer();
     lan_waiting_ = false;
   }
-  if (changed_progress || changed_wifi_notice || lan_started)
+  // Acknowledge a requested frame only after the display transfer. Keep
+  // removal progress independent of a paused installation.
+  const int frame = remove_pending_ && done != Job::Remove ? removal_frame_.load() : kNoRemovalFrame;
+  const bool changed_removal = frame != kNoRemovalFrame && frame != removal_percent_;
+  if (changed_removal)
+    removal_percent_ = frame;
+  if (changed_progress || changed_removal || changed_wifi_notice || lan_started)
     redraw();
+  if (frame != kNoRemovalFrame) {
+    if (!changed_removal)
+      base_ui::animate_footer(board);
+    removal_frame_ = kNoRemovalFrame;
+  }
   if (reboot_frame) {
     xSemaphoreTake(worker_mutex_, portMAX_DELAY);
     lan_reboot_frame_pending_ = false;
@@ -1719,23 +1751,12 @@ void ManagerUI::background_tick() {
       format_display(transfer_status_, sizeof(transfer_status_), "%s", reply_error_);
     }
   } else if (done == Job::Remove) {
+    // Successful removal restarts above. A failed attempt remains recoverable.
     remove_pending_ = false;
     refresh_installed();
-    if (screen_ == Screen::Remove) {
-      if (cleanup_ && pending_valid_) {
-        if (ok) {
-          cleanup_ = false;
-          navigate(Screen::Transfer);
-          selected_ = first_action();
-        } else {
-          restore_flow(Screen::Installed, removal_selection_);
-        }
-      } else if (ok) {
-        restore_flow(origin_, app_origin_selected_);
-      }
-    }
-    set_status(ok ? i18n_text("Removed") : reply_error_,
-               ok ? base_ui::StatusTone::Success : base_ui::StatusTone::Failure);
+    if (screen_ == Screen::Remove && cleanup_ && pending_valid_)
+      restore_flow(Screen::Installed, removal_selection_);
+    set_status(reply_error_, base_ui::StatusTone::Failure);
   }
   if (account_required) {
     access_ = terminal::Access::Unregistered;
@@ -2430,7 +2451,8 @@ void ManagerUI::redraw() {
                             board.HasPointer() && base_ui::touch_toolbar(layout) && !physical_focus_
                                 ? -1 : selected_ - first,
                             can_speak && !removing, app, favorite,
-                            transfer && install_running_ && !cancel_pending_ && !notice ? displayed_percent_ : -1,
+                            removing ? removal_percent_ :
+                                transfer && install_running_ && !cancel_pending_ && !notice ? displayed_percent_ : -1,
                             info ? information : nullptr, info_count,
                             busy ? base_ui::TaskView::Running : confirmation ? base_ui::TaskView::Confirmation
                                    : transfer ? base_ui::TaskView::Result

@@ -72,7 +72,17 @@ int main(){
         const auto &e=source[index];std::strcpy(p.label,reinterpret_cast<const char *>(e.label));
         std::strcpy(p.subtype,index==0?"nvs":index==2?"phy":"spiffs");p.source_offset=e.pos.offset;p.partition_size=e.pos.size;
     }
-    assert(check_source(source,stock));stock.install_partition_count--;assert(!check_source(source,stock));
+    assert(check_source(source,stock));
+    // A diagnostic reservation is checked like every other row, but never installed.
+    source.back().pos.size-=0x10000;
+    stock.install_partitions[2].partition_size-=0x10000;
+    source.push_back(entry("errors",1,3,0xff0000,0x10000));
+    assert(check_source(source,stock));
+    auto bad=source;bad.back().flags=1;assert(!check_source(bad,stock));
+    bad=source;bad.back().pos.offset-=0x1000;assert(!check_source(bad,stock));
+    bad=source;bad.back().pos.size+=0x1000;assert(!check_source(bad,stock));
+    bad=source;bad.back()=entry("coredump",1,4,0xff0000,0x10000);assert(!check_source(bad,stock));
+    stock.install_partition_count--;assert(!check_source(source,stock));
 }
 '''
             (path/'test.cc').write_text(stub+'\n#include "PartitionTableRead.hpp"\n'+production+main)

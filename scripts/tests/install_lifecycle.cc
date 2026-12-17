@@ -21,7 +21,7 @@ constexpr int XIAOKE_LAYOUT_ID = 1;
 
 enum class Fault {
     None, WrongBoard, CancelInitially, CoreUpdate, UncheckedTable, SourceFetch, SourceTable,
-    PackageTransfer, PackageHashSetup, PackageHashUpdate, PackageHashFinish, MergedHash,
+    PackageTransfer, PackageHashSetup, PackageHashUpdate, PackageHashFinish, MergedHash, DiagnosticData,
     CancelDuringVerification, RebindDuringVerification, FactorySelection, Allocate, TableWrite, SaveLayout, SaveReplacement,
     MissingApp, TailErase, BeginApp, StreamApp, AppHash, MissingResource, ResourceErase,
     ResourceHashSetup, StreamResource, ResourceHash, CancelAtEnd, Registry,
@@ -57,7 +57,9 @@ std::string persisted_version;
 const std::atomic<bool> *install_cancel = nullptr;
 const char *install_error = nullptr;
 const esp_partition_t candidate{0, 16, 0x1e0000, 0x40000, "app_test"};
-const esp_partition_t resource{1, 0x82, 0x220000, 0x2000, "test_assets"};
+esp_partition_t resource{1, 0x82, 0x220000, 0x2000, "test_assets"};
+unsigned resource_erases = 0;
+bool retire_volume = false;
 
 bool fails(Fault fault) { return state.fault == fault; }
 bool install_cancelled() {
@@ -153,7 +155,16 @@ public:
 std::vector<uint8_t> scratch(16u << 20);
 struct PowerCut {};
 int fail_after_cache_writes = -1, fail_after_erases = -1;
-uint8_t package_byte(uint32_t at) { return uint8_t((at * 17u) ^ (at >> 8)); }
+uint8_t package_byte(uint32_t at) {
+    if (fails(Fault::DiagnosticData)) {
+        // A dump in the uncached tail must fail before choosing a boot slot.
+        static const esp_partition_info_t dump{ESP_PARTITION_MAGIC, ESP_PARTITION_TYPE_DATA,
+            ESP_PARTITION_SUBTYPE_DATA_COREDUMP, {0x70000, 0x1000}, "dump", 0};
+        if (at >= kPartitionTableOffset && at < kPartitionTableOffset + sizeof(dump))
+            return reinterpret_cast<const uint8_t *>(&dump)[at - kPartitionTableOffset];
+    }
+    return uint8_t((at * 17u) ^ (at >> 8));
+}
 int esp_flash_erase_region(void *, uint32_t address, uint32_t size) {
     assert(address >= fixed[3].address + fixed[3].size && address + size <= physical_flash);
     if (fail_after_erases == 0) return 1;
@@ -167,7 +178,7 @@ bool dynamic_app(const esp_partition_info_t &e) { return e.type == 0 && e.subtyp
 bool same_label(const esp_partition_info_t &e, const char *label) {
     return !strcmp(reinterpret_cast<const char*>(e.label), label);
 }
-bool http_uninstall_artifact(const char*, AppManager*) { assert(false); return false; }
+bool http_uninstall_artifact(const char*, AppManager*, RemovalProgress, void*) { assert(false); return false; }
 bool http_cancel_install(AppManager*, bool*) { assert(false); return false; }
 bool save_cache_sector(uint32_t address, const uint8_t *data, bool) {
     assert(state.pending.version == PendingLayout::Downloading);
@@ -197,7 +208,8 @@ int esp_ota_set_boot_partition(const esp_partition_t *target) {
 }
 
 struct DynamicPlan {
-    uint16_t preserved_nvs = 0;
+    uint16_t preserved_data = 0;
+    bool replaces_files = false;
     std::vector<esp_partition_info_t> entries;
     std::vector<esp_partition_info_t> previous_entries;
     esp_partition_info_t app{}, display{};
@@ -215,6 +227,9 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t, DynamicPlan *plan, bo
         return false;
     }
     state.display_planned |= display_bytes != 0;
+    plan->replaces_files = retire_volume;
+    if (resource.subtype == ESP_PARTITION_SUBTYPE_DATA_FAT && !retire_volume)
+        plan->preserved_data = 1;
     plan->previous_entries.resize(1);
     std::strcpy(reinterpret_cast<char *>(plan->previous_entries[0].label), "previous");
     plan->app.subtype = candidate.subtype;
@@ -245,7 +260,7 @@ const esp_partition_t *find_partition(uint8_t type, uint8_t subtype, const char 
     return fails(Fault::MissingResource) ? nullptr : &resource;
 }
 esp_partition_subtype_t data_subtype(const char *subtype) {
-    assert(std::strcmp(subtype, "spiffs") == 0);
+    assert(std::strcmp(subtype, resource.subtype == ESP_PARTITION_SUBTYPE_DATA_FAT ? "fat" : "spiffs") == 0);
     return resource.subtype;
 }
 int esp_partition_erase_range(const esp_partition_t *target, size_t offset, size_t size) {
@@ -256,6 +271,7 @@ int esp_partition_erase_range(const esp_partition_t *target, size_t offset, size
         return ESP_OK;
     }
     assert(target == &resource && offset == 0 && size == target->size && state.app_verified);
+    ++resource_erases;
     state.resource_verified = false;
     return fails(Fault::ResourceErase) ? 1 : ESP_OK;
 }
@@ -535,6 +551,7 @@ unsigned check_plan(bool resources, Fault fault) {
             assert(std::strcmp(install_error, kInstallDownloadFailed) == 0);
             break;
         case Fault::SourceTable:
+        case Fault::DiagnosticData:
         case Fault::PackageHashSetup:
         case Fault::PackageHashUpdate:
         case Fault::PackageHashFinish:
@@ -668,7 +685,81 @@ static void cache_power_cut(bool split) {
     assert(blank(lease.cache_address,lease.cache_size) && state.receipts == 1);
 }
 
+void check_diagnostic_stream() {
+    // Use the real hash callback with reads split in the middle of records,
+    // at sector boundaries, and across both the table and the dump bytes.
+    std::vector<uint8_t> data(0xd000, 0xff);
+    esp_partition_info_t row{};
+    row.magic = ESP_PARTITION_MAGIC;
+    row.type = ESP_PARTITION_TYPE_DATA;
+    row.subtype = ESP_PARTITION_SUBTYPE_DATA_COREDUMP;
+    for (unsigned i = 0; i < 3; ++i) {
+        row.pos = {0x9000u + i * 0x2000u, 0x1000};
+        memcpy(data.data() + kPartitionTableOffset + i * sizeof(row), &row, sizeof(row));
+    }
+    data[0xa000] = data[0xc000] = 0x55;
+    auto verify = [&](size_t step, size_t size) {
+        HashOnly writer;
+        writer.merged_size = size;
+        for (size_t at = 0; at < size; at += step)
+            if (!hash_only_write(data.data() + at, std::min(step, size - at), &writer)) return false;
+        return true;
+    };
+    for (size_t step : {1u, 977u, 4096u, 0xd000u}) {
+        assert(verify(step, data.size()));
+        for (size_t dirty : {0x9000u, 0x9fffu, 0xbfffu}) {
+            data[dirty] = 0;
+            assert(verify(step, dirty));
+            assert(!verify(step, dirty + 1));
+            data[dirty] = 0xff;
+        }
+    }
+}
+
+static void check_file_preservation() {
+    resource.subtype = ESP_PARTITION_SUBTYPE_DATA_FAT;
+    for (bool local : {false, true}) {
+        AppManager manager;
+        auto app = release(true);
+        auto &volume = app.install_partitions[0];
+        strcpy(volume.subtype, "fat");
+        const auto attempt = [&] {
+            if (!local) return install(manager, app);
+            state.queued = true;
+            return local_install_artifact(app, &manager,
+                [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr);
+        };
+        reset();
+        retire_volume = true;
+        assert(!attempt() && !strcmp(install_error, kInstallReplaceRequired));
+        assert(!state.table_committed && !state.whole_package_reads && !state.pending.app_id[0]);
+        retire_volume = false;
+        volume.copy_size = 0;
+        const auto before = resource_erases;
+        state.resource_verified = true; // Existing user data must never enter the erase path.
+        assert(attempt() && state.pending.preserved_data == 1 && !state.registered);
+        state.fault = Fault::Registry;
+        assert(!attempt() && !state.registered && state.pending.preserved_data == 1);
+        state.fault = Fault::None;
+        assert(attempt() && state.registered && !state.queued);
+        assert(resource_erases == before);
+    }
+    resource.subtype = ESP_PARTITION_SUBTYPE_DATA_SPIFFS;
+}
+
 int main() {
+    check_file_preservation();
+    check_diagnostic_stream();
+    {
+        reset();
+        AppManager manager;
+        state.fault = Fault::DiagnosticData;
+        const auto app = release(true);
+        assert(!local_install_artifact(app, &manager,
+            [](uint32_t, uint8_t *, size_t, void *) { return true; }, nullptr, nullptr, nullptr, false));
+        assert(!strcmp(install_error, kInstallVerificationFailed));
+        assert(!state.table_committed && !state.boot_selections && !state.registered);
+    }
     // A catalog refresh may repair an old slot only with a full image match
     // and no queued install or recovery journal.
     {

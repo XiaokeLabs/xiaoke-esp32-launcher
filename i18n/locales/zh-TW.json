@@ -46,7 +46,7 @@
     "Voice unavailable. Hold to retry": "語音無法使用，長按重試",
     "App unavailable. Check installation": "韌體無法使用，請查看安裝任務",
     "Registration changed. Cancel installation": "裝置綁定已變更，請取消安裝",
-    "The old version may be lost if the update fails": "更新失敗可能遺失舊版本",
+    "The old version may be lost if the update fails": "更新可能遺失檔案或舊版本",
     "Waiting to open Wi-Fi setup. Back to cancel": "等待開啟網路設定，返回可取消",
     "APP": "韌體",
     "APP DETAILS": "韌體詳細資訊",

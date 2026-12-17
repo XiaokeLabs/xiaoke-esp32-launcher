@@ -26,7 +26,7 @@ struct PendingLayout {
     char app_label[16] = {};
     uint8_t subtype = 0;
     uint8_t data_count = 0;
-    uint16_t preserved_nvs = 0; // Bits correspond to data_labels in the new layout.
+    uint16_t preserved_data = 0; // Same stored mask as earlier NVS-only records, indexed by new data_labels.
     uint32_t address = 0;
     uint32_t size = 0;
     char data_labels[MANIFEST_MAX_INSTALL_PARTITIONS][16] = {};

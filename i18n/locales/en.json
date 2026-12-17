@@ -46,7 +46,7 @@
     "Voice unavailable. Hold to retry": "Voice unavailable. Hold to retry",
     "App unavailable. Check installation": "Firmware unavailable. Check installation",
     "Registration changed. Cancel installation": "Registration changed. Cancel installation",
-    "The old version may be lost if the update fails": "The old version may be lost if the update fails",
+    "The old version may be lost if the update fails": "The update may erase files or the old version",
     "Waiting to open Wi-Fi setup. Back to cancel": "Waiting to open Wi-Fi setup. Back to cancel",
     "APP": "FIRMWARE",
     "APP DETAILS": "FIRMWARE DETAILS",

@@ -268,7 +268,7 @@ bool AppManager::save_pending_layout(const PendingLayout &layout)
         bool(layout.install_user) != bool(layout.install_device) ||
         !terminated(layout.release_version, sizeof(layout.release_version)) || !layout.release_version[0] ||
         !terminated(layout.artifact_sha256, sizeof(layout.artifact_sha256)) || strlen(layout.artifact_sha256) != 64 ||
-        layout.data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout.preserved_nvs >> layout.data_count))) return false;
+        layout.data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout.preserved_data >> layout.data_count))) return false;
     nvs_handle_t h = 0;
     if (nvs_open("xiaoke_handoff", NVS_READWRITE_PURGE, &h) != ESP_OK) return false;
     esp_err_t err;
@@ -324,7 +324,7 @@ bool AppManager::load_pending_layout(PendingLayout *layout, bool *absent) const
         !terminated(layout->app_label, sizeof(layout->app_label)) || !layout->app_label[0] ||
         !terminated(layout->release_version, sizeof(layout->release_version)) || !layout->release_version[0] ||
         !terminated(layout->artifact_sha256, sizeof(layout->artifact_sha256)) || strlen(layout->artifact_sha256) != 64 ||
-        layout->data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout->preserved_nvs >> layout->data_count) ||
+        layout->data_count > MANIFEST_MAX_INSTALL_PARTITIONS || (layout->preserved_data >> layout->data_count) ||
         layout->previous_data_count > MANIFEST_MAX_INSTALL_PARTITIONS ||
         !terminated(layout->previous_label, sizeof(layout->previous_label)) ||
         layout->subtype < ESP_PARTITION_SUBTYPE_APP_OTA_MIN || layout->subtype >= ESP_PARTITION_SUBTYPE_APP_OTA_MAX) return false;

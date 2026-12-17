@@ -357,13 +357,49 @@ struct HashOnly {
     const InstallPackageCache *cache = nullptr;
     std::unique_ptr<uint8_t[]> sector_buffer;
     uint32_t offset = 0;
+    // Inspect the original stream, including padding discarded by the cache.
+    // A table row can straddle reads. Only allocate ranges for dumps inside the file.
+    uint32_t merged_size = 0;
+    bool table_done = false;
+    esp_partition_info_t row{};
+    struct Range { uint32_t start, end; };
+    std::unique_ptr<Range[]> diagnostics;
+    size_t diagnostic_count = 0;
+
+    bool diagnostics_erased(const uint8_t *data, size_t length) {
+        if (!merged_size) return true;
+        const uint32_t end = offset + length;
+        const uint32_t table_end = kPartitionTableOffset + ESP_PARTITION_TABLE_MAX_LEN;
+        for (uint32_t pos = std::max(offset, kPartitionTableOffset); !table_done && pos < end && pos < table_end;) {
+            const size_t used = (pos - kPartitionTableOffset) % sizeof(row);
+            const size_t n = std::min<size_t>(end - pos, sizeof(row) - used);
+            memcpy(reinterpret_cast<uint8_t *>(&row) + used, data + (pos - offset), n);
+            pos += n;
+            if (used + n != sizeof(row)) break;
+            if (row.magic != ESP_PARTITION_MAGIC) { table_done = true; break; }
+            if (row.type != ESP_PARTITION_TYPE_DATA || row.subtype != ESP_PARTITION_SUBTYPE_DATA_COREDUMP ||
+                row.pos.offset >= merged_size) continue;
+            if (row.pos.offset < kPartitionTableOffset + kSector || row.pos.size > UINT32_MAX - row.pos.offset)
+                return false;
+            if (!diagnostics) diagnostics.reset(new (std::nothrow) Range[ESP_PARTITION_TABLE_MAX_LEN / sizeof(row)]);
+            if (!diagnostics) return false;
+            diagnostics[diagnostic_count++] = {row.pos.offset, row.pos.offset + row.pos.size};
+        }
+        for (size_t i = 0; i < diagnostic_count; ++i) {
+            const uint32_t from = std::max(offset, diagnostics[i].start);
+            const uint32_t to = std::min(end, diagnostics[i].end);
+            for (uint32_t pos = from; pos < to; ++pos) if (data[pos - offset] != 0xff) return false;
+        }
+        return true;
+    }
     ~HashOnly() { psa_hash_abort(&hash); }
 };
 
 bool hash_only_write(const uint8_t *data, size_t count, void *context) {
     auto *writer = static_cast<HashOnly *>(context);
     if (!writer) return false;
-    writer->update_failed = !data || !count || psa_hash_update(&writer->hash, data, count) != PSA_SUCCESS;
+    writer->update_failed = !data || !count || !writer->diagnostics_erased(data, count) ||
+                            psa_hash_update(&writer->hash, data, count) != PSA_SUCCESS;
     if (writer->update_failed) return false;
     if (writer->cache && !writer->cache->capture(writer->offset, data, count, writer->sector_buffer.get(),
         [writer](uint32_t at, const uint8_t *sector) { return save_cache_sector(at, sector, writer->cache->encrypted); })) return false;
@@ -374,6 +410,7 @@ bool hash_only_write(const uint8_t *data, size_t count, void *context) {
 const char *verify_merged_sha256(const ManifestApp &app, InstallProgress progress, void *context, const InstallPackageCache *cache) {
     HashOnly writer;
     writer.cache = cache;
+    if (!app.is_base && app.app_source_offset) writer.merged_size = static_cast<uint32_t>(app.size);
     if (cache) {
         writer.sector_buffer.reset(new (std::nothrow) uint8_t[InstallPackageCache::sector]);
         if (!writer.sector_buffer) return kInstallDownloadFailed;
@@ -493,7 +530,10 @@ bool source_table_matches(const partition_table::RawTable &raw, const ManifestAp
                 }
                 continue;
             }
-            if (entry.subtype == ESP_PARTITION_SUBTYPE_DATA_OTA) continue;
+            // The whole-file verification checks any included crash bytes before
+            // committing the layout. Never expose a diagnostic partition to other apps.
+            if (entry.subtype == ESP_PARTITION_SUBTYPE_DATA_OTA ||
+                entry.subtype == ESP_PARTITION_SUBTYPE_DATA_COREDUMP) continue;
             bool found = false;
             for (int i = 0; i < app.install_partition_count; ++i) {
                 const auto &part = app.install_partitions[i];
@@ -561,7 +601,8 @@ struct DynamicPlan {
     esp_partition_info_t display{}; // Only a newly allocated companion or a reserved app tail.
     std::vector<esp_partition_info_t> data;
     std::vector<std::string> data_labels; /* source partition -> target label */
-    uint16_t preserved_nvs = 0;
+    uint16_t preserved_data = 0;
+    bool replaces_files = false;
     char previous_label[16] = {};
     std::vector<std::string> previous_data_labels;
     std::vector<esp_partition_info_t> replaced;
@@ -703,22 +744,25 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
         __builtin_add_overflow(occupied, display_bytes, &occupied))) return false;
     if (!align_up(occupied, size_alignment, &app_size) || app_size < size_alignment || app_size > flash_size) return false;
 
-    // A matching private NVS stays in place across both staged and in-place upgrades.
-    // Reserve it before allocating the executable, even when replacing the old layout.
-    std::array<const esp_partition_info_t *, MANIFEST_MAX_INSTALL_PARTITIONS> saved_nvs{};
+    // A FAT reservation without an image is writable storage. Keep it and
+    // private NVS out of both the new allocation and the retired ranges.
+    std::array<const esp_partition_info_t *, MANIFEST_MAX_INSTALL_PARTITIONS> saved_data{};
     if (old_record) {
         for (int i = 0; i < app.install_partition_count; ++i) {
             const auto &want = app.install_partitions[i];
-            if (strcmp(want.subtype, "nvs")) continue;
+            const auto subtype = data_subtype(want.subtype);
+            if (subtype != ESP_PARTITION_SUBTYPE_DATA_NVS &&
+                (subtype != ESP_PARTITION_SUBTYPE_DATA_FAT || want.copy_size)) continue;
             for (size_t j = 0; j < old_record->data_count; ++j) {
                 if (strcmp(want.label, old_record->source_labels[j])) continue;
                 for (const auto &entry : old_data) {
-                    if (!same_label(entry, old_record->data_labels[j]) || entry.subtype != ESP_PARTITION_SUBTYPE_DATA_NVS) continue;
+                    if (!same_label(entry, old_record->data_labels[j]) || entry.subtype != subtype) continue;
                     if (entry.pos.size != want.partition_size) {
+                        if (subtype == ESP_PARTITION_SUBTYPE_DATA_FAT) continue;
                         install_error = "NVS size changed. Remove app first";
                         return false;
                     }
-                    saved_nvs[i] = &entry;
+                    saved_data[i] = &entry;
                 }
             }
         }
@@ -731,10 +775,16 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
                            protected_entry(entry, "factory", ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY);
         bool remove = old_app && (entry.pos.offset == old_app->pos.offset ||
             (old_record && app_display_partition::belongs_to(entry, old_app->pos.offset)));
-        for (const auto &data : old_data) remove = remove || entry.pos.offset == data.pos.offset;
-        const bool saved = std::any_of(saved_nvs.begin(), saved_nvs.end(), [&](const auto *nvs) {
-            return nvs && nvs->pos.offset == entry.pos.offset;
+        const bool owned_data = std::any_of(old_data.begin(), old_data.end(), [&](const auto &data) {
+            return data.pos.offset == entry.pos.offset;
         });
+        remove = remove || owned_data;
+        const bool saved = std::any_of(saved_data.begin(), saved_data.end(), [&](const auto *data) {
+            return data && data->pos.offset == entry.pos.offset;
+        });
+        // Even a staged upgrade erases unmatched files at commit.
+        if (owned_data && !saved && entry.subtype == ESP_PARTITION_SUBTYPE_DATA_FAT)
+            plan->replaces_files = true;
         if (fixed || !remove || keep || saved) retained.push_back(entry);
         else if (old_record) plan->replaced.push_back(entry);
     }
@@ -806,14 +856,14 @@ bool plan_app_partitions(const ManifestApp &app, uint32_t flash_size, DynamicPla
     plan->data.clear();
     plan->data_labels.clear();
     plan->previous_data_labels.clear();
-    plan->preserved_nvs = 0;
+    plan->preserved_data = 0;
 
     for (int i = 0; i < app.install_partition_count; ++i) {
         const auto &want = app.install_partitions[i];
-        if (saved_nvs[i]) {
-            plan->data.push_back(*saved_nvs[i]);
-            plan->data_labels.emplace_back(reinterpret_cast<const char *>(saved_nvs[i]->label));
-            plan->preserved_nvs |= 1u << i;
+        if (saved_data[i]) {
+            plan->data.push_back(*saved_data[i]);
+            plan->data_labels.emplace_back(reinterpret_cast<const char *>(saved_data[i]->label));
+            plan->preserved_data |= 1u << i;
             continue;
         }
         // The Core owns unique physical labels. The boot table exposes the original labels to the app.
@@ -1315,7 +1365,7 @@ void http_recover_committed_install(AppManager *manager) {
     const bool staged = manager->load_pending_layout(&pending, &absent);
     if (!staged && !absent) return;
     if (staged && pending.version == PendingLayout::Removing) {
-        http_uninstall_artifact(pending.app_id, manager);
+        if (http_uninstall_artifact(pending.app_id, manager)) esp_restart();
         return;
     }
     bool phase_read;
@@ -1445,12 +1495,11 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
             return try_layout(keep_previous, display_bytes) ||
                    (display_bytes && try_layout(keep_previous, 0));
         };
-        if (!planned(true)) {
-            if (!planned(false)) return false;
-            if (!replace) {
-                install_error = kInstallReplaceRequired;
-                return false;
-            }
+        const bool keep_previous = planned(true);
+        if (!keep_previous && !planned(false)) return false;
+        if (!replace && (!keep_previous || plan.replaces_files)) {
+            install_error = kInstallReplaceRequired;
+            return false;
         }
         // A successful fallback consumes the error from the rejected layout.
         install_error = kInstallDownloadFailed;
@@ -1487,7 +1536,7 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         pending.planned_table_crc = layout_crc(plan.entries);
         pending.original_table_crc = layout_crc(plan.previous_entries);
         pending.data_count = static_cast<uint8_t>(app.install_partition_count);
-        pending.preserved_nvs = plan.preserved_nvs;
+        pending.preserved_data = plan.preserved_data;
         for (int i = 0; i < app.install_partition_count; ++i)
             strncpy(pending.data_labels[i], plan.data_labels[static_cast<size_t>(i)].c_str(), sizeof(pending.data_labels[i]) - 1);
         strncpy(pending.previous_label, plan.previous_label, sizeof(pending.previous_label) - 1);
@@ -1630,9 +1679,9 @@ bool http_install_artifact(const ManifestApp &app, AppManager *manager, bool &re
         const auto *target = esp_partition_find_first(ESP_PARTITION_TYPE_DATA, data_subtype(source.subtype), pending.data_labels[i]);
         if (!target || target->address < factory->address + factory->size || target->size != source.partition_size) return false;
         const bool nvs_partition = !strcmp(source.subtype, "nvs");
-        const bool preserved = pending.preserved_nvs & (1u << i);
+        const bool preserved = pending.preserved_data & (1u << i);
         if (preserved) {
-            if (!nvs_partition) return false;
+            if (!nvs_partition && (strcmp(source.subtype, "fat") || source.copy_size)) return false;
         } else {
             if (esp_partition_erase_range(target, 0, target->size) != ESP_OK) return false;
             DataWriter writer{target};
@@ -1724,7 +1773,7 @@ bool http_cancel_install(AppManager *manager, bool *completed)
         for (size_t i = 0; i < (old ? old->data_count : pending.data_count); ++i) {
             if (same_label(entry, old ? old->data_labels[i] : pending.data_labels[i])) {
                 if (entry.type != ESP_PARTITION_TYPE_DATA) return false;
-                if (pending.previous_label[0] && (pending.preserved_nvs & (1u << i))) continue;
+                if (pending.previous_label[0] && (pending.preserved_data & (1u << i))) continue;
                 remove = true;
             }
         }
@@ -1780,7 +1829,24 @@ const char *http_handle_failed_install(const ManifestApp &app, AppManager *manag
     return "install";
 }
 
-bool http_uninstall_artifact(const char *app_id, AppManager *manager)
+// Use raw reads, including for encrypted data. A sector is reusable only if
+// every physical byte is 0xff. Read back after erasing, even on a resumed job.
+static bool removal_sector_blank(uint32_t address, bool &blank) {
+    std::array<uint32_t, 128> block;
+    static_assert(kSector % sizeof(block) == 0);
+    for (uint32_t at = 0; at < kSector; at += sizeof(block)) {
+        if (esp_flash_read(nullptr, block.data(), address + at, sizeof(block)) != ESP_OK) return false;
+        if (std::any_of(block.begin(), block.end(), [](uint32_t word) { return word != UINT32_MAX; })) {
+            blank = false;
+            return true;
+        }
+    }
+    blank = true;
+    return true;
+}
+
+bool http_uninstall_artifact(const char *app_id, AppManager *manager,
+                             RemovalProgress progress, void *context)
 {
     if (!app_id || !app_id[0] || !manager || !manager->running_from_factory()) return false;
     if (core_update_active()) return false;
@@ -1792,11 +1858,7 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
     const bool removing = manager->load_pending_layout(&pending, &absent);
     if (removing) {
         if (pending.version != PendingLayout::Removing || strcmp(pending.app_id, app_id)) return false;
-        if (!record) {
-            if (!manager->clear_pending_layout()) return false;
-            esp_restart();
-            return true;
-        }
+        if (!record) return manager->clear_pending_layout();
         if (strcmp(record->label, pending.app_label) || record->address != pending.address ||
             record->size != pending.size || memcmp(record->install_id, pending.receipt_nonce, sizeof(record->install_id))) return false;
     } else if (!absent || !record) return false;
@@ -1805,41 +1867,62 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
     std::vector<esp_partition_info_t> current;
     if (esp_flash_get_size(nullptr, &flash_size) != ESP_OK || !read_current_table(&current, flash_size)) return false;
     std::vector<esp_partition_info_t> next;
-    for (const auto &entry : current) {
-        bool remove = same_label(entry, record->label);
-        remove = remove || app_display_partition::belongs_to(entry, record->address);
-        for (size_t i = 0; i < record->data_count; ++i) remove = remove || same_label(entry, record->data_labels[i]);
-        if (!remove) next.push_back(entry);
-    }
+    uint32_t sectors = 0;
+    const auto owned = [&](const esp_partition_info_t &entry) {
+        if (same_label(entry, record->label) || app_display_partition::belongs_to(entry, record->address)) return true;
+        for (size_t i = 0; i < record->data_count; ++i)
+            if (same_label(entry, record->data_labels[i])) return true;
+        return false;
+    };
     const auto *factory = esp_partition_find_first(ESP_PARTITION_TYPE_APP, ESP_PARTITION_SUBTYPE_APP_FACTORY, nullptr);
     if (!factory || !manager->running_from_factory()) return false;
     // 注册表来自共享 NVS：即使记录损坏，也不得据 label 擦除固定恢复区。
     bool found_app = false;
+    size_t found_data = 0;
     for (const auto &entry : current) {
-        bool remove = same_label(entry, record->label);
-        if (remove) {
+        if (!owned(entry)) {
+            next.push_back(entry);
+            continue;
+        }
+        if (same_label(entry, record->label)) {
             if (!dynamic_app(entry) || entry.pos.offset != record->address || entry.pos.size != record->size) return false;
             found_app = true;
         }
-        remove = remove || app_display_partition::belongs_to(entry, record->address);
         for (size_t i = 0; i < record->data_count; ++i) {
-            if (same_label(entry, record->data_labels[i])) {
-                if (entry.type != ESP_PARTITION_TYPE_DATA) return false;
-                remove = true;
-            }
+            if (!same_label(entry, record->data_labels[i])) continue;
+            if (entry.type != ESP_PARTITION_TYPE_DATA) return false;
+            ++found_data;
         }
-        if (remove && (entry.pos.offset < factory->address + factory->size || claimed_by_app(entry, *registry, record))) return false;
+        if (entry.pos.offset < factory->address + factory->size || claimed_by_app(entry, *registry, record) ||
+            !entry.pos.size || entry.pos.offset % kSector || entry.pos.size % kSector) return false;
+        sectors += entry.pos.size / kSector;
     }
     if (found_app) {
-        if (!normalize_ota_subtypes(&next)) return false;
+        if (found_data != record->data_count || !normalize_ota_subtypes(&next)) return false;
     } else {
         // A prior attempt can commit the new table before the registry save
         // fails. Remove only the stale record once its ranges are gone.
-        if (next.size() != current.size() || std::any_of(current.begin(), current.end(), [&](const auto &entry) {
+        if (!removing || next.size() != current.size() || std::any_of(current.begin(), current.end(), [&](const auto &entry) {
             return uint64_t(entry.pos.offset) < uint64_t(record->address) + record->size &&
                    uint64_t(record->address) < uint64_t(entry.pos.offset) + entry.pos.size;
         })) return false;
     }
+    // One bit per sector (512 bytes for 16 MiB). Rebuild this list after
+    // interruption so a partly erased sector is checked again on recovery.
+    std::unique_ptr<uint8_t[]> dirty;
+    if (sectors) {
+        dirty.reset(new (std::nothrow) uint8_t[(sectors + 7) / 8]{});
+        if (!dirty) return false;
+    }
+    const auto visit_sectors = [&](auto visit) {
+        uint32_t index = 0;
+        for (const auto &entry : current) {
+            if (!owned(entry)) continue;
+            for (uint32_t at = 0; at < entry.pos.size; at += kSector, ++index)
+                if (!visit(entry.pos.offset + at, index)) return false;
+        }
+        return true;
+    };
     if (esp_ota_set_boot_partition(factory) != ESP_OK) return false;
     if (!removing) {
         pending.version = PendingLayout::Removing;
@@ -1851,19 +1934,54 @@ bool http_uninstall_artifact(const char *app_id, AppManager *manager)
         if (!manager->save_pending_layout(pending)) return false;
     }
     if (!app_registry_forget_display(record->label)) return false;
-    /* 先清空内容，再提交新表；期间启动目标仍是 factory。 */
-    for (const auto &entry : current) {
-        bool remove = same_label(entry, record->label);
-        remove = remove || app_display_partition::belongs_to(entry, record->address);
-        for (size_t i = 0; i < record->data_count; ++i) remove = remove || same_label(entry, record->data_labels[i]);
-        if (remove && !erase_installed_partition(entry)) return false;
-    }
+    // Scan before erasing. Large, mostly empty data partitions should not
+    // consume the bulk of the progress bar or incur needless flash wear.
+    uint32_t total = 0;
+    if (!visit_sectors([&](uint32_t address, uint32_t index) {
+        bool blank;
+        if (!removal_sector_blank(address, blank)) return false;
+        if (!blank) {
+            dirty[index / 8] |= 1u << (index % 8);
+            ++total;
+        }
+        if ((index + 1) % 16 == 0) {
+            if (progress) progress(-1, context);
+            vTaskDelay(1);
+        }
+        return true;
+    })) return false;
+
+    // Long block erases stall code and screen updates on the same flash.
+    // Issue at most one sector erase before giving the UI a chance to run.
+    uint32_t checked = 0;
+    const uint32_t erase_share = total ? 90 : 0;
+    if (progress && sectors) progress(0, context);
+    if (total && !visit_sectors([&](uint32_t address, uint32_t index) {
+        if (!(dirty[index / 8] & (1u << (index % 8)))) return true;
+        bool blank;
+        if (esp_flash_erase_region(nullptr, address, kSector) != ESP_OK ||
+            !removal_sector_blank(address, blank) || !blank) return false;
+        ++checked;
+        if (progress) progress(checked * erase_share / total, context);
+        vTaskDelay(1);
+        return true;
+    })) return false;
+    if (checked != total) return false;
+    dirty.reset();
+    // Re-read every owned byte before releasing any partition. This also
+    // covers a sector that looked empty during the scan or changed later.
+    if (!visit_sectors([&](uint32_t address, uint32_t index) {
+        bool blank;
+        if (!removal_sector_blank(address, blank) || !blank) return false;
+        if ((index + 1) % 16 == 0 || index + 1 == sectors) {
+            if (progress) progress(erase_share + (index + 1) * (99 - erase_share) / sectors, context);
+            vTaskDelay(1);
+        }
+        return true;
+    })) return false;
     registry.reset();
-    if ((found_app && !write_dynamic_table(next)) || !app_registry_remove(app_id) ||
-        !manager->clear_pending_layout()) return false;
-    // 与安装相同：分区表由 IDF 在下一次启动重新加载，不能继续用旧缓存。
-    esp_restart();
-    return true;
+    return (!found_app || write_dynamic_table(next)) && app_registry_remove(app_id) &&
+           manager->clear_pending_layout();
 }
 
 bool http_finish_core_update(AppManager *manager)

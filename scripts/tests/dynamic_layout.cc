@@ -2,6 +2,7 @@
 #include "app_manager/AppRegistry.hpp"
 #include "app_manager/PoolAllocator.hpp"
 #include "network/InstallPackageCache.hpp"
+#include "network/http_client.h"
 #include <zlib.h>
 
 #include <algorithm>
@@ -24,11 +25,17 @@ unsigned reboot_count = 0;
 bool fail_registry_remove = false;
 
 #include "pending_layout.inc"
-struct AppManager {
+class AppManager {
+public:
     bool running_from_factory() const { return true; }
-    bool load_pending_layout(PendingLayout *, bool *absent) const { *absent = true; return false; }
-    bool save_pending_layout(const PendingLayout &) { return true; }
-    bool clear_pending_layout() { return true; }
+    PendingLayout pending{};
+    bool load_pending_layout(PendingLayout *out, bool *absent) const {
+        *out = pending;
+        *absent = !pending.app_id[0];
+        return !*absent;
+    }
+    bool save_pending_layout(const PendingLayout &layout) { pending = layout; return true; }
+    bool clear_pending_layout() { pending = {}; return true; }
 };
 
 bool app_registry_forget_display(const char*) { return true; }
@@ -61,7 +68,15 @@ int esp_ota_set_boot_partition(const esp_partition_t *partition) {
     assert(partition == &fixed[3]);
     return ESP_OK;
 }
+int esp_flash_read(void *, void *data, uint32_t offset, size_t size) {
+    const bool blank = std::any_of(erased.begin(), erased.end(), [&](const auto &range) {
+        return offset >= range.first && offset + size <= range.first + range.second;
+    });
+    std::memset(data, blank ? 0xff : 0, size);
+    return ESP_OK;
+}
 int esp_flash_erase_region(void *, uint32_t offset, uint32_t size) {
+    assert(size == kSector);
     // Coalesce adjacent erase blocks within a single partition.
     const auto first = std::find_if(live.begin(),live.end(),[&](const auto& e){ return e.pos.offset == offset; });
     if (first != live.end()) erased.emplace_back(offset, size);
@@ -218,7 +233,7 @@ static void remove(const ManifestApp &app, bool interrupt_registry_save = false)
         erased.clear();
     }
     assert(http_uninstall_artifact(app.id, &manager));
-    assert((interrupt_registry_save ? erased.empty() : erased == owned) && reboot_count == before_reboot + 1);
+    assert((interrupt_registry_save ? erased.empty() : erased == owned) && reboot_count == before_reboot);
     assert(live.size() == retained.size());
     assert(std::memcmp(live.data(), retained.data(), live.size() * sizeof(live[0])) == 0);
     assert(registry.count == old_count - 1 && !app_registry_find(registry, app.id));
@@ -438,7 +453,7 @@ int main(int argc, char **argv) {
     for (bool keep_old : {false, true}) {
         DynamicPlan upgrade;
         assert(build_dynamic_table(stock, physical_flash, &upgrade, keep_old));
-        assert(upgrade.preserved_nvs == 1 && upgrade.data_labels[0] == private_label);
+        assert(upgrade.preserved_data == 1 && upgrade.data_labels[0] == private_label);
         assert(upgrade.previous_data_labels.empty());
         const auto same = [&](const auto &e) { return same_label(e, private_label.c_str()); };
         assert(std::count_if(upgrade.entries.begin(), upgrade.entries.end(), same) == 1);
@@ -446,6 +461,68 @@ int main(int argc, char **argv) {
     }
     stock.install_partitions[0].partition_size *= 2;
     rejects(stock, "NVS size changed. Remove app first");
+
+    // The owner's original labels survive reordering, relocation and a peer
+    // with an identical layout. New data and old data never share a slot.
+    reset();
+    auto files = release("storage", 0x60000, "config");
+    strcpy(files.install_partitions[0].subtype, "nvs");
+    files.install_partition_count = 2;
+    auto &volume = files.install_partitions[1];
+    strcpy(volume.subtype, "fat");
+    strcpy(volume.label, "user_files");
+    volume.partition_size = 0x200000;
+    auto initial = place(files);
+    assert(!initial.preserved_data && !initial.replaces_files);
+    commit(files, initial);
+    auto other = files;
+    strcpy(other.id, "other");
+    auto separate = place(other);
+    assert(!separate.preserved_data && !separate.replaces_files);
+    commit(other, separate);
+    std::swap(files.install_partitions[0], files.install_partitions[1]);
+    for (bool keep : {false, true}) {
+        DynamicPlan next;
+        assert(build_dynamic_table(files, physical_flash, &next, keep));
+        assert(next.preserved_data == 3 && !next.replaces_files);
+        assert(next.previous_data_labels.empty());
+        for (int i = 0; i < 2; ++i) {
+            assert(!memcmp(&next.data[i], &initial.data[1-i], sizeof(next.data[i])));
+            assert(next.data_labels[i] != separate.data_labels[1-i]);
+        }
+        for (const auto &part : next.replaced) assert(dynamic_app(part));
+        for (int change = 0; change < 5; ++change) {
+            auto different = files;
+            auto &part = different.install_partitions[0];
+            if (change == 0) part.copy_size = 1;
+            if (change == 1) part.partition_size += 4096;
+            if (change == 2) strcpy(part.label, "other_label");
+            if (change == 3) strcpy(part.subtype, "spiffs");
+            if (change == 4) different.install_partition_count = 0;
+            DynamicPlan replacement;
+            assert(build_dynamic_table(different, physical_flash, &replacement, keep));
+            assert(replacement.replaces_files && !(replacement.preserved_data & 1));
+        }
+    }
+    // Both the new executable and its online staging space fit only when
+    // the existing volume stays in place. A retry must reproduce the layout.
+    reset();
+    files.install_partitions[0].partition_size = 0x9e0000;
+    files.app_image_size = 0x147330;
+    files.app_source_offset = 0x10000;
+    files.size = files.app_source_offset + files.app_image_size;
+    install(files);
+    InstallPackageCache staged_cache(files, 0x8000);
+    DynamicPlan staged, resumed;
+    const auto pool = fixed[3].address + fixed[3].size;
+    assert(build_dynamic_table(files, physical_flash, &staged, true, 0, {nullptr, &staged_cache, pool}));
+    assert(staged.preserved_data == 3 && !staged.replaces_files && staged.replaced.empty());
+    assert(staged.app.pos.offset != registry.apps[0].address && staged_cache.size);
+    PendingLayout resume;
+    resume.planned_table_crc = layout_crc(staged.entries);
+    assert(build_dynamic_table(files, physical_flash, &resumed, true, 0, {&resume}));
+    assert(resumed.preserved_data == 3 && resumed.data_labels == staged.data_labels);
+
     // A legacy executable ends immediately before its private save. A large resource
     // fills most of the other gap, leaving room for display banks but not a second executable.
     reset(16u << 20, 0x1c0000);
@@ -473,7 +550,7 @@ int main(int argc, char **argv) {
     assert(!plan_app_partitions(tight,physical_flash,&upgraded,false,16384,false));
     install_error=nullptr;
     assert(build_dynamic_table(tight,physical_flash,&upgraded,false,16384) && !install_error);
-    assert(upgraded.preserved_nvs==1 && upgraded.app.pos.offset==registry.apps[0].address);
+    assert(upgraded.preserved_data==1 && upgraded.app.pos.offset==registry.apps[0].address);
     const auto side=std::find_if(upgraded.entries.begin(),upgraded.entries.end(),[&](const auto &e) {
         return app_display_partition::belongs_to(e,upgraded.app.pos.offset);
     });

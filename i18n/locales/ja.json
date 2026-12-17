@@ -46,7 +46,7 @@
     "Voice unavailable. Hold to retry": "音声を利用できません。長押しで再試行",
     "App unavailable. Check installation": "ファームウェアを開けません。インストールを確認",
     "Registration changed. Cancel installation": "登録先が変わりました。インストールを取消",
-    "The old version may be lost if the update fails": "更新に失敗すると旧版が失われる場合があります",
+    "The old version may be lost if the update fails": "ファイルや旧版が失われる場合があります",
     "Waiting to open Wi-Fi setup. Back to cancel": "Wi-Fi設定を待機中。戻ると取消",
     "APP": "ファームウェア",
     "APP DETAILS": "ファームウェア詳細",

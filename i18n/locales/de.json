@@ -46,7 +46,7 @@
     "Voice unavailable. Hold to retry": "Sprache nicht verfügbar. Zum Wiederholen gedrückt halten",
     "App unavailable. Check installation": "Firmware nicht verfügbar. Installation prüfen",
     "Registration changed. Cancel installation": "Gerätebindung geändert. Installation abbrechen",
-    "The old version may be lost if the update fails": "Bei einem Fehler kann die alte Version verloren gehen",
+    "The old version may be lost if the update fails": "Dateien oder alte Version können verloren gehen",
     "Waiting to open Wi-Fi setup. Back to cancel": "WLAN-Einrichtung ausstehend. Zurück zum Abbrechen",
     "APP": "Firmware",
     "APP DETAILS": "Firmware-Details",

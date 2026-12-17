@@ -335,6 +335,7 @@ idf_component_register(
         "app_manager/AppRegistry.cpp"
         "app_manager/LocalAppDisplay.cpp"
         "app_manager/CoreUpdate.cpp"
+        "app_manager/NvsRecovery.cpp"
         "network/wifi_manager.cpp"
         "network/wifi_settings.cpp"
         "network/CredentialStorage.cpp"
@@ -401,6 +402,10 @@ idf_component_register(
 # --undefined extracts the object from libmain.a and prevents section GC/LTO
 # from removing this intentionally unreferenced, extractable license metadata.
 if(NOT CMAKE_BUILD_EARLY_EXPANSION)
+    # Only the boot recovery unit needs the locked IDF's page reader and NVS lock.
+    idf_component_get_property(nvs_dir nvs_flash COMPONENT_DIR)
+    set_source_files_properties("app_manager/NvsRecovery.cpp" PROPERTIES
+        INCLUDE_DIRECTORIES "${nvs_dir}/private_include;${nvs_dir}/src")
     # Leave the required update space in factory after adding the LAN installer.
     set_source_files_properties("network/lan_install.cpp" "network/http_client.cpp" "ui/manager_ui.cpp"
         PROPERTIES COMPILE_OPTIONS "-Oz")

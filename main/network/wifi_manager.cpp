@@ -1,6 +1,7 @@
 #include "wifi_manager.h"
 #include "board.h"
 #include "dns_server.h"
+#include "NvsRecovery.hpp"
 #include "i18n_strings.h"
 #include "list_renderer.hpp"
 #include "network_handoff.h"
@@ -991,6 +992,9 @@ bool wifi_manager_start(void) {
   }
   ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
   ESP_ERROR_CHECK(esp_wifi_start());
+  // PHY calibration can retire entries after the early NVS recovery pass.
+  if (!finish_interrupted_nvs_purge())
+    ESP_LOGW(TAG, "NVS purge incomplete after radio startup");
   if (esp_wifi_set_max_tx_power(s_settings.max_tx_power) != ESP_OK)
     ESP_LOGW(TAG, "Saved TX power unavailable on this radio");
   esp_wifi_set_ps(s_settings.sleep_mode ? WIFI_PS_MIN_MODEM : WIFI_PS_NONE);

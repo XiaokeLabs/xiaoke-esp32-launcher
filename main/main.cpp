@@ -1,5 +1,7 @@
 #include "AppManager.hpp"
+#include "BootScratch.hpp"
 #include "CoreUpdate.hpp"
+#include "NvsRecovery.hpp"
 #include "board.h"
 #include "config.h"
 #include "http_client.h"
@@ -32,12 +34,14 @@ static bool init_nvs() {
     ESP_LOGE(TAG, "nvs_flash_init failed: %s", esp_err_to_name(err));
     return false;
   }
+  if (!finish_interrupted_nvs_purge())
+    ESP_LOGW(TAG, "NVS purge incomplete, will recheck on next boot");
   return true;
 }
 
 static void save_app_language(const char *language) {
   nvs_handle_t handle;
-  esp_err_t result = nvs_open("xiaoke_ui", NVS_READWRITE, &handle);
+  esp_err_t result = nvs_open("xiaoke_ui", NVS_READWRITE_PURGE, &handle);
   if (result == ESP_OK) {
     char previous[16]{};
     size_t size = sizeof(previous);
@@ -55,7 +59,7 @@ static void save_app_language(const char *language) {
 
 static void save_app_theme(const char *theme) {
   nvs_handle_t handle;
-  esp_err_t result = nvs_open("xiaoke_ui", NVS_READWRITE, &handle);
+  esp_err_t result = nvs_open("xiaoke_ui", NVS_READWRITE_PURGE, &handle);
   if (result == ESP_OK) {
     char previous[16]{};
     size_t size = sizeof(previous);
@@ -97,6 +101,8 @@ extern "C" void app_main(void) {
   Board::GetInstance().Initialize();
   i18n_set_lang(I18N_DEFAULT_LANG);
   if (nvs_ready && core_ready) {
+    if (!native_boot::clear_retired())
+      ESP_LOGW(TAG, "Boot snapshot retained, will recheck on next boot");
     save_app_language(i18n_current_lang());
     save_app_theme(http_ui_theme());
   }

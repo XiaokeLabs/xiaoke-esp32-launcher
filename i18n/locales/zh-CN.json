@@ -46,7 +46,7 @@
     "Voice unavailable. Hold to retry": "语音不可用，长按重试",
     "App unavailable. Check installation": "固件不可用，请查看安装任务",
     "Registration changed. Cancel installation": "设备绑定已变更，请取消安装",
-    "The old version may be lost if the update fails": "更新失败可能丢失旧版本",
+    "The old version may be lost if the update fails": "更新可能丢失文件或旧版本",
     "Waiting to open Wi-Fi setup. Back to cancel": "等待打开配网，返回可取消",
     "APP": "固件",
     "APP DETAILS": "固件详情",

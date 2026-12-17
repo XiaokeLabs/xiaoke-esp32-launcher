@@ -176,6 +176,8 @@ void on_wifi_event(void*,int,int,void*){}
 int esp_event_handler_register(int,int,void(*)(void*,int,int,void*),void*){return ESP_OK;}
 int esp_wifi_set_mode(int){return ESP_OK;}
 int esp_wifi_start(){++starts;return ESP_OK;}
+int purges=0;
+bool finish_interrupted_nvs_purge(){assert(starts>purges);++purges;return true;}
 int esp_wifi_set_max_tx_power(int power){tx_power=power;return ESP_OK;}
 int esp_wifi_set_ps(int ps){power_save=ps;return ESP_OK;}
 int64_t esp_timer_get_time(){return now;}
@@ -204,7 +206,7 @@ bool wifi_manager_configure(){
   return portal_available;
 }
 void reset(){
-  now=0;starts=portals=queued_bits=0;
+  now=0;purges=starts=portals=queued_bits=0;
   s_connected=s_reconnect_allowed=s_portal_active=false;
   s_starting=s_startup_setup_requested=false;
   configured_after_failure=late_ip=request_in_connect=false;
@@ -228,7 +230,7 @@ int main() {
   assert(wifi_manager_start() && wifi_manager_is_connected());
   assert(attempts.size()==2 && attempts[0].ssid=="work" && attempts[1].ssid=="home");
   assert(attempts[1].start==8000000 && attempts[1].timeout==8000);
-  assert(portals==0 && initialized==1 && starts==1 && tx_power==62 && power_save==WIFI_PS_NONE);
+  assert(portals==0 && initialized==1 && starts==1 && purges==1 && tx_power==62 && power_save==WIFI_PS_NONE);
   assert(published_ssid=="home" && published_password=="new" && s_reconnect_allowed);
   assert(wifi_settings::rewrites==0);
 

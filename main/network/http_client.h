@@ -42,7 +42,12 @@ using LocalInstallRead = bool (*)(uint32_t offset, uint8_t *data, size_t size, v
 bool local_install_artifact(const ManifestApp &app, AppManager *manager, LocalInstallRead read,
                             InstallProgress progress, void *context, const CardIcon *icon = nullptr, bool replace = false);
 const char *http_install_error();
-bool http_uninstall_artifact(const char *app_id, AppManager *manager);
+// Called between flash operations, including during the scan (-1). Erase
+// progress can repeat and is capped at 99 until the table and journal commit.
+// On success the caller must restart before using the new table.
+using RemovalProgress = void (*)(int percent, void *context);
+bool http_uninstall_artifact(const char *app_id, AppManager *manager,
+                             RemovalProgress progress = nullptr, void *context = nullptr);
 bool http_cancel_install(AppManager *manager, bool *completed = nullptr);
 // Park recoverable requests or roll back the matching transaction. The returned
 // code is also used by the device web page.

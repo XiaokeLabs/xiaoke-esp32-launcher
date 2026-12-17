@@ -1,8 +1,6 @@
 #pragma once
 #include "AppRegistry.hpp"
-#include "PartitionTableRead.hpp"
-#include "PartitionTableWrite.hpp"
-#include "../../bootloader_components/native_boot/handoff.h"
+#include "BootScratch.hpp"
 #include "esp_rom_crc.h"
 #include "esp_system.h"
 #include "psa/crypto.h"
@@ -17,6 +15,7 @@ inline bool launch(const InstalledAppRecord &app) {
     const std::lock_guard<std::mutex> guard(partition_table::write_mutex);
     int count = 0;
     if (!partition_table::ReadChecksummed(*core, count)) return false;
+    const int core_count = count;
     memset(view->data(), 0xff, sizeof(*view));
     size_t used = 0;
     const auto expose = [&](const char *physical, const char *original, bool executable) {
@@ -51,15 +50,8 @@ inline bool launch(const InstalledAppRecord &app) {
     const auto *core_bytes = reinterpret_cast<const uint8_t *>(core->data());
     xk_boot_handoff_t state{XK_BOOT_MAGIC, esp_rom_crc32_le(0, core_bytes, sizeof(*core)),
                             esp_rom_crc32_le(0, bytes, sizeof(*view)), UINT32_MAX};
-    // The two sectors are outside every partition in the canonical table.
-    for (const auto &entry : *core) {
-        if (entry.magic != ESP_PARTITION_MAGIC) break;
-        if (entry.pos.offset < XK_HANDOFF + XK_SECTOR && uint64_t(entry.pos.offset) + entry.pos.size > XK_BACKUP)
-            return false;
-    }
     xk_boot_handoff_t check{};
-    if (esp_flash_erase_region(nullptr, XK_HANDOFF, XK_SECTOR) != ESP_OK ||
-        esp_flash_erase_region(nullptr, XK_BACKUP, XK_SECTOR) != ESP_OK ||
+    if (!clear_retired_locked(*core, core_count) ||
         esp_flash_write(nullptr, core_bytes, XK_BACKUP, sizeof(*core)) != ESP_OK ||
         esp_flash_read(nullptr, core->data(), XK_BACKUP, sizeof(*core)) != ESP_OK ||
         esp_rom_crc32_le(0, core_bytes, sizeof(*core)) != state.core_crc ||
