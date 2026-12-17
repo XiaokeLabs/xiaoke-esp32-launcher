@@ -15,6 +15,7 @@
       "growth_reserve": 0
     },
     "bread-compact-esp32-lcd": {
+      "silent_log_languages": ["zh-CN"],
       "flash_mb": 4,
       "factory_size": 1507328,
       "measured_baseline_bytes": 1451296,
